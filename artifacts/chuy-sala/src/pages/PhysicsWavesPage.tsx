@@ -707,8 +707,8 @@ function EMSpectrumCard({ kh, t }: { kh: boolean; t: (en: string, kh: string) =>
     <section id="optics" className="mb-10 scroll-mt-24">
       <p id="spectrum-instructions" className={`mb-3 text-base text-indigo-950 ${kh ? "font-khmer leading-loose" : ""}`}>
         {t(
-          "Drag the wave or slider to change its wavelength. What happens to the frequency?",
-          "រំកិលរលក ឬគ្រាប់រំកិលដើម្បីផ្លាស់ប្ដូរជំហានរលក។ តើប្រេកង់ប្រែប្រួលយ៉ាងណា?"
+          "Drag to rotate the 3D model. Shorten the wavelength with the slider. What happens to the frequency?",
+          "អូសដើម្បីបង្វិលគំរូ 3D។ រំកិលគ្រាប់រំកិលដើម្បីបន្ថយជំហានរលក។ តើប្រេកង់ប្រែប្រួលយ៉ាងណា?"
         )}
       </p>
       <iframe
