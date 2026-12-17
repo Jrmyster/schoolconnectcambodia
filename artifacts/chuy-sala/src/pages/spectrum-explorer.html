@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080e20">
+<title>Electromagnetic Spectrum • School Connect Cambodia</title>
+<script>
+const embedded=location.href.startsWith('about:srcdoc');
+if(embedded) document.documentElement.classList.add('embed');
+</script>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#080e20;--line:#2b3853;--dim:#b1c0da;--gold:#f7d68b;--ink:#f5f8ff;--accent:#49ff96}
+body{margin:0;background:radial-gradient(ellipse at 22% 0,#15224880,transparent 58%),#080e20;color:var(--ink);font:16px/1.5 'Segoe UI',system-ui,'Noto Sans Khmer',sans-serif}
+button,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button{display:inline-flex;justify-content:center;align-items:center;gap:8px;background:transparent;border:0;border-radius:10px;padding:0}button:hover{background:#b2cbff14}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button svg,.eye{height:19px;width:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{border-bottom:1px solid #24304b;background:#080f20c9}header>div,main{width:min(calc(100% - 74px),1160px);margin:auto}
+header>div,.heading,.tools,.brand,.readout,.visibility,.metrics,.scale,.facts,.switch,.row,.tag,.topic{display:flex;align-items:center}
+header>div,.heading,.scale,.readout,.row{justify-content:space-between}
+header>div{height:72px}.brand{gap:12px;font-size:18px;font-weight:710;letter-spacing:-.5px}.brand svg{width:53px;fill:var(--gold)}
+.switch{padding:3px;border:1px solid #34415b;border-radius:24px;background:#080e20}.switch button{height:31px;min-width:70px;font-size:14px;font-weight:600;border-radius:20px;color:#c3cfe5}.switch button[aria-pressed=true]{background:#293853;color:white}
+main{padding:31px 0 30px}.heading{gap:18px;margin-bottom:24px}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.7rem,3.35vw,2.65rem);letter-spacing:-.044em;line-height:1.18;font-weight:690}
+.heading p{color:#b7c5dc;margin-top:8px;font-size:17px}.tools{gap:10px;flex:none}
+.tools button,.answer{height:42px;background:#15213a;border:1px solid #354463;padding:0 16px;font-size:15px;font-weight:570}.tools button:hover,.answer:hover{background:#28395a}.tools #play{background:#e4edff;color:#0e1931;border-color:#e4edff;min-width:108px}.tools #play:hover{background:#fff}
+.instrument{background:#0c162b;border-radius:22px;overflow:hidden;border:1px solid #314261;box-shadow:0 12px 35px #0002}
+.stage{position:relative;background:radial-gradient(ellipse 75% 90% at 50% 76%,color-mix(in srgb,var(--accent) 8%,transparent),transparent 91%),linear-gradient(150deg,#111e37,#081227 57%,#0c142b)}
+.readout{padding:24px 32px 0;position:relative;gap:14px;z-index:1}
+#name{font-size:clamp(1.65rem,3vw,2.35rem);letter-spacing:-.035em;font-weight:690;line-height:1.25;color:var(--tint)}
+.visibility{gap:7px;font-size:14px;color:#c8d6ea;margin-top:4px}.eye{height:17px;width:17px}.metrics{align-items:stretch}.metric{padding:0 clamp(17px,2.7vw,38px);border-left:1px solid #314059}.metric:last-child{padding-right:0}.metric span{color:var(--dim);font-size:14px;display:block}.metric strong{display:block;font-size:clamp(1.15rem,1.8vw,1.5rem);font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:3px;white-space:nowrap}
+.graph{position:relative;height:clamp(228px,20vw,270px);margin-top:6px}
+canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:ew-resize}
+.dial{padding:21px 30px 22px;background:#121d35;border-top:1px solid #2b3a54}
+.scale{font-size:15px;font-weight:600;line-height:1.35}.scale span:last-child{text-align:right}.scale small{display:block;color:#aebdd7;font-size:14px;font-weight:400;margin-top:2px}
+.track{height:48px;position:relative;margin:4px 0 2px}.rail{position:absolute;inset:17px 0;border-radius:9px;box-shadow:inset 0 0 0 1px #ffffff36}
+input{margin:0;appearance:none;-webkit-appearance:none;position:absolute;height:48px;left:-14px;width:calc(100% + 28px);background:transparent;border-radius:18px}
+input::-webkit-slider-thumb{appearance:none;width:28px;height:28px;border-radius:50%;background:var(--accent);border:4px solid white;box-shadow:0 0 0 2px #0006,0 0 16px var(--accent)}
+input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--accent);border:4px solid white;box-shadow:0 0 0 2px #0006,0 0 16px var(--accent)}
+#bands{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}#bands button{position:relative;color:#d0daed;font-size:14px;font-weight:560;min-height:40px;border:1px solid transparent;line-height:1.45;letter-spacing:-.02em}
+#bands button[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 12%,transparent);border-color:color-mix(in srgb,var(--accent) 58%,transparent);color:var(--tint)}
+.below{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.panel{background:#101b32;border:1px solid var(--line);border-radius:18px;padding:21px 24px;min-width:0}
+.tag{color:var(--gold);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;gap:9px;margin-bottom:8px}.tag svg{height:18px;width:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+h3{font-size:21px;font-weight:640;letter-spacing:-.02em;line-height:1.32}
+.facts{gap:22px}.facts p,#response{color:#c4cfe4;margin-top:7px;font-size:16px}
+#scene{width:27%;flex:none;line-height:0;overflow:hidden;border-radius:12px}#scene svg{width:100%}
+#question{font-weight:570}.choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.answer{height:auto;min-height:38px;padding:5px 13px;font-size:14px;background:#1a2946}
+.answer[aria-pressed=true]{border-color:#faca85;color:#ffe2bb}.answer.right{border-color:#51ddbe;color:#8dffde}.answer.next{background:#d8e6ff;color:#0d1c36}
+details{margin-top:17px;color:#bfcee5;line-height:1.65;padding:0 3px}summary{cursor:pointer;width:fit-content;font-weight:600;font-size:15px}details p{margin-top:10px;max-width:78ch}a{color:#a6cbff}
+:lang(km) :is(h1,h2,h3,.tag,.brand,#name,#bands button){letter-spacing:0;line-height:1.6}html:lang(km) body{line-height:1.75}
+.embed header,.embed .intro{display:none}.embed main{width:100%;padding:0;display:flow-root}.embed .heading{position:absolute;top:17px;right:20px;z-index:3}.embed .readout{padding-top:20px;flex-wrap:wrap}.embed .metrics{width:100%;margin:0}.embed .metric{flex:1}.embed .metric:first-child{border:0;padding-left:0}.embed .instrument{border-radius:0;border:0}.embed .below{margin:14px}.embed details{margin:14px;padding-bottom:15px}
+@media(max-width:1050px){#bands,html:lang(km) #bands{grid-template-columns:repeat(6,1fr);gap:5px}#bands button{gap:7px;font-size:14px;background:#ffffff05}#bands button:before{content:"";height:8px;width:8px;border-radius:50%;background:var(--dot);flex:none}.dial{padding:18px 22px 20px}.facts{gap:14px}.panel{padding:18px}.metric{padding:0 16px}.readout{padding:21px 23px 0}header>div,main{width:calc(100% - 40px)}}
+html:lang(km) #bands{grid-template-columns:repeat(6,1fr);gap:5px}
+@media(max-width:840px){.below{grid-template-columns:1fr;gap:12px}.readout{align-items:flex-start;flex-direction:column}.metrics{width:100%}.metric{flex:1}.metric:first-child{border:0;padding-left:0}#scene{width:108px}.heading{align-items:flex-start}.tools{gap:7px}.tools button{padding:0 11px}.heading p{font-size:16px}.graph{height:216px}}
+@media(max-width:700px){.heading{display:block;margin-bottom:16px}.tools{margin-top:12px}.embed .tools{margin:0}.embed .tools button{min-width:38px!important;padding:0;height:38px}.embed .tools span{display:none}
+header>div,main{width:calc(100% - 26px)}header>div{height:62px}.brand{font-size:15px;gap:7px;line-height:1.18;width:164px}.brand svg{width:41px;flex:none}.switch button{min-width:57px;font-size:13px}
+main{padding:19px 0}.heading p{margin-top:6px}#bands,html:lang(km) #bands{grid-template-columns:repeat(4,1fr);gap:4px}.instrument{border-radius:16px}.metric strong{font-size:16px}.metric span{font-size:13px}.metric{padding:0 9px}.metric:last-child{flex:.95}.readout{padding:16px 15px 0;gap:15px}.visibility{font-size:13px}.graph{height:185px}.scale,.scale small{font-size:13px}.dial{padding:14px 14px 16px}#bands button{font-size:13px;gap:5px}.below{margin-top:13px}.panel{padding:16px}h3{font-size:19px}.facts{align-items:flex-start}#scene{width:85px}.embed .readout{padding-top:16px}.embed .heading{right:14px}.embed .visibility{max-width:calc(100vw - 120px)}.embed #name{max-width:calc(100vw - 120px)}}
+@media(max-width:510px){#bands,html:lang(km) #bands{grid-template-columns:repeat(3,1fr)}.metric strong{font-size:clamp(13px,3.9vw,17px)}.metric{padding:0 6px}.metric span{font-size:12px}.facts{display:block}#scene{float:right;margin:0 0 8px 12px}.scale{max-width:100%}.scale span{max-width:49%}.embed .below{margin:10px}.answer{padding:6px 9px}.embed .panel{padding:14px}}
+</style>
+</head>
+<body>
+<header><div>
+<div class="brand"><svg viewBox="0 0 80 54" aria-hidden="true"><path d="M0 40Q23 37 40 48Q57 37 80 40L76 45Q57 43 40 53Q23 43 4 45ZM5 35h70v3Q57 36 40 45Q23 36 5 38Z"/><path id="spire" d="M40 0l2 8 2 1-1 3 3 2-1 3 3 3-2 2 3 3v9h-6v-7q-3-5-6 0v7h-6v-9l3-3-2-2 3-3-1-3 3-2-1-3 2-1Z"/><use href="#spire" transform="translate(-10 10) scale(.7)"/><use href="#spire" transform="translate(34 10) scale(.7)"/><use href="#spire" transform="translate(-12 17) scale(.5)"/><use href="#spire" transform="translate(52 17) scale(.5)"/></svg>School Connect Cambodia</div>
+<div class="switch"><button id="en" lang="en">English</button><button id="km" lang="km">ខ្មែរ</button></div>
+</div></header>
+<main>
+<div class="heading"><div class="intro"><h1 id="title"></h1><p id="help"></p></div>
+<div class="tools"><button id="reset"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg><span></span></button><button id="play"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none"/></svg><span></span></button></div></div>
+<section class="instrument">
+<div class="stage">
+<div class="readout">
+<div><h2 id="name" aria-live="polite"></h2><div class="visibility"><svg class="eye" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path id="slash" d="M3 2L21 22"/></svg><span id="visible"></span></div></div>
+<div class="metrics"><div class="metric"><span id="wl"></span><strong id="length"></strong></div><div class="metric"><span id="fq"></span><strong id="frequency"></strong></div><div class="metric"><span id="pe"></span><strong id="energy"></strong></div></div>
+</div>
+<div class="graph"><canvas id="wave" role="img"></canvas></div>
+</div>
+<div class="dial">
+<div class="scale"><span id="long"></span><span id="short"></span></div>
+<div class="track"><div class="rail"></div><input type="range" min="0" max="12000" value="0" step="1" id="slider"></div>
+<div id="bands"></div>
+</div>
+</section>
+<div class="below">
+<section class="panel facts"><div id="scene" aria-hidden="true"></div><div><div class="tag" id="example"></div><h3 id="factTitle"></h3><p id="fact"></p></div></section>
+<section class="panel"><div class="tag"><svg viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9ZM9 20h6M11 23h2"/></svg><span id="predict"></span></div><p id="question"></p><div class="choices"></div><p id="response" role="status"></p></section>
+</div>
+<details><summary id="summary"></summary><p id="formula"></p><p id="note"></p><p id="ref"></p></details>
+</main>
+<script>
+'use strict';
+// Each interval gets equal room. Interpolate logarithmically inside a band.
+const edges=[1e3,1,1e-3,700e-9,620e-9,590e-9,570e-9,495e-9,450e-9,400e-9,1e-8,1e-11,1e-13];
+const colors=['#37d2eb','#419cff','#fd5187','#ff3938','#ff9027','#ffdf31','#48fc9b','#498cff','#a677ff','#ee70ff','#65e4ff','#fff2b0'];
+const bands=[
+['Radio','រលកវិទ្យុ','FM radio','វិទ្យុ FM','An FM station at 100 MHz sends out waves about 3 metres long. An antenna picks up the signal.','ស្ថានីយវិទ្យុ FM នៅ 100 MHz បញ្ចេញរលកដែលមានជំហានរលកប្រហែល ៣ ម៉ែត្រ។ អង់តែនទទួលសញ្ញានេះ។'],
+['Microwave','មីក្រូវ៉េវ','Wi-Fi signals','សញ្ញា Wi-Fi','A router can send data at 2.4 GHz. Each wave is about 12.5 cm long in air.','រ៉ោតទ័រអាចបញ្ជូនទិន្នន័យនៅប្រេកង់ 2.4 GHz។ ក្នុងខ្យល់ ជំហានរលកនេះប្រហែល ១២.៥ សង់ទីម៉ែត្រ។'],
+['Infrared','អ៊ីនហ្វ្រារ៉េដ','TV remote','តេឡេទូរទស្សន៍','A remote sends pulses of invisible infrared light. The TV reads their pattern as a command.','តេឡេបញ្ចេញពន្លឺអ៊ីនហ្វ្រារ៉េដជាចង្វាក់ដែលភ្នែកយើងមើលមិនឃើញ។ ទូរទស្សន៍អានលំនាំនេះជាបញ្ជា។'],
+['Red','ក្រហម','Brake lights','ភ្លើងហ្វ្រាំង','Red LEDs shine when a driver brakes. Red has the longest wavelengths in the visible spectrum.','ពេលអ្នកបើកបរជាន់ហ្វ្រាំង អំពូល LED ភ្លឺពណ៌ក្រហម។ ក្នុងពន្លឺដែលយើងមើលឃើញ ពន្លឺក្រហមមានជំហានរលកវែងជាងគេ។'],
+['Orange','ទឹកក្រូច','Sunset','ថ្ងៃលិច','At sunset, sunlight travels farther through air. More blue light scatters away, leaving warm orange and red light.','ពេលថ្ងៃលិច ពន្លឺព្រះអាទិត្យឆ្លងកាត់ខ្យល់កាន់តែឆ្ងាយ។ ពន្លឺខៀវខ្ចាត់ខ្ចាយចេញច្រើន ដូច្នេះយើងឃើញពណ៌ទឹកក្រូច និងក្រហម។'],
+['Yellow','លឿង','Sodium streetlights','អំពូលសូដ្យូមតាមផ្លូវ','Excited sodium atoms emit two closely spaced yellow lines near 589 nm.','អាតូមសូដ្យូមដែលទទួលថាមពលបញ្ចេញពន្លឺលឿងជាពីរខ្សែជិតគ្នា នៅជំហានរលកប្រហែល 589 nm។'],
+['Green','បៃតង','Northern lights','ពន្លឺអូរ៉ូរ៉ា','High in the atmosphere, oxygen atoms release green light near 558 nm, painting the sky with glowing curtains.','នៅស្រទាប់ខ្ពស់នៃបរិយាកាស អាតូមអុកស៊ីសែនបញ្ចេញពន្លឺបៃតងនៅជំហានរលកប្រហែល 558 nm បង្កើតជាផ្ទាំងពន្លឺលើមេឃ។'],
+['Blue','ខៀវ','Blue sky','មេឃពណ៌ខៀវ','Air molecules scatter short blue waves more strongly than long red waves. That scattered light reaches us from across the sky.','ម៉ូលេគុលខ្យល់ធ្វើឱ្យពន្លឺខៀវដែលមានជំហានរលកខ្លីខ្ចាត់ខ្ចាយខ្លាំងជាងពន្លឺក្រហម។ ពន្លឺនេះមកដល់ភ្នែកយើងពីគ្រប់ទិសលើមេឃ។'],
+['Violet','ស្វាយ','Blu-ray discs','ឌីស Blu-ray','A 405 nm violet laser can focus into a tiny spot to read closely spaced marks on a disc.','ឡាស៊ែរពណ៌ស្វាយ 405 nm អាចផ្ដុំពន្លឺជាចំណុចតូច ដើម្បីអានស្នាមដែលនៅជិតគ្នាលើឌីស។'],
+['UV','យូវី','Fluorescent ink','ទឹកថ្នាំភ្លឺក្រោមកាំរស្មីយូវី','Some inks absorb invisible ultraviolet light and emit visible light at a longer wavelength.','ទឹកថ្នាំខ្លះស្រូបកាំរស្មីអ៊ុលត្រាវីយូឡេដែលមើលមិនឃើញ ហើយបញ្ចេញពន្លឺដែលយើងអាចមើលឃើញ និងមានជំហានរលកវែងជាង។'],
+['X-rays','កាំរស្មីអ៊ិច','Inside a hand','ខាងក្នុងដៃ','Bones absorb more X-rays than soft tissue. This contrast makes the bones stand out on an X-ray image.','ឆ្អឹងស្រូបកាំរស្មីអ៊ិចច្រើនជាងជាលិកាទន់។ ភាពខុសគ្នានេះធ្វើឱ្យយើងឃើញឆ្អឹងច្បាស់លើរូបថតកាំរស្មីអ៊ិច។'],
+['Gamma','ហ្គាម៉ា','Gamma-ray bursts','បន្ទុះកាំរស្មីហ្គាម៉ា','When two neutron stars merge, they can send out a brief flash of high-energy gamma rays.','ពេលផ្កាយណឺត្រុងពីររួមបញ្ចូលគ្នា វាអាចបញ្ចេញកាំរស្មីហ្គាម៉ាដែលមានថាមពលខ្ពស់ក្នុងរយៈពេលខ្លី។']
+];
+const questions=[
+[['If you halve the wavelength in a vacuum, what happens to the frequency?','បើជំហានរលកក្នុងសុញ្ញាកាសថយចុះពាក់កណ្ដាល តើប្រេកង់ប្រែប្រួលយ៉ាងណា?'],[['It halves','ថយពាក់កណ្ដាល'],['It doubles','កើនទ្វេដង'],['It stays the same','នៅដដែល']],1,['Twice as many crests pass each second because the wave speed stays constant.','កំពូលរលកឆ្លងកាត់ក្នុងមួយវិនាទីកើនទ្វេដង ព្រោះល្បឿនរលកនៅថេរ។']],
+[['Which light has the shortest wavelength?','តើពន្លឺមួយណាមានជំហានរលកខ្លីជាងគេ?'],[['Red','ក្រហម'],['Green','បៃតង'],['Violet','ស្វាយ']],2,['Violet is near 400–450 nm. Move the slider a little further right to reach ultraviolet.','ពន្លឺស្វាយមានជំហានរលកប្រហែល 400–450 nm។ រំកិលទៅស្តាំបន្តិចទៀត ដើម្បីទៅដល់កាំរស្មីអ៊ុលត្រាវីយូឡេ។']],
+[['Which photon carries the most energy?','តើផូតុងមួយណាមានថាមពលខ្ពស់ជាងគេ?'],[['Gamma ray','កាំរស្មីហ្គាម៉ា'],['Infrared','អ៊ីនហ្វ្រារ៉េដ'],['Blue light','ពន្លឺខៀវ']],0,['Photon energy grows with frequency. Gamma rays are at the high-frequency end.','ថាមពលផូតុងកើនតាមប្រេកង់។ កាំរស្មីហ្គាម៉ាស្ថិតនៅចុងដែលមានប្រេកង់ខ្ពស់។']],
+[['Which travels faster through a vacuum?','តើរលកមួយណាធ្វើដំណើរលឿនជាងក្នុងសុញ្ញាកាស?'],[['Radio','វិទ្យុ'],['X-rays','កាំរស្មីអ៊ិច'],['Same speed','ល្បឿនស្មើគ្នា']],2,['Both travel at 299,792,458 m/s. A shorter wave fits more cycles into the same distance.','ទាំងពីរមានល្បឿន 299,792,458 m/s។ នៅចម្ងាយដូចគ្នា រលកខ្លីមានចំនួនខួបច្រើនជាង។']]
+];
+const $=id=>document.getElementById(id), put=(id,v)=>$(id).textContent=v;
+const slider=$('slider'),canvas=$('wave'),ctx=canvas.getContext('2d'),motion=matchMedia('(prefers-reduced-motion: reduce)');
+let kh=location.hash==='#km',running=!motion.matches,phase=0,current=-1,q=0,answer=-1,level=0,ink,visible=true,w=0,h=0,last=0,frame=0,onscreen=true;
+const t=(a,b)=>kh?b:a;
+const start=6000+Math.round(1000*Math.log(558/570)/Math.log(495/570));
+slider.value=start;
+function read(v){
+ const i=Math.min(11,Math.floor(v/1000)),r=v/1000-i;
+ const wavelength=edges[i]*(edges[i+1]/edges[i])**r;
+ const frequency=299792458/wavelength;
+ return {i,r,wavelength,frequency,energy:6.62607015e-34/1.602176634e-19*frequency};
+}
+function units(value,scales){
+ const [size,unit]=scales.find(([s])=>value>=s*(1-1e-12))||scales.at(-1);
+ return +(value/size).toPrecision(4)+' '+unit
+}
+const lengths=[[1,'m'],[1e-2,'cm'],[1e-3,'mm'],[1e-6,'µm'],[1e-9,'nm'],[1e-12,'pm'],[1e-15,'fm']];
+const freqs=[[1e21,'ZHz'],[1e18,'EHz'],[1e15,'PHz'],[1e12,'THz'],[1e9,'GHz'],[1e6,'MHz'],[1e3,'kHz']];
+const energies=[[1e6,'MeV'],[1e3,'keV'],[1,'eV'],[1e-3,'meV'],[1e-6,'µeV'],[1e-9,'neV']];
+const mix=(first,second,f)=>'#'+[1,3,5].map(j=>Math.round(parseInt(first.slice(j,j+2),16)*(1-f)+parseInt(second.slice(j,j+2),16)*f).toString(16).padStart(2,'0')).join('');
+function hue(v){
+ const i=Math.min(11,Math.floor(v/1000)),r=v/1000-i;
+ return mix(colors[i],colors[r<.5?Math.max(0,i-1):Math.min(11,i+1)],Math.abs(r-.5)**2*1.2)
+}
+document.querySelector('.rail').style.background='linear-gradient(90deg,'+colors.map((c,i)=>c+' '+(i+.5)*100/12+'%').join(',')+')';
+function illustration(i){
+ const back='<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#061028"/><stop offset="1" stop-color="'+colors[i]+'" stop-opacity=".64"/></linearGradient><linearGradient id="ray" x2="0" y2="1"><stop stop-color="'+colors[i]+'" stop-opacity="0"/><stop offset="1" stop-color="'+colors[i]+'"/></linearGradient><radialGradient id="halo"><stop stop-color="white"/><stop offset=".24" stop-color="'+colors[i]+'"/><stop offset="1" stop-color="'+colors[i]+'" stop-opacity="0"/></radialGradient></defs>';
+ const repeat=(n,fn)=>Array.from({length:n},(_,j)=>fn(j)).join('');
+ const stars=repeat(54,j=>'<circle cx="'+(j*71%127)+'" cy="'+(j*j*13%111)+'" r="'+(.3+j%4*.16)+'" fill="white" opacity=".72"/>');
+ const land='<path fill="#224062" d="M0 88L24 62 47 87 86 65 122 88 122 120H0"/><path fill="#080f25" d="M0 77L15 83 43 74 71 94 98 72 120 84V120H0"/><path fill="url(#sky)" d="M0 97Q60 91 120 96V120H0"/><path fill="#060c1a" d="M0 94L61 98 0 107M120 92L65 95 120 103"/>';
+ const art=[
+ '<path d="M36 108L60 30 84 108M45 74L76 86M75 74L44 86M51 61H69M40 98H80"/><circle cx="60" cy="30" r="6" fill="white"/><path d="M46 18Q34 30 46 42M74 18Q86 30 74 42M35 9Q15 30 35 51M85 9Q105 30 85 51"/>',
+ '<rect x="17" y="75" width="86" height="26" rx="6" fill="#375998"/><path d="M23 75V44M97 75V44M27 88h4m6 0h4m6 0h4M24 29Q60 -2 96 29M35 40Q60 19 85 40M46 51Q60 39 74 51"/><circle cx="60" cy="60" r="3" fill="white"/>',
+ '<g transform="rotate(30 60 60)"><rect x="39" y="33" width="42" height="79" rx="10" fill="#273047"/><circle fill="#ff5b66" cx="50" cy="45" r="4"/><circle cx="60" cy="67" r="11"/><path d="M49 87h4m13 0h4m-21 10h4m13 0h4M50 24Q60 15 70 24M42 16Q60 1 78 16"/></g>',
+ '<path d="M17 81V65L31 52 40 33H80L89 52 103 65V81Z" fill="#342233"/><path d="M34 50H86M28 89h15M77 89h15"/><path stroke="#ff3737" stroke-width="7" d="M28 64h17M75 64h17"/>',
+ '<circle cx="65" cy="63" r="54" fill="url(#halo)" stroke="none"/><circle cx="65" cy="63" r="19" fill="#ffe599"/><path stroke="#ffbb6d" d="M0 54h31M80 50h40M53 103h22M45 110h28"/>',
+ '<circle cx="71" cy="37" r="40" fill="url(#halo)" stroke="none"/><path d="M33 115V23Q33 14 43 14H63Q71 14 71 26M56 36L63 26H79L86 36Z" fill="#182833"/><path fill="#ffed7755" stroke="none" d="M56 37L23 120H119L86 37Z"/>',
+ repeat(126,j=>{let y=54+13*Math.sin(j*.056)+6*Math.cos(j*.091),height=34+19*Math.cos(j*.28)+9*Math.sin(j);return '<path d="M'+(j-19)+' '+(y-height)+'l19 '+height+'h2l-18 -'+height+'Z" fill="url(#ray)" stroke="none" opacity="'+(.54+.3*Math.cos(j*.15))+'"/>'}),
+ '<circle fill="#ffdd77" cx="80" cy="34" r="17"/><path fill="#f2faff" d="M-5 74Q0 56 20 59C13 29 62 26 61 57Q85 53 86 74Z"/>',
+ '<circle cx="60" cy="60" r="46" fill="#6357a8"/><circle cx="60" cy="60" r="13" fill="#11203e"/><path fill="#ebbfff" stroke="none" d="M47 52L18 44 30 28M72 68L102 76 90 93"/><path d="M88 34Q111 60 88 86M32 34Q9 60 32 86"/>',
+ '<path d="M36 13H84V29H36Z" fill="#512470"/><path d="M37 30L6 108H114L84 30Z" fill="#b765ff66" stroke="none"/><path d="M21 92Q33 50 45 83T67 72T94 85" stroke="#96ffeb" stroke-width="5"/>',
+ '<path stroke="#c6ffff" stroke-width="7" d="M57 111L55 95M76 112L75 95M55 86L42 64 24 53M59 84L51 58 46 26M66 84L66 53V16M74 84L81 56 85 23M82 86L94 66 101 43"/><path stroke="#15304c" d="M38 40L99 40M40 57L86 54M47 70L94 63M42 87L87 86"/>',
+ '<g transform="rotate(-38 60 60)"><ellipse cx="60" cy="60" rx="56" ry="14" stroke="#ffd089"/><ellipse cx="60" cy="60" rx="43" ry="9" stroke="#f99864"/><path stroke="none" d="M60 60L45 -23H75Z M60 60L46 142H74Z" fill="#fff3bb99"/><circle cx="60" cy="60" r="33" fill="url(#halo)" stroke="none"/><path d="M60 -30V150" stroke="white"/></g>'
+ ];
+ $('scene').innerHTML='<svg viewBox="0 0 120 120">'+back+'<rect width="120" height="120" fill="url(#sky)"/>'+([0,5,6,11].includes(i)?stars:'')+'<g stroke="#deefff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">'+art[i]+'</g>'+([4,6,7].includes(i)?land:'')+'</svg>';
+}
+function update(){
+ const v=Number(slider.value),{i,r,wavelength,frequency,energy}=read(v);
+ level=v/12000;ink=hue(v);visible=i>=3&&i<=8;
+ const nm=units(wavelength,lengths),hz=units(frequency,freqs);
+ put('length',nm);put('frequency',hz);put('energy',units(energy,energies));
+ document.documentElement.style.setProperty('--accent',ink);
+ document.documentElement.style.setProperty('--tint',mix(ink,'#ffffff',.23));
+ if(current!==i){
+  current=i;
+  const b=bands[i],title=visible?t(b[0]+' light','ពន្លឺពណ៌'+b[1]):i===9?t('Ultraviolet','អ៊ុលត្រាវីយូឡេ'):i===11?t('Gamma rays','កាំរស្មីហ្គាម៉ា'):i===0?t('Radio waves',b[1]):i===1?t('Microwaves',b[1]):t(...b);
+  put('name',title);
+  put('visible',visible?t('Visible light','ពន្លឺដែលមើលឃើញ'):t('Invisible · illustrative color','មើលមិនឃើញ · ពណ៌សម្រាប់បង្ហាញ'));
+  $('slash').style.display=visible?'none':'';
+  put('factTitle',t(b[2],b[3]));put('fact',t(b[4],b[5]));illustration(i);
+  Array.from($('bands').children).forEach((btn,j)=>btn.setAttribute('aria-pressed',i===j));
+ }
+ const reading=$('name').textContent+', '+nm+', '+hz;
+ slider.setAttribute('aria-valuetext',reading);
+ canvas.setAttribute('aria-label',reading);
+ draw()
+}
+function draw(){
+ if(!ink||!w||!h)return;
+ ctx.clearRect(0,0,w,h);
+ const mid=h*.57,amp=h*.289,period=w/(2.12+level*(w<520?6:9.1)),a=(w-period)/2,b=a+period;
+ const y=x=>mid-amp*Math.cos(2*Math.PI*((x-a)/period-phase));
+ function path(points,color,width=1){
+  ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()
+ }
+ const grid=w<520?24:36;
+ for(let x=w/2%grid;x<w;x+=grid)path([[x,0],[x,h]],'#b9d1ff10');
+ for(let y=mid%grid;y<h;y+=grid)path([[0,y],[w,y]],'#b9d1ff10');
+ ctx.setLineDash([5,5]);path([[0,mid],[w,mid]],'#e5f1ff52');ctx.setLineDash([]);
+ const curve=new Path2D();for(let x=-2;x<w+3;x+=1.45)curve.lineTo(x,y(x));
+ ctx.save();ctx.strokeStyle=ink;ctx.lineJoin='round';ctx.shadowColor=ink;ctx.shadowBlur=18;ctx.lineWidth=6;ctx.globalAlpha=.52;ctx.stroke(curve);ctx.shadowBlur=7;ctx.globalAlpha=1;ctx.lineWidth=3.8;ctx.stroke(curve);ctx.restore();
+ ctx.lineWidth=1.35;ctx.strokeStyle=mix(ink,'#ffffff',.64);ctx.stroke(curve);
+ ctx.setLineDash([3,4]);
+ for(const x of [a,b])path([[x,26],[x,y(x)]],'#dae7ff99');
+ ctx.setLineDash([]);
+ for(const x of [a,b]){
+  ctx.beginPath();ctx.arc(x,y(x),5.4,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=ink;ctx.stroke()
+ }
+ const label=b-a>152?t('1 wavelength  λ','១ ជំហានរលក  λ'):'λ';
+ ctx.font='600 15px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#e4edff';
+ const gap=ctx.measureText(label).width/2+6;
+ ctx.fillText(label,w/2,26);
+ for(const [x,d] of [[a,1],[b,-1]]){
+  path([[x,20],[x,32]],'#dbe7fc',1.5);
+  if(period>gap*2)path([[x,26],[w/2-gap*d,26]],'#dbe7fc',1.3);
+ }
+}
+function size(){
+ w=canvas.clientWidth;h=canvas.clientHeight;
+ const d=Math.min(devicePixelRatio||1,2);canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);draw()
+}
+function animate(now){
+ frame=0;
+ if(!running||!onscreen||document.hidden)return;
+ // Keep the displayed propagation speed constant at a given screen width.
+ if(last)phase=(phase+Math.min(80,now-last)*.000115*(2.12+level*(w<520?6:9.1)))%1;
+ last=now;draw();frame=requestAnimationFrame(animate)
+}
+function restart(){
+ cancelAnimationFrame(frame);last=0;
+ if(running&&onscreen&&!document.hidden)frame=requestAnimationFrame(animate);
+ const label=running?t('Pause','ផ្អាក'):t('Play','ចាក់');
+ $('play').querySelector('span').textContent=label;
+ $('play').setAttribute('aria-label',label);
+ $('play').querySelector('path').setAttribute('d',running?'M5 3H10V21H5ZM14 3H19V21H14Z':'M6 3L21 12 6 21Z')
+}
+function quiz(){
+ const [prompt,choices,correct,why]=questions[q];
+ put('question',t(...prompt));
+ const group=document.querySelector('.choices');
+ group.replaceChildren();
+ choices.forEach((pair,j)=>{
+  const el=document.createElement('button');el.className='answer';el.textContent=t(...pair);
+  el.onclick=()=>{answer=j;quiz();group.children[j].focus({preventScroll:true})};
+  el.setAttribute('aria-pressed',answer===j);
+  if(answer===j&&answer===correct)el.classList.add('right');
+  group.append(el)
+ });
+ const solved=answer===correct;
+ put('response',answer===-1?'':solved?t('Correct! ','ត្រឹមត្រូវ! ')+t(...why):t('Try again. Compare the readings as you move the slider.','សាកម្តងទៀត។ ប្រៀបធៀបតម្លៃពេលអ្នករំកិល។'));
+ if(solved){
+  const next=document.createElement('button');next.className='answer next';next.textContent=t('Next question','សំណួរបន្ទាប់');
+  next.onclick=()=>{q=(q+1)%questions.length;answer=-1;quiz();group.firstChild.focus({preventScroll:true})};
+  group.append(next)
+ }
+}
+function language(k){
+ kh=k;document.documentElement.lang=kh?'km':'en';
+ $('en').setAttribute('aria-pressed',!kh);$('km').setAttribute('aria-pressed',kh);
+ put('title',t('Electromagnetic spectrum','វិសាលគមអេឡិចត្រូម៉ាញ៉េទិច'));
+ put('help',t('Drag the wave or slider to change its wavelength and frequency.','រំកិលគ្រាប់រំកិលដើម្បីធ្វើឱ្យជំហានរលកខ្លី ឬវែង ហើយសង្កេតមើលការប្រែប្រួលនៃប្រេកង់។'));
+ const reset=t('Reset','កំណត់ឡើងវិញ');
+ $('reset').querySelector('span').textContent=reset;$('reset').setAttribute('aria-label',reset);
+ put('wl',t('Wavelength','ជំហានរលក')+' λ');put('fq',t('Frequency','ប្រេកង់')+' f');put('pe',t('Photon energy','ថាមពលផូតុង'));
+ $('long').innerHTML=t('Longer wavelength<small>Lower frequency</small>','ជំហានរលកវែងជាង<small>ប្រេកង់ទាបជាង</small>');
+ $('short').innerHTML=t('Shorter wavelength<small>Higher frequency</small>','ជំហានរលកខ្លីជាង<small>ប្រេកង់ខ្ពស់ជាង</small>');
+ slider.setAttribute('aria-label',t('Electromagnetic spectrum, longer to shorter wavelength','វិសាលគមអេឡិចត្រូម៉ាញ៉េទិច ពីជំហានរលកវែងទៅខ្លី'));
+ $('bands').replaceChildren();
+ bands.forEach((row,i)=>{
+  const btn=document.createElement('button');btn.textContent=t(...row);btn.style.setProperty('--dot',colors[i]);
+  btn.onclick=()=>{slider.value=i===6?start:i*1000+500;update()};$('bands').append(btn)
+ });
+ put('example',t('In the real world','ក្នុងជីវិតប្រចាំថ្ងៃ'));
+ put('predict',t('Quick check','សាកល្បងចំណេះដឹង'));
+ put('summary',t('How the wave model works','របៀបដែលគំរូរលកដំណើរការ'));
+ put('formula',t('In a vacuum, light travels at a constant speed c. The distance between matching points on adjacent cycles is the wavelength λ. Frequency f counts cycles per second. Since c = λf, halving λ doubles f. Each photon carries energy E = hf, where h is Planck’s constant. Energy here is in electronvolts (eV).','ក្នុងសុញ្ញាកាស ពន្លឺធ្វើដំណើរដោយល្បឿនថេរ c។ ចម្ងាយរវាងកំពូលរលកពីរជាប់គ្នាគឺជំហានរលក λ។ ប្រេកង់ f គឺចំនួនខួបក្នុងមួយវិនាទី។ ដោយសារ c = λf បើ λ ថយពាក់កណ្ដាល នោះ f កើនទ្វេដង។ ថាមពលនៃផូតុងមួយគឺ E = hf ដែល h ជាថេរផ្លង់។ ឯកតាថាមពលនៅទីនេះគឺអេឡិចត្រុងវ៉ុល (eV)។'));
+ put('note',t('The animation slows time and compresses distances. The slider enlarges visible light (about 400–700 nm) and uses a logarithmic scale within each interval. Colors and boundaries are approximate. Microwaves are a subset of radio waves. X-rays and gamma rays can overlap and are also classified by their origin.','ចលនាត្រូវបានបន្ថយល្បឿន ហើយចម្ងាយត្រូវបានបង្រួម។ គ្រាប់រំកិលពង្រីកផ្នែកពន្លឺដែលមើលឃើញ (ប្រហែល 400–700 nm) ហើយប្រើមាត្រដ្ឋានលោការីតក្នុងចន្លោះនីមួយៗ។ ពណ៌ និងព្រំដែនគឺប្រហាក់ប្រហែល។ មីក្រូវ៉េវជាផ្នែកមួយនៃរលកវិទ្យុ។ កាំរស្មីអ៊ិច និងកាំរស្មីហ្គាម៉ាអាចមានជំហានរលកត្រួតគ្នា ហើយក៏អាចបែងចែកតាមប្រភពផងដែរ។'));
+ $('ref').innerHTML='<a href="https://science.nasa.gov/asset/webb/the-electromagnetic-spectrum/" target="_blank" rel="noopener noreferrer">'+t('NASA’s electromagnetic spectrum guide','មគ្គុទ្ទេសក៍វិសាលគមរបស់ NASA')+'</a>';
+ current=-1;update();quiz();restart()
+}
+$('km').onclick=()=>language(true);$('en').onclick=()=>language(false);
+$('play').onclick=()=>{running=!running;restart()};
+$('reset').onclick=()=>{slider.value=start;phase=0;running=!motion.matches;answer=-1;q=0;update();quiz();restart()};
+slider.oninput=update;
+slider.onkeydown=e=>{
+ if(['PageUp','PageDown'].includes(e.key)){e.preventDefault();slider.value=+slider.value+(e.key==='PageUp'?1000:-1000);update()}
+};
+let drag=null;
+canvas.onpointerdown=e=>{if(e.button!==0||drag)return;drag={x:e.clientX,value:+slider.value};canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(drag&&canvas.hasPointerCapture(e.pointerId)){slider.value=Math.round(drag.value+(e.clientX-drag.x)*12000/w);update()}};
+canvas.onlostpointercapture=()=>{drag=null};
+motion.addEventListener('change',()=>{running=!motion.matches;restart()});
+document.addEventListener('visibilitychange',restart);
+new ResizeObserver(size).observe(canvas);
+new IntersectionObserver(([entry])=>{onscreen=entry.isIntersecting;restart()}).observe(canvas);
+if(embedded){
+ window.addEventListener('message',event=>{
+  if(event.source===parent && event.origin===window.origin && event.data?.type==='scc-spectrum-language' && typeof event.data.kh==='boolean' && kh!==event.data.kh)language(event.data.kh)
+ });
+}
+language(kh);size();
+</script>
+</body></html>
