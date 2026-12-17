@@ -1,3 +1,5 @@
+import { useEffect, useRef } from "react";
+import spectrumExplorer from "./spectrum-explorer.html?raw";
 import { Link } from "wouter";
 import {
   ArrowLeft,
@@ -672,125 +674,52 @@ function RocketDoodle({ x, y }: { x: number; y: number }) {
   );
 }
 
-// ── EM Spectrum card ──────────────────────────────────────────────────────
-type SpectrumBand = {
-  keyId: string;
-  en: string;
-  kh: string;
-  fill: string;
-  text: string;
-  flex: number;
-  example: { en: string; kh: string };
-};
-
-const BANDS: SpectrumBand[] = [
-  { keyId: "radio", en: "Radio", kh: "វិទ្យុ", fill: "#7c2d12", text: "#fed7aa", flex: 1.2, example: { en: "FM stations & TV", kh: "ស្ថានីយ៍ FM និងទូរទស្សន៍" } },
-  { keyId: "micro", en: "Microwave", kh: "មីក្រូវ៉េវ", fill: "#b45309", text: "#fde68a", flex: 1.0, example: { en: "Wi-Fi & ovens", kh: "វ៉ាយហ្វាយ និងឡដុត" } },
-  { keyId: "ir", en: "Infrared", kh: "អ៊ីនហ្វ្រារ៉េដ", fill: "#dc2626", text: "#fee2e2", flex: 1.0, example: { en: "Heat & remotes", kh: "កម្ដៅ និងរីម៉ូត" } },
-  { keyId: "visible", en: "Visible Light", kh: "ពន្លឺមើលឃើញ", fill: "#visible-grad", text: "#0f172a", flex: 0.8, example: { en: "What our eyes see", kh: "អ្វីដែលភ្នែកយើងឃើញ" } },
-  { keyId: "uv", en: "UV", kh: "យូវី", fill: "#6d28d9", text: "#ede9fe", flex: 0.8, example: { en: "Sunburn", kh: "ការដុតពីព្រះអាទិត្យ" } },
-  { keyId: "xray", en: "X-rays", kh: "កាំរស្មីអ៊ិច", fill: "#3730a3", text: "#c7d2fe", flex: 0.9, example: { en: "Hospital scans", kh: "ការស្កេនមន្ទីរពេទ្យ" } },
-  { keyId: "gamma", en: "Gamma", kh: "ហ្គាម៉ា", fill: "#1e1b4b", text: "#a5b4fc", flex: 0.9, example: { en: "From outer space", kh: "មកពីលំហអាកាសខាងក្រៅ" } },
-];
-
+// Keep the original #optics bookmark and isolate the explorer's styles from the page.
 function EMSpectrumCard({ kh, t }: { kh: boolean; t: (en: string, kh: string) => string }) {
+  const frame = useRef<HTMLIFrameElement>(null);
+
+  useEffect(() => {
+    const lab = frame.current;
+    if (!lab) return;
+    let observer: ResizeObserver | undefined;
+    const connect = () => {
+      observer?.disconnect();
+      const body = lab.contentDocument?.body;
+      if (!body) return;
+      lab.contentWindow?.postMessage({ type: "scc-spectrum-language", kh }, window.location.origin);
+      const fit = () => {
+        const height = Math.ceil(body.getBoundingClientRect().height);
+        if (height > 0) lab.style.height = height + "px";
+      };
+      observer = new ResizeObserver(fit);
+      observer.observe(body);
+      fit();
+    };
+    lab.addEventListener("load", connect);
+    connect();
+    return () => {
+      lab.removeEventListener("load", connect);
+      observer?.disconnect();
+    };
+  }, [kh]);
+
   return (
-    <section id="optics" className="relative rounded-2xl border-2 border-indigo-300 shadow-sm overflow-hidden mb-10 scroll-mt-24" style={CARD_BG}>
-      <CornerMarks subtle />
-      <div className="relative p-5 sm:p-6">
-        <div className="flex items-center gap-3 mb-4">
-          <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-700 text-white flex items-center justify-center flex-shrink-0 shadow-sm">
-            <Radio className="w-5 h-5" />
-          </div>
-          <div className="flex-1 min-w-0">
-            <div className={`text-[10px] font-mono font-bold tracking-[0.25em] uppercase text-indigo-700 ${kh ? "font-khmer normal-case tracking-normal text-xs" : ""}`}>
-              {t("Spectrum map", "ផែនទីវិសាលគម")}
-            </div>
-            <h3 className={`text-lg sm:text-xl font-bold text-indigo-950 leading-tight ${kh ? "font-khmer" : ""}`}>
-              {t("All light is the same — only the wavelength changes", "ពន្លឺទាំងអស់គឺដូចគ្នា — មានតែរលកប្រវែងផ្លាស់ប្ដូរ")}
-            </h3>
-          </div>
-        </div>
-
-        {/* axis labels */}
-        <div className="flex items-center justify-between mb-1 px-1">
-          <div className={`text-[10px] font-mono uppercase tracking-widest text-indigo-700 flex items-center gap-1 ${kh ? "font-khmer normal-case tracking-normal text-xs" : ""}`}>
-            <span>← {t("Long λ · low energy", "λ វែង · ថាមពលទាប")}</span>
-          </div>
-          <div className={`text-[10px] font-mono uppercase tracking-widest text-indigo-700 flex items-center gap-1 ${kh ? "font-khmer normal-case tracking-normal text-xs" : ""}`}>
-            <span>{t("Short λ · high energy", "λ ខ្លី · ថាមពលខ្ពស់")} →</span>
-          </div>
-        </div>
-
-        {/* The spectrum bar */}
-        <div className="rounded-xl overflow-hidden border-2 border-slate-300 shadow-inner">
-          <svg viewBox="0 0 600 60" className="w-full h-12 sm:h-14 block" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="visible-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#dc2626" />
-                <stop offset="20%" stopColor="#f97316" />
-                <stop offset="40%" stopColor="#eab308" />
-                <stop offset="55%" stopColor="#16a34a" />
-                <stop offset="75%" stopColor="#0ea5e9" />
-                <stop offset="100%" stopColor="#7c3aed" />
-              </linearGradient>
-            </defs>
-            {(() => {
-              const totalFlex = BANDS.reduce((s, b) => s + b.flex, 0);
-              let cursor = 0;
-              return BANDS.map((b) => {
-                const w = (b.flex / totalFlex) * 600;
-                const x = cursor;
-                cursor += w;
-                const fill = b.fill === "#visible-grad" ? "url(#visible-grad)" : b.fill;
-                return <rect key={b.keyId} x={x} y={0} width={w} height={60} fill={fill} />;
-              });
-            })()}
-          </svg>
-        </div>
-
-        {/* Band labels under */}
-        <div className="grid grid-cols-7 gap-0.5 mt-1.5">
-          {BANDS.map((b) => (
-            <div key={b.keyId} className="text-center min-w-0">
-              <div className={`text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-tight text-slate-700 truncate ${b.keyId === "visible" ? "text-violet-700" : ""} ${kh ? "font-khmer normal-case tracking-normal" : ""}`} title={kh ? b.kh : b.en}>
-                {kh ? b.kh : b.en}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Visible light highlight */}
-        <div className="mt-5 rounded-xl border-2 border-violet-400 bg-gradient-to-br from-violet-50 to-indigo-50 p-4 grid sm:grid-cols-[auto_1fr] gap-4 items-center">
-          <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-fuchsia-500 via-yellow-400 to-cyan-500 flex items-center justify-center">
-            <Eye className="w-6 h-6 text-white drop-shadow" />
-          </div>
-          <div>
-            <div className={`text-[10px] font-mono font-bold tracking-[0.25em] uppercase text-violet-700 ${kh ? "font-khmer normal-case tracking-normal text-xs" : ""}`}>
-              {t("The visible window", "បង្អួចមើលឃើញ")}
-            </div>
-            <h4 className={`text-base sm:text-lg font-bold text-violet-900 leading-tight mb-1 ${kh ? "font-khmer" : ""}`}>
-              {t("Only this thin slice is visible to our eyes", "មានតែបន្ទះស្ដើងនេះប៉ុណ្ណោះ ដែលភ្នែកយើងអាចមើលឃើញ")}
-            </h4>
-            <p className={`text-sm text-slate-700 leading-relaxed ${kh ? "font-khmer leading-loose" : ""}`}>
-              {t(
-                "Our eyes detect wavelengths from about 400 nm (violet) to 700 nm — a tiny window in a vast spectrum that bees, snakes and astronomers see far beyond.",
-                "ភ្នែករបស់យើងមើលឃើញរលកប្រវែងពីប្រហែល ៤០០ ណាណូម៉ែត្រ (ស្វាយ) ដល់ ៧០០ — បង្អួចតូចមួយ ក្នុងវិសាលគមធំធេង ដែលឃ្មុំ ពស់ និងតារាវិទូ មើលឃើញឆ្ងាយជាងនេះ។",
-              )}
-            </p>
-          </div>
-        </div>
-
-        {/* Examples row */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 mt-4">
-          {BANDS.map((b) => (
-            <div key={b.keyId} className="rounded-md bg-slate-50 border border-slate-200 px-2 py-1.5">
-              <div className={`text-[9px] font-mono uppercase tracking-widest text-slate-500 ${kh ? "font-khmer normal-case tracking-normal" : ""}`}>{kh ? b.kh : b.en}</div>
-              <div className={`text-xs font-semibold text-slate-800 ${kh ? "font-khmer leading-loose" : ""}`}>{kh ? b.example.kh : b.example.en}</div>
-            </div>
-          ))}
-        </div>
-      </div>
+    <section id="optics" className="mb-10 scroll-mt-24">
+      <p id="spectrum-instructions" className={`mb-3 text-base text-indigo-950 ${kh ? "font-khmer leading-loose" : ""}`}>
+        {t(
+          "Drag the wave or slider to change its wavelength. What happens to the frequency?",
+          "រំកិលរលក ឬគ្រាប់រំកិលដើម្បីផ្លាស់ប្ដូរជំហានរលក។ តើប្រេកង់ប្រែប្រួលយ៉ាងណា?"
+        )}
+      </p>
+      <iframe
+        ref={frame}
+        id="electromagnetic-spectrum"
+        title={t("Electromagnetic spectrum explorer", "ស្វែងយល់ពីវិសាលគមអេឡិចត្រូម៉ាញ៉េទិច")}
+        aria-describedby="spectrum-instructions"
+        className="block w-full scroll-mt-24 rounded-2xl border-0 shadow-sm"
+        height={880}
+        srcDoc={spectrumExplorer}
+      />
     </section>
   );
 }
