@@ -55,6 +55,31 @@ html:lang(km) #bands{grid-template-columns:repeat(6,1fr);gap:5px}
 header>div,main{width:calc(100% - 26px)}header>div{height:62px}.brand{font-size:15px;gap:7px;line-height:1.18;width:164px}.brand svg{width:41px;flex:none}.switch button{min-width:57px;font-size:13px}
 main{padding:19px 0}.heading p{margin-top:6px}#bands,html:lang(km) #bands{grid-template-columns:repeat(4,1fr);gap:4px}.instrument{border-radius:16px}.metric strong{font-size:16px}.metric span{font-size:13px}.metric{padding:0 9px}.metric:last-child{flex:.95}.readout{padding:16px 15px 0;gap:15px}.visibility{font-size:13px}.graph{height:185px}.scale,.scale small{font-size:13px}.dial{padding:14px 14px 16px}#bands button{font-size:13px;gap:5px}.below{margin-top:13px}.panel{padding:16px}h3{font-size:19px}.facts{align-items:flex-start}#scene{width:85px}.embed .readout{padding-top:16px}.embed .heading{right:14px}.embed .visibility{max-width:calc(100vw - 120px)}.embed #name{max-width:calc(100vw - 120px)}}
 @media(max-width:510px){#bands,html:lang(km) #bands{grid-template-columns:repeat(3,1fr)}.metric strong{font-size:clamp(13px,3.9vw,17px)}.metric{padding:0 6px}.metric span{font-size:12px}.facts{display:block}#scene{float:right;margin:0 0 8px 12px}.scale{max-width:100%}.scale span{max-width:49%}.embed .below{margin:10px}.answer{padding:6px 9px}.embed .panel{padding:14px}}
+.viewbar,.legend,.views,.axisTools,.viewtip{display:flex;align-items:center;gap:8px}
+.viewbar{padding:19px 30px 9px;justify-content:space-between;flex-wrap:wrap;font-size:14px}
+.viewbar button{min-height:37px;padding:6px 12px;font-weight:580;border:1px solid #3a4966;border-radius:9px;color:#c5d2e7;line-height:1.4}
+.views{background:#060e1f;border:1px solid #354263;padding:3px;border-radius:12px;gap:2px}
+.views button{border:0;min-height:32px;padding:4px 12px}
+.views button[aria-pressed=true],.axisTools button[aria-pressed=true]{color:white;background:#2b3d5f}
+.legend button{border-color:transparent;gap:8px;padding:5px 9px}
+.legend button[aria-pressed=true]{color:var(--ink)}
+.legend button[aria-pressed=false]{color:#a9b4cc;text-decoration:line-through}
+.legend button[aria-pressed=false] i{background:none;color:#a9b4cc;box-shadow:none}
+.legend i{display:inline-grid;place-items:center;width:23px;height:23px;font:700 14px/1 system-ui;border-radius:6px;color:#071025;border:1px solid var(--key);background:var(--key);box-shadow:0 0 13px color-mix(in srgb,var(--key) 20%,transparent)}
+#electric{--key:var(--accent)}#magnetic{--key:var(--mag)}
+.axisTools #center{padding:6px 9px}
+.viewtip{color:#c1d1e9;font-size:14px;padding:3px 25px 15px;justify-content:center;line-height:1.55;text-align:center}
+.viewtip svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.spatial .graph{height:clamp(250px,21vw,298px);margin:0}
+.spatial canvas{cursor:grab;touch-action:none}
+.spatial canvas:active{cursor:grabbing}
+canvas:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
+.stage:not(.spatial) :is(.legend,.axisTools,.viewtip){display:none}
+.stage:not(.spatial) .viewbar{justify-content:center}
+@media(max-width:940px){.viewbar{padding:16px 16px 8px;gap:6px}.legend{gap:2px}.legend button,.views button{padding:4px 7px}.axisTools button{padding:5px 9px}}
+@media(max-width:800px){.legend{order:3;justify-content:center;width:100%;gap:9px}.legend button{background:#101d34;border:1px solid #2e4261}.spatial .graph{height:235px}.viewtip{padding:0 16px 12px;font-size:13px}.viewbar{padding-bottom:0}}
+@media(max-width:510px){.viewbar{padding:12px 10px 0;font-size:13px}.axisTools{gap:4px}.axisTools #center{padding:5px 7px}.views button{gap:4px}.views svg{display:none}.spatial .graph{height:205px}.viewtip svg{display:none}.viewtip{font-size:13px}.legend{gap:6px}.legend button{padding:5px 4px;flex:1;gap:5px}.legend i{width:20px;height:20px;flex:none}.legend button span{white-space:normal}}
+@media(max-width:389px){.viewbar{font-size:12px}.views button{padding:4px 5px}.axisTools button{padding:4px 6px}.legend button{font-size:12px}.viewbar:lang(km) .views button{padding:4px}}
 </style>
 </head>
 <body>
@@ -66,12 +91,27 @@ main{padding:19px 0}.heading p{margin-top:6px}#bands,html:lang(km) #bands{grid-t
 <div class="heading"><div class="intro"><h1 id="title"></h1><p id="help"></p></div>
 <div class="tools"><button id="reset"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg><span></span></button><button id="play"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none"/></svg><span></span></button></div></div>
 <section class="instrument">
-<div class="stage">
+<div class="stage spatial">
 <div class="readout">
 <div><h2 id="name" aria-live="polite"></h2><div class="visibility"><svg class="eye" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path id="slash" d="M3 2L21 22"/></svg><span id="visible"></span></div></div>
 <div class="metrics"><div class="metric"><span id="wl"></span><strong id="length"></strong></div><div class="metric"><span id="fq"></span><strong id="frequency"></strong></div><div class="metric"><span id="pe"></span><strong id="energy"></strong></div></div>
 </div>
+<div class="viewbar">
+ <div class="views">
+  <button id="space" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 2 22 7.5V17L12 22 2 17V7.5Z M2 7.5 12 13 22 7.5 M12 13V22"/></svg><span></span></button>
+  <button id="flat" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M1 12Q6 -4 12 12T23 12"/></svg><span></span></button>
+ </div>
+ <div class="legend">
+  <button id="electric" aria-pressed="true"><i>E</i><span></span></button>
+  <button id="magnetic" aria-pressed="true"><i>B</i><span></span></button>
+ </div>
+ <div class="axisTools">
+  <button id="endView" aria-pressed="false"></button>
+  <button id="center"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2"/><path d="M2 12H6M18 12H22M12 2V6M12 18V22"/></svg></button>
+ </div>
+</div>
 <div class="graph"><canvas id="wave" role="img"></canvas></div>
+<div class="viewtip"><svg viewBox="0 0 24 24"><path d="M4 8a9 9 0 0 1 16 0M20 3v5h-5M20 16a9 9 0 0 1-16 0M4 21v-5h5"/><circle cx="12" cy="12" r="2.5"/></svg><span id="tip"></span></div>
 </div>
 <div class="dial">
 <div class="scale"><span id="long"></span><span id="short"></span></div>
@@ -83,7 +123,7 @@ main{padding:19px 0}.heading p{margin-top:6px}#bands,html:lang(km) #bands{grid-t
 <section class="panel facts"><div id="scene" aria-hidden="true"></div><div><div class="tag" id="example"></div><h3 id="factTitle"></h3><p id="fact"></p></div></section>
 <section class="panel"><div class="tag"><svg viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9ZM9 20h6M11 23h2"/></svg><span id="predict"></span></div><p id="question"></p><div class="choices"></div><p id="response" role="status"></p></section>
 </div>
-<details><summary id="summary"></summary><p id="formula"></p><p id="note"></p><p id="ref"></p></details>
+<details><summary id="summary"></summary><p id="fieldNote"></p><p id="formula"></p><p id="note"></p><p id="ref"></p></details>
 </main>
 <script>
 'use strict';
@@ -110,6 +150,11 @@ const questions=[
 [['Which photon carries the most energy?','តើផូតុងមួយណាមានថាមពលខ្ពស់ជាងគេ?'],[['Gamma ray','កាំរស្មីហ្គាម៉ា'],['Infrared','អ៊ីនហ្វ្រារ៉េដ'],['Blue light','ពន្លឺខៀវ']],0,['Photon energy grows with frequency. Gamma rays are at the high-frequency end.','ថាមពលផូតុងកើនតាមប្រេកង់។ កាំរស្មីហ្គាម៉ាស្ថិតនៅចុងដែលមានប្រេកង់ខ្ពស់។']],
 [['Which travels faster through a vacuum?','តើរលកមួយណាធ្វើដំណើរលឿនជាងក្នុងសុញ្ញាកាស?'],[['Radio','វិទ្យុ'],['X-rays','កាំរស្មីអ៊ិច'],['Same speed','ល្បឿនស្មើគ្នា']],2,['Both travel at 299,792,458 m/s. A shorter wave fits more cycles into the same distance.','ទាំងពីរមានល្បឿន 299,792,458 m/s។ នៅចម្ងាយដូចគ្នា រលកខ្លីមានចំនួនខួបច្រើនជាង។']]
 ];
+questions.push([
+ ['When the electric field reaches its maximum strength, how strong is the magnetic field?', 'នៅពេលដែនអគ្គិសនីមានកម្លាំងអតិបរមា តើដែនម៉ាញេទិចមានកម្លាំងប៉ុន្មាន?'],
+ [['Zero','សូន្យ'],['Half its peak','ពាក់កណ្ដាល'],['At its peak','អតិបរមា']],2,
+ ['The two fields peak together. The 90° angle describes their directions, not a delay in time.','ដែនទាំងពីរឡើងដល់កំពូលដំណាលគ្នា។ មុំ 90° បង្ហាញពីទិសដៅរបស់ដែនទាំងពីរ មិនមែនជាភាពយឺតយ៉ាវក្នុងពេលវេលាទេ។']
+]);
 const $=id=>document.getElementById(id), put=(id,v)=>$(id).textContent=v;
 const slider=$('slider'),canvas=$('wave'),ctx=canvas.getContext('2d'),motion=matchMedia('(prefers-reduced-motion: reduce)');
 let kh=location.hash==='#km',running=!motion.matches,phase=0,current=-1,q=0,answer=-1,level=0,ink,visible=true,w=0,h=0,last=0,frame=0,onscreen=true;
@@ -156,9 +201,148 @@ function illustration(i){
  ];
  $('scene').innerHTML='<svg viewBox="0 0 120 120">'+back+'<rect width="120" height="120" fill="url(#sky)"/>'+([0,5,6,11].includes(i)?stars:'')+'<g stroke="#deefff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">'+art[i]+'</g>'+([4,6,7].includes(i)?land:'')+'</svg>';
 }
+// A linearly polarized plane wave. World axes are +x (travel), +y (E), +z (B).
+// A single phase drives both fields. Draw each in units of its own peak value.
+const defaultView = () => ({tilt: 36, roll: 33, end: false});
+let camera = defaultView(), spatial = true, showE = true, showB = true, mag;
+const rad = Math.PI / 180;
+function basis(tilt,roll) {
+ const s=Math.sin(tilt*rad), c=Math.cos(tilt*rad);
+ const u=Math.sin(roll*rad), v=Math.cos(roll*rad);
+ // Orthogonal rotation. Positive depth is toward the viewer.
+ return [[c,0,-s],[s*u,v,c*u],[s*v,-u,c*v]];
+}
+function cycles(){return 2.12+level*(w<520?6:9.1)}
+function fieldAt(x,period,offset){return Math.cos(2*Math.PI*(x/period-offset))}
+function syncView() {
+ const label=(key,text)=>$(key).querySelector('span').textContent=text;
+ document.querySelector('.stage').classList.toggle('spatial',spatial);
+ for(const [id,on] of Object.entries({space:spatial,flat:!spatial,electric:showE,magnetic:showB,endView:camera.end}))
+  $(id).setAttribute('aria-pressed',on);
+ label('space',t('3D fields','ដែន 3D'));
+ label('flat',t('2D wave','រលក 2D'));
+ label('electric',t('Electric field','ដែនអគ្គិសនី'));
+ label('magnetic',t('Magnetic field','ដែនម៉ាញេទិច'));
+ put('endView',camera.end?t('Side view','មើលពីចំហៀង'):t('End view','មើលពីចុង'));
+ $('center').title=t('Reset viewing angle','កំណត់មុំមើលឡើងវិញ');
+ $('center').setAttribute('aria-label',$('center').title);
+ put('help',spatial?t('Drag to rotate the fields. Move the slider to change the wavelength.','អូសដើម្បីបង្វិលដែន។ រំកិលគ្រាប់រំកិលដើម្បីប្ដូរជំហានរលក។'):t('Drag the wave or slider to change its wavelength and frequency.','អូសរលក ឬរំកិលគ្រាប់រំកិលដើម្បីប្ដូរជំហានរលក និងប្រេកង់។'));
+ put('tip',!showB||!showE?t('One field is hidden. Select its label to see both fields together.','ដែនមួយត្រូវបានលាក់។ ចុចលើឈ្មោះរបស់វាដើម្បីមើលដែនទាំងពីរ។'):camera.end?t('Looking along the wave at one point. Drag to rotate the axes.','មើលតាមទិសដៅរលកនៅត្រង់ចំណុចមួយ។ អូសដើម្បីបង្វិលអ័ក្ស។'):t('Drag to rotate. The fields peak together at right angles to each other.','អូសដើម្បីបង្វិល។ ដែនទាំងពីរឡើងដល់កំពូលដំណាលគ្នា និងកែងគ្នា។'));
+ put('fieldNote',t('The gold arrow shows the direction of travel. In this vacuum model, the electric field E and magnetic field B are perpendicular to each other and to that direction. They reach zero and reverse together. Each field is scaled to its own maximum. The colors distinguish the two fields of a single wave. The 3D view zooms in on the middle half of the 2D wave.','ព្រួញពណ៌មាសបង្ហាញទិសដៅដំណាលនៃរលក។ ក្នុងសុញ្ញាកាស ដែនអគ្គិសនី E និងដែនម៉ាញេទិច B កែងគ្នា ហើយកែងនឹងទិសដៅដំណាល។ ដែនទាំងពីរមានតម្លៃសូន្យ និងប្ដូរទិសដំណាលគ្នា។ ដែននីមួយៗត្រូវបានបង្ហាញធៀបនឹងតម្លៃអតិបរមារបស់វា។ ពណ៌ទាំងពីរប្រើដើម្បីសម្គាល់ដែននៃរលកតែមួយ។ ទិដ្ឋភាព 3D ពង្រីកពាក់កណ្ដាលផ្នែកកណ្ដាលនៃរលក 2D។'));
+ canvas.tabIndex=spatial?0:-1;
+ canvas.title=spatial?t('Drag or use the arrow keys to rotate. Press Home to reset the angle.','អូស ឬប្រើគ្រាប់ចុចព្រួញដើម្បីបង្វិល។ ចុច Home ដើម្បីកំណត់មុំឡើងវិញ។'):'';
+ canvas.setAttribute('aria-describedby',spatial?'tip fieldNote':'help');
+ canvas.setAttribute('aria-keyshortcuts',spatial?'ArrowLeft ArrowRight ArrowUp ArrowDown Home':'');
+ size()
+}
+function drawFields(){
+ const compact=w<530, end=camera.end;
+ const [X,Y,Z]=basis(end?90:camera.tilt,camera.roll);
+ const roll=end?0:(compact?5:5.5)*rad;
+ const amplitude=end?Math.min(w*.31,h*.344):Math.min(w*.124,h*.32);
+ const length=(w*.94-2*amplitude*.84)/Math.cos(36*rad);
+ const period=length*2/cycles(), span=length*.5;
+ const scale=end?1:Math.min(1,(h-10)/(2*amplitude+length*X[0]*Math.sin(roll)),(w-24)/(length*X[0]+2*amplitude*Math.max(Math.abs(Y[0]),Math.abs(Z[0]))+44));
+ const fields=[];
+ if(showE)fields.push([Y,ink,'E']);
+ if(showB)fields.push([Z,mag,'B']);
+ function point(x,axis=Y,value=0){
+  const dx=(x*X[0]+axis[0]*value)*scale,dy=axis[1]*value*scale;
+  return [w/2+dx*Math.cos(roll)-dy*Math.sin(roll),h/2-dx*Math.sin(roll)-dy*Math.cos(roll),scale*(x*X[2]+axis[2]*value)]
+ }
+ function line(a,b,color,width=1){
+  ctx.beginPath();ctx.moveTo(...a.slice(0,2));ctx.lineTo(...b.slice(0,2));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()
+ }
+ function poly(ps,fill){
+  ctx.beginPath();ps.forEach(p=>ctx.lineTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=fill;ctx.fill()
+ }
+ function arrow(a,b,color,width=1.6,head=6){
+  const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy);
+  if(d<1)return;
+  const ux=dx/d,uy=dy/d,l=Math.min(d*.6,head);
+  const p=[b[0]-l*ux,b[1]-l*uy];
+  line(a,[p[0]+ux,p[1]+uy],color,width);
+  poly([b,[p[0]+uy*l*.47,p[1]-ux*l*.47],[p[0]-uy*l*.47,p[1]+ux*l*.47]],color)
+ }
+ function label(p,str,color,font='bold 14px system-ui'){
+  ctx.font=font;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(str,p[0],p[1])
+ }
+ const gold='#f7d68b',origin=point(0);
+ ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
+ const grid=compact?27:38;
+ for(let x=w/2%grid;x<w;x+=grid)line([x,0],[x,h],'#bbcfff0f');
+ for(let y=h/2%grid;y<h;y+=grid)line([0,y],[w,y],'#bbcfff0f');
+ if(end){
+  const tip=amplitude*fieldAt(0,period,phase-.5);
+  for(const r of [.5,1]){
+   ctx.beginPath();ctx.arc(...origin.slice(0,2),r*amplitude,0,Math.PI*2);ctx.strokeStyle='#c2d5ff30';ctx.lineWidth=1;ctx.stroke()
+  }
+  for(const [axis,col,key] of fields){
+   ctx.setLineDash([4,4]);line(point(0,axis,-amplitude),point(0,axis,amplitude),col+'98');ctx.setLineDash([]);
+   for(const sign of [-1,1])label(point(0,axis,sign*(amplitude+15)),key,col);
+   arrow(origin,point(0,axis,tip),col,4,12)
+  }
+  if(fields.length===2){
+   const side=tip<0?-17:17;
+   const a=point(0,Y,side),b=point(0,Z,side),corner=[a[0]+b[0]-origin[0],a[1]+b[1]-origin[1]];
+   line(a,corner,'#d9eaff');line(corner,b,'#d9eaff');
+   label([origin[0]+(corner[0]-origin[0])*1.8,origin[1]+(corner[1]-origin[1])*1.8],'90°','#f1f6ff','600 13px system-ui')
+  }
+  ctx.beginPath();ctx.arc(...origin.slice(0,2),7,0,Math.PI*2);ctx.fillStyle='#071020';ctx.fill();ctx.strokeStyle=gold;ctx.lineWidth=1.6;ctx.stroke();
+  for(const d of [-1,1])line([origin[0]-3,origin[1]-3*d],[origin[0]+3,origin[1]+3*d],gold,1.6);
+  ctx.restore();return
+ }
+ const steps=compact?12:20;
+ // The two translucent planes are fixed in space. Vectors sample the moving wave.
+ for(const [axis,color] of fields){
+  const p=(x,d)=>point(x,axis,d*amplitude);
+  poly([p(-span,-1),p(span,-1),p(span,1),p(-span,1)],color+'09');
+  for(let j=-2;j<=2;j++)line(p(-span,j/2),p(span,j/2),color+(Math.abs(j)===2?'42':'15'));
+  for(let k=0;k<=steps;k++){
+   const x=length*(k/steps-.5);line(p(x,-1),p(x,1),color+(k%steps===0?'52':'19'))
+  }
+ }
+ const count=Math.max(120,Math.ceil(w*.36)), slices=[];
+ for(const [axis,color] of fields){
+  const points=[],peak=mix(color,'#ffffff',.43);
+  for(let j=0;j<=count;j++){
+   const x=length*(j/count-.5),height=amplitude*fieldAt(x,period,phase-.5);
+   points.push(point(x,axis,height))
+  }
+  // Sort small strips instead of whole fields, so near curves cross in front.
+  for(let k=0;k<steps;k++){
+   const x=(k/steps-.5)*length,next=x+length/steps;
+   const pts=points.slice(Math.round(k*count/steps),Math.round((k+1)*count/steps)+1);
+   const start=point(x),finish=point(next);
+   slices.push({depth:pts[pts.length>>1][2],pts,start,finish,color,peak,k})
+  }
+ }
+ const from=point(-span),to=point(span);
+ arrow(from,[to[0]+17*Math.cos(roll),to[1]-17*Math.sin(roll)],gold,2,10);
+ const vectors=Math.min(compact?36:68,Math.ceil(cycles()*(compact?2.5:5))*2);
+ for(let k=0;k<=vectors;k++){
+  const x=(k/vectors-.5)*length;
+  for(const [axis,color] of fields){
+   const start=point(x),tip=point(x,axis,amplitude*fieldAt(x,period,phase-.5));
+   slices.push({depth:tip[2],start,tip,color})
+  }
+ }
+ slices.sort((a,b)=>a.depth-b.depth);
+ for(const s of slices){
+  if(s.tip){arrow(s.start,s.tip,s.color+'ce',compact?1:1.35,compact?4:6);continue}
+  poly([s.start,...s.pts,s.finish],s.color+'29');
+  ctx.beginPath();for(const p of s.pts)ctx.lineTo(p[0],p[1]);
+  ctx.strokeStyle=s.color+'30';ctx.lineWidth=compact?5:8;ctx.stroke();
+  ctx.strokeStyle=s.color;ctx.lineWidth=compact?2.5:3.6;ctx.stroke();
+  ctx.strokeStyle=s.peak;ctx.lineWidth=1.1;ctx.stroke()
+ }
+ ctx.restore()
+}
 function update(){
  const v=Number(slider.value),{i,r,wavelength,frequency,energy}=read(v);
  level=v/12000;ink=hue(v);visible=i>=3&&i<=8;
+ mag=[0,1,7,8,9,10].includes(i)?'#ffbf76':'#81acff';
+ document.documentElement.style.setProperty('--mag',mag);
  const nm=units(wavelength,lengths),hz=units(frequency,freqs);
  put('length',nm);put('frequency',hz);put('energy',units(energy,energies));
  document.documentElement.style.setProperty('--accent',ink);
@@ -180,7 +364,8 @@ function update(){
 function draw(){
  if(!ink||!w||!h)return;
  ctx.clearRect(0,0,w,h);
- const mid=h*.57,amp=h*.289,period=w/(2.12+level*(w<520?6:9.1)),a=(w-period)/2,b=a+period;
+ if(spatial){drawFields();return}
+ const mid=h*.57,amp=h*.289,period=w/cycles(),a=(w-period)/2,b=a+period;
  const y=x=>mid-amp*Math.cos(2*Math.PI*((x-a)/period-phase));
  function path(points,color,width=1){
   ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()
@@ -215,7 +400,7 @@ function animate(now){
  frame=0;
  if(!running||!onscreen||document.hidden)return;
  // Keep the displayed propagation speed constant at a given screen width.
- if(last)phase=(phase+Math.min(80,now-last)*.000115*(2.12+level*(w<520?6:9.1)))%1;
+ if(last)phase=(phase+Math.min(80,now-last)*.000115*cycles())%1;
  last=now;draw();frame=requestAnimationFrame(animate)
 }
 function restart(){
@@ -250,7 +435,6 @@ function language(k){
  kh=k;document.documentElement.lang=kh?'km':'en';
  $('en').setAttribute('aria-pressed',!kh);$('km').setAttribute('aria-pressed',kh);
  put('title',t('Electromagnetic spectrum','វិសាលគមអេឡិចត្រូម៉ាញ៉េទិច'));
- put('help',t('Drag the wave or slider to change its wavelength and frequency.','រំកិលគ្រាប់រំកិលដើម្បីធ្វើឱ្យជំហានរលកខ្លី ឬវែង ហើយសង្កេតមើលការប្រែប្រួលនៃប្រេកង់។'));
  const reset=t('Reset','កំណត់ឡើងវិញ');
  $('reset').querySelector('span').textContent=reset;$('reset').setAttribute('aria-label',reset);
  put('wl',t('Wavelength','ជំហានរលក')+' λ');put('fq',t('Frequency','ប្រេកង់')+' f');put('pe',t('Photon energy','ថាមពលផូតុង'));
@@ -268,18 +452,45 @@ function language(k){
  put('formula',t('In a vacuum, light travels at a constant speed c. The distance between matching points on adjacent cycles is the wavelength λ. Frequency f counts cycles per second. Since c = λf, halving λ doubles f. Each photon carries energy E = hf, where h is Planck’s constant. Energy here is in electronvolts (eV).','ក្នុងសុញ្ញាកាស ពន្លឺធ្វើដំណើរដោយល្បឿនថេរ c។ ចម្ងាយរវាងកំពូលរលកពីរជាប់គ្នាគឺជំហានរលក λ។ ប្រេកង់ f គឺចំនួនខួបក្នុងមួយវិនាទី។ ដោយសារ c = λf បើ λ ថយពាក់កណ្ដាល នោះ f កើនទ្វេដង។ ថាមពលនៃផូតុងមួយគឺ E = hf ដែល h ជាថេរផ្លង់។ ឯកតាថាមពលនៅទីនេះគឺអេឡិចត្រុងវ៉ុល (eV)។'));
  put('note',t('The animation slows time and compresses distances. The slider enlarges visible light (about 400–700 nm) and uses a logarithmic scale within each interval. Colors and boundaries are approximate. Microwaves are a subset of radio waves. X-rays and gamma rays can overlap and are also classified by their origin.','ចលនាត្រូវបានបន្ថយល្បឿន ហើយចម្ងាយត្រូវបានបង្រួម។ គ្រាប់រំកិលពង្រីកផ្នែកពន្លឺដែលមើលឃើញ (ប្រហែល 400–700 nm) ហើយប្រើមាត្រដ្ឋានលោការីតក្នុងចន្លោះនីមួយៗ។ ពណ៌ និងព្រំដែនគឺប្រហាក់ប្រហែល។ មីក្រូវ៉េវជាផ្នែកមួយនៃរលកវិទ្យុ។ កាំរស្មីអ៊ិច និងកាំរស្មីហ្គាម៉ាអាចមានជំហានរលកត្រួតគ្នា ហើយក៏អាចបែងចែកតាមប្រភពផងដែរ។'));
  $('ref').innerHTML='<a href="https://science.nasa.gov/asset/webb/the-electromagnetic-spectrum/" target="_blank" rel="noopener noreferrer">'+t('NASA’s electromagnetic spectrum guide','មគ្គុទ្ទេសក៍វិសាលគមរបស់ NASA')+'</a>';
- current=-1;update();quiz();restart()
+ current=-1;update();syncView();quiz();restart()
 }
 $('km').onclick=()=>language(true);$('en').onclick=()=>language(false);
 $('play').onclick=()=>{running=!running;restart()};
-$('reset').onclick=()=>{slider.value=start;phase=0;running=!motion.matches;answer=-1;q=0;update();quiz();restart()};
+$('reset').onclick=()=>{camera=defaultView();showE=showB=true;syncView();slider.value=start;phase=0;running=!motion.matches;answer=-1;q=0;update();quiz();restart()};
 slider.oninput=update;
 slider.onkeydown=e=>{
  if(['PageUp','PageDown'].includes(e.key)){e.preventDefault();slider.value=+slider.value+(e.key==='PageUp'?1000:-1000);update()}
 };
+function rotate(tilt,roll){
+ if(!camera.end)camera.tilt=Math.max(-68,Math.min(68,camera.tilt+tilt));
+ camera.roll=(camera.roll+roll+(camera.end?tilt:0))%360;
+ draw()
+}
+$('space').onclick=()=>{spatial=true;syncView()};
+$('flat').onclick=()=>{spatial=false;syncView()};
+$('center').onclick=()=>{camera=defaultView();syncView()};
+$('endView').onclick=()=>{camera.end=!camera.end;syncView()};
+$('electric').onclick=()=>{showE=!showE;if(!showE)showB=true;syncView()};
+$('magnetic').onclick=()=>{showB=!showB;if(!showB)showE=true;syncView()};
+canvas.onkeydown=e=>{
+ if(!spatial)return;
+ const delta={ArrowLeft:[-6,0],ArrowRight:[6,0],ArrowUp:[0,6],ArrowDown:[0,-6]}[e.key];
+ if(delta){e.preventDefault();rotate(...delta)}
+ if(e.key==='Home'){e.preventDefault();camera=defaultView();syncView()}
+};
 let drag=null;
-canvas.onpointerdown=e=>{if(e.button!==0||drag)return;drag={x:e.clientX,value:+slider.value};canvas.setPointerCapture(e.pointerId)};
-canvas.onpointermove=e=>{if(drag&&canvas.hasPointerCapture(e.pointerId)){slider.value=Math.round(drag.value+(e.clientX-drag.x)*12000/w);update()}};
+canvas.onpointerdown=e=>{
+ if(e.button!==0||drag)return;
+ drag={x:e.clientX,y:e.clientY,value:+slider.value,id:e.pointerId};
+ canvas.setPointerCapture(e.pointerId)
+};
+canvas.onpointermove=e=>{
+ if(!drag||drag.id!==e.pointerId||!canvas.hasPointerCapture(e.pointerId))return;
+ if(spatial){
+  rotate((e.clientX-drag.x)*150/w,(drag.y-e.clientY)*165/h);
+  drag.x=e.clientX;drag.y=e.clientY
+ }else{slider.value=Math.round(drag.value+(e.clientX-drag.x)*12000/w);update()}
+};
 canvas.onlostpointercapture=()=>{drag=null};
 motion.addEventListener('change',()=>{running=!motion.matches;restart()});
 document.addEventListener('visibilitychange',restart);
