@@ -96,7 +96,7 @@ const SCHOLARSHIPS: Scholarship[] = [
       "The U.S. government's flagship international exchange program, funding master's and PhD study at American universities. Open across all academic fields and combines rigorous study with intentional cultural exchange.",
     descKh:
       "កម្មវិធីផ្លាស់ប្ដូរអន្តរជាតិឈានមុខគេរបស់រដ្ឋាភិបាលអាមេរិក ផ្តល់មូលនិធិសម្រាប់សិក្សាបរិញ្ញាបត្រជាន់ខ្ពស់ និងបណ្ឌិតនៅសាកលវិទ្យាល័យអាមេរិក។ បើកសម្រាប់គ្រប់ផ្នែកសិក្សា និងរួមបញ្ចូលការសិក្សាហ្មត់ចត់ជាមួយការផ្លាស់ប្ដូរវប្បធម៌។",
-    url: "https://kh.usembassy.gov/education-culture/fulbright-program/",
+    url: "https://kh.usembassy.gov/fulbright-foreign-student-program/",
   },
   {
     key: "cgs",

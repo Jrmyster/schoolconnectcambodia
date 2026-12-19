@@ -1,12 +1,12 @@
 # SCC learning navigation and computing integration
 
-The live site uses the Cloudflare Worker school-connect-computing. Its LEARNING service binding points to school-connect-learning, the existing static Worker. Release ad849fab supports returning browsers. The preceding version ffb4d1aa adds the resource corrections to the DNA and navigation release 8c7033e0. The previous navigation release was ce280b59. The learning site uses dec54091. The four-level release and rollback target for the navigation upgrade is a09ae46c. The previous computing release was 80b6553f.
+The live site uses the Cloudflare Worker school-connect-computing. Its LEARNING service binding points to school-connect-learning, the existing static Worker. Release 0b8e935d adds the Fulbright correction and versioned script. Release ad849fab supports returning browsers. The preceding version ffb4d1aa adds the resource corrections to the DNA and navigation release 8c7033e0. The previous navigation release was ce280b59. The learning site uses dec54091. The four-level release and rollback target for the navigation upgrade is a09ae46c. The previous computing release was 80b6553f.
 
 ## Biology release
 
 The public lesson at https://schoolconnectcambodia.com/#learn/life/molecular-biology opens on the rotating helix. The same lesson appears on a direct visit to https://schoolconnectcambodia.com/biology. Search for DNA from the homepage to check discovery.
 
-Keep both Worker service bindings. LEARNING serves the original learning site. LEGACY points to school-connect-migration and supplies the public HTML for the two additional exact HTTPS routes /biology and /launchpad. The latter applies the embassy link correction to the rendered page. The same change is recorded in GlobalUniversityHub.tsx for future builds of the original app.
+Keep both Worker service bindings. LEARNING serves the original learning site. LEGACY points to school-connect-migration and supplies the public HTML for the two additional exact HTTPS routes /biology and /launchpad. The latter applies the two embassy link corrections to the rendered page. The same change is recorded in GlobalUniversityHub.tsx for future builds of the original app.
 
 Before restoring ce280b59 or any version that predates those two routes, remove the two exact routes from school-connect-computing so the existing migration wildcard serves them again. Verify both pages before and after the rollback. Preserve the original wildcard and all other unaffected routes.
 

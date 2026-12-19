@@ -8,7 +8,7 @@ const live=/*LIVE*/
 const asset=path+'-nav-r3.js'
 const biology=/*BIO*/
 const showBiology=/*BIOACTIVE*/
-const bioURL=path+'-dna-v3.js'
+const bioURL=path+'-dna-v4.js'
 function enhance(html,trial=false){
   return html.replace(/<\/head>/i,()=>'<script defer src="'+asset+'"'+(trial?' data-trial':'')+(trial||showBiology?' data-biology':'')+'></script>'+(trial||showBiology?'<script defer src="'+bioURL+'"></script>':'')+'</head>')
 }
@@ -191,7 +191,7 @@ export default {
     }
     return send(result.join('\n'),'text/plain',head,'no-store')
   }
-  if(p===bioURL)return send(biology,'application/javascript; charset=utf-8',head,'no-cache')
+  if(p===bioURL||p===path+'-dna-v3.js')return send(biology,'application/javascript; charset=utf-8',head,'no-cache')
   if(p===asset||p===path+'-nav-r2.js')return send(navigation,'application/javascript; charset=utf-8',head,'no-cache')
   if(p===path+'-pilot')return send(enhance(lab,true),'text/html; charset=utf-8',head,'no-store')
   if(p===path||p===path+'/'||p===path+'.html'||(p==='/'&&u.hostname.endsWith('.workers.dev')))return send(live?enhance(lab):lab,'text/html; charset=utf-8',head,'no-cache')

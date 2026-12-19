@@ -135,6 +135,7 @@ const checkedResources={
     ]
   ],
   "/launchpad": [
+    ["https://kh.usembassy.gov/education-culture/fulbright-program/","https://kh.usembassy.gov/fulbright-foreign-student-program/"],
     [
       "https://www.kh.emb-japan.go.jp/itpr_en/jis_mext.html",
       "https://www.kh.emb-japan.go.jp/itpr_en/11_000001_01278.html"

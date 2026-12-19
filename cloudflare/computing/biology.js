@@ -238,6 +238,7 @@ function refresh(){
  const h=location.hash,legacy=location.pathname==='/biology',km=/[ក-៿]/.test($(legacy?'main h1':'.sixBar a')?.textContent||'')
  if(location.pathname==='/launchpad'){
    for(const a of document.querySelectorAll('a[href="https://www.kh.emb-japan.go.jp/itpr_en/jis_mext.html"]'))a.href='https://www.kh.emb-japan.go.jp/itpr_en/11_000001_01278.html'
+   for(const a of document.querySelectorAll('a[href="https://kh.usembassy.gov/education-culture/fulbright-program/"]'))a.href='https://kh.usembassy.gov/fulbright-foreign-student-program/'
    return
  }
  const point=legacy?$('main h1'):$('.courses .cxNav')
