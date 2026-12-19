@@ -17,7 +17,7 @@ jobs:
           persist-credentials: false
       - name: Test student workflows
         env:
-          SCC_CANDIDATE: '1'
+          SCC_CANDIDATE: '0'
         run: |
           mkdir -p "$RUNNER_TEMP/footer"
           cp cloudflare/footer/*.js cloudflare/footer/*.mjs "$RUNNER_TEMP/footer/"

@@ -2,6 +2,14 @@
 
 The live site uses the Cloudflare Worker school-connect-computing. Its LEARNING service binding points to school-connect-learning, the existing static Worker. Release b5fdbb6f adds the three chemistry labs to 0b8e935d. Release 0b8e935d adds the Fulbright correction and versioned script. Release ad849fab supports returning browsers. The preceding version ffb4d1aa adds the resource corrections to the DNA and navigation release 8c7033e0. The previous navigation release was ce280b59. The learning site uses dec54091. The four-level release and rollback target for the navigation upgrade is a09ae46c. The previous computing release was 80b6553f.
 
+## Footer and navigation recovery
+
+Release 0114ad0a adds ../footer/footer.js to the r7 navigation script with r6 and earlier URLs retained. Roll back to ab1a4991 if necessary. There are no changes to bindings, routes, access policies, authentication or the fundraising destination.
+
+The eight help links are local hash routes. The reported overlap did not reproduce with ordinary desktop and touch navigation. The recovery code targets a specific service-denied panel coexisting with a healthy learning page. It replaces the detached panel with an inline English or Khmer notice. It does not retry blocked requests, inspect cross-origin frames or alter HTTP responses. An extension overlay isolated from the page or a denial on another site may still need separate diagnosis.
+
+Run ../footer/footer.spec.mjs with Playwright to exercise the real links, back navigation, a simulated overlay, dismissal, timeout and preservation of other error content. If the issue recurs, collect the affected link, browser and whether it happens in a private window. Do not collect credentials or cookies.
+
 ## Homepage waterfall
 
 Release ab1a4991 improves visibility through the homepage Discovery and subject links. The r6 navigation script keeps the earlier r5 through r2 URLs working. The browser tests measure screenshot differences across the visible area beside Discovery at six viewport sizes, then check pausing, search, navigation and accessibility settings. The release can be rolled back to b1f527dc.
