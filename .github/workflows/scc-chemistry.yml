@@ -1,0 +1,27 @@
+name: Chemistry lab verification
+on:
+  push:
+    branches: [feature/computing-labs]
+    paths:
+      - 'cloudflare/chemistry/**'
+      - '.github/workflows/scc-chemistry.yml'
+permissions:
+  contents: read
+jobs:
+  chemistry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Test student workflows
+        env:
+          SCC_CANDIDATE: '1'
+        run: |
+          mkdir -p "$RUNNER_TEMP/chem"
+          cp cloudflare/chemistry/*.js cloudflare/chemistry/*.mjs "$RUNNER_TEMP/chem/"
+          cd "$RUNNER_TEMP/chem"
+          npm install --ignore-scripts --no-fund --no-audit @playwright/test@1.56.1
+          npx playwright install chromium
+          npx playwright test chemistry.spec.mjs --reporter=list --workers=1
