@@ -82,3 +82,36 @@ for(const width of [1366,390,820,360])test('Earth laboratory at '+width,async({b
  expect(errors).toEqual([])
  await page.close()
 })
+test('Outage, delayed data, keyboard and lesson controls',async({page})=>{
+ page.setDefaultTimeout(6000)
+ if(candidate){
+  await page.route('**/computing-nav-r*.js',async r=>{const response=await r.fetch();await r.fulfill({response,body:(await response.text())+'\n'+loader})})
+  await page.route('**/computing-earth-v1.js',r=>r.fulfill({contentType:'application/javascript',body:src}))
+ }
+ let stale=false
+ await page.route('https://earthquake.usgs.gov/**',r=>stale?r.fulfill({json:{metadata:{generated:Date.now()-7200000},features:[]}}):r.abort())
+ await page.emulateMedia({reducedMotion:'reduce'})
+ await page.goto(dest)
+ const lab=page.locator('#earth-lab')
+ await lab.scrollIntoViewIfNeeded()
+ await expect(lab.locator('.feed')).toContainText('Feed unavailable')
+ await expect(lab.locator('.events button')).toHaveCount(0)
+ await expect(lab.locator('[data-act=spin]')).toContainText('Rotate')
+ stale=true
+ await lab.locator('[data-act=refresh]').click()
+ await expect(lab.locator('.feed')).toContainText('Earlier report')
+ await lab.locator('[data-act=mode2]').click()
+ await lab.locator('canvas').press('ArrowRight')
+ await expect(lab.locator('#layer h3')).toHaveText('Outer core')
+ await expect(page.locator('.geoSub')).toBeVisible()
+ for(const b of await page.locator('.cxLevels button').all()){
+  await b.click()
+  await expect(lab).toBeVisible()
+ }
+ const describe=()=>page.evaluate(()=>[document.querySelector('.lessonTools')?.innerText,...[...document.querySelectorAll('.courses>:is(div,section,article)')].map(x=>x.className),document.querySelector('.lessonTools .primary')?.outerHTML.slice(0,170)].join(' '))
+ console.log('Current controls',await describe())
+ if(await page.locator('.lessonTools .primary').count()){
+  await page.locator('.lessonTools .primary').first().click()
+  console.log('Compare controls',await describe())
+ }
+})

@@ -101,6 +101,7 @@ summary{color:var(--g);font-weight:650;cursor:pointer;line-height:1.6}
 // and csterling, ODC-By 1.0. PB2002 steps joined in source order by pair and
 // class, endpoint positions rounded to 0.01°. Coordinates are not local faults.
 const names={"AF":"Africa","AN":"Antarctica","SO":"Somalia","IN":"India","AU":"Australia","EU":"Eurasia","NA":"North America","SA":"South America","NZ":"Nazca","PA":"Pacific","AR":"Arabia","SU":"Sunda","TI":"Timor","KE":"Kermadec","TO":"Tonga","NI":"Niuafo'ou","WL":"Woodlark","MO":"Maoke","SB":"South Bismarck","SS":"Solomon Sea","NB":"North Bismarck","NH":"New Hebrides","CA":"Caribbean","CO":"Cocos","OK":"Okhotsk","JF":"Juan de Fuca","AP":"Altiplano","ND":"North Andes","ON":"Okinawa","PS":"Philippine Sea","AM":"Amur","CL":"Caroline","MA":"Mariana","FT":"Futuna","SC":"Scotia","SL":"Shetland","AS":"Aegean Sea","AT":"Anatolia","YA":"Yangtze","BU":"Burma","RI":"Rivera","BH":"Birds Head","MS":"Molucca Sea","BS":"Banda Sea","MN":"Manus","CR":"Conway Reef","BR":"Balmoral Reef","EA":"Easter","JZ":"Juan Fernandez","GP":"Galapagos","SW":"Sandwich","PM":"Panama"}
+Object.assign(names,{AF:'African',AN:'Antarctic',SO:'Somali',IN:'Indian',AU:'Australian',EU:'Eurasian',NA:'North American',SA:'South American',AR:'Arabian',AT:'Anatolian'})
 const paths=atob('AAEEA9T/k+r8/6TqLAC76gABBgIsALvqYQCV6gABBARhAJXqqgDA6uwA5OovAQvrAAEGBC8BC+tRAfnqjAHb6roBveoAAQQCugG96uMB2OoAAQYD4wHY6vwByeomArLqAAEEAyYCsupqAt3qlwL76gABBgOXAvvq1ALe6gkDwOoAAQQFCQPA6j0D5epwAwnrrwM16+cDYesAAQYD5wNh6x4ERutKBCvrAAEEBEoEK+uTBGLrzgSL6woFtOsAAQYD'+
 'CgW06ygFoutjBYDrAAEEAmMFgOumBbDrAAEGAqYFsOvnBZHrAAEEA+cFkesHBqjrLgbF6wABBgQuBsXrmwaf6/UGges+B2frAAEEAj4HZ+tPB3nrAAEGBU8HeevPB17rTQhV68oIR+sECULrAAEEAgQJQuv+CDjrAAEGBP4IOOtVCS3rpQki67cJKusBAAYCjQyk7XMMkO0BAAQFcwyQ7VcMYO07DDDtHQwF7f8L2+wBAAYC/wvb7NwLx+wBAAQJ'+
 '3AvH7LkLn+ybC3/sdgtF7FELBuwtC8frGAuU6w8Leuv7ClbrAQAGBfsKVuu8CmPrsQpt66wKeetvCorrAQAEBW8KiutbCnLrSgpG6zoKIesnChLrAQAGBScKEusaChzrBQoj69YJIOu3CSrrAgEGAo0MpO31DIrtAgEEA/UMiu0IDbftGg3l7QIBBgcaDeXtNg0K7kYNAO5RDf/tYw3z7XoN8u2ODQvuAgEEA44NC+6fDT3urQ1h7gIBBgmtDWHu'+
@@ -983,7 +984,7 @@ function mount(host,km,level){
    if(!r.ok)throw Error()
    const j=await r.json()
    if(c!==controller||dead)return
-   if(!Array.isArray(j.features)||!Number.isFinite(j.metadata?.generated))throw Error()
+   if(!Array.isArray(j.features)||!Number.isFinite(j.metadata?.generated)||j.metadata.generated<=0||j.metadata.generated>8640000000000000)throw Error()
    const next=[]
    for(const f of j.features){
     const p=f?.properties,pt=f?.geometry?.coordinates
@@ -1016,7 +1017,7 @@ function mount(host,km,level){
   if(!$('.live'))return
   const el=$('.live'),scroll=el.querySelector('.events')?.scrollTop||0
   const focused=ui.activeElement?.dataset.act,held=focused?.startsWith('event')?ui.activeElement.textContent:''
-  let s=status()
+  let s=status()+'<small>'+t('Checks every minute while visible. Reports may be delayed or revised.','ពិនិត្យរាល់នាទីពេលកំពុងមើល។ របាយការណ៍អាចយឺត ឬកែប្រែ។')+'</small>'
   if(mode===0&&choice){
    const near=reports.filter(e=>distance(choice.pt,e.pt)<=600).sort((a,b)=>distance(choice.pt,a.pt)-distance(choice.pt,b.pt))
    s+='<h4>'+t('Within 600 km of this point','ក្នុងរង្វង់ ៦០០ គម ពីចំណុចនេះ')+'</h4>'+quakes(near,true)
