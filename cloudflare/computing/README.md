@@ -2,6 +2,14 @@
 
 The live site uses the Cloudflare Worker school-connect-computing. Its LEARNING service binding points to school-connect-learning, the existing static Worker. Release b5fdbb6f adds the three chemistry labs to 0b8e935d. Release 0b8e935d adds the Fulbright correction and versioned script. Release ad849fab supports returning browsers. The preceding version ffb4d1aa adds the resource corrections to the DNA and navigation release 8c7033e0. The previous navigation release was ce280b59. The learning site uses dec54091. The four-level release and rollback target for the navigation upgrade is a09ae46c. The previous computing release was 80b6553f.
 
+## Interactive Earth
+
+Release 98f5c04e adds the English and Khmer explorer at https://schoolconnectcambodia.com/#learn/earth/geology. Roll back to 0114ad0a if needed. No binding or route changes. The r8 navigation script loads /scc-study/computing-earth-v1.js on demand for geology. Earlier script URLs remain supported. The loader and engine live together in ../geology/geology.js with an EARTH MODULE separator. Only a successful mount replaces the default rock diagram. The original reading, comparison, worksheet and assessments remain available.
+
+The sphere uses a resized [Blue Marble texture](https://github.com/vasturiano/three-globe/blob/fe672d0d5cd1c501966e64eeb8014c3e1374ed76/example/img/earth-blue-marble.jpg) from NASA via three-globe. The 5,824 [PB2002](https://doi.org/10.1029/2001GC000252) steps are credited to Peter Bird and [Hugo Ahlenius / Nordpil and csterling](https://github.com/fraxen/tectonicplates) under [ODC-By 1.0](https://opendatacommons.org/licenses/by/1-0/). Segments are grouped by pair and type with coordinates rounded to 0.01 degrees. The highlighted arc is a teaching guide. Individual earthquake locations do not identify the responsible fault. The cutaway exaggerates crust thickness. The depth scale uses 7 km and 35 km example crusts.
+
+The visible map checks [USGS earthquake reports](https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php) every minute. Reports may be delayed, revised or incomplete. Use the timestamp and status. The plate model and cutaway work independently of the event stream. No sample events are substituted. Run ../geology/geology.spec.mjs in Playwright with SCC_CANDIDATE=0 for production checks, including simulated feed failures.
+
 ## Footer and navigation recovery
 
 Release 0114ad0a adds ../footer/footer.js to the r7 navigation script with r6 and earlier URLs retained. Roll back to ab1a4991 if necessary. There are no changes to bindings, routes, access policies, authentication or the fundraising destination.
