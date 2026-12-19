@@ -1,6 +1,6 @@
 # SCC learning navigation and computing integration
 
-The live site uses the Cloudflare Worker school-connect-computing. Its LEARNING service binding points to school-connect-learning, the existing static Worker. Release ffb4d1aa adds the resource corrections to the DNA and navigation release 8c7033e0. The previous navigation release was ce280b59. The learning site uses dec54091. The four-level release and rollback target for the navigation upgrade is a09ae46c. The previous computing release was 80b6553f.
+The live site uses the Cloudflare Worker school-connect-computing. Its LEARNING service binding points to school-connect-learning, the existing static Worker. Release ad849fab supports returning browsers. The preceding version ffb4d1aa adds the resource corrections to the DNA and navigation release 8c7033e0. The previous navigation release was ce280b59. The learning site uses dec54091. The four-level release and rollback target for the navigation upgrade is a09ae46c. The previous computing release was 80b6553f.
 
 ## Biology release
 
@@ -9,6 +9,8 @@ The public lesson at https://schoolconnectcambodia.com/#learn/life/molecular-bio
 Keep both Worker service bindings. LEARNING serves the original learning site. LEGACY points to school-connect-migration and supplies the public HTML for the two additional exact HTTPS routes /biology and /launchpad. The latter applies the embassy link correction to the rendered page. The same change is recorded in GlobalUniversityHub.tsx for future builds of the original app.
 
 Before restoring ce280b59 or any version that predates those two routes, remove the two exact routes from school-connect-computing so the existing migration wildcard serves them again. Verify both pages before and after the rollback. Preserve the original wildcard and all other unaffected routes.
+
+The exact HTTPS page routes /charities and /disaster-prep apply the same link and label changes to browsers with older cached modules. Remove both of these exact page routes before rolling back to a version older than ad849fab. Preserve the migration wildcard.
 
 The two exact HTTPS paths /assets/DisasterPrepPage-B9ZnIAOo.js and /assets/CharityDirectory-ayLRlZYl.js use LEGACY to update outdated links and their labels in both languages. These changes are also present in the original page sources. The check at /scc-study/computing-linkcheck should report two empty lists. Before rolling back to 8c7033e0 or earlier, remove these two specific asset routes so the original assets load. This would also restore outdated links. Retire the two routes once the source fixes are live on new asset hashes.
 

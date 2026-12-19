@@ -30,3 +30,9 @@ for(const [path,changes] of Object.entries(fixtures)){
  assert.deepEqual(JSON.parse(await res.text()),expected)
 }
 console.log('Passed',frames,'English and Khmer DNA model states, complementary sequences, peptide and resource checks.')
+for(const route of ['/disaster-prep','/charities']){
+ const html=await (await req(route,env)).text()
+ assert.ok(html.includes('/scc-study/computing-resources-v1.js'))
+ assert.equal(html.includes(asset),false)
+}
+new vm.Script(await (await req('/scc-study/computing-resources-v1.js')).text())

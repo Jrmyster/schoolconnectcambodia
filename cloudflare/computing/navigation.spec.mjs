@@ -85,6 +85,19 @@ for(const width of [1366,390,360]){
    await tab(i)
    await expect(lab.locator('h3')).toHaveText(label)
    await expect(lab.locator('svg')).toBeVisible()
+   if(i===1){
+     const svg=lab.locator('svg')
+     await svg.scrollIntoViewIfNeeded()
+     const box=await svg.boundingBox(), before=await svg.innerHTML()
+     const center=[box.x+box.width/2,box.y+box.height/2]
+     await page.mouse.move(...center)
+     await page.mouse.down()
+     await page.mouse.move(center[0]+35,center[1],{steps:4})
+     await page.mouse.up()
+     expect(await svg.innerHTML()===before).toBeFalsy()
+     await svg.click({position:{x:box.width/2,y:box.height*59/520}})
+     await expect(lab.locator('output')).toHaveText('Pair 1 / 18')
+   }
    await expect(lab.locator('button[data-bio=answerYes]')).toHaveCount(1)
    await lab.locator('button[data-bio=answerYes]').click()
    await expect(lab.locator('.feedback')).toContainText('Correct')
@@ -138,6 +151,12 @@ for(const width of [1366,390,360]){
        for(const [before,after] of links){
          await expect(page.locator('a[href="'+after+'"]').first()).toBeVisible()
          await expect(page.locator('a[href="'+before+'"]')).toHaveCount(0)
+         if(path!='/launchpad'){
+           // Reproduce an earlier cached module repainting the outdated href.
+           await page.locator('a[href="'+after+'"]').first().evaluate((a,href)=>a.href=href,before)
+           await expect(page.locator('a[href="'+after+'"]').first()).toBeVisible()
+           await expect(page.locator('a[href="'+before+'"]')).toHaveCount(0)
+         }
        }
        expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1)
      }

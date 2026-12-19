@@ -20,7 +20,10 @@ export default {
   const u=new URL(request.url),p=u.pathname,head=request.method==='HEAD'
   if(!head&&request.method!=='GET')return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}})
   // Public page entries. Do not propagate visitor metadata to the service.
-  if(p==='/biology'||p==='/launchpad'||p===path+'-legacycheck'){
+  // A returning browser may still cache the original immutable module.
+  // Keep the original app and asset paths intact. Repair cached cards in place.
+  const revision=p==='/disaster-prep'?'/assets/DisasterPrepPage-B9ZnIAOo.js':p==='/charities'?'/assets/CharityDirectory-ayLRlZYl.js':null
+  if(revision||p==='/biology'||p==='/launchpad'||p===path+'-legacycheck'){
    const check=p===path+'-legacycheck'
    const origin=await env.LEGACY.fetch('https://schoolconnectcambodia.com'+(check?'/biology':p))
    if(!origin.ok||!origin.headers.get('content-type')?.includes('text/html'))return check?send('Unavailable','text/plain',head,'no-store'):origin
@@ -29,6 +32,9 @@ export default {
    const headers=new Headers(origin.headers)
    for(const key of ['etag','content-length','content-encoding','last-modified','content-md5','accept-ranges'])headers.delete(key)
    headers.set('cache-control','no-cache')
+   if(revision){
+    return new Response(head?null:html.replace('</head>','<script defer src="'+path+'-resources-v1.js"></script></head>'),{headers})
+   }
    return new Response(head?null:html.replace('</head>','<script defer src="'+bioURL+'"></script></head>'),{headers})
   }
   const resources={
@@ -138,6 +144,31 @@ export default {
  ]
 }
   const report=p===path+'-linkcheck'
+  if(p===path+'-resources-v1.js'){
+   const mappings={'/disaster-prep':resources['/assets/DisasterPrepPage-B9ZnIAOo.js'],'/charities':resources['/assets/CharityDirectory-ayLRlZYl.js']}
+   const fix= function(data){
+    function refresh(){
+     const pairs=data[location.pathname]
+     if(!pairs)return
+     const changes=new Map(pairs)
+     for(const a of document.querySelectorAll('a[href]'))if(changes.has(a.href))a.href=changes.get(a.href)
+     const main=document.querySelector('main')
+     if(!main)return
+     const nodes=document.createTreeWalker(main,NodeFilter.SHOW_TEXT)
+     let n
+     while(n=nodes.nextNode()){
+      if(n.parentElement.closest('script,style,textarea,[contenteditable]'))continue
+      const value=n.data.trim(),next=changes.get(value)
+      if(next)n.data=n.data.replace(value,next)
+      else if(value[0]==='('&&value.endsWith(')')&&changes.has(value.slice(1,-1)))n.data='('+changes.get(value.slice(1,-1))+')'
+     }
+    }
+    const root=document.getElementById('root')
+    if(root)new MutationObserver(refresh).observe(root,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['href']})
+    refresh()
+   }
+   return send('('+fix.toString()+')('+JSON.stringify(mappings)+');','application/javascript; charset=utf-8',head,'no-cache')
+  }
   if(report||Object.hasOwn(resources,p)){
     const result=[]
     for(const chunk of report?Object.keys(resources):[p]){
