@@ -34,9 +34,12 @@ for(const width of [1366,390,820,360])test('Earth laboratory at '+width,async({b
  await expect(lab.locator('.notes')).toContainText('Transform')
  await click('points')
  const box=await canvas.boundingBox()
- await canvas.click({position:{x:box.width*.5,y:box.height*.51}})
- await expect(lab.locator('#sites')).toHaveValue('12')
- await expect(lab.locator('.notes')).toContainText('Transform')
+ for(let attempt=0;attempt<3;attempt++){
+  if(attempt)await lab.locator('#sites').selectOption('2')
+  await canvas.click({position:{x:box.width*.5,y:box.height*.51}})
+  await expect(lab.locator('#sites')).toHaveValue('12')
+  await expect(lab.locator('.notes')).toContainText('Transform')
+ }
  await lab.locator('#sites').selectOption('8')
  await expect(lab.locator('.notes')).toContainText('Cambodia')
  await click('mode1')
@@ -108,10 +111,10 @@ test('Outage, delayed data, keyboard and lesson controls',async({page})=>{
   await b.click()
   await expect(lab).toBeVisible()
  }
- const describe=()=>page.evaluate(()=>[document.querySelector('.lessonTools')?.innerText,...[...document.querySelectorAll('.courses>:is(div,section,article)')].map(x=>x.className),document.querySelector('.lessonTools .primary')?.outerHTML.slice(0,170)].join(' '))
- console.log('Current controls',await describe())
- if(await page.locator('.lessonTools .primary').count()){
-  await page.locator('.lessonTools .primary').first().click()
-  console.log('Compare controls',await describe())
- }
+ const compare=page.locator('.lessonTools .primary').first()
+ await compare.click()
+ await expect(compare).toHaveAttribute('aria-pressed','true')
+ await expect(lab).toHaveCount(0)
+ await compare.click()
+ await expect(lab.locator('canvas')).toBeVisible()
 })

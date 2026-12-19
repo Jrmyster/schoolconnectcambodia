@@ -36,7 +36,7 @@ header{background:#092823;border-bottom:1px solid var(--line);padding:10px}
 .tabs button[aria-pressed=true]{background:var(--g);color:#182c22}
 .tabs button:hover{border-color:var(--g)}
 .grid{display:grid;grid-template-columns:minmax(0,1.53fr) minmax(315px,1fr)}
-.sky{display:flex;flex-direction:column;justify-content:center;background:radial-gradient(ellipse at 47% 40%,#113b53,#071525 61%,#060d1c);border-right:1px solid var(--line);padding-bottom:12px}
+.sky{display:flex;flex-direction:column;justify-content:flex-start;background:radial-gradient(ellipse at 47% 40%,#113b53,#071525 61%,#060d1c);border-right:1px solid var(--line);padding-bottom:12px}
 .view{position:relative;width:100%;height:clamp(370px,36vw,536px)}
 canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 canvas:active{cursor:grabbing}
@@ -1138,6 +1138,7 @@ function mount(host,km,level){
   zoom=clamp(zoom*k,1,4.2);spin(false);paint()
  }
  function pick(x,y){
+  if(dirty)draw()
   const box=labelHits.findLast(b=>Math.abs(b.x-x)<=b.w/2&&Math.abs(b.y-y)<=b.h/2)
   if(mode===2){
    const r=Math.hypot(x-X,(y-Y)/.77)/R
