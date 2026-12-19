@@ -79,6 +79,10 @@ for(const width of [1366,390,820,360])test('Earth laboratory at '+width,async({b
  await expect.poll(changed).toBeGreaterThan(120)
  await click('reset')
  await expect(btn('speed')).toHaveText('1×')
+ await click('ridgePlay')
+ await expect(btn('current')).toContainText('Play flow')
+ await click('ridgePlay')
+ await expect(btn('current')).toContainText('Pause flow')
  await fit()
  for(let i=0;i<4;i++){
   await click('layer'+i)

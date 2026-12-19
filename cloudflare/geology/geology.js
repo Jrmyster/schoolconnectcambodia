@@ -106,7 +106,9 @@ summary{color:var(--g);font-weight:650;cursor:pointer;line-height:1.6}
 .tempo{color:#ffde9c;margin:4px 0}
 .slice+.commands [data-act=current]{background:#93f5df;color:#082623;border-color:#8debd4}
 .slice+.commands [data-act=speed]{min-width:54px}
-@container(max-width:760px){.ridge{grid-template-columns:1fr;gap:8px}.ridge svg{margin-inline:auto}.slice+.commands{gap:5px}.slice+.commands button{padding:6px;font-size:.79rem}.slice+.commands [data-act=speed]{min-width:42px}}`
+@container(max-width:760px){.ridge{grid-template-columns:1fr;gap:8px}.ridge svg{margin-inline:auto}.slice+.commands{gap:5px}.slice+.commands button{padding:6px;font-size:.79rem}.slice+.commands [data-act=speed]{min-width:42px}}
+.ridge>div:first-child{position:relative;max-width:460px}
+.ridge button{display:block;margin:8px auto 0;padding:4px 10px;color:var(--a);font-size:.83rem}`
 // Peter Bird (2003), doi:10.1029/2001GC000252, via Hugo Ahlenius / Nordpil
 // and csterling, ODC-By 1.0. PB2002 steps joined in source order by pair and
 // class, endpoint positions rounded to 0.01°. Coordinates are not local faults.
@@ -974,7 +976,7 @@ function mount(host,km,level){
     ellipse(...sample(f),2.35*scale);ctx.fillStyle='#fffdeb';ctx.fill()
    }
    for(const side of [0,.5]){
-    const f=side+.029*Math.sin(clock*1.6),[x,y]=sample(f),a=sample(f-.012),b=sample(f+.012)
+    const f=side+.010*Math.sin(clock*1.6),[x,y]=sample(f),a=sample(f-.012),b=sample(f+.012)
     ctx.save();ctx.translate(x,y);ctx.rotate(Math.atan2(b[1]-a[1],b[0]-a[0]));ctx.scale(scale,scale)
     ctx.beginPath();ctx.moveTo(8,0);ctx.lineTo(-5,-6);ctx.lineTo(-2,0);ctx.lineTo(-5,6);ctx.closePath()
     ctx.fillStyle=side?ice:amber;ctx.strokeStyle='#251726';ctx.lineWidth=2.4;ctx.stroke();ctx.fill()
@@ -1001,6 +1003,8 @@ function mount(host,km,level){
   flowing=on;flowFrame=0
   const b=$('[data-act=current]')
   if(b)b.textContent=flowText()
+  const near=$('[data-act=ridgePlay]')
+  if(near)near.textContent=flowText()
  }
  function flowLegend(){
   return '<div class="keys">'+dot(amber,t('Hot rock rises','ថ្មក្តៅឡើង'))+dot(ice,t('Cooler rock sinks','ថ្មត្រជាក់ចុះ'))+dot(melt,t('Magma rises','ម៉ាក់ម៉ាឡើង'))+'</div><div class="tempo">'+t('Mantle convection over millions of years · simplified paths','ចរន្តក្នុងម៉ង់តូរាប់លានឆ្នាំ · គន្លងសាមញ្ញ')+'</div>'
@@ -1012,14 +1016,14 @@ function mount(host,km,level){
   const veins=['M143 120 Q150 107 164 102 L174 85 168 75 180 64 180 34','M213 124 L202 99 184 92 174 85','M173 87 L198 72 210 56','M180 65 L160 60 153 49']
   const svg='<svg viewBox="0 0 360 180" role="img" aria-label="'+t('Magma rising beneath an ocean ridge between separating plates','ម៉ាក់ម៉ាឡើងក្រោមខ្នងភ្នំរវាងផ្លាកដែលកំពុងបែកចេញពីគ្នា')+'">'+
    '<defs><linearGradient id="geotherm" x2="0" y2="1"><stop stop-color="#2f1d2b"/><stop offset=".55" stop-color="#853425"/><stop offset="1" stop-color="#e96b20"/></linearGradient></defs>'+
-   '<rect width="360" height="180" fill="url(#geotherm)"/><path fill="#154962" d="M0 0H360V60L180 34 0 60Z"/>'+
+   '<rect width="360" height="180" fill="url(#geotherm)"/><path fill="#154962" d="M0 0H360V60L259 51 203 33 180 35 157 33 101 51 0 60Z"/>'+
    '<path fill="#46505b" stroke="#94acae" stroke-width="1.4" d="M0 60L101 51 157 33 180 35 203 33 259 51 360 60V89L258 78 197 54 180 56 163 54 102 78 0 89Z"/>'+
    '<path fill="#ff983946" d="M111 143L155 84 179 76 203 84 249 143Z"/>'+
    '<path fill="#f4fffe" d="M139 23H93V28L77 20 93 12V17H139Z M221 23H267V28L283 20 267 12V17H221Z"/>'+
    veins.map(d=>'<path d="'+d+'" stroke="#5c162b" stroke-width="8"/><path d="'+d+'" stroke="'+melt+'" stroke-width="5"/><path class="meltStream" d="'+d+'" stroke="#fff2c6" stroke-width="2.6" stroke-dasharray="5 11"/>').join('')+
    '<path fill="'+amber+'" d="M175 166V125H166L180 106 194 125H185V166Z"/>'+
    '<text x="12" y="104">'+t('Less pressure','សម្ពាធទាប')+'</text><text x="12" y="164">'+t('More pressure','សម្ពាធខ្ពស់')+'</text><text x="290" y="74" text-anchor="middle">'+t('Cooler crust','សំបកត្រជាក់ជាង')+'</text><text x="347" y="164" text-anchor="end">'+t('Hot mantle','ម៉ង់តូក្តៅ')+'</text><text x="230" y="113" style="fill:#ffbfda">'+t('Magma','ម៉ាក់ម៉ា')+'</text></svg>'
-  return '<div class="ridge"><div><div class="kicker">'+t('Ocean ridge · enlarged view','ខ្នងភ្នំមហាសមុទ្រ · រូបពង្រីក')+'</div>'+svg+'</div><div><h3>'+title+'</h3><p>'+story+'</p><p>'+note+'</p></div></div>'
+  return '<div class="ridge"><div><div class="kicker">'+t('Ocean ridge · enlarged view','ខ្នងភ្នំមហាសមុទ្រ · រូបពង្រីក')+'</div>'+svg+button('ridgePlay',flowText())+'</div><div><h3>'+title+'</h3><p>'+story+'</p><p>'+note+'</p></div></div>'
  }
 
  function cutaway(){
@@ -1045,11 +1049,11 @@ function mount(host,km,level){
   }
   circulation()
   const k=zone(),ds=depthStops(),r=b[k]+(b[k+1]-b[k])*(depth-ds[k])/(ds[k+1]-ds[k])
-  path([[X,Y],[X-.94*R,Y+.341*R*e]],'#fff7d87f',1.35)
-  ellipse(X-.94*r*R,Y+.341*r*R*e,5+Math.sin(phase*3)*1.1);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle='#30170c';ctx.lineWidth=1.7;ctx.stroke()
+  path([[X,Y],[X-.9877*R,Y+.1564*R*e]],'#fff7d87f',1.35)
+  ellipse(X-.9877*r*R,Y+.1564*r*R*e,5+Math.sin(phase*3)*1.1);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle='#30170c';ctx.lineWidth=1.7;ctx.stroke()
   for(let i=0;i<4;i++){
-   const s=(b[i]+b[i+1])/2,a=[-1.05,-.57,.12,1.08][i],x=X+s*R*Math.cos(a),y=Y+s*R*e*Math.sin(a)
-   const ty=Y+R*[-.78,-.37,.095,.55][i],tx=W-(W>480?79:56)
+   const s=(b[i]+b[i+1])/2,a=[-1.05,-.29,.12,1.08][i],x=X+s*R*Math.cos(a),y=Y+s*R*e*Math.sin(a)
+   const ty=Y+R*[-.78,-.22,.095,.74][i],tx=W-(W>480?79:56)
    path([[x,y],[tx-32,ty],[tx,ty]],'#231713',3);path([[x,y],[tx-32,ty],[tx,ty]],'#fff7ea',1)
    ellipse(x,y,3.4);ctx.fillStyle='#fff';ctx.fill()
    const box=lightbox(tx,ty,layers[i],k===i?'#ffde8b':'#f7ffff',W>480?13:11,true)
@@ -1211,7 +1215,7 @@ function mount(host,km,level){
  function controls(){
   $('.badge').textContent=mode===2?t('CUTAWAY','ផ្នែកកាត់'):t('3D EARTH','ផែនដី 3D')
   canvas.setAttribute('aria-label',mode===2?t('Cross section with circulating mantle rock and local magma ascent. Use arrow keys to explore layers.','ផ្នែកកាត់បង្ហាញចរន្តថ្ម និងម៉ាក់ម៉ាឡើង។ ចុចព្រួញដើម្បីស្វែងយល់ពីស្រទាប់។'):t('Rotating Earth. Drag or use arrow keys. Use the menus below to explore.','អូស ឬប្រើគ្រាប់ចុចព្រួញ ដើម្បីបង្វិលផែនដី។'))
-  $('.commands').innerHTML=(mode===2?button('current',flowText())+button('speed',speeds[rate]+'×',null,'title="'+t('Change flow speed','ប្តូរល្បឿនចរន្ត')+'"'):'')+button('spin',playing?(mode===2?t('Stop rotation','ឈប់បង្វិល'):t('Ⅱ  Pause','Ⅱ  ផ្អាក')):t('▶  Rotate','▶  បង្វិល'))+(mode!==2?button('less','−',null,'aria-label="'+t('Zoom out','បង្រួម')+'"')+button('more','+',null,'aria-label="'+t('Zoom in','ពង្រីក')+'"')+button('names',t('Labels','ឈ្មោះ'),labelsOn):'')+button('reset',t('Reset','កំណត់ឡើងវិញ'))
+  $('.commands').innerHTML=(mode===2?button('current',flowText())+button('speed',speeds[rate]+'×',null,'aria-label="'+t('Flow speed','ល្បឿនចរន្ត')+' '+speeds[rate]+'×" title="'+t('Change flow speed','ប្តូរល្បឿនចរន្ត')+'"'):'')+button('spin',playing?(mode===2?t('Stop rotation','ឈប់បង្វិល'):t('Ⅱ  Pause','Ⅱ  ផ្អាក')):t('▶  Rotate','▶  បង្វិល'))+(mode!==2?button('less','−',null,'aria-label="'+t('Zoom out','បង្រួម')+'"')+button('more','+',null,'aria-label="'+t('Zoom in','ពង្រីក')+'"')+button('names',t('Labels','ឈ្មោះ'),labelsOn):'')+button('reset',t('Reset','កំណត់ឡើងវិញ'))
   $('.view').classList.toggle('slice',mode===2)
   $('.legend').innerHTML=mode===2?flowLegend()+t('Tap a layer or slide the depth probe. Crust enlarged for visibility.','ចុចស្រទាប់ ឬរំកិលជម្រៅ។ សំបកត្រូវបានពង្រីកឱ្យឃើញច្បាស់។'):('<div class="keys">'+kinds.map((s,i)=>dot(colors[i],s)).join('')+(mode===3?dot('#fa592e',t('Volcano','ភ្នំភ្លើង')):mode===1||pointsOn?dot('#fff096',t('Earthquake','រញ្ជួយដី')):'')+'</div>'+t('Drag to rotate. Select a line or marker.','អូសដើម្បីបង្វិល។ ចុចខ្សែ ឬចំណុច។'))
   $('.grid').classList.toggle('paused',!playing)
@@ -1305,8 +1309,8 @@ function mount(host,km,level){
   if(k.startsWith('mode'))openMode(number)
   else if(k.startsWith('layer'))pickLayer(number)
   else if(k.startsWith('event'))showEvent(reports[number])
-  else if(k==='current')setFlow(!flowing)
-  else if(k==='speed'){rate=(rate+1)%speeds.length;b.textContent=speeds[rate]+'×'}
+  else if(k==='current'||k==='ridgePlay')setFlow(!flowing)
+  else if(k==='speed'){rate=(rate+1)%speeds.length;b.textContent=speeds[rate]+'×';b.setAttribute('aria-label',t('Flow speed','ល្បឿនចរន្ត')+' '+b.textContent)}
   else if(k==='spin')spin(!playing)
   else if(k==='more'||k==='less')zoomBy(k==='more'?1.36:1/1.36)
   else if(k==='names'){labelsOn=!labelsOn;controls();paint()}
