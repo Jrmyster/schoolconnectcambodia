@@ -83,6 +83,19 @@ export function HowComputersWorkPage() {
           </div>
         </header>
 
+        <section aria-label={t("Computer Science & Engineering", "វិទ្យាសាស្ត្រនិងវិស្វកម្មកុំព្យូទ័រ")}>
+          <a
+            href={`${import.meta.env.BASE_URL}computing.html?lang=${kh ? "km" : "en"}`}
+            className="flex items-center gap-4 rounded-2xl border border-emerald-300/40 bg-teal-950 p-4 hover:border-emerald-200"
+          >
+            <img alt="" width="132" height="87" className="w-1/4 max-w-32 rounded-xl" src={`${import.meta.env.BASE_URL}computing.webp`} />
+            <span>
+              <strong className="block text-lg text-white">{t("Computer Science & Engineering", "វិទ្យាសាស្ត្រនិងវិស្វកម្មកុំព្យូទ័រ")}</strong>
+              <span className="text-sm text-emerald-200">{t("22 lessons · 3D computer lab · Transistor simulator", "២២ មេរៀន · កុំព្យូទ័រ 3D · ពិសោធន៍ត្រង់ស៊ីស្ទ័រ")}</span>
+            </span>
+          </a>
+        </section>
+
         {/* 1. Motherboard build tool */}
         <section>
           <SectionHeading
