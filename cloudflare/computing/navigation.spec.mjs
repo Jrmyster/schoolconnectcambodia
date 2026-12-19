@@ -41,7 +41,7 @@ for(const width of [1366,390,360]){
    for(let i=0;i<db.subjects.length;i++){
     const id=db.subjects[i][0]
     await page.goto(base+id)
-    await expect(page.locator('.scGuide')).toBeVisible()
+    await expect(page.locator('#scGuide > .scGuide')).toBeVisible()
     await expect(page.locator('.cxTopics a')).toHaveCount(db.topics[i].length-1)
     const refs=await page.locator('.cxTopics a,.cxLabLink').evaluateAll(el=>el.map(a=>a.getAttribute('href')))
     expect(refs.sort()).toEqual(db.topics[i].map(a=>a[0]).sort())
