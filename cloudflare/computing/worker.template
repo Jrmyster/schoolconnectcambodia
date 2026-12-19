@@ -1,0 +1,40 @@
+// School Connect Cambodia · computing section
+const path='/scc-study/computing'
+const lab=/*PAGE*/
+const picture=/*PIC*/
+const catalog=/*LINK*/
+function send(data,type,head,cache='public, max-age=300'){
+  return new Response(head?null:data,{headers:{'Content-Type':type,'Cache-Control':cache,'X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin'}})
+}
+export default {
+ async fetch(request,env){
+  const u=new URL(request.url),p=u.pathname,head=request.method==='HEAD'
+  if(!head&&request.method!=='GET')return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}})
+  if(p===path||p===path+'/'||p===path+'.html'||(p==='/'&&u.hostname.endsWith('.workers.dev')))return send(lab,'text/html; charset=utf-8',head)
+  if(p===path+'.webp')return send(Uint8Array.from(atob(picture),c=>c.charCodeAt(0)),'image/webp',head)
+  if(p===path+'-link.js')return send(catalog,'application/javascript; charset=utf-8',head,'no-cache')
+  if(p==='/'||p===path+'-preview'){
+    // Only the public static entry point. Never forward visitor cookies, request headers or query strings.
+    const origin='https://schoolconnectcambodia.com/'
+    let root
+    try {
+      root=await env.LEARNING.fetch(origin)
+      if(!root.ok)throw Error('Static service not ready')
+    } catch {
+      // Existing independent SCC entry point remains on the original Worker.
+      return new Response(null,{status:302,headers:{Location:'/scc-study/','Cache-Control':'no-store'}})
+    }
+    if(!/text\/html/i.test(root.headers.get('content-type')||''))return root
+    const html=await root.text()
+    const headers=new Headers(root.headers)
+    for(const name of ['content-length','content-encoding','etag','last-modified','content-md5','accept-ranges'])headers.delete(name)
+    headers.set('Cache-Control','no-cache')
+    if(p!=='/')headers.set('X-Robots-Tag','noindex')
+    const withLink=html.includes('/scc-study/computing-link.js')?html:html.replace(/<\/head>/i,'<script defer src="/scc-study/computing-link.js"></script></head>')
+    // SCC starts its learning router at / or /scc-study/. Normalize only the smoke-test alias.
+    const view=p==='/'?withLink:withLink.replace(/<head([^>]*)>/i,'<head$1><script>history.replaceState(null,"","/"+location.hash)</script>')
+    return new Response(head?null:view,{headers})
+  }
+  return new Response('Not found',{status:404})
+ }
+}
