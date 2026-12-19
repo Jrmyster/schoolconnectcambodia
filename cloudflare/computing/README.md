@@ -1,6 +1,14 @@
 # SCC learning navigation and computing integration
 
-The live site uses the Cloudflare Worker school-connect-computing. Its LEARNING service binding points to school-connect-learning, the existing static Worker. The navigation release is ce280b59. The learning site uses dec54091. The four-level release and rollback target for the navigation upgrade is a09ae46c. The previous computing release was 80b6553f.
+The live site uses the Cloudflare Worker school-connect-computing. Its LEARNING service binding points to school-connect-learning, the existing static Worker. The current DNA and navigation release is 8c7033e0. The previous navigation release was ce280b59. The learning site uses dec54091. The four-level release and rollback target for the navigation upgrade is a09ae46c. The previous computing release was 80b6553f.
+
+## Biology release
+
+The public lesson at https://schoolconnectcambodia.com/#learn/life/molecular-biology opens on the rotating helix. The same lesson appears on a direct visit to https://schoolconnectcambodia.com/biology. Search for DNA from the homepage to check discovery.
+
+Keep both Worker service bindings. LEARNING serves the original learning site. LEGACY points to school-connect-migration and supplies the public HTML for the two additional exact HTTPS routes /biology and /launchpad. The latter applies the embassy link correction to the rendered page. The same change is recorded in GlobalUniversityHub.tsx for future builds of the original app.
+
+Before restoring ce280b59 or any version that predates those two routes, remove the two exact routes from school-connect-computing so the existing migration wildcard serves them again. Verify both pages before and after the rollback. Preserve the original wildcard and all other unaffected routes.
 
 ## Routing and recovery
 
@@ -14,11 +22,11 @@ The live site uses the Cloudflare Worker school-connect-computing. Its LEARNING 
 Run the following from this directory with Node.js 20 or newer.
 
 ```
-node build.mjs
+node build.mjs --live --biology
 node --check navigation.spec.mjs
 ```
 
-The default build stages changes at /scc-study/computing-preview and /scc-study/computing-pilot. For the first rollout the default build preserves the pre-navigation homepage. For subsequent releases, keep the deployed navigation enabled on public routes when adding a candidate, or stage on an isolated Worker. Run node build.mjs --live for the public version. Both builds run the navigation, original Worker and full lesson checks and delete a failed build. The build reads the bilingual HTML and thumbnail from artifacts/chuy-sala/public. The output worker.mjs is a complete ES module for school-connect-computing. Preserve the LEARNING service binding. Check the staged /scc-study/computing-preview#learn/computing address, then /#subjects, /#learn/computing, /scc-study/computing and /scc-study/computing?lang=km. Verify the original binary register, sign-in link and school map after a release. No Git-based auto-deployment is configured here.
+The default build stages changes at /scc-study/computing-preview and /scc-study/computing-pilot. For the first rollout the default build preserves the pre-navigation homepage. For subsequent releases, keep the deployed navigation enabled on public routes when adding a candidate, or stage on an isolated Worker. Use both --live and --biology for production. Omitting --biology hides the DNA lab on the learning site. Both builds run the navigation, original Worker and full lesson checks and delete a failed build. The build reads the bilingual HTML and thumbnail from artifacts/chuy-sala/public. The output worker.mjs is a complete ES module for school-connect-computing. Preserve the LEARNING and LEGACY service bindings. Check the staged /scc-study/computing-preview#learn/computing address, then /#subjects, /#learn/computing, /scc-study/computing and /scc-study/computing?lang=km. Verify the original binary register, sign-in link and school map after a release. No Git-based auto-deployment is configured here.
 
 The adapter relies on the current SCC catalog selectors. Future releases of the static site should check that the cards still appear and that the exact root route still points to the integration Worker. If the link is added directly in a later build, use the same data-scc-computing-link marker or retire the adapter.
 
@@ -39,8 +47,9 @@ Preview and live checks for connected browsers are provided in navigation.spec.m
 ```
 npx playwright test navigation.spec.mjs --workers=1
 SCC_LIVE=1 npx playwright test navigation.spec.mjs --workers=1
+npx playwright test legacy.spec.mjs --workers=1
 ```
 
-The browser tests cover narrow phones and desktop, home search, the bilingual catalog, media, quizzes, route availability and detection of missing topic links. They require the remote site. The build itself runs the offline checks. Review human translations separately. Never publish preview-only assets in place of the full static Worker.
+The browser tests cover narrow phones and desktop, home search, the bilingual catalog, media, quizzes, route availability and detection of missing topic links. They require the remote site. The build itself runs the offline checks. The legacy audit visits each public directory entry at 1366, 390 and 360 pixels. Login redirects count as protected pages. Outbound checks capture the first HTTP status from reviewed public hosts. Manually inspect redirects, timeouts and access restrictions. Review human translations separately. Never publish preview-only assets in place of the full static Worker.
 
 For rollback use the Cloudflare deployment history of school-connect-computing. Restore the indicated known-good version without changing the LEARNING binding, DNS, other Workers, or stored student progress.
