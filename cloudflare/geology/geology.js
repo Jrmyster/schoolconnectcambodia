@@ -96,7 +96,17 @@ summary{color:var(--g);font-weight:650;cursor:pointer;line-height:1.6}
 @container (max-width:725px){.grid,.read{display:block}.view{height:clamp(264px,94cqw,490px)}.tabs{grid-template-columns:1fr 1fr}.commands button{padding-inline:7px;min-width:37px;font-size:.81rem}.sky{border-right:0;border-bottom:1px solid var(--line)}.notes{align-self:start}.lower,.credit{padding-inline:14px}.legend,.keys{font-size:.77rem}.badge{font-size:.67rem}.keys{gap:4px 10px}.notes .events{max-height:220px}}
 :host{container-type:inline-size}
 @media(max-width:760px){.grid,.read{display:block}.tabs{grid-template-columns:1fr 1fr}.view{height:clamp(270px,88vw,465px)}.commands{gap:4px}.commands button{font-size:12px;padding:5px 7px;min-width:35px}.tabs button{font-size:.87rem}.notes{padding:13px}.fields select{font-size:13px}.sky{border-right:0}}
-@media(prefers-reduced-motion:reduce){.flow{animation:none}}`
+@media(prefers-reduced-motion:reduce){.flow{animation:none}}
+.ridge{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:16px;display:grid;gap:22px;grid-template-columns:minmax(280px,.9fr) 1.1fr;align-items:center}
+.ridge svg{display:block;width:100%;margin-top:8px;border-radius:13px;overflow:hidden;max-width:460px}
+.ridge path{stroke-linejoin:round;stroke-linecap:round}
+.ridge path:not([fill]){fill:none}
+.ridge text{fill:white;paint-order:stroke;stroke:#331c20;stroke-width:2.7;stroke-linejoin:round;font:bold 12px system-ui,sans-serif}
+.ridge p{margin-bottom:7px}
+.tempo{color:#ffde9c;margin:4px 0}
+.slice+.commands [data-act=current]{background:#93f5df;color:#082623;border-color:#8debd4}
+.slice+.commands [data-act=speed]{min-width:54px}
+@container(max-width:760px){.ridge{grid-template-columns:1fr;gap:8px}.ridge svg{margin-inline:auto}.slice+.commands{gap:5px}.slice+.commands button{padding:6px;font-size:.79rem}.slice+.commands [data-act=speed]{min-width:42px}}`
 // Peter Bird (2003), doi:10.1029/2001GC000252, via Hugo Ahlenius / Nordpil
 // and csterling, ODC-By 1.0. PB2002 steps joined in source order by pair and
 // class, endpoint positions rounded to 0.01°. Coordinates are not local faults.
@@ -752,7 +762,7 @@ function mount(host,km,level){
  const chip=s=>'<div class="kicker">'+s+'</div>'
  const link=(hash,text)=>'<a href="#learn/earth/'+hash+'">'+text+' →</a>'
  const tab=()=>modes.map((s,i)=>button('mode'+i,s,i===mode)).join('')
- ui.innerHTML='<style>'+css+'</style><section lang="'+(km?'km':'en')+'" aria-label="'+t('Interactive Earth','ផែនដីអន្តរកម្ម')+'"><header><div class="tabs">'+tab()+'</div></header><div class="grid"><div class="sky"><div class="view"><canvas tabindex="0" role="img" aria-label="'+t('Rotating Earth. Drag or use arrow keys. Use the menus below to explore.','អូស ឬប្រើគ្រាប់ចុចព្រួញ ដើម្បីបង្វិលផែនដី។')+'"></canvas><span class="badge"></span></div><div class="commands"></div><div class="legend"></div></div><div class="notes"></div></div><div class="lower"></div><details class="credit"><summary>'+t('Map, evidence & sources','ផែនទី ភស្តុតាង និងប្រភព')+'</summary><p>'+t('Plate boundaries are generalized. A boundary can span many faults. The orange belt follows selected Pacific margins. It is a guide to the Ring of Fire, not a single fault.','ព្រំដែនផ្លាកបង្ហាញជាទូទៅ។ ព្រំដែនមួយអាចមានបំណាក់ជាច្រើន។ តំបន់ពណ៌ទឹកក្រូចបង្ហាញក្រវាត់ភ្លើងជាគំនូសសង្ខេប។')+'</p><p>PB2002 · Peter Bird (2003), '+external('https://doi.org/10.1029/2001GC000252','plate model')+' · '+external('https://github.com/fraxen/tectonicplates','Hugo Ahlenius / Nordpil & csterling')+' · '+external('https://opendatacommons.org/licenses/by/1-0/','ODC-By 1.0')+' · '+t('Joined segments rounded to 0.01°','បង្គត់ដល់ 0.01°')+'. '+external('https://github.com/vasturiano/three-globe/blob/fe672d0d5cd1c501966e64eeb8014c3e1374ed76/example/img/earth-blue-marble.jpg','NASA Blue Marble · three-globe')+'</p><p>'+[external('https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php','USGS GeoJSON'),external('https://pubs.usgs.gov/gip/earthq1/where.html','USGS · Earthquakes'),external('https://pubs.usgs.gov/gip/interior/','USGS · Interior'),external('https://web.ics.purdue.edu/~braile/edumod/earthint/earthint.htm','Purdue · Earth layers'),external('https://www.nps.gov/yell/learn/nature/volcano.htm','NPS · Yellowstone'),external('https://www.usgs.gov/programs/vhp/about-volcanoes','USGS · Volcanoes')].join(' · ')+'</p></details></section>'
+ ui.innerHTML='<style>'+css+'</style><section lang="'+(km?'km':'en')+'" aria-label="'+t('Interactive Earth','ផែនដីអន្តរកម្ម')+'"><header><div class="tabs">'+tab()+'</div></header><div class="grid"><div class="sky"><div class="view"><canvas tabindex="0" role="img" aria-label="'+t('Rotating Earth. Drag or use arrow keys. Use the menus below to explore.','អូស ឬប្រើគ្រាប់ចុចព្រួញ ដើម្បីបង្វិលផែនដី។')+'"></canvas><span class="badge"></span></div><div class="commands"></div><div class="legend"></div></div><div class="notes"></div></div><div class="lower"></div><details class="credit"><summary>'+t('Map, evidence & sources','ផែនទី ភស្តុតាង និងប្រភព')+'</summary><p>'+t('Plate boundaries are generalized. A boundary can span many faults. The orange belt follows selected Pacific margins. It is a guide to the Ring of Fire, not a single fault.','ព្រំដែនផ្លាកបង្ហាញជាទូទៅ។ ព្រំដែនមួយអាចមានបំណាក់ជាច្រើន។ តំបន់ពណ៌ទឹកក្រូចបង្ហាញក្រវាត់ភ្លើងជាគំនូសសង្ខេប។')+'</p><p>PB2002 · Peter Bird (2003), '+external('https://doi.org/10.1029/2001GC000252','plate model')+' · '+external('https://github.com/fraxen/tectonicplates','Hugo Ahlenius / Nordpil & csterling')+' · '+external('https://opendatacommons.org/licenses/by/1-0/','ODC-By 1.0')+' · '+t('Joined segments rounded to 0.01°','បង្គត់ដល់ 0.01°')+'. '+external('https://github.com/vasturiano/three-globe/blob/fe672d0d5cd1c501966e64eeb8014c3e1374ed76/example/img/earth-blue-marble.jpg','NASA Blue Marble · three-globe')+'</p><p>'+[external('https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php','USGS GeoJSON'),external('https://pubs.usgs.gov/gip/earthq1/where.html','USGS · Earthquakes'),external('https://pubs.usgs.gov/gip/interior/','USGS · Interior'),external('https://www.usgs.gov/faqs/are-tectonic-plates-floating-magma','USGS · Mantle'),external('https://www.whoi.edu/oceanus/feature/melt-extraction-from-the-mantle-beneath-mid-ocean-ridges/','WHOI · Magma'),external('https://web.ics.purdue.edu/~braile/edumod/earthint/earthint.htm','Purdue · Earth layers'),external('https://www.nps.gov/yell/learn/nature/volcano.htm','NPS · Yellowstone'),external('https://www.usgs.gov/programs/vhp/about-volcanoes','USGS · Volcanoes')].join(' · ')+'</p></details></section>'
  const canvas=$('canvas'),ctx=canvas.getContext('2d'),notes=$('.notes'),lower=$('.lower')
  const paint=()=>{dirty=true}
  const focus=(a,b,z)=>{lon=a;lat=b;zoom=z;paint()}
@@ -791,6 +801,8 @@ function mount(host,km,level){
    cache={key,im,u,v,light,rim}
   }
   const {im,u,v,light,rim}=cache,data=im.data,shift=Math.round(lon/360*img.width)
+  if(cache.shift===shift){ctx.drawImage(base,0,0,W,H);return}
+  cache.shift=shift
   for(let n=0,p=0;n<u.length;n++,p+=4){
    if(!data[p+3])continue
    const k=(v[n]+(u[n]+shift)%img.width)*4,l=light[n],f=rim[n]
@@ -900,6 +912,116 @@ function mount(host,km,level){
  const crust=()=>continental?35:7
  const zone=()=>depth<crust()?0:depth<2900?1:depth<5150?2:3
  const depthStops=()=>[0,crust(),2900,5150,6371]
+ // Opposite circulation in adjacent cells keeps a shared rising or sinking limb.
+ // Sample the curved tracks once by distance so tracers do not stall at turns.
+ const motionOK=()=>!media.matches&&!document.documentElement.classList.contains('sccStill')
+ let flowing=motionOK(),clock=0,rate=1,tracks,trackKey='',flowFrame=0,streams=[]
+ const speeds=[.5,1,2],amber='#ffe779',ice='#68edff',melt='#ff7396'
+ function makeTracks(){
+  tracks=[]
+  const bottom=.545,top=bounds()[1],mid=(top+bottom)/2,span=(top-bottom)/2
+  for(let j=0;j<6;j++){
+   const sign=j%2?-1:1,angle=-Math.PI/2+(j+.5)*TAU/6
+   const pt=(a,r)=>[X+R*r*Math.cos(a),Y+.77*R*r*Math.sin(a)]
+   const pts=[],dist=[0],line=new Path2D()
+   for(let i=0;i<=160;i++){
+    const q=TAU*i/160,s=Math.sin(q),c=Math.cos(q)
+    const a=angle-sign*.454*(1.34*c-.34*c*c*c),r=mid+span*.74*(1.39*s-.39*s*s*s)
+    const [x,y]=pt(a,r)
+    if(i){
+     line.lineTo(x,y)
+     dist.push(dist[i-1]+Math.hypot(x-pts[i-1][0],y-pts[i-1][1]))
+    }else line.moveTo(x,y)
+    pts.push([x,y])
+   }
+   line.closePath()
+   const gradient=ctx.createLinearGradient(...pts[0],...pts[80])
+   gradient.addColorStop(0,amber);gradient.addColorStop(.34,'#ffb451')
+   gradient.addColorStop(.54,'#ffa779');gradient.addColorStop(.71,'#8fd9ff');gradient.addColorStop(1,ice)
+   const sample=f=>{
+    const d=(f-Math.floor(f))*dist[160]
+    let a=0,b=160
+    while(b-a>1){const m=(a+b)>>1;if(d<dist[m])b=m;else a=m}
+    const k=(d-dist[a])/(dist[b]-dist[a])
+    return [pts[a][0]+(pts[b][0]-pts[a][0])*k,pts[a][1]+(pts[b][1]-pts[a][1])*k]
+   }
+   tracks.push({line,sample,gradient})
+  }
+ }
+ function circulation(){
+  const key=[W,H,continental].join('/')
+  if(key!==trackKey){makeTracks();trackKey=key}
+  const scale=clamp(R/205,.69,1.35)
+  ctx.save()
+  ctx.lineJoin='round';ctx.lineCap='round'
+  ellipse(X,Y,R*bounds()[1],.77*R*bounds()[1]);ctx.clip()
+  ellipse(X,Y,R*bounds()[1],.77*R*bounds()[1])
+  ctx.ellipse(X,Y,.545*R,.545*.77*R,0,0,TAU,true)
+  ctx.fillStyle='#440e1d4f';ctx.fill('evenodd')
+  for(const [j,{line,sample,gradient}] of tracks.entries()){
+   ctx.lineWidth=9*scale;ctx.strokeStyle='#39182765';ctx.stroke(line)
+   ctx.lineWidth=5.5*scale;ctx.strokeStyle=gradient;ctx.globalAlpha=.40;ctx.stroke(line)
+   ctx.lineWidth=1.65*scale;ctx.globalAlpha=.93;ctx.stroke(line)
+   for(let i=0;i<7;i++){
+    const f=clock/10+i/7+j*.079
+    ctx.strokeStyle=gradient
+    for(let k=3;k>0;k--){
+     ctx.globalAlpha=1-k*.21;ctx.lineWidth=(5.6-k)*scale
+     const a=sample(f-.014*k),b=sample(f-.014*(k-1))
+     ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke()
+    }
+    ctx.globalAlpha=1
+    ellipse(...sample(f),2.35*scale);ctx.fillStyle='#fffdeb';ctx.fill()
+   }
+   for(const side of [0,.5]){
+    const f=side+.029*Math.sin(clock*1.6),[x,y]=sample(f),a=sample(f-.012),b=sample(f+.012)
+    ctx.save();ctx.translate(x,y);ctx.rotate(Math.atan2(b[1]-a[1],b[0]-a[0]));ctx.scale(scale,scale)
+    ctx.beginPath();ctx.moveTo(8,0);ctx.lineTo(-5,-6);ctx.lineTo(-2,0);ctx.lineTo(-5,6);ctx.closePath()
+    ctx.fillStyle=side?ice:amber;ctx.strokeStyle='#251726';ctx.lineWidth=2.4;ctx.stroke();ctx.fill()
+    ctx.restore()
+   }
+  }
+  ctx.restore()
+  // Magnified local melt at the top, separate from the solid-rock circuits.
+  const top=Y-.77*R*bounds()[1],h=.077*R
+  ctx.save();ctx.lineCap='round'
+  const vent=[[X,top+h],[X+2*scale,top+h*.55],[X-1.8*scale,top+h*.32],[X,top-1]]
+  path(vent,'#461329',11*scale);path(vent,melt,7*scale)
+  ctx.setLineDash([3*scale,6*scale]);ctx.lineDashOffset=-clock*18*scale
+  path(vent,'#fff7ee',3*scale)
+  ctx.restore()
+  const tx=X-.36*R,ty=Y-.97*R
+  path([[tx,ty],[X-.08*R,ty],[X,top-3]],'#ffc2ca',1.25)
+  const badge=lightbox(tx,ty,t('Magma','ម៉ាក់ម៉ា'),'#ffb3c5',W<460?10:12,true)
+  badge.layer=1
+  for(const s of streams)s.style.strokeDashoffset=String(-clock*32)
+ }
+ const flowText=()=>flowing?t('Ⅱ  Pause flow','Ⅱ  ផ្អាកចរន្ត'):t('▶  Play flow','▶  ចាប់ផ្ដើមចរន្ត')
+ function setFlow(on){
+  flowing=on;flowFrame=0
+  const b=$('[data-act=current]')
+  if(b)b.textContent=flowText()
+ }
+ function flowLegend(){
+  return '<div class="keys">'+dot(amber,t('Hot rock rises','ថ្មក្តៅឡើង'))+dot(ice,t('Cooler rock sinks','ថ្មត្រជាក់ចុះ'))+dot(melt,t('Magma rises','ម៉ាក់ម៉ាឡើង'))+'</div><div class="tempo">'+t('Mantle convection over millions of years · simplified paths','ចរន្តក្នុងម៉ង់តូរាប់លានឆ្នាំ · គន្លងសាមញ្ញ')+'</div>'
+ }
+ function ridge(){
+  const title=t('How can cooling rock start to melt?','ហេតុអ្វីថ្មកំពុងចុះត្រជាក់អាចចាប់ផ្តើមរលាយ?')
+  const story=t('Beneath a mid-ocean ridge, hot mantle rock rises as plates spread. Pressure falls and the rock cools slightly. Its melting temperature drops even faster, so part of the rock melts. This is decompression melting.','នៅក្រោមខ្នងភ្នំកណ្ដាលមហាសមុទ្រ ថ្មក្តៅក្នុងម៉ង់តូឡើងពេលផ្លាកបែកចេញពីគ្នា។ សម្ពាធថយ ហើយថ្មចុះត្រជាក់បន្តិច។ សីតុណ្ហភាពរលាយរបស់ថ្មធ្លាក់លឿនជាង ដូច្នេះថ្មខ្លះរលាយ។ នេះជាការរលាយដោយការថយសម្ពាធ។')
+  const note=t('Follow the pink paths. Buoyant magma separates from the mostly solid rock and rises through cracks. In the cooler crust it may solidify or erupt onto the seafloor.','មើលគន្លងពណ៌ផ្កាឈូក។ ម៉ាក់ម៉ាស្រាលបែកពីថ្មរឹង ហើយឡើងតាមស្នាមប្រេះ។ នៅក្នុងសំបកត្រជាក់ជាង វាអាចកករឹង ឬផ្ទុះចេញដល់បាតសមុទ្រ។')
+  const veins=['M143 120 Q150 107 164 102 L174 85 168 75 180 64 180 34','M213 124 L202 99 184 92 174 85','M173 87 L198 72 210 56','M180 65 L160 60 153 49']
+  const svg='<svg viewBox="0 0 360 180" role="img" aria-label="'+t('Magma rising beneath an ocean ridge between separating plates','ម៉ាក់ម៉ាឡើងក្រោមខ្នងភ្នំរវាងផ្លាកដែលកំពុងបែកចេញពីគ្នា')+'">'+
+   '<defs><linearGradient id="geotherm" x2="0" y2="1"><stop stop-color="#2f1d2b"/><stop offset=".55" stop-color="#853425"/><stop offset="1" stop-color="#e96b20"/></linearGradient></defs>'+
+   '<rect width="360" height="180" fill="url(#geotherm)"/><path fill="#154962" d="M0 0H360V60L180 34 0 60Z"/>'+
+   '<path fill="#46505b" stroke="#94acae" stroke-width="1.4" d="M0 60L101 51 157 33 180 35 203 33 259 51 360 60V89L258 78 197 54 180 56 163 54 102 78 0 89Z"/>'+
+   '<path fill="#ff983946" d="M111 143L155 84 179 76 203 84 249 143Z"/>'+
+   '<path fill="#f4fffe" d="M139 23H93V28L77 20 93 12V17H139Z M221 23H267V28L283 20 267 12V17H221Z"/>'+
+   veins.map(d=>'<path d="'+d+'" stroke="#5c162b" stroke-width="8"/><path d="'+d+'" stroke="'+melt+'" stroke-width="5"/><path class="meltStream" d="'+d+'" stroke="#fff2c6" stroke-width="2.6" stroke-dasharray="5 11"/>').join('')+
+   '<path fill="'+amber+'" d="M175 166V125H166L180 106 194 125H185V166Z"/>'+
+   '<text x="12" y="104">'+t('Less pressure','សម្ពាធទាប')+'</text><text x="12" y="164">'+t('More pressure','សម្ពាធខ្ពស់')+'</text><text x="290" y="74" text-anchor="middle">'+t('Cooler crust','សំបកត្រជាក់ជាង')+'</text><text x="347" y="164" text-anchor="end">'+t('Hot mantle','ម៉ង់តូក្តៅ')+'</text><text x="230" y="113" style="fill:#ffbfda">'+t('Magma','ម៉ាក់ម៉ា')+'</text></svg>'
+  return '<div class="ridge"><div><div class="kicker">'+t('Ocean ridge · enlarged view','ខ្នងភ្នំមហាសមុទ្រ · រូបពង្រីក')+'</div>'+svg+'</div><div><h3>'+title+'</h3><p>'+story+'</p><p>'+note+'</p></div></div>'
+ }
+
  function cutaway(){
   if(!cut||cut.kind!==continental){
    const c=document.createElement('canvas');c.width=c.height=760;const d=c.getContext('2d'),data=d.createImageData(760,760),a=data.data
@@ -921,6 +1043,7 @@ function mount(host,km,level){
    ellipse(X,Y,b[i]*R,b[i]*R*e)
    ctx.lineWidth=i===zone()?3:1.35;ctx.strokeStyle=i===zone()?'#fffde8':rock[i]+'c4';ctx.stroke()
   }
+  circulation()
   const k=zone(),ds=depthStops(),r=b[k]+(b[k+1]-b[k])*(depth-ds[k])/(ds[k+1]-ds[k])
   path([[X,Y],[X-.94*R,Y+.341*R*e]],'#fff7d87f',1.35)
   ellipse(X-.94*r*R,Y+.341*r*R*e,5+Math.sin(phase*3)*1.1);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle='#30170c';ctx.lineWidth=1.7;ctx.stroke()
@@ -960,6 +1083,10 @@ function mount(host,km,level){
   if(playing&&!drag&&now-last>=40){
    const dt=Math.min(.09,(now-last)/1000);phase+=dt;last=now
    lon=wrap(lon+dt*(mode===2?6:2.25));dirty=true
+  }
+  if(mode===2&&flowing&&now-flowFrame>=33){
+   clock+=flowFrame?Math.min(.09,(now-flowFrame)/1000)*speeds[rate]:0
+   flowFrame=now;dirty=true
   }
   if(dirty)draw()
   anim=requestAnimationFrame(frame)
@@ -1047,7 +1174,7 @@ function mount(host,km,level){
  }
  const materials=[
   [t('Solid rock','ថ្មរឹង'),'2.7–3.0','0–1',t('Oceanic crust is thin and basalt-rich. Continental crust is thicker and often granitic. Together with rigid upper mantle it forms the lithosphere, which is divided into plates.','សំបកមហាសមុទ្រស្តើង សម្បូរបាសាល់។ សំបកទ្វីបក្រាស់ជាង និងមានថ្មក្រានីត។ សំបកនិងម៉ង់តូរឹងខាងលើបង្កើតលីតូស្វ៊ែរ ដែលបែងចែកជាផ្លាក។')],
-  [t('Mostly solid silicate rock','ថ្មស៊ីលីកាតភាគច្រើនរឹង'),'3.3–5.6','1–136',t('Solid rock can deform slowly over millions of years. Hot material rises and cooler slabs sink, transferring heat. Small regions partially melt. The mantle is Earth’s thickest layer.','ថ្មរឹងអាចប្រែទ្រង់ទ្រាយក្នុងរយៈពេលរាប់លានឆ្នាំ។ សារធាតុក្តៅឡើង និងផ្លាកត្រជាក់ចុះ នាំកម្ដៅ។ តំបន់ខ្លះរលាយមួយផ្នែក។ ម៉ង់តូជាស្រទាប់ក្រាស់បំផុត។')],
+  [t('Mostly solid silicate rock','ថ្មស៊ីលីកាតភាគច្រើនរឹង'),'3.3–5.6','1–136',t('Over millions of years, mostly solid rock flows. Hotter, less dense rock rises toward lower pressure. Near the surface it loses heat. Cooler, denser rock sinks toward higher pressure and heats up. This circulation transfers heat by convection.','ក្នុងរយៈពេលរាប់លានឆ្នាំ ថ្មរឹងអាចហូរយឺតៗ។ ថ្មក្តៅដែលមានដង់ស៊ីតេទាបឡើងទៅកន្លែងមានសម្ពាធទាប ហើយបាត់បង់កម្ដៅនៅជិតផ្ទៃ។ ថ្មត្រជាក់ដែលមានដង់ស៊ីតេខ្ពស់ចុះទៅកន្លែងមានសម្ពាធខ្ពស់ ហើយឡើងកម្ដៅវិញ។ ចរន្តនេះផ្ទេរកម្ដៅ។')],
   [t('Liquid iron alloy','លោហៈដែករាវ'),'9.9–12.2','136–329',t('Iron with nickel and lighter elements flows here. Motion of this electrically conducting liquid, organized by Earth’s rotation, sustains the magnetic field. Shear waves cannot travel through this liquid.','ដែក នីកែល និងធាតុស្រាលហូរនៅទីនេះ។ ចលនាលោហៈរាវចម្លងអគ្គិសនី រួមនឹងការវិលរបស់ផែនដី រក្សាដែនម៉ាញេទិច។ រលក S មិនឆ្លងកាត់រាវនេះទេ។')],
   [t('Solid iron alloy','លោហៈដែករឹង'),'12.8–13.1','329–364',t('Iron and nickel remain solid because extreme pressure raises the melting temperature. A representative estimate is 5,500 °C (9,932 °F). This solid ball is about 1,220 km in radius.','ដែកនិងនីកែលនៅរឹង ព្រោះសម្ពាធខ្ពស់បង្កើនសីតុណ្ហភាពរលាយ។ សីតុណ្ហភាពប្រហែល ៥៥០០ °C (៩៩៣២ °F)។ កាំនៃស្នូលរឹងប្រហែល ១២២០ គម។')]
  ]
@@ -1083,12 +1210,13 @@ function mount(host,km,level){
  ]
  function controls(){
   $('.badge').textContent=mode===2?t('CUTAWAY','ផ្នែកកាត់'):t('3D EARTH','ផែនដី 3D')
-  $('.commands').innerHTML=button('spin',playing?t('Ⅱ  Pause','Ⅱ  ផ្អាក'):t('▶  Rotate','▶  បង្វិល'))+(mode!==2?button('less','−',null,'aria-label="'+t('Zoom out','បង្រួម')+'"')+button('more','+',null,'aria-label="'+t('Zoom in','ពង្រីក')+'"')+button('names',t('Labels','ឈ្មោះ'),labelsOn):'')+button('reset',t('Reset','កំណត់ឡើងវិញ'))
+  canvas.setAttribute('aria-label',mode===2?t('Cross section with circulating mantle rock and local magma ascent. Use arrow keys to explore layers.','ផ្នែកកាត់បង្ហាញចរន្តថ្ម និងម៉ាក់ម៉ាឡើង។ ចុចព្រួញដើម្បីស្វែងយល់ពីស្រទាប់។'):t('Rotating Earth. Drag or use arrow keys. Use the menus below to explore.','អូស ឬប្រើគ្រាប់ចុចព្រួញ ដើម្បីបង្វិលផែនដី។'))
+  $('.commands').innerHTML=(mode===2?button('current',flowText())+button('speed',speeds[rate]+'×',null,'title="'+t('Change flow speed','ប្តូរល្បឿនចរន្ត')+'"'):'')+button('spin',playing?(mode===2?t('Stop rotation','ឈប់បង្វិល'):t('Ⅱ  Pause','Ⅱ  ផ្អាក')):t('▶  Rotate','▶  បង្វិល'))+(mode!==2?button('less','−',null,'aria-label="'+t('Zoom out','បង្រួម')+'"')+button('more','+',null,'aria-label="'+t('Zoom in','ពង្រីក')+'"')+button('names',t('Labels','ឈ្មោះ'),labelsOn):'')+button('reset',t('Reset','កំណត់ឡើងវិញ'))
   $('.view').classList.toggle('slice',mode===2)
-  $('.legend').innerHTML=mode===2?t('Tap a layer or slide the depth probe. Crust enlarged for visibility.','ចុចស្រទាប់ ឬរំកិលជម្រៅ។ សំបកត្រូវបានពង្រីកឱ្យឃើញច្បាស់។'):('<div class="keys">'+kinds.map((s,i)=>dot(colors[i],s)).join('')+(mode===3?dot('#fa592e',t('Volcano','ភ្នំភ្លើង')):mode===1||pointsOn?dot('#fff096',t('Earthquake','រញ្ជួយដី')):'')+'</div>'+t('Drag to rotate. Select a line or marker.','អូសដើម្បីបង្វិល។ ចុចខ្សែ ឬចំណុច។'))
+  $('.legend').innerHTML=mode===2?flowLegend()+t('Tap a layer or slide the depth probe. Crust enlarged for visibility.','ចុចស្រទាប់ ឬរំកិលជម្រៅ។ សំបកត្រូវបានពង្រីកឱ្យឃើញច្បាស់។'):('<div class="keys">'+kinds.map((s,i)=>dot(colors[i],s)).join('')+(mode===3?dot('#fa592e',t('Volcano','ភ្នំភ្លើង')):mode===1||pointsOn?dot('#fff096',t('Earthquake','រញ្ជួយដី')):'')+'</div>'+t('Drag to rotate. Select a line or marker.','អូសដើម្បីបង្វិល។ ចុចខ្សែ ឬចំណុច។'))
   $('.grid').classList.toggle('paused',!playing)
  }
- function spin(on){playing=on;last=0;const b=$('[data-act=spin]');if(b)b.textContent=playing?t('Ⅱ  Pause','Ⅱ  ផ្អាក'):t('▶  Rotate','▶  បង្វិល');$('.grid').classList.toggle('paused',!playing)}
+ function spin(on){playing=on;last=0;const b=$('[data-act=spin]');if(b)b.textContent=playing?(mode===2?t('Stop rotation','ឈប់បង្វិល'):t('Ⅱ  Pause','Ⅱ  ផ្អាក')):t('▶  Rotate','▶  បង្វិល');$('.grid').classList.toggle('paused',!playing)}
  function render(){
   ui.querySelectorAll('.tabs button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===mode)))
   controls()
@@ -1110,7 +1238,8 @@ function mount(host,km,level){
     [t('Interpret evidence','វិភាគភស្តុតាង'),t('How could a cross section of earthquake depths reveal the direction of subduction?','តើជម្រៅរញ្ជួយដីបង្ហាញទិសជ្រមុជផ្លាកដូចម្ដេច?'),t('Plot depth against distance perpendicular to a trench. A band of deeper events toward one side traces the dipping slab. A single day is usually insufficient.','គូសជម្រៅធៀបនឹងចម្ងាយកែងជ្រោះ។ ជួរចំណុចកាន់តែជ្រៅបង្ហាញទិសផ្លាក។ មួយថ្ងៃជាទូទៅមិនគ្រប់គ្រាន់ទេ។')],
     [t('Design a study','រៀបចំការសិក្សា'),t('How would you test whether epicenters cluster near plate boundaries?','តើធ្វើតេស្តយ៉ាងណាដើម្បីដឹងថាចំណុចរញ្ជួយប្រមូលជិតព្រំដែនផ្លាក?'),t('Use a long catalog with a consistent completeness threshold. Compare nearest-boundary distances with equal-area random points. Test sensitivity to aftershocks, location uncertainty and the plate model.','ប្រើទិន្នន័យរយៈពេលវែង និងកម្រិតរកឃើញដូចគ្នា។ ប្រៀបចម្ងាយនឹងចំណុចចៃដន្យតាមផ្ទៃស្មើគ្នា។ ពិនិត្យរញ្ជួយបន្ទាប់ កំហុសទីតាំង និងគំរូផ្លាក។')]
   ][level]
-  lower.innerHTML='<div class="read"><div>'+section(a,b)+'</div><div>'+section(c,d)+'</div></div><details><summary>'+task[0]+' · '+task[1]+'</summary><p>'+task[2]+'</p></details><nav>'+link('seismology',t('Seismology','រញ្ជួយដីវិទ្យា'))+link('volcanology',t('Volcanology','ភ្នំភ្លើងវិទ្យា'))+'</nav>'
+  lower.innerHTML=(mode===2?ridge():'')+'<div class="read"><div>'+section(a,b)+'</div><div>'+section(c,d)+'</div></div><details><summary>'+task[0]+' · '+task[1]+'</summary><p>'+task[2]+'</p></details><nav>'+link('seismology',t('Seismology','រញ្ជួយដីវិទ្យា'))+link('volcanology',t('Volcanology','ភ្នំភ្លើងវិទ្យា'))+'</nav>'
+  streams=ui.querySelectorAll('.meltStream')
   paint()
  }
  function locate(n){
@@ -1123,7 +1252,7 @@ function mount(host,km,level){
  function openMode(n){
   if(n===0)locate(0)
   if(n===3)locateVol(0)
-  if(n===2){mode=2;depth=continental?1200:1400;focus(107,18,1);spin(false);render()}
+  if(n===2){mode=2;flowFrame=0;depth=continental?1200:1400;focus(107,18,1);spin(false);render()}
   if(n===1){mode=1;selected=null;focus(-174,12,1);spin(false);render()}
   if(n<2&&Date.now()-stamp>=60000)update(false,true)
  }
@@ -1176,13 +1305,15 @@ function mount(host,km,level){
   if(k.startsWith('mode'))openMode(number)
   else if(k.startsWith('layer'))pickLayer(number)
   else if(k.startsWith('event'))showEvent(reports[number])
+  else if(k==='current')setFlow(!flowing)
+  else if(k==='speed'){rate=(rate+1)%speeds.length;b.textContent=speeds[rate]+'×'}
   else if(k==='spin')spin(!playing)
   else if(k==='more'||k==='less')zoomBy(k==='more'?1.36:1/1.36)
   else if(k==='names'){labelsOn=!labelsOn;controls();paint()}
   else if(k==='points'){pointsOn=!pointsOn;controls();b.setAttribute('aria-pressed',String(pointsOn));paint()}
   else if(k==='refresh')update(false,true)
   else if(k==='continent'||k==='ocean'){continental=k==='continent';render()}
-  else if(k==='reset'){labelsOn=pointsOn=true;continental=true;filter=0;openMode(mode)}
+  else if(k==='reset'){if(mode===2){clock=0;rate=1;setFlow(motionOK())}labelsOn=pointsOn=true;continental=true;filter=0;openMode(mode)}
   if(!b.isConnected&&e.detail===0)ui.querySelector('[data-act="'+k+'"]')?.focus({preventScroll:true})
   if((fromList||k.startsWith('mode'))&&$('.grid').getBoundingClientRect().top<0)host.scrollIntoView({block:'start'})
  })
@@ -1218,7 +1349,7 @@ function mount(host,km,level){
  canvas.onkeydown=e=>{
   if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-','Home',' '].includes(e.key))return
   e.preventDefault()
-  if(e.key===' ')return spin(!playing)
+  if(e.key===' ')return mode===2?setFlow(!flowing):spin(!playing)
   spin(false)
   if(e.key==='Home')return openMode(mode)
   if(e.key==='+'||e.key==='-')return zoomBy(e.key==='+'?1.36:1/1.36)
@@ -1227,7 +1358,7 @@ function mount(host,km,level){
   lat=clamp(lat+({ArrowUp:10,ArrowDown:-10}[e.key]||0),-89.9,89.9);paint()
  }
  function resume(){cancelAnimationFrame(anim);if(visible&&!document.hidden&&!dead){last=0;frame(performance.now());if(Date.now()-stamp>=60000)update()}}
- function reduce(){if(media.matches||document.documentElement.classList.contains('sccStill'))spin(false)}
+ function reduce(){if(!motionOK()){spin(false);setFlow(false)}}
  const ro=new ResizeObserver(resize)
  const io=new IntersectionObserver(([e])=>{visible=e.isIntersecting;resume()})
  const motion=new MutationObserver(reduce)

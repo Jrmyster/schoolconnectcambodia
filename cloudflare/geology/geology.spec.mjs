@@ -18,7 +18,7 @@ for(const width of [1366,390,820,360])test('Earth laboratory at '+width,async({b
  }
  const lab=page.locator('#earth-lab'),canvas=lab.locator('canvas'),btn=k=>lab.locator('[data-act="'+k+'"]').first(),click=k=>btn(k).click()
  const capture=async key=>{
-  if(!candidate||![1366,390].includes(width))return
+  if(!candidate||![1366,390].includes(width)||!key.includes('inside'))return
   const jpg=await lab.screenshot({type:'jpeg',quality:72})
   for(const chunk of jpg.toString('base64').match(/.{1,3600}/g))console.log('Shot'+width+key+' '+chunk)
  }
@@ -57,7 +57,29 @@ for(const width of [1366,390,820,360])test('Earth laboratory at '+width,async({b
  console.log('Weekly',width,await lab.locator('.feed').innerText())
  await lab.locator('#mag').selectOption('1')
  await click('mode2')
+ await expect(btn('current')).toContainText('Pause flow')
+ await expect(lab.locator('.ridge')).toContainText('decompression melting')
+ const changed=()=>canvas.evaluate(async e=>{
+  const ctx=e.getContext('2d'),w=e.width,h=e.height
+  const region=()=>ctx.getImageData(Math.floor(w*.175),Math.floor(h*.24),Math.floor(w*.48),Math.floor(h*.216)).data
+  const before=region()
+  await new Promise(r=>setTimeout(r,400))
+  const now=region()
+  return now.reduce((n,c,i)=>n+(Math.abs(c-before[i])>14),0)
+ })
+ await canvas.scrollIntoViewIfNeeded()
+ await expect.poll(changed).toBeGreaterThan(120)
  await capture('inside')
+ await click('current')
+ await expect(btn('current')).toContainText('Play flow')
+ await expect.poll(changed).toBe(0)
+ await click('speed')
+ await expect(btn('speed')).toHaveText('2×')
+ await click('current')
+ await expect.poll(changed).toBeGreaterThan(120)
+ await click('reset')
+ await expect(btn('speed')).toHaveText('1×')
+ await fit()
  for(let i=0;i<4;i++){
   await click('layer'+i)
   await expect(lab.locator('#layer h3')).toHaveText(['Crust','Mantle','Outer core','Inner core'][i])
@@ -77,7 +99,7 @@ for(const width of [1366,390,820,360])test('Earth laboratory at '+width,async({b
  await fit()
  await page.locator('.language:visible').first().click()
  await expect(lab.locator('section')).toHaveAttribute('lang','km')
- await click('mode2');await fit()
+ await click('mode2');await fit();await expect(btn('current')).toContainText('ផ្អាក');await capture('insideKM')
  await page.locator('.language:visible').first().click()
  await page.locator('.cxNav button').nth(1).click()
  await expect(lab).toHaveCount(0)
@@ -109,6 +131,9 @@ test('Outage, delayed data, keyboard and lesson controls',async({page})=>{
  await expect.poll(()=>attempts).toBe(2)
  await expect(lab.locator('.feed')).toContainText('Earlier report')
  await lab.locator('[data-act=mode2]').click()
+ await expect(lab.locator('[data-act=current]')).toContainText('Play flow')
+ await lab.locator('canvas').press('Space')
+ await expect(lab.locator('[data-act=current]')).toContainText('Pause flow')
  await lab.locator('canvas').press('ArrowRight')
  await expect(lab.locator('#layer h3')).toHaveText('Outer core')
  await expect(page.locator('.geoSub')).toBeVisible()
