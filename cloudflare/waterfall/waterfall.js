@@ -13,22 +13,48 @@ style.textContent=`
 #scc-falls,.scc-water-window,.scc-rapids{pointer-events:none!important;user-select:none!important;touch-action:auto}
 #scc-falls{position:fixed;inset:0;z-index:-1;overflow:hidden;contain:strict;opacity:0}
 #scc-falls.loaded{opacity:1}
-#scc-falls img{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:92% 49%}
-#scc-falls::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,41,35,.9),rgba(0,43,38,.62) 22%,rgba(0,37,33,.36) 55%,rgba(0,36,32,.44) 74%,rgba(0,34,27,.72)),linear-gradient(92deg,rgba(0,43,35,.62),rgba(0,38,33,.10) 80%)}
-#scc-falls[data-tone="light"]::after{background:linear-gradient(180deg,#f5fbfff2,#f8fffb9e 60%,#f5fffade),linear-gradient(90deg,#f6fffccc,transparent)}
-#scc-falls[data-tone="night"]::after{background:linear-gradient(180deg,#03172eed,#061b3855 58%,#021125d9),linear-gradient(90deg,#071b37cc,#041a3338)}
-#scc-falls[data-tone="violet"]::after{background:linear-gradient(180deg,#f7f3ffed,#f0eaff99 60%,#efe9ffde),linear-gradient(90deg,#f5efffd6,transparent)}
-#scc-falls.loaded ~ #root main>.discover17{background:linear-gradient(100deg,#002c27fa 5%,#002e28eb 36%,#002f28bb 57%,#002f2817 88%)!important;text-shadow:0 1px 4px #001e1c}
-#scc-falls.loaded ~ #root main>.discover17:hover{border-color:#ffda8c}
-#scc-falls.loaded ~ #root main>.discover17:focus-visible{outline:3px solid #ffdf92;outline-offset:3px}
-#scc-falls.loaded[data-tone="green"] ~ #root main :is(h2,.library,.homeLabs>header,.desktop>header){text-shadow:0 2px 5px #00271f}
+#scc-falls img{display:block;position:absolute;inset:0;width:100%;height:100%;min-height:min(122vh,924px);max-width:none;object-fit:cover;object-position:92% 49%}
+#scc-falls::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#002923eb,#002d2585 23%,#00292309 54%,#00292209 79%,#00291f94),linear-gradient(92deg,#002920b8,#002e2330 55%,transparent 78%)}
+#scc-falls:is([data-tone="light"],[data-tone="violet"])::after{background:linear-gradient(180deg,var(--veil) 0%,transparent 53%,transparent 78%,var(--veil)),linear-gradient(95deg,var(--veil),transparent 85%)}
+#scc-falls[data-tone="light"]{--veil:#f7fffdf7}
+#scc-falls[data-tone="violet"]{--veil:#f6effff7}
+#scc-falls[data-tone="night"]::after{background:linear-gradient(180deg,#03172ef7,#061b381f 56%,#0211251c 78%,#021125bd),linear-gradient(90deg,#071b37e0,transparent 80%)}
+#scc-falls.loaded ~ #root main>:is(.discover17,.cxEntry){
+ background:linear-gradient(100deg,#002b25f2,#002e29d6 45%,#00282294 60%,transparent 73%)!important;
+ color:#fff!important;text-shadow:0 1px 4px #001e1c;box-shadow:0 2px 9px #00191440,inset 0 0 0 1px #ffeba438;
+ border-color:#ffdf995e!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important
+}
+#scc-falls.loaded ~ #root main>.discover17>span{max-width:44%;text-shadow:0 1px 3px #001e18,0 0 7px #001e18}
+#scc-falls.loaded ~ #root main>.cxEntry{background:linear-gradient(95deg,#002923ed,#002921cb 43%,transparent 68%,transparent 90%,#001c18b8)!important}
+#scc-falls.loaded ~ #root main>.cxEntry :is(b,svg){color:#ffe29c!important}
+#scc-falls.loaded ~ #root main>.cxEntry>svg:last-child{filter:drop-shadow(0 1px 3px #001914)}
+#scc-falls.loaded ~ #root main>:is(.discover17,.cxEntry):hover{border-color:#ffda8c!important}
+#scc-falls.loaded ~ #root main>:is(.discover17,.cxEntry):focus-visible{outline:3px solid #ffdf92;outline-offset:3px}
+#scc-falls.loaded:is([data-tone="green"],[data-tone="night"]) ~ #root main :is(h2,.library,.homeLabs>header,.desktop>header,.desktop>header a){text-shadow:0 1px 2px #001912,0 0 6px #001912,0 1px 10px #001912}
+#scc-falls.loaded ~ #root main>.desktop>header a{background:#002d27df!important;color:#ffe39e!important;border-radius:12px;padding:4px 10px}
+
 .scc-water-window{position:absolute;inset:0;z-index:-2;overflow:hidden;contain:strict}
 .scc-rapids{display:block!important;position:absolute!important;inset:auto!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;background:none!important}
-@media(max-width:760px){
- #scc-falls img{object-position:91% 49%}
- #scc-falls.loaded ~ #root main>.discover17{background:linear-gradient(95deg,#002f29e8,#00332aca 70%,#00292087)!important}
- #scc-falls[data-tone="green"]::after{background:linear-gradient(180deg,#002d28dc,#00382d85 56%,#002e29ad 80%,#002e26c9)}
+@media(max-width:1050px){
+ #scc-falls img{object-position:85% 47%;min-height:min(125vh,830px)}
+ #scc-falls.loaded ~ #root main>.discover17>span{max-width:55%}
+ #scc-falls.loaded ~ #root main>.cxEntry{background:linear-gradient(95deg,#002923f2,#002921bf 57%,transparent 80%,#001c1888)!important}
 }
+@media(max-width:760px){
+ #scc-falls img{object-position:85% 50%;min-height:min(126vh,786px)}
+ #scc-falls[data-tone="green"]::after{background:linear-gradient(180deg,#002d28ee,#00382d10 44%,transparent 74%,#002e268a)}
+ #scc-falls.loaded ~ #root main>.discover17{
+   display:block!important;padding:13px 28% 14px 12px!important;
+   background:linear-gradient(95deg,#002920e6,#002a21bf 58%,#00251d96 68%,transparent 79%)!important
+ }
+ #scc-falls.loaded ~ #root main>.discover17>img{float:left;width:clamp(44px,13vw,62px)!important;height:auto!important;aspect-ratio:1;object-fit:cover;margin:1px 10px 4px 0}
+ #scc-falls.loaded ~ #root main>.discover17>span{display:block!important;max-width:none;width:auto!important}
+ #scc-falls.loaded ~ #root main>.discover17>span>:is(small,strong){display:block;line-height:1.35}
+ #scc-falls.loaded ~ #root main>.discover17>span>strong{margin-bottom:8px}
+ #scc-falls.loaded ~ #root main>.cxEntry{background:linear-gradient(92deg,#002a22e6,#002c22af 60%,transparent 81%,#001e1a8f)!important}
+ #scc-falls.loaded ~ #root main>.cxEntry>span{max-width:73%}
+}
+
 @media print,(forced-colors:active){#scc-falls,.scc-water-window{display:none!important}}
 `
 document.head.append(style)
@@ -47,7 +73,7 @@ function sprite(color){
 function init(){
  if(buff)return
  buff=node('canvas','scc-rapids');buff.width=BW;buff.height=BH
- light=sprite('#edffff');dark=sprite('#194357');mist=sprite('#eafaff')
+ light=sprite('#faffff');dark=sprite('#09526a');mist=sprite('#eafaff')
  flow=[];foam=[]
  // Each row is a crest segment and the corresponding landing zone on the rock below.
  // A sheet leaves the ledge with a horizontal component and accelerates downwards.
@@ -62,13 +88,13 @@ function init(){
  [1243,369,1260,369,1145,609,1194,603],[1263,370,1282,369,1231,544,1244,545],
  [1169,625,1183,622,1150,665,1177,668]]
  for(const [x1,y1,x2,y2,x3,y3,x4,y4] of ledges){
-  const n=Math.ceil((x2-x1)*Math.sqrt(y3-y1)/12)
+  const n=Math.ceil((x2-x1)*Math.sqrt(y3-y1)/7.4)
   for(let i=0;i<n;i++){
    const u=rand(),x=x1+(x2-x1)*u-X,y=y1+(y2-y1)*u-Y+rand()*3
    const dx=x3+(x4-x3)*u-x-X+(rand()-.5)*7,dy=y3+(y4-y3)*u-y-Y
-   const fine=rand()<.69
-   flow.push({x,y,dx,dy,a:rand(),speed:(.51+.3*rand())*Math.sqrt(190/dy),w:fine?1.5+rand()*4:7+rand()*10,
-     len:(.05+.16*rand())*Math.min(185,dy),ink:rand()<.24?dark:light,opacity:(fine?.62:.31)*(.48+rand()*.52)})
+   const fine=rand()<.64
+   flow.push({x,y,dx,dy,a:rand(),speed:(.71+.32*rand())*Math.sqrt(190/dy),w:fine?2.8+rand()*5.8:10+rand()*14,
+     len:(.11+.25*rand())*Math.min(208,dy),ink:rand()<.26?dark:light,opacity:(fine?.95:.60)*(.66+rand()*.34)})
   }
  }
  for(let i=0;i<82;i++){
@@ -86,15 +112,20 @@ function draw(time){
   c.globalAlpha=r.opacity*Math.min(1,u*9,(1-u)*6)
   c.setTransform(vy/d,-vx/d,vx/d,vy/d,x,y)
   c.drawImage(r.ink,-wid/2,-len/2,wid,len)
+  // A narrow bright core and a broken tail move together in each current.
+  if(wid>9&&r.ink===light){
+   c.drawImage(light,-wid*.21,-len*.38,wid*.32,len*.7)
+   c.drawImage(light,wid*.06,-len*.62,wid*.19,len*.32)
+  }
  }
  c.resetTransform()
  for(const p of foam){
   const u=(p.a+time*p.s)%1,alpha=4*u*(1-u),r=p.w*(.62+u)
-  c.globalAlpha=.18*alpha
+  c.globalAlpha=.26*alpha
   c.drawImage(mist,p.x-r-u*17,p.y-r*.8-u*30,r*2,r*1.58)
-  c.globalAlpha=.38*alpha
+  c.globalAlpha=.60*alpha
   c.drawImage(light,p.x-r,p.y+23+u*16,r*2,2+u*2)
-  c.globalAlpha=.48*alpha
+  c.globalAlpha=.77*alpha
   c.drawImage(light,p.x+u*18,p.y-30*alpha,2.3,3)
  }
  c.globalAlpha=1
@@ -116,7 +147,7 @@ function size(){place(layer,picture);place(extra,heroImage)}
 const resize=new ResizeObserver(size)
 function tick(now){
  if(!running)return
- if(!last||now-last>=48){
+ if(!last||now-last>=31){
   clock+=Math.min((now-last)/1000,.085);last=now
   draw(clock)
   for(const c of [layer,extra])if(c&&c.isConnected){
