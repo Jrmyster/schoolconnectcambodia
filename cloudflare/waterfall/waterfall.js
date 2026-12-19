@@ -143,7 +143,7 @@ function teardown(){
 }
 function refresh(){
  const hero=root.querySelector('main .hero')
- if(!hero||!['','#home'].includes(location.hash)||contrast.matches||html.classList.contains('sccContrast')||html.dataset.density==='1'||navigator.connection?.saveData){if(backdrop)teardown();return}
+ if(!hero||!['','#home'].includes(location.hash)||contrast.matches||html.classList.contains('sccContrast')||navigator.connection?.saveData){if(backdrop)teardown();return}
  if(!backdrop){
   backdrop=node('div','scc-falls');backdrop.id='scc-falls';backdrop.inert=true
   picture=node('img','');picture.alt='';picture.decoding='async';picture.fetchPriority='low';picture.draggable=false
@@ -177,7 +177,7 @@ function refresh(){
 function schedule(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;refresh()})}}
 const observer=new MutationObserver(schedule)
 observer.observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['class','open','aria-label']})
-observer.observe(html,{attributes:true,attributeFilter:['class','data-background','data-density']})
+observer.observe(html,{attributes:true,attributeFilter:['class','data-background']})
 for(const query of [reduced,contrast])query.addEventListener('change',schedule)
 document.addEventListener('visibilitychange',()=>{if(document.hidden){running=false;cancelAnimationFrame(raf);last=0}else schedule()})
 addEventListener('hashchange',schedule);addEventListener('pageshow',schedule)
