@@ -1,33 +1,50 @@
 import {test,expect} from '@playwright/test'
 const root='https://schoolconnectcambodia.com/'
-test('Inspect public footer navigation and rendered content',async({page})=>{
- test.setTimeout(100000)
- const path=u=>{try{const url=new URL(u);return url.origin+url.pathname}catch{return ''}}
- const names=new Set()
- page.on('pageerror',e=>console.log('Script issue',e.message.slice(0,135)))
- page.on('requestfailed',r=>console.log('Failed request',r.resourceType(),path(r.url()),r.failure()?.errorText))
- page.on('response',async r=>{
-   const type=r.request().resourceType()
-   if(r.status()>=400||['document','fetch','xhr'].includes(type))console.log('Response',type,r.status(),path(r.url()))
-   if(type==='script'&&r.url().startsWith(root)&&!names.has(path(r.url()))){
-    names.add(path(r.url()))
-    if(r.url().includes('computing-'))return
-    const code=await r.text().catch(()=>'')
-    const refs=[...code.matchAll(/.{0,96}(?:gofundme\.com|Rolia Bier|azurewebsites\.net|window\.open\(|createElement\(["']iframe|["']iframe["']|srcDoc:|insertAdjacentHTML|(?:innerHTML|outerHTML)\s*=|\.text\(\)\.then|serviceWorker\.register).{0,150}/gi)]
-    console.log('Module',path(r.url()),code.length,refs.length)
-    for(const m of refs.slice(-25))console.log('Context',m[0])
-   }
+for(const width of [1366,390])test('Footer links and history at '+width,async({browser})=>{
+ test.setTimeout(110000)
+ const page=await browser.newPage({viewport:{width,height:844},hasTouch:width<600})
+ const blocked=[],errors=[]
+ page.on('pageerror',e=>errors.push(e.message.slice(0,100)))
+ page.on('response',r=>{
+   const url=new URL(r.url())
+   if(r.status()===403)blocked.push([url.hostname,url.pathname,r.request().resourceType()])
+   if(!r.url().startsWith(root)||r.status()>=400||r.request().resourceType()==='document')console.log(width,r.status(),url.hostname,url.pathname)
  })
- const doc=await page.goto(root)
- await expect(page.locator('a[href*="gofundme.com"]')).toHaveCount(1)
- console.log('Resources',await page.locator('script').evaluateAll(s=>s.map(e=>e.src||e.textContent.slice(0,75))))
- console.log('Footer',await page.locator('footer').first().evaluate(el=>el.outerHTML.slice(0,2000)))
- console.log('Fundraiser',await page.locator('a[href*="gofundme.com"]').evaluate(el=>el.parentNode.outerHTML.slice(-2100)))
- for(const id of ['','#subjects','#chemistry','#donations','#contact','#report','#films','#pages','#map','#feed','#home']){
-  if(id)await page.goto(root+id)
-  await page.waitForTimeout(450)
-  await page.evaluate(()=>scrollTo(0,document.body.scrollHeight))
-  await page.waitForTimeout(400)
-  console.log('Page',id,await page.evaluate(()=>[document.querySelector('main')?.innerText.slice(0,36),[...document.querySelectorAll('iframe,object,embed')].map(e=>[e.tagName,e.src?.split('?')[0].slice(0,120)]),Array.from(document.body.children).map(e=>e.tagName+'#'+e.id),document.body.innerText.slice(-180)]))
+ await page.goto(root)
+ const nav=page.locator('.scNav')
+ const check=async()=>{
+   await expect(nav).toBeVisible()
+   await expect(page.locator('body')).not.toContainText(/Error\s+403\s*-\s*Forbidden/i)
+   await expect(page.locator('body')).not.toContainText(/app you have attempted to reach has blocked/i)
  }
+ await check()
+ const links=page.locator('footer a[href^="#"]')
+ const urls=await links.evaluateAll(els=>els.map(el=>el.getAttribute('href')))
+ console.log(width,'links',urls)
+ if(width>600)console.log('outside app',await page.evaluate(()=>Array.from(document.body.children).filter(el=>el.id!=='root'&&el.tagName!=='SCRIPT').map(el=>el.outerHTML.slice(0,185))))
+ const follow=async a=>width<600?a.tap({timeout:4000}):a.click({timeout:4000})
+ expect(urls.length).toBeGreaterThanOrEqual(8)
+ for(const hash of urls){
+   await follow(page.locator('footer a[href="'+hash+'"]').last())
+   await expect.poll(()=>new URL(page.url()).hash).toBe(hash)
+   await page.waitForTimeout(250)
+   await check()
+   await page.goBack()
+   await expect(page.locator('.schoolFund')).toBeVisible()
+   await check()
+ }
+ for(const hash of ['#subjects','#arcade','#progress']){
+    const target=nav.locator('a[href="'+hash+'"]')
+    if(await target.count()){
+      await follow(target)
+      await check()
+      await page.goBack()
+      await expect(page.locator('.schoolFund')).toBeVisible()
+    }
+ }
+ await expect(page.locator('.schoolFund a')).toHaveAttribute('target','_blank')
+ console.log('home frames',page.frames().length,'403s',blocked,'errors',errors)
+ expect(blocked).toEqual([])
+ expect(errors).toEqual([])
+ await page.close()
 })
