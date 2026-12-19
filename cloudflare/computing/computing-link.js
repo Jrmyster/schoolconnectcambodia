@@ -23,7 +23,7 @@
     if(link.dataset.language!==String(km)){
       link.dataset.language=String(km)
       title.textContent=km?'វិទ្យាសាស្ត្រនិងវិស្វកម្មកុំព្យូទ័រ':'Computer Science & Engineering'
-      detail.textContent=km?'២២ មេរៀន · កុំព្យូទ័រ 3D · ពិសោធន៍ត្រង់ស៊ីស្ទ័រ':'22 lessons · 3D computer lab · Transistor simulator'
+      detail.textContent=km?'២២ មេរៀន · ៤ កម្រិត · ពិសោធន៍ 3D · ៨៨ កម្រងសំណួរ':'22 lessons · 4 levels · 3D labs · 88 quizzes'
       link.href='/scc-study/computing?lang='+(km?'km':'en')
     }
     if(anchor.nextElementSibling!==link)anchor.after(link)

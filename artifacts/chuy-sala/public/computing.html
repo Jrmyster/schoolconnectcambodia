@@ -79,6 +79,52 @@ nav button{display:flex;align-items:center;justify-content:center;gap:8px;paddin
 nav .art{width:42px;flex:none;border-radius:6px}
 @media(max-width:600px){nav button{flex-direction:column;gap:5px;padding:5px 2px}nav .art{width:49px}}
 @media(max-width:370px){.hint{font-size:11px}#status{font-size:11px}}
+.levelLine{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:17px 0}
+.levels{display:flex;gap:4px;background:var(--soft);padding:5px;border-radius:13px}
+.levels button{flex:1;border-color:transparent;white-space:nowrap}
+.levels button:not(.active){background:transparent;color:var(--accent)}
+.levels button:hover{border-color:var(--accent)}
+.marks{display:flex;align-items:center;gap:4px;font:600 13px/1.6 system-ui;margin-top:10px;color:var(--muted)}
+.marks i{width:17px;height:5px;border-radius:4px;background:var(--line)}
+.marks i.passed{background:var(--on)}
+dialog#lesson{padding:0;max-height:94dvh;width:min(1120px,96vw);overscroll-behavior:contain;scrollbar-gutter:stable}
+body:has(dialog[open]){overflow:hidden}
+#lesson .row{margin:0}
+#lesson .bar{position:sticky;top:0;padding:12px 22px;background:var(--panel);border-bottom:1px solid var(--line);z-index:4}
+#lesson .body{padding:20px 26px}
+.courseHead{gap:16px;padding-bottom:18px}
+.courseHead>div:first-of-type{flex:1;min-width:170px}
+#lesson .courseHead .art{width:100px}
+#lesson h2{margin:0 0 6px;font-size:clamp(21px,2.5vw,30px)}
+#lesson h3{margin:0 0 12px;font-size:19px}
+#lesson p{margin:8px 0 14px;line-height:1.6}
+#lesson:lang(km) p{line-height:1.9}
+.chapters{display:grid;grid-template-columns:.95fr 1.2fr;gap:27px;padding:22px 0}
+.chapters>div{min-width:0}
+.worked{padding:16px;border-radius:14px;background:var(--soft);margin:14px 0}
+.worked pre{white-space:pre-wrap;overflow-wrap:anywhere;border-radius:8px;font-size:15px;background:#102832;color:#adf3d6;padding:14px}
+#lesson .worked p{margin-bottom:0;color:var(--ink)}
+#lesson .important{padding-left:14px;border-left:3px solid #2cb78c;color:var(--ink)}
+.sim{position:relative;border-radius:15px;color:white;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,#164451,#061e2c 88%);height:320px}
+.simTop,.simBase{position:absolute;display:flex;justify-content:space-between;align-items:center;left:12px;right:12px;pointer-events:none;font-size:14px}
+.simTop{top:10px;color:#c4ece8}
+.simBase{bottom:10px;color:#a6ffdc}
+.sim button{pointer-events:auto;margin-left:4px;min-height:34px;min-width:35px;padding:3px 9px;border-color:#558487;color:white;background:#1f4550}
+.sim button:hover{background:#1e6861}
+.sliders{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:13px 0 0;font-size:14px}
+.sliders label{min-width:0}
+.sliders input{display:block}
+#formula{margin-top:4px;font:600 15px/1.6 ui-monospace,monospace;color:var(--accent);overflow-wrap:anywhere}
+#quiz{border-top:1px solid var(--line);padding-top:19px;scroll-margin-top:88px}
+#qbody{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+fieldset{margin:0;min-width:0;background:var(--paper);border:1px solid var(--line);padding:14px;border-radius:12px}
+legend{font-size:16px;font-weight:700;padding:0 5px}
+#lesson .choice button{font-size:15px;white-space:normal;overflow-wrap:anywhere;flex:1 0 120px;min-width:0;min-height:44px;text-align:center}
+.explain{color:var(--muted);margin-top:10px;font-size:15px}
+.badge{padding:6px 12px;border-radius:10px}
+.good,.good:disabled{background:#0a7255;color:white;opacity:1}
+.miss{background:#ffead8;color:#74310b}
+@media(max-width:820px){.chapters,#qbody{grid-template-columns:1fr}.chapters{gap:10px}.levelLine{gap:8px}.levels{width:100%;display:grid;grid-template-columns:1fr 1fr}.levels button{white-space:normal;padding:5px}.sim{height:285px}#lesson .body{padding:16px}#lesson .bar{padding:8px 14px}.bar>b{flex:1;min-width:100px}.bar .kicker{font-size:12px;letter-spacing:0}.courseHead{gap:9px}#lesson .courseHead .art{width:72px}.sliders{gap:14px}.sliders label .row{align-items:start}.simTop,.simBase{font-size:12px;left:7px;right:7px}.sim button{font-size:13px;min-width:31px;padding:3px 7px}.simTop span{max-width:43%}.simTop>div{white-space:nowrap}.simBase strong{max-width:78%}}
 </style></head>
 <body><header><div class="wrap row"><a class="brand" href="https://schoolconnectcambodia.com/#learn/computing"><svg viewBox="0 0 44 44" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect width="44" height="44" rx="12" fill="#00765a" stroke="none"/><path stroke="white" d="M6 19q8 0 16 5 8-5 16-5v12q-8 0-16 5-8-5-16-5zM22 24v12M10 16l2-7 2 7m5 2 3-13 3 13m5-2 2-7 2 7"/></svg><span>School Connect <b>Cambodia</b></span></a><div class="row"><button id="theme" aria-label="Dark mode">◐</button><button id="lang" lang="km">ខ្មែរ</button></div></div></header>
 <main class="wrap"><div class="intro"><h1 id="title"></h1><nav id="tabs"></nav></div>
@@ -87,7 +133,7 @@ nav .art{width:42px;flex:none;border-radius:6px}
 <canvas id="world" tabindex="0"></canvas>
 <div class="hint row"><span id="tip"></span><button id="pause"></button></div></div>
 <aside id="info"></aside></div><div id="parts" class="row"></div></section>
-<section id="library"><div class="row libtop"><h2 id="libtitle"></h2><input type="search" id="find"></div><div id="filters"></div><div id="cards"></div></section>
+<section id="library"><div class="row libtop"><h2 id="libtitle"></h2><input type="search" id="find"></div><div class="levelLine"><strong id="chooseTier"></strong><div class="levels" id="tierPicker"></div></div><div id="filters"></div><div id="cards"></div></section>
 <footer class="row"><a href="https://schoolconnectcambodia.com/#learn/computing">School Connect Cambodia</a><span id="progress"></span></footer></main>
 <dialog id="lesson"></dialog>
 <script>// Each pair is English | Khmer. The first answer is correct before display rotation.
@@ -367,6 +413,312 @@ function tick(now){
  requestAnimationFrame(tick)
 }
 
+// Each experiment defines two adjustable variables, an output and a model.
+// All scenes are discrete instructional models. Each quiz uses the same model with fresh inputs.
+const tiers=['Lower secondary|មធ្យមសិក្សាបឋមភូមិ','Upper secondary|មធ្យមសិក្សាទុតិយភូមិ','Undergraduate|បរិញ្ញាបត្រ','Research|ស្រាវជ្រាវ']
+const seqN=n=>Array.from({length:n},(_,i)=>i)
+const roundup=n=>Math.round(n*100)/100
+function searchTrace(n,target){
+ let lo=1,hi=n,steps=[]
+ while(lo<=hi){let mid=Math.floor((lo+hi)/2);steps.push({lo,hi,mid});if(target===mid)break
+ if(target<mid)hi=mid-1;else lo=mid+1}
+ return steps
+}
+function median5(a,b){return [8,10,14,a,b].sort((x,y)=>x-y)[2]}
+const labs=[
+['Trace a loop|តាមដានរង្វិលជុំ','Turns|ចំនួនជុំ',1,8,'Points per turn|ពិន្ទុក្នុងមួយជុំ',1,5,'Total|សរុប',(a,b)=>a*b,'n × p',
+'Each tower adds p points to a running total that starts at zero. Follow the gold marker. A loop with n turns runs its body exactly n times. Double the points, then double the turns. Which change doubles the total?|ប៉មនីមួយៗបន្ថែមពិន្ទុ p ទៅផលបូកចាប់ពីសូន្យ។ តាមសញ្ញាពណ៌មាស។ រង្វិលជុំ n អនុវត្តបញ្ជា n ដង។ សាកគុណពិន្ទុ ឬចំនួនជុំនឹងពីរ។'],
+['Print queue|ជួរបោះពុម្ព','Jobs sent|ការងារផ្ញើ',1,8,'Service slots|វេនសេវា',0,8,'Waiting|កំពុងរង់ចាំ',(a,b)=>Math.max(0,a-b),'max(0, n − s)',
+'Send all jobs before the printer starts. Each slot handles the oldest remaining job. Gold shows the front of the waiting line. A gray tile has already been served. Extra service slots leave the queue empty.|ផ្ញើការងារទាំងអស់មុនបោះពុម្ព។ វេននីមួយៗយកការងារចាស់ជាងគេ។ ពណ៌មាសនៅក្បាលជួរ ប្រផេះជាការងាររួចហើយ។ បើវេនលើស ជួរទទេ។'],
+['Four-bit adder|ឧបករណ៍បូក ៤ ប៊ីត','Register A|រ៉េជីស្ទ័រ A',0,15,'Register B|រ៉េជីស្ទ័រ B',0,15,'Stored sum|ផលបូកដែលរក្សាទុក',(a,b)=>(a+b)%16,'(A + B) mod 16',
+'Read the columns as 8, 4, 2 and 1. A raised cell means one. The front row stores only the four lowest bits. Add one to 15. A carry leaves the left edge and all four stored bits clear.|អានជួរឈរ ៨ ៤ ២ និង ១។ ក្រឡាខ្ពស់តំណាងឱ្យ ១។ ជួរមុខរក្សាតែ ៤ ប៊ីត។ បូក ១ ទៅ ១៥ នឹងមានប៊ីតត្រាទុកខាងឆ្វេង ហើយប៊ីតក្នុងជួរមុខស្មើសូន្យ។'],
+['Intersection of sets|ប្រសព្វសំណុំ','First A students|សិស្ស A ដំបូង',1,8,'Last B students|សិស្ស B ចុងក្រោយ',1,8,'Both clubs|ក្លឹបទាំងពីរ',(a,b)=>Math.max(0,a+b-8),'max(0, A + B − 8)',
+'Arrange eight students in a line. Robotics takes the first A students. Art takes the last B. Each gold column satisfies both membership tests. The formula depends on choosing students from opposite ends.|តម្រៀបសិស្ស ៨ នាក់។ ក្លឹបរ៉ូបូតយក A នាក់ពីមុខ សិល្បៈយក B នាក់ពីក្រោយ។ ជួរឈរមាសចូលទាំងពីរ។ រូបមន្តនេះអាស្រ័យលើការជ្រើសពីចុងទាំងពីរ។'],
+['Binary search|ការស្វែងរកទ្វេភាគ','Sorted keys|ចំនួនសោ',8,16,'Target|គោលដៅ',1,8,'Comparisons|ចំនួនប្រៀបធៀប',(a,b)=>searchTrace(a,b).length,'mid = ⌊(lo + hi) / 2⌋',
+'Keys run from 1 to n. Pick the lower middle when two are available. Blue columns remain possible, gold is the current guess. Compare it with the target and discard the impossible half. Count the final match too.|សោចាប់ពី ១ ដល់ n។ ជ្រើសកណ្ដាលខាងតូចពេលមានពីរ។ ខៀវនៅអាចទៅរួច មាសជាការស្មាន។ ប្រៀបធៀបនិងដកផ្នែកមិនអាចទៅរួច។ រាប់ការផ្គូផ្គងចុងក្រោយផង។'],
+['Round-robin scheduling|ការបែងចែកវេន CPU','Ticks per task|ខួបក្នុងមួយការងារ',1,8,'Time slice|រយៈពេលក្នុងមួយវេន',1,4,'Task switches|ការប្ដូរការងារ',(a,b)=>2*Math.ceil(a/b)-1,'2⌈t / q⌉ − 1',
+'Two tasks A and B arrive together and need equal CPU time. Alternate their turns. Each block lasts at most q ticks. Count transitions between blocks, excluding initial start and final stop. Compare short turns with long ones.|ការងារ A និង B មកដល់ជាមួយគ្នា និងត្រូវការ CPU ស្មើគ្នា។ វេននីមួយៗប្រើច្រើនបំផុត q ខួប។ រាប់ការប្ដូររវាងប្លុក ដោយមិនរាប់ការចាប់ផ្ដើមនិងបញ្ចប់។'],
+['Array memory|អង្គចងចាំអារេ','Index i|លិបិក្រម i',0,7,'Bytes per item|បៃក្នុងមួយធាតុ',1,4,'Byte address|អាសយដ្ឋានបៃ',(a,b)=>100+a*b,'100 + i × w',
+'The array begins at address 100. Each column contains w adjacent bytes for one item. Index zero begins at the base. Count the complete columns before the gold item. Real data types may have alignment constraints.|អារេចាប់នៅអាសយដ្ឋាន ១០០។ ជួរឈរមួយមាន w បៃជាប់គ្នា។ លិបិក្រមសូន្យចាប់នៅគោល។ រាប់ជួរឈរពេញមុនធាតុពណ៌មាស។ ប្រភេទទិន្នន័យពិតអាចមានលក្ខខណ្ឌតម្រឹម។'],
+['Parity automaton|ម៉ាស៊ីនគូសេស','Ones|ចំនួនលេខ ១',0,7,'Zeros|ចំនួនលេខ ០',0,5,'State (even = 0)|ស្ថានភាព (គូ = ០)',(a,b)=>a%2,'ones mod 2',
+'Feed all the ones, then the zeros. Begin at state 0. Every one takes the machine across the bridge. A zero leaves it on its current platform. Change the zero count and see which part of the trace stays the same.|បញ្ចូលលេខ ១ រួចលេខ ០។ ចាប់នៅស្ថានភាព ០។ រាល់លេខ ១ ធ្វើឱ្យឆ្លងស្ពាន។ លេខ ០ រក្សាស្ថានភាពដដែល។ ប្ដូរចំនួនសូន្យហើយសង្កេតលទ្ធផល។'],
+['Expression tree|ដើមឈើកន្សោម','Operand a|តម្លៃ a',1,8,'Operand b|តម្លៃ b',1,8,'Result|លទ្ធផល',(a,b)=>a+2*b,'a + (b × 2)',
+'Read the leaves before their parents. The multiplication node consumes b and 2. The addition node takes that result and a. Try computing (a + b) × 2 by hand. Which leaf is now doubled too?|អានស្លឹកមុនថ្នាំងមេ។ ថ្នាំងគុណយក b និង ២។ ថ្នាំងបូកយកលទ្ធផលនិង a។ សាកគណនា (a + b) × 2។ តើស្លឹកណាត្រូវគុណនឹងពីរបន្ថែមទៀត?'],
+['Boundary tests|តេស្តព្រំដែន','Allowed maximum|កម្រិតអនុញ្ញាត',1,8,'Coded maximum|កម្រិតក្នុងកូដ',1,8,'Failing cases|តេស្តបរាជ័យ',(a,b)=>Math.abs(a-b),'abs(limit − coded limit)',
+'Run tests for totals 1 through 8. The back row shows the specification and the front row shows what the code accepts. Raised blocks mean accepted. Each coral mismatch is a reproducible failing test.|សាកចំនួនពី ១ ដល់ ៨។ ជួរក្រោយបង្ហាញលក្ខខណ្ឌ ជួរមុខបង្ហាញលទ្ធផលកូដ។ ប្លុកខ្ពស់មានន័យថាយល់ព្រម។ ពណ៌ក្រហមបង្ហាញកំហុសដែលអាចសាកឡើងវិញ។'],
+['Accumulating data|បូកបរិមាណទិន្នន័យ','Duration (s)|រយៈពេល (s)',1,8,'Final rate (MB/s)|អត្រាចុងក្រោយ (MB/s)',1,8,'Received (MB)|ទទួល (MB)',(a,b)=>a*b/2,'∫₀ᵀ (r/T)t dt = rT / 2',
+'The rate grows linearly from zero. Each column represents one second at its midpoint rate. For a straight line the left and right triangular errors cancel. The total column area equals the data received.|អត្រាកើនតាមបន្ទាត់ត្រង់ពីសូន្យ។ ជួរឈរមួយតំណាងឱ្យ១វិនាទីនៅអត្រាចំណុចកណ្ដាល។ កំហុសត្រីកោណសងគ្នា។ ផ្ទៃសរុបស្មើបរិមាណទិន្នន័យទទួល។'],
+['Scaling a unit square|ពង្រីកការេឯកតា','Horizontal scale|មាត្រដ្ឋានផ្ដេក',1,6,'Depth scale|មាត្រដ្ឋានជម្រៅ',1,6,'Area|ផ្ទៃក្រឡា',(a,b)=>a*b,'det diag(a,b) = ab',
+'The two arrows are the transformed unit vectors. Their endpoints tell you how far a unit step travels on each axis. Count the floor tiles to measure the transformed area. The thin outlines show unit spacing.|ព្រួញទាំងពីរជាវ៉ិចទ័រឯកតាក្រោយបម្លែង។ ចុងព្រួញបង្ហាញជំហានលើអ័ក្សនីមួយៗ។ រាប់ក្រឡាលើផ្ទៃដើម្បីវាស់ផ្ទៃក្រឡាថ្មី។'],
+['Two draws without replacement|ចាប់ពីរដងដោយមិនដាក់វិញ','Green balls|បាល់បៃតង',2,8,'Blue balls|បាល់ខៀវ',1,6,'Both green (%)|បៃតងទាំងពីរ (%)',(a,b)=>100*a/(a+b)*(a-1)/(a+b-1),'100 × g/(g+b) × (g−1)/(g+b−1)',
+'Draw uniformly from the back tray. The front tray shows what remains if the first ball was green. Multiply the first probability by that conditional probability. The second denominator is smaller by one.|ចាប់បាល់ដោយឱកាសស្មើគ្នាពីថាសក្រោយ។ ថាសមុខជាបាល់សល់បើលើកទីមួយបៃតង។ គុណប្រូបាប៊ីលីតេដំបូងនឹងប្រូបាប៊ីលីតេមានលក្ខខណ្ឌ។ ភាគបែងទីពីរថយមួយ។'],
+['Classifier precision|ភាពជាក់លាក់នៃការចាត់ថ្នាក់','True positives|វិជ្ជមានត្រឹមត្រូវ',1,8,'False positives|វិជ្ជមានខុស',0,8,'Precision (%)|ភាពជាក់លាក់ (%)',(a,b)=>100*a/(a+b),'100 × TP / (TP + FP)',
+'A model flags leaves for inspection. Green flags were correct and coral flags were false alarms. Precision asks how many flags were justified. Missed cases are absent from these rows, so you cannot infer recall here.|គំរូសម្គាល់ស្លឹកសម្រាប់ពិនិត្យ។ បៃតងត្រឹមត្រូវ ក្រហមជាការជូនដំណឹងខុស។ ភាពជាក់លាក់វាស់ភាគរយសញ្ញាត្រឹមត្រូវ។ ករណីខកខានមិនបង្ហាញទេ ដូច្នេះមិនអាចគណនា recall បាន។'],
+['Joining tables|ភ្ជាប់តារាង','Schools|សាលា',1,5,'Books per school|សៀវភៅក្នុងមួយសាលា',1,5,'Joined rows|ជួរដេកភ្ជាប់',(a,b)=>a*b,'schools × books per school',
+'Each blue school record has a unique key. Each green book row references exactly one school. An inner join repeats the matching school fields once per book. The product rule here assumes the same number of books for every school.|សាលាខៀវនីមួយៗមានសោខុសគ្នា។ សៀវភៅបៃតងមួយភ្ជាប់សាលាមួយ។ ការភ្ជាប់ខាងក្នុងបង្ហាញព័ត៌មានសាលាម្ដងក្នុងមួយសៀវភៅ។ គំរូនេះសន្មតចំនួនសៀវភៅស្មើគ្នា។'],
+['Route selection|ជ្រើសផ្លូវ','Hop 1 (ms)|ផ្លូវទី១ (ms)',1,9,'Hop 2 (ms)|ផ្លូវទី២ (ms)',1,9,'Fastest time (ms)|ពេលខ្លីបំផុត (ms)',(a,b)=>Math.min(10,a+b),'min(10, a + b)',
+'Compare a direct 10 ms link with two links through a relay. Follow the gold path. On a tie this model chooses the direct link. Real routers may optimize other costs, and delays may change with traffic.|ប្រៀបធៀបផ្លូវត្រង់ ១០ ms ជាមួយផ្លូវពីរផ្នែក។ តាមខ្សែមាស។ ពេលស្មើគ្នា គំរូយកផ្លូវត្រង់។ ឧបករណ៍ពិតអាចប្រើលក្ខណៈផ្សេង ហើយពេលប្រែតាមចរាចរណ៍។'],
+['Permission audit|ពិនិត្យសិទ្ធិ','Required actions|សកម្មភាពចាំបាច់',1,6,'Granted actions|សកម្មភាពអនុញ្ញាត',1,6,'Excess grants|សិទ្ធិលើស',(a,b)=>Math.max(0,b-a),'max(0, granted − required)',
+'Each door stands for a fictional action. Both lists begin at door 1. Green is required and granted, coral is unnecessary access, gold is missing access. Check that no required door is missing even when excess is zero.|ទ្វារនីមួយៗតំណាងឱ្យសកម្មភាពសន្មត។ បញ្ជីទាំងពីរចាប់ពីទ្វារទី១។ បៃតងចាំបាច់និងអនុញ្ញាត ក្រហមលើស មាសខ្វះ។ ត្រូវពិនិត្យសិទ្ធិខ្វះផង។'],
+['Terrain mesh|សំណាញ់ដី','Columns|ជួរឈរ',1,7,'Rows|ជួរដេក',1,6,'Triangles|ត្រីកោណ',(a,b)=>2*a*b,'2 × columns × rows',
+'Every rectangular cell splits along a diagonal. Adjacent triangles share vertex positions. Rotate the terrain to see how changing the grid resolution affects the number of surfaces the GPU receives.|ចែកក្រឡានីមួយៗតាមអង្កត់ទ្រូង។ ត្រីកោណជាប់គ្នាប្រើកំពូលរួម។ បង្វិលដីដើម្បីសង្កេតឥទ្ធិពលកម្រិតលម្អិតលើចំនួនផ្ទៃដែល GPU ទទួល។'],
+['Replica voting|ការបោះឆ្នោតច្បាប់ចម្លង','Servers|ម៉ាស៊ីនបម្រើ',3,9,'Outages|ចំនួនខូច',0,3,'Votes still needed|សំឡេងត្រូវការបន្ថែម',(a,b)=>Math.max(0,Math.floor(a/2)+1-(a-b)),'max(0, ⌊n/2⌋ + 1 − online)',
+'Green servers can vote together. Coral servers are offline. The majority threshold uses the original membership count. Imagine the online servers agree on one value. How many more must return before they have enough votes?|ម៉ាស៊ីនបៃតងអាចបោះឆ្នោតជាមួយគ្នា។ ក្រហមដាច់បណ្ដាញ។ ភាគច្រើនគិតតាមចំនួនដើម។ សន្មតថាម៉ាស៊ីនដែលភ្ជាប់យល់ព្រម។ តើត្រូវការប៉ុន្មានទៀត?'],
+['Target selection|ជ្រើសគោលដៅ','Distance D|ចម្ងាយ D',2,8,'Target width W|ទទឹង W',1,4,'Difficulty (bits)|ភាពលំបាក (ប៊ីត)',(a,b)=>Math.log2(1+a/b),'log₂(1 + D/W)',
+'Move from the gold start point to the center of the green target. A wider target tolerates more error. This version of Fitts’s law gives a difficulty index in bits. Predicting time also requires measurements for the user and device.|ចេញពីចំណុចមាសទៅកណ្ដាលគោលដៅបៃតង។ គោលដៅធំអនុញ្ញាតកំហុសច្រើន។ ច្បាប់ Fitts ផ្ដល់សន្ទស្សន៍លំបាកជាប៊ីត។ ទស្សន៍ទាយពេលត្រូវមានទិន្នន័យអ្នកប្រើនិងឧបករណ៍។'],
+['Error-rate gap|គម្លាតអត្រាកំហុស','Errors in A|កំហុស A',0,10,'Errors in B|កំហុស B',0,10,'Gap (percentage points)|គម្លាត (ចំណុចភាគរយ)',(a,b)=>10*Math.abs(a-b),'100 × abs(A/10 − B/10)',
+'Compare two fictional groups of ten. Coral blocks represent errors. Equal error rates can hide different consequences. Ask who experiences the errors, what harm follows and whether the sample represents real users.|ប្រៀបធៀបពីរក្រុមសន្មតដែលមានដប់នាក់ដូចគ្នា។ ក្រហមជាកំហុស។ អត្រាស្មើគ្នាអាចមានផលខុសគ្នា។ សួរថាអ្នកណាប៉ះពាល់ ផលអ្វី និងសំណាកតំណាងអ្នកប្រើពិតឬទេ។'],
+['Library search study|សិក្សាការរកសៀវភៅ','Trial A (s)|តេស្ត A (s)',4,20,'Trial B (s)|តេស្ត B (s)',4,20,'Median time (s)|មេដ្យានពេល (s)',median5,'median(8, 10, 14, A, B)',
+'Five learners complete a search. Three times are fixed at 8, 10 and 14 seconds. Change the other two. The towers sort themselves by time. Gold marks the middle observation. Try changing only the longest time.|សិស្សប្រាំនាក់បញ្ចប់ការរក។ ពេលបីថេរ ៨ ១០ និង ១៤ វិនាទី។ ប្ដូរពេលពីរទៀត។ ប៉មតម្រៀបតាមពេល ហើយមាសជាតម្លៃកណ្ដាល។ សាកប្ដូរតែពេលវែងបំផុត។']
+]
+
+// One explanation and conceptual question per additional level, in English and Khmer.
+// The numeric transfer question for each quiz is evaluated by the experiment itself.
+const depthText=`
+Variables remember state between iterations. A function that returns a total can be reused for different classes. Reset total before entering the loop, then update it once per score.|អថេររក្សាតម្លៃរវាងជុំ។ អនុគមន៍ផ្ដល់ផលបូកអាចប្រើក្នុងថ្នាក់ផ្សេងៗ។ កំណត់ផលបូកដំបូងមុនរង្វិលជុំ រួចបូកមួយដងក្នុងមួយពិន្ទុ។~What survives if total is reset to zero inside each turn before adding?|បើកំណត់ផលបូកជាសូន្យរាល់ជុំមុនបូក តើសល់អ្វី?~Last score|ពិន្ទុចុងក្រោយ~All scores|ពិន្ទុទាំងអស់~First score|ពិន្ទុដំបូង
+A loop invariant explains why code works. After k additions of p, total equals kp. It starts at zero and one more addition changes kp to (k+1)p. Count the updates separately from memory use.|លក្ខខណ្ឌថេរពន្យល់ភាពត្រឹមត្រូវ។ ក្រោយបូក p ចំនួន k ដង សរុបគឺ kp។ បូកម្ដងទៀតបាន (k+1)p។ រាប់ជំហានដាច់ពីទំហំអង្គចងចាំ។~With fixed-width numbers, how many extra counters does a running sum need as n grows?|ពេល n កើន តើចំនួនអថេរសម្រាប់ផលបូកកើនយ៉ាងដូចម្តេចបើទំហំលេខថេរ?~Θ(1)~Θ(n)~Θ(n²)
+An exact algebraic shortcut can behave differently in floating-point arithmetic. Each addition can round, especially when magnitudes differ. Compare the loop and a product against a higher-precision reference across input scales.|វិធីកាត់គណិតវិទ្យាអាចឱ្យលទ្ធផលខុសពេលប្រើលេខទសភាគកំណត់។ ការបូករាល់ដងអាចបង្គត់។ ប្រៀបធៀបជាមួយតម្លៃយោងសុក្រឹតខ្ពស់នៅមាត្រដ្ឋានផ្សេងៗ។~Which outcome tests numerical accuracy?|តើអ្វីវាស់ភាពត្រឹមត្រូវនៃការគណនា?~Absolute error|កំហុសដាច់ខាត~Clock speed|ល្បឿននាឡិកា~Loop count|ចំនួនជុំ
+
+Queues preserve arrival order. In a circular array the head marks the next item to remove. After the last slot, the head wraps to the first. Keep a count to distinguish empty from full.|ជួររក្សាលំដាប់មកដល់។ ក្នុងអារេរង្វង់ ក្បាលសម្គាល់ធាតុចេញបន្ទាប់។ ក្រោយទីតាំងចុងក្រោយ ត្រឡប់ទៅដំបូង។ រក្សាចំនួនដើម្បីសម្គាល់ទទេនិងពេញ។~In slots 0 to 4, what follows head 4 after one removal?|ក្នុងទីតាំង ០ ដល់ ៤ ក្រោយយកចេញពី ៤ តើក្បាលនៅទីណា?~0~1~5
+Removing index zero from a packed array may shift every remaining item. A circular buffer updates head modulo capacity. With fixed capacity each successful removal touches a bounded number of slots.|ការដកធាតុដំបូងពីអារេជាប់គ្នាអាចត្រូវរំកិលធាតុទាំងអស់។ អារេរង្វង់ប្ដូរក្បាលតាមសំណល់ចែកនឹងទំហំ។ ការដកមួយប្រើចំនួនទីតាំងកំណត់។~What is the worst-case removal cost in this circular buffer?|តើថ្លៃដកមួយក្នុងករណីអាក្រក់បំផុតស្មើអ្វី?~Θ(1)~Θ(n)~Θ(n log n)
+A burst of simultaneous jobs and a steady stream can have identical average rates and different waits. Replay the same arrival trace for each design. Report a high percentile alongside the mean to expose long waits.|ការងារចូលជាក្រុមនិងចូលទៀងទាត់អាចមានអត្រាមធ្យមដូចគ្នាតែពេលរង់ចាំខុសគ្នា។ សាកល្បងដោយប្រើលំដាប់មកដល់ដូចគ្នា ហើយរាយការណ៍ភាគរយកម្រិតខ្ពស់។~Which measure describes the slow tail of waits?|តើរង្វាស់ណាបង្ហាញពេលរង់ចាំយូរ?~95th percentile|ភាគរយទី ៩៥~Minimum|អប្បបរមា~First arrival|អ្នកមកដំបូង
+
+One bit adder combines two input bits and a carry from the column on its right. Odd totals leave a one. Totals of two or three also pass a carry to the next column.|សៀគ្វីបូកមួយប៊ីតរួមប៊ីតពីរនិងប៊ីតត្រាទុកពីស្ដាំ។ ផលសេសទុក ១។ ផល ២ ឬ ៣ បញ្ជូនប៊ីតត្រាទុកទៅជួរបន្ទាប់។~For 1 + 1 + carry 1, what are sum bit and carry out?|សម្រាប់ ១ + ១ + ប៊ីតត្រា ១ តើប៊ីតផលនិងប៊ីតត្រាជាអ្វី?~1, 1~0, 1~1, 0
+Unsigned four-bit arithmetic wraps modulo 16. Two’s complement gives the high bit weight −8. Signed overflow occurs when equal-sign operands produce a result with the opposite sign. A carry alone cannot diagnose it.|លេខគ្មានសញ្ញា ៤ ប៊ីតវិលតាមសំណល់ចែកនឹង ១៦។ ប្រព័ន្ធបំពេញពីរផ្ដល់ទម្ងន់ −៨ ដល់ប៊ីតខ្ពស់។ បើបូកលេខមានសញ្ញាដូចគ្នាហើយផលមានសញ្ញាផ្ទុយ គឺលើសដែន។~What signed value does 1001 represent in four-bit two’s complement?|តើ 1001 តំណាងលេខមានសញ្ញាប៉ុន្មាន?~−7~9~−1
+A ripple adder waits for carries to propagate. A tree can combine carry information across groups in parallel but needs wiring. Compare equal bit widths under identical timing constraints and report delay, area and energy.|សៀគ្វីបូកតាមលំដាប់រង់ចាំប៊ីតត្រា។ រចនាសម្ព័ន្ធដើមឈើអាចគណនាស្របគ្នាប៉ុន្តែត្រូវការខ្សែ។ ប្រៀបធៀបទទឹងស្មើគ្នា វាស់ពេល ផ្ទៃ និងថាមពល។~Which input pair forces a four-bit carry through all columns?|គូណាបង្ខំឱ្យប៊ីតត្រាឆ្លងទាំងបួនជួរ?~1111 + 0001~1000 + 0000~0101 + 0010
+
+A union includes either club. Adding the two club sizes counts members in both twice. Subtract the intersection once to obtain the number of distinct students.|សហភាពរាប់សិស្សក្លឹបណាមួយ។ បូកចំនួនក្លឹបទាំងពីររាប់សិស្សរួមពីរដង។ ដកចំនួនប្រសព្វមួយដងដើម្បីរកចំនួនសិស្សផ្សេងគ្នា។~Five and four members share two students. How many distinct members?|ក្លឹបមាន ៥ និង ៤ នាក់ រួម ២ នាក់។ សរុបប៉ុន្មាននាក់ខុសគ្នា?~7~9~11
+Represent each set by one membership bit per student. Intersection uses AND. To prove a set identity, choose an arbitrary student and show that membership on each side has the same truth value.|តំណាងសំណុំដោយប៊ីតសមាជិកភាពមួយក្នុងមួយសិស្ស។ ប្រសព្វប្រើ AND។ ដើម្បីបង្ហាញសមភាព ត្រូវបង្ហាញថាសមាជិកភាពនៃសិស្សណាមួយនៅទាំងសងខាងមានតម្លៃដូចគ្នា។~What is 1100 AND 1010?|តើ 1100 AND 1010 ស្មើអ្វី?~1000~1110~0110
+The opposite-end rule minimizes overlap. For arbitrary selections the maximum is the size of the smaller set. Test both extremes before using club totals to infer individual participation.|ការជ្រើសពីចុងផ្ទុយគ្នាធ្វើឱ្យប្រសព្វតូចបំផុត។ បើជ្រើសសេរី ប្រសព្វធំបំផុតស្មើទំហំសំណុំតូចជាង។ សាកករណីទាំងពីរមុនសន្និដ្ឋាន។~In a class of 8 with club sizes 5 and 4, what is the largest possible overlap?|ថ្នាក់ ៨ នាក់ ក្លឹប ៥ និង ៤។ ប្រសព្វធំបំផុតប៉ុន្មាន?~4~1~5
+
+Keep the target within a closed interval. If the middle key is too small, eliminate that key and all smaller ones. Moving past the tested key guarantees progress even when two keys remain.|រក្សាគោលដៅក្នុងចន្លោះបិទ។ បើសោកណ្ដាលតូចពេក ដកវានិងសោតូចជាងចេញ។ ឆ្លងកាត់សោបានពិនិត្យធានាជំហានទៅមុខ។~If key mid is too small, where does lo move?|បើសោកណ្ដាលតូចពេក តើ lo ទៅណា?~mid + 1~mid − 1~mid
+A sorted array gives constant-time access to the middle. A linked list may require walking half the nodes. Across all search steps the traversal lengths form a geometric sum even though comparisons remain logarithmic.|អារេតម្រៀបចូលកណ្ដាលដោយពេលថេរ។ បញ្ជីតភ្ជាប់អាចត្រូវដើរពាក់កណ្ដាលថ្នាំង។ ចម្ងាយសរុបជាផលបូកធរណីមាត្រ ទោះចំនួនប្រៀបធៀបជាលោការីតក៏ដោយ។~What is the order of n/2 + n/4 + n/8 + … ?|តើលំដាប់កំណើននៃផលបូកនេះជាអ្វី?~Θ(n)~Θ(log n)~Θ(n²)
+Binary search saves comparisons, but sequential scans can benefit from locality. Use identical datasets and target distributions, separate setup from query time and vary array size to locate a crossover.|ការរកទ្វេភាគកាត់ចំនួនប្រៀបធៀប តែការរកលំដាប់អាចអានទីតាំងជិតគ្នាលឿន។ ប្រើទិន្នន័យនិងគោលដៅដូចគ្នា បំបែកពេលរៀបចំ ហើយប្ដូរទំហំ។~What would confound a comparison of query time?|អ្វីធ្វើឱ្យការប្រៀបធៀបពេលស្វែងរកមិនស្មើ?~Timing sorting for only one method|រាប់ពេលតម្រៀបតែវិធីមួយ~Reusing queries|ប្រើសំណួរដូចគ្នា~Repeating runs|សាកច្រើនដង
+
+A time slice limits how long one runnable task can occupy the CPU before another gets a turn. Switching requires saving registers. Short slices often improve initial responsiveness but increase overhead.|វេនកំណត់ពេលដែលការងារមួយកាន់ CPU។ ការប្ដូរត្រូវរក្សាទុករ៉េជីស្ទ័រ។ វេនខ្លីជួយឆ្លើយតបលឿន តែបន្ថែមការងារប្ដូរ។~With both tasks ready for 6 ticks and a slice of 2, when does B first run without overhead?|ការងារទាំងពីរត្រូវការ ៦ ខួប វេន ២។ B ចាប់ក្រោយប៉ុន្មានខួប បើគ្មានពេលប្ដូរ?~2~6~12
+Each task needs the ceiling of its time divided by the quantum. With two equal tasks there is one fewer switch than blocks. Multiply the switch count by the context-save cost to estimate wasted time.|ចំនួនវេនស្មើពេលការងារចែកនឹងពេលវេនបង្គត់ឡើង។ ចំនួនប្ដូរតិចជាងប្លុកមួយ។ គុណនឹងពេលប្ដូរដើម្បីរកពេលចំណាយបន្ថែម។~Six blocks with a two-tick switch cost add how many ticks?|៦ ប្លុក ប្ដូរម្ដងចំណាយ ២ ខួប។ បន្ថែមប៉ុន្មាន?~10~12~6
+Real processes wait for devices or arrive late. Compare scheduling policies against a workload that mixes I/O and computation. Track response time separately from turnaround, which ends only at completion.|ដំណើរការពិតអាចរង់ចាំឧបករណ៍ឬមកយឺត។ ប្រៀបធៀបដោយលាយការបញ្ចូលបញ្ចេញនិងគណនា។ បំបែកពេលឆ្លើយដំបូងពីពេលរហូតដល់ចប់។~Which timestamps measure first response delay?|ពេលណាវាស់ការរង់ចាំឆ្លើយដំបូង?~Arrival to first run|មកដល់ទៅចាប់ផ្ដើម~Arrival to finish|មកដល់ទៅបញ្ចប់~First run to finish|ចាប់ផ្ដើមទៅបញ្ចប់
+
+An address counts bytes from a reference point. With zero-based indexing, item i starts after exactly i earlier items. A two-byte value beginning at byte 100 occupies bytes 100 and 101.|អាសយដ្ឋានរាប់បៃពីគោល។ ធាតុ i ចាប់ក្រោយ i ធាតុ។ តម្លៃពីរបៃចាប់ពី ១០០ ប្រើ ១០០ និង ១០១។~Where does the next two-byte item start?|តើធាតុពីរបៃបន្ទាប់ចាប់ពីណា?~102~101~104
+C pointer arithmetic scales a step by the pointed-to type. For an eight-element array, a one-past pointer can mark the end of iteration. Only indices 0 through 7 designate elements that may be read.|ទ្រនិច C បន្ថែមតាមទំហំប្រភេទ។ អារេ ៨ ធាតុអាចប្រើទ្រនិចបន្ទាប់ពីចុងជាសញ្ញាបញ្ចប់។ មានតែទីតាំង ០ ដល់ ៧ អាចអានបាន។~Which is the final valid index for eight items?|លិបិក្រមចុងក្រោយត្រឹមត្រូវសម្រាប់ ៨ ធាតុជាអ្វី?~7~8~9
+Sequential access can reuse bytes fetched in a cache line. To study stride, hold the number of reads and data type fixed, change the spacing, and record cache misses per read. Account for automatic prefetching.|ការអានជាប់គ្នាអាចប្រើបៃក្នុងបន្ទាត់ Cache ឡើងវិញ។ រក្សាចំនួនអាននិងប្រភេទថេរ ប្ដូរចន្លោះ ហើយវាស់ការខកខាន Cache ក្នុងមួយការអាន។~Which variable is deliberately changed?|តើអថេរណាត្រូវប្ដូរ?~Stride|ចន្លោះជំហាន~Type width|ទទឹងប្រភេទ~Number of reads|ចំនួនអាន
+
+A transition rule gives the next state for every state and input symbol. Two consecutive ones cancel each other’s effect. Moving a zero elsewhere does not change the parity.|ច្បាប់ប្ដូរផ្ដល់ស្ថានភាពថ្មីសម្រាប់គ្រប់សញ្ញានិងស្ថានភាព។ លេខ ១ ពីរបន្តគ្នាប្ដូរត្រឡប់វិញ។ ទីតាំងសូន្យមិនប្ដូរភាពគូសេស។~From ODD, what follows 110?|ពីសេស តើ 110 ឱ្យអ្វី?~Odd|សេស~Even|គូ~Undefined|មិនកំណត់
+To prove two states necessary, compare the empty string and 1. One is accepted by an even-parity detector and the other rejected. Merging their states would force the same decision for both.|ដើម្បីបង្ហាញថាត្រូវការពីរស្ថានភាព ប្រៀបធៀបខ្សែទទេនិង ១។ មួយត្រូវទទួល មួយត្រូវបដិសេធ។ បញ្ចូលជាស្ថានភាពតែមួយនឹងសម្រេចដូចគ្នាខុស។~Minimum states for even parity?|ចំនួនស្ថានភាពអប្បបរមាសម្រាប់គូ?~2~1~3
+Extend the recognizer to track counts modulo three. A suffix of ones can distinguish different remainders by taking exactly one remainder to zero. This supplies a lower bound as well as a construction.|ពង្រីកម៉ាស៊ីនដើម្បីរាប់សំណល់ចែកនឹងបី។ បន្ថែមលេខ ១ ដើម្បីឱ្យសំណល់ណាមួយទៅសូន្យ ខណៈសំណល់ផ្សេងមិនសូន្យ។ នេះបង្ហាញព្រំដែនក្រោម។~How many ones take remainder 1 to 0 modulo 3 in the fewest steps?|ត្រូវបន្ថែមលេខ ១ ប៉ុន្មានដើម្បីពីសំណល់ ១ ទៅ ០ ពេលចែកនឹង ៣?~2~1~3
+
+Precedence decides which operation groups first. Parentheses override it. The same text tokens in a different tree can change the result, so a parser must encode these rules consistently.|អាទិភាពកំណត់ការគណនាមុន។ វង់ក្រចកអាចប្ដូរលំដាប់។ ឯកតាដូចគ្នាក្នុងដើមឈើផ្សេងអាចប្ដូរផល។~What is (2 + 3) × 2?|តើ (២ + ៣) × ២ ស្មើប៉ុន្មាន?~10~8~12
+A postorder traversal visits children before a parent. A stack machine pushes operands, then pops two values per binary operator and pushes the result. Evaluate b × 2 before adding a.|ការដើរលំដាប់ក្រោយចូលកូនមុនមេ។ ម៉ាស៊ីនជង់ដាក់តម្លៃ រួចដកពីរសម្រាប់ប្រមាណវិធីនីមួយៗ និងដាក់លទ្ធផលវិញ។ គណនា b × 2 មុនបូក a។~Which postfix stream computes a + b × 2?|តើលំដាប់ក្រោយណាគណនា a + b × 2?~a b 2 × +~a b + 2 ×~a 2 × b +
+Constant folding evaluates known subtrees during compilation. For a + 3 × 2, a compiler can replace the product with 6. A valid optimization must respect the language’s numeric semantics and any observable effects.|ការបង្រួមថេរគណនាផ្នែកដែលដឹងក្នុងពេលចងក្រង។ ក្នុង a + 3 × 2 អាចជំនួសផលគុណដោយ ៦។ ត្រូវរក្សាអត្ថន័យលេខនិងផលដែលអាចសង្កេតបាន។~If a is unknown, which expression is guaranteed equivalent for ordinary integers?|បើមិនដឹង a តើកន្សោមគត់ណាសមមូល?~a + 6~2a + 6~a + 5
+
+
+A requirement defines expected behavior. A test pairs a concrete input with that expectation. Test one below, at and one above each limit to catch an inclusive comparison accidentally implemented as exclusive.|លក្ខខណ្ឌកំណត់លទ្ធផលរំពឹង។ តេស្តភ្ជាប់ទិន្នន័យនឹងលទ្ធផល។ សាកតម្លៃក្រោម ស្មើ និងលើព្រំដែនដើម្បីរកកំហុសប្រៀបធៀប។~Which inputs surround a limit of 20?|តម្លៃណានៅជុំវិញព្រំដែន ២០?~19, 20, 21~1, 2, 3~21, 22, 23
+A regression test captures a failure before a fix and guards against its return. A property test describes behavior across many inputs. Here accepting x implies accepting each smaller positive total under the same rule.|តេស្តតាមដានកត់កំហុសមុនកែ និងការពារការកើតឡើងវិញ។ តេស្តលក្ខណៈពិនិត្យទិន្នន័យច្រើន។ បើទទួល x ត្រូវទទួលចំនួនវិជ្ជមានតូចជាងក្រោមច្បាប់ដដែល។~Which observation violates that property?|តើការសង្កេតណាផ្ទុយនឹងលក្ខណៈនេះ?~Accept 5, reject 4|ទទួល ៥ បដិសេធ ៤~Accept 4, reject 5|ទទួល ៤ បដិសេធ ៥~Accept both|ទទួលទាំងពីរ
+Mutation testing changes a rule on purpose, then runs the test suite. A test detects a change only if it exercises the altered behavior and checks a distinguishing result. Equivalent mutations cannot be detected by output alone.|តេស្តបម្លែងកែច្បាប់ដោយចេតនា។ តេស្តអាចរកកំហុសបើប្រើលក្ខខណ្ឌដែលផ្លាស់ប្ដូរនិងផ្ទៀងផ្ទាត់លទ្ធផលខុសគ្នា។ ការកែសមមូលមិនអាចរកតាមលទ្ធផលតែមួយបានទេ។~For an integer x, which rule is equivalent to x ≤ 8?|សម្រាប់ចំនួនគត់ x ច្បាប់ណាស្មើ x ≤ 8?~x < 9~x < 8~x ≥ 8
+
+The slope of a rate graph measures how quickly the rate itself changes. Divide the rise in MB/s by elapsed seconds. Contrast those units with the area, which multiplies by seconds to give MB.|ជម្រាលក្រាបអត្រាវាស់ការប្រែប្រួលរបស់អត្រា។ ចែកកំណើន MB/s នឹងវិនាទី។ ផ្ទៃក្រឡាវិញគុណនឹងវិនាទីដើម្បីបាន MB។~From zero to 12 MB/s in 3 seconds, what is the slope?|ពីសូន្យទៅ ១២ MB/s ក្នុង ៣ វិនាទី ជម្រាលប៉ុន្មាន?~4 MB/s²~36 MB~6 MB/s
+Accumulated data D(t) is an integral. If the rate is continuous, differentiating D recovers the rate. A linear rate through zero gives quadratic growth because the slope of the accumulation curve increases over time.|ទិន្នន័យសរុប D(t) ជាអាំងតេក្រាល។ បើអត្រាជាប់ ដេរីវេ D ផ្ដល់អត្រាវិញ។ អត្រាលីនេអ៊ែរឆ្លងសូន្យធ្វើឱ្យផលសរុបកើនជាការេ។~For rate 4t and D(0) = 0, which is D(t)?|បើអត្រា 4t និង D(0) = 0 តើ D(t) ជាអ្វី?~2t²~4t²~4
+A midpoint estimate is exact for a linear rate. For a smooth curved signal compare estimates after halving the interval width. A bounded second derivative gives a composite midpoint error bound proportional to width squared.|វិធីកណ្ដាលត្រឹមត្រូវសម្រាប់អត្រាលីនេអ៊ែរ។ ចំពោះខ្សែកោងរលូន សាកបន្ថយទទឹងពាក់កណ្ដាល។ បើដេរីវេទីពីរមានព្រំដែន កំហុសមានព្រំដែនសមាមាត្រការេទទឹង។~Halving width scales this bound by what factor?|បន្ថយទទឹងពាក់កណ្ដាល ធ្វើឱ្យព្រំដែនគុណនឹងប៉ុន្មាន?~1/4~1/2~2
+
+A matrix acts on basis vectors. For diagonal scaling, the first column describes the new horizontal step and the second describes the new vertical step. Each coordinate scales independently.|ម៉ាទ្រីសបម្លែងវ៉ិចទ័រគោល។ ជួរឈរទីមួយពណ៌នាជំហានផ្ដេក ទីពីរជំហានបញ្ឈរ។ កូអរដោនេនីមួយៗប្ដូរឯករាជ្យ។~Where does diag(3,2) send (0,1)?|តើ diag(3,2) បម្លែង (0,1) ទៅណា?~(0,2)~(3,0)~(3,2)
+The absolute determinant gives area scaling. A zero determinant collapses at least one direction, so the original point cannot be uniquely recovered. A negative determinant reverses orientation.|តម្លៃដាច់ខាតនៃដេទែរមីណង់ផ្ដល់កត្តាផ្ទៃក្រឡា។ សូន្យបង្រួមយ៉ាងតិចមួយទិស ដូច្នេះមិនអាចរកចំណុចដើមតែមួយបាន។ តម្លៃអវិជ្ជមានបញ្ច្រាសទិស។~Which matrix cannot be inverted?|ម៉ាទ្រីសណាគ្មានចម្រាស?~diag(3,0)~diag(−1,2)~diag(1,1)
+Two matrices can have the same determinant yet stretch directions very differently. For positive diagonal scales the two-norm condition number is the larger scale divided by the smaller. Large ratios can amplify relative input errors.|ម៉ាទ្រីសពីរអាចមានដេទែរមីណង់ដូចគ្នាតែពង្រីកខុសគ្នា។ សម្រាប់អង្កត់ទ្រូងវិជ្ជមាន សន្ទស្សន៍លក្ខខណ្ឌជាផលចែកខ្នាតធំនឹងតូច។ ផលធំអាចពង្រីកកំហុសធៀប។~Which has the largest condition number?|តើមួយណាមានសន្ទស្សន៍លក្ខខណ្ឌធំបំផុត?~diag(1,6)~diag(2,3)~diag(3,3)
+
+Conditional probability uses the information available after a draw. Replacing a ball restores the original proportions. Without replacement, a successful first draw reduces the share of green balls whenever blue balls remain.|ប្រូបាប៊ីលីតេមានលក្ខខណ្ឌប្រើព័ត៌មានក្រោយចាប់។ ដាក់វិញរក្សាសមាមាត្រដើម។ បើចាប់បានបៃតងហើយមិនដាក់វិញ សមាមាត្របៃតងថយបើនៅមានខៀវ។~Four green and two blue. After one green is removed, what fraction is green?|បៃតង៤ ខៀវ២។ យកបៃតង១ចេញ តើភាគបៃតងប៉ុន្មាន?~3/5~4/6~3/6
+For an unordered sample without replacement, count favorable pairs and divide by all pairs. With g green among n balls this is C(g,2)/C(n,2). Both factors of two cancel, recovering the sequential rule.|សម្រាប់សំណាកគ្មានលំដាប់មិនដាក់វិញ ចែកគូដែលចង់បាននឹងគូសរុប។ ក្នុងបាល់ n មានបៃតង g រូបមន្ត C(g,2)/C(n,2) ស្មើវិធីតាមលំដាប់។~How many unordered pairs can be drawn from 5 distinct balls?|តើមានគូគ្មានលំដាប់ប៉ុន្មានពីបាល់ខុសគ្នា ៥?~10~20~25
+For repeated independent two-draw trials, restore the entire tray between trials. The standard error of the estimated success fraction scales as one over the square root of trial count for fixed probability.|សម្រាប់ការសាកពីរដងក្នុងមួយតេស្តឯករាជ្យ ត្រូវដាក់បាល់ទាំងអស់វិញមុនតេស្តថ្មី។ កំហុសស្តង់ដារសមាមាត្រច្រាសនឹងឫសការេចំនួនតេស្ត។~How many times as many trials halve standard error?|ត្រូវគុណចំនួនតេស្តនឹងប៉ុន្មានដើម្បីកាត់កំហុសពាក់កណ្ដាល?~4~2~8
+
+Precision uses all positive predictions as its denominator. Recall instead divides true positives by all real positives, including missed ones. A model can make very few alerts and miss many cases.|ភាពជាក់លាក់ចែកនឹងចំនួនព្យាករវិជ្ជមាន។ Recall ចែកនឹងវិជ្ជមានពិតទាំងអស់ រួមទាំងករណីខកខាន។ គំរូអាចជូនដំណឹងតិចហើយខកខានច្រើន។~Which additional count is needed to calculate recall from TP?|ត្រូវការចំនួនអ្វីបន្ថែមលើ TP ដើម្បីរក recall?~False negatives|អវិជ្ជមានខុស~True negatives|អវិជ្ជមានត្រឹមត្រូវ~Total alerts|សញ្ញាសរុប
+A threshold converts a score into a class decision. On a fixed dataset, increasing the threshold can only remove positive predictions. Precision may move in either direction because correct and incorrect predictions can both disappear.|កម្រិតកំណត់បម្លែងពិន្ទុទៅជាថ្នាក់។ លើទិន្នន័យថេរ ការដំឡើងកម្រិតអាចតែកាត់បន្ថយការសម្គាល់វិជ្ជមាន។ ភាពជាក់លាក់អាចឡើងឬចុះ។~With fixed scores, which count cannot increase when the threshold rises?|ពិន្ទុថេរ បើបង្កើនកម្រិត តើអ្វីមិនអាចកើន?~Positive predictions|ការព្យាករវិជ្ជមាន~False negatives|អវិជ្ជមានខុស~Negative predictions|ការព្យាករអវិជ្ជមាន
+A random split of images can put the same plant in both training and testing. That can inflate accuracy. Hold out whole farms to test transfer to new locations and report uncertainty across farms.|ការបែងចែករូបដោយចៃដន្យអាចឱ្យដើមតែមួយចូលទាំងបង្រៀននិងសាក។ អាចធ្វើឱ្យលទ្ធផលខ្ពស់លើស។ ទុកកសិដ្ឋានទាំងមូលសម្រាប់សាក និងរាយការណ៍ភាពមិនប្រាកដប្រជាតាមកសិដ្ឋាន។~Which split tests performance on unseen farms?|តើការបែងចែកណាសាកល្បងទីតាំងថ្មី?~Group by farm|ដាក់ក្រុមតាមកសិដ្ឋាន~Split pixels|បែងភីកសែល~Duplicate images|ចម្លងរូប
+
+A primary key identifies a record. A foreign key refers to a record in another table. Repeating a school key across book rows models a one-to-many relationship without copying the school address into every book.|សោចម្បងកំណត់កំណត់ត្រា។ សោបរទេសយោងទៅតារាងផ្សេង។ សោសាលាដដែលក្នុងសៀវភៅច្រើនតំណាងទំនាក់ទំនងមួយទៅច្រើន ដោយមិនចម្លងអាសយដ្ឋាន។~Which table holds the school reference for each book?|តើតារាងណារក្សាសោយោងសាលាសម្រាប់សៀវភៅនីមួយៗ?~Books|សៀវភៅ~Schools only|តែសាលា~Neither|គ្មាន
+An inner join drops schools with no matching books. A left join from Schools retains each school, filling absent book fields with NULL. COUNT(book_id) skips NULL when book IDs are otherwise required.|ការភ្ជាប់ខាងក្នុងរំលងសាលាគ្មានសៀវភៅ។ LEFT JOIN ពីសាលារក្សាគ្រប់សាលា ហើយបំពេញ NULL កន្លែងខ្វះ។ COUNT(book_id) រំលង NULL។~For an empty school after LEFT JOIN, what is COUNT(book_id)?|សាលាគ្មានសៀវភៅក្រោយ LEFT JOIN ផ្ដល់ COUNT(book_id) ប៉ុន្មាន?~0~1~NULL
+A query planner estimates how many rows a join produces. A few very large schools create skew. Compare estimated and actual counts per key and measure performance on both uniform and skewed data with the same total size.|កម្មវិធីរៀបផែនការប៉ាន់ចំនួនជួរក្រោយភ្ជាប់។ សាលាធំខ្លះអាចធ្វើឱ្យចែកមិនស្មើ។ ប្រៀបធៀបការប៉ាន់និងជួរពិតតាមសោលើទិន្នន័យទំហំដូចគ្នា។~Which change isolates skew at fixed row count?|តើការប្ដូរណាសាកភាពមិនស្មើដោយរក្សាចំនួនជួរ?~Redistribute books among schools|ចែកសៀវភៅឡើងវិញ~Double all rows|បន្ថែមជួរទ្វេ~Remove all indexes|ដកសន្ទស្សន៍ទាំងអស់
+
+A packet crossing several links accumulates propagation, transmission and waiting delays. The fastest path may have more hops. Throughput measures data per second, while latency measures time for a transfer or response.|កញ្ចប់ឆ្លងតំណច្រើនបង្គរពេលផ្សាយ បញ្ជូន និងរង់ចាំ។ ផ្លូវលឿនអាចមានតំណច្រើន។ អត្រាលំហូរវាស់ទិន្នន័យក្នុងមួយវិនាទី រីឯភាពយឺតវាស់ពេល។~Which unit measures throughput?|ឯកតាណាវាស់អត្រាលំហូរ?~Mbit/s~ms~m
+Serialization delay equals packet length in bits divided by link rate in bits per second. On a store-and-forward path, each link sends the full packet before the next relay forwards it.|ពេលដាក់ប៊ីតលើតំណស្មើចំនួនប៊ីតចែកនឹងអត្រាប៊ីត។ លើផ្លូវរក្សារួចបញ្ជូន តំណនីមួយៗត្រូវទទួលកញ្ចប់ពេញមុនបន្ត។~How long to send 8,000 bits at 2,000,000 bit/s on one link?|តើ ៨០០០ ប៊ីតត្រូវការពេលប៉ុន្មាននៅ ២ លានប៊ីតក្នុងមួយវិនាទី?~4 ms~40 ms~0.4 ms
+A mean delay may hide rare spikes that interrupt a lesson. Replay a common traffic pattern across routes, sample multiple times of day and compare percentiles. Record lost requests separately to avoid excluding the worst experiences.|មធ្យមអាចលាក់ពេលយឺតខ្លាំងដែលរំខានមេរៀន។ សាកចរាចរណ៍ដូចគ្នានៅពេលខុសៗគ្នា ហើយប្រៀបធៀបភាគរយ។ រាយការណ៍សំណើបាត់ដាច់ដោយឡែក។~Which omission can make an unreliable link seem faster?|ការរំលងអ្វីធ្វើឱ្យតំណមិនទៀងទាត់មើលទៅលឿន?~Ignoring timeouts|មិនរាប់ការហួសពេល~Reporting losses|រាយការណ៍ការបាត់~Repeating trials|សាកឡើងវិញ
+
+Authentication establishes who a user is. Authorization determines what that user may do with a resource. Checking permissions on the server keeps the policy consistent across apps and devices.|ការផ្ទៀងផ្ទាត់សម្គាល់អ្នកប្រើ។ ការអនុញ្ញាតកំណត់សកម្មភាពលើធនធាន។ ការពិនិត្យសិទ្ធិនៅម៉ាស៊ីនបម្រើរក្សាច្បាប់ដូចគ្នាគ្រប់ឧបករណ៍។~Which decision is authorization?|ការសម្រេចណាជាការកំណត់សិទ្ធិ?~May edit a lesson|អាចកែមេរៀន~Verify identity|ផ្ទៀងផ្ទាត់អត្តសញ្ញាណ~Check file size|ពិនិត្យទំហំឯកសារ
+Treat required and granted permissions as sets R and G. Excess permissions lie in G minus R. Missing permissions lie in R minus G. Equal list sizes can still conceal different membership.|តាងសិទ្ធិចាំបាច់និងសិទ្ធិផ្ដល់ដោយ R និង G។ សិទ្ធិលើសស្ថិតក្នុង G ដក R។ សិទ្ធិខ្វះក្នុង R ដក G។ ចំនួនស្មើគ្នាអាចមានធាតុខុសគ្នា។~R = {read, print}, G = {read, edit}. Which is extra?|បើ R = {read, print} និង G = {read, edit} តើអ្វីលើស?~edit~read~print
+Study a role redesign using fictional accounts and a predefined task matrix. Count inappropriate grants alongside denied legitimate tasks. A policy granting nothing would score well on only the first outcome.|សិក្សាតួនាទីដោយគណនីសន្មតនិងតារាងការងារកំណត់ជាមុន។ រាប់សិទ្ធិលើស និងការងារស្របច្បាប់ដែលត្រូវបដិសេធ។ ការបិទទាំងអស់នឹងល្អតែសូចនាករទីមួយ។~What captures the cost of over-restriction?|អ្វីវាស់ផលនៃការរឹតត្បិតហួស?~Valid tasks blocked|ការងារត្រឹមត្រូវដែលត្រូវរារាំង~Color contrast|កម្រិតពណ៌~Number of icons|ចំនួនរូបតំណាង
+
+
+A grid of cells needs an extra line of vertices on each axis to close the outer edge. Two neighboring rectangles can share the corners on their common edge. Count the distinct points before counting triangles.|ក្រឡាត្រូវការបន្ថែមមួយជួរកំពូលលើអ័ក្សនីមួយៗសម្រាប់ព្រំ។ ក្រឡាជាប់គ្នាអាចប្រើកំពូលរួម។ រាប់ចំណុចផ្សេងមុនរាប់ត្រីកោណ។~How many shared vertices form a 3 by 2 grid of cells?|ក្រឡា ៣ គុណ ២ ត្រូវការកំពូលខុសគ្នាប៉ុន្មាន?~12~6~18
+An indexed mesh stores a vertex once and references it by number. Each triangle uses three indices. Shared positions may still need separate vertices where texture coordinates or normals differ.|សំណាញ់មានលិបិក្រមរក្សាកំពូលម្តង ហើយយោងតាមលេខ។ ត្រីកោណមួយប្រើលិបិក្រមបី។ ទីតាំងដូចគ្នាអាចត្រូវបំបែកបើកូអរដោនេផ្ទៃ ឬវ៉ិចទ័រកែងខុស។~How many indices in a triangle list of 12 triangles?|បញ្ជីត្រីកោណ ១២ ប្រើលិបិក្រមប៉ុន្មាន?~36~12~24
+Increasing mesh resolution samples the hill more closely but costs memory and processing time. Compare images from the same camera against a dense reference. Report visual error and frame time on the same device.|បង្កើនចំនួនក្រឡាឱ្យផ្ទៃដីលម្អិត តែត្រូវការអង្គចងចាំនិងពេល។ ប្រៀបរូបពីកាមេរ៉ាដូចគ្នានឹងគំរូលម្អិត ហើយវាស់កំហុសរូបនិងពេលស៊ុម។~Which change confounds the comparison?|អ្វីរំខានការប្រៀបធៀប?~Moving the camera between trials|ប្ដូរកាមេរ៉ារវាងតេស្ត~Holding lighting fixed|រក្សាពន្លឺថេរ~Reusing a scene|ប្រើទិដ្ឋភាពដដែល
+
+For n voters a strict majority requires floor(n/2) + 1 votes. A server that loses contact still counts toward configured membership. Recalculating the threshold independently in two disconnected groups risks conflicting decisions.|សម្រាប់អ្នកបោះឆ្នោត n ភាគច្រើនត្រូវការ floor(n/2) + 1។ ម៉ាស៊ីនដាច់នៅតែរាប់ក្នុងសមាជិកភាព។ គណនាកម្រិតថ្មីដាច់ដោយឡែកអាចនាំឱ្យសម្រេចផ្ទុយគ្នា។~A cluster of 6 needs how many votes?|ក្រុមម៉ាស៊ីន ៦ ត្រូវការសំឡេងប៉ុន្មាន?~4~3~5
+Two quorums of size q drawn from n nodes overlap by at least 2q − n when this is positive. A common node links decisions across rounds, provided the protocol also enforces voting and persistence rules.|ក្រុមគ្រប់ចំនួនពីរមាន q ក្នុងចំណោម n នឹងរួមយ៉ាងតិច 2q − n បើវិជ្ជមាន។ ថ្នាំងរួមភ្ជាប់ការសម្រេច បើគោរពច្បាប់បោះឆ្នោតនិងរក្សាទិន្នន័យ។~Two groups of 4 out of 7 share at least how many nodes?|ក្រុមពីរមាន ៤ ក្នុងចំណោម ៧ រួមយ៉ាងតិចប៉ុន្មាន?~1~0~4
+Independent outage assumptions can overstate availability. Servers sharing one power source may fail together. Compare availability under separate failures and a simulated site outage while holding replica count constant.|ការសន្មតថាម៉ាស៊ីនខូចឯករាជ្យអាចប៉ាន់ភាពដំណើរការខ្ពស់ពេក។ ម៉ាស៊ីនប្រើភ្លើងរួមអាចដាច់រួម។ សាកករណីឯករាជ្យនិងដាច់ទីតាំងដោយរក្សាចំនួនច្បាប់ចម្លង។~What best represents correlated outage risk?|អ្វីបង្ហាញហានិភ័យដាច់ពាក់ព័ន្ធគ្នា?~Shared power loss|ដាច់ភ្លើងរួម~One slow task|ការងារយឺតមួយ~A single retry|សាកឡើងវិញមួយ
+
+A target farther away is usually harder to acquire. A wider target reduces precision demands. If distance and width grow by the same factor, their ratio stays the same in this model.|គោលដៅឆ្ងាយពិបាកចុច។ ទទឹងធំជួយកាត់តម្រូវការភាពជាក់លាក់។ បើចម្ងាយនិងទទឹងកើនកត្តាដូចគ្នា ផលចែកនៅដដែល។~Which pair has the same difficulty as D=4, W=2?|គូណាលំបាកដូច D=4 និង W=2?~D=8, W=4~D=4, W=4~D=8, W=2
+Fit a line to observed movement time using the difficulty index as input. In MT = a + b×ID, the intercept captures baseline time and the slope gives extra time per bit. Units matter when comparing devices.|ផ្គូផ្គងបន្ទាត់នឹងពេលចលនាដោយប្រើសន្ទស្សន៍លំបាក។ ក្នុង MT = a + b×ID ថេរជាពេលគោល ហើយជម្រាលជាពេលបន្ថែមក្នុងមួយប៊ីត។~If a = 100 ms and b = 50 ms/bit, what is MT at 3 bits?|បើ a = 100 ms និង b = 50 ms/bit តើ MT សម្រាប់ ៣ ប៊ីតប៉ុន្មាន?~250 ms~150 ms~450 ms
+A within-person comparison reduces variation between users. Practice can still favor the second design. Counterbalance the order, keep tasks comparable and record errors as well as time. Include keyboard and touch users.|ប្រៀបធៀបលើមនុស្សដដែលកាត់ភាពខុសរវាងអ្នកប្រើ។ ការហាត់អាចជួយគំរូទីពីរ។ ប្ដូរលំដាប់ឱ្យស្មើ វាស់កំហុសនិងពេល រួមអ្នកក្ដារចុចនិងអេក្រង់ប៉ះ។~Which design controls for practice effects?|តើវិធីណាគ្រប់គ្រងផលនៃការហាត់?~Split AB and BA orders|បែងលំដាប់ AB និង BA~Always AB|តែ AB~Always BA|តែ BA
+
+Compare rates using the correct denominator for each group. The difference between 20% and 30% is ten percentage points. Relative to 20%, the same increase is fifty percent.|ប្រៀបធៀបអត្រាដោយប្រើភាគបែងត្រឹមត្រូវ។ ភាពខុសពី ២០% ទៅ ៣០% គឺ ១០ ចំណុចភាគរយ។ ធៀបនឹង ២០% កំណើនគឺ ៥០%។~An error rate drops from 40% to 25%. How many percentage points lower?|អត្រាកំហុសពី ៤០% ទៅ ២៥% ថយប៉ុន្មានចំណុចភាគរយ?~15~25~37.5
+An overall error rate combines false positives and false negatives. Those outcomes may carry very different costs. Compare both rates using their own reference populations before deciding whether a change is fair.|កំហុសសរុបរួមវិជ្ជមានខុសនិងអវិជ្ជមានខុស។ ផលប៉ះពាល់អាចខុសខ្លាំង។ ប្រៀបធៀបអត្រាទាំងពីរតាមក្រុមយោងរបស់ខ្លួនមុនសម្រេច។~For the false-negative rate, which denominator is appropriate?|អត្រាអវិជ្ជមានខុសប្រើភាគបែងណា?~All actual positives|វិជ្ជមានពិតទាំងអស់~All predictions|ការព្យាករទាំងអស់~All actual negatives|អវិជ្ជមានពិតទាំងអស់
+With ten observations, a single error moves the rate by ten points. Record uncertainty and examine sampling bias. Include affected groups when deciding which consequences matter and avoid exposing small identifiable groups.|ទិន្នន័យដប់ករណី កំហុសមួយធ្វើឱ្យអត្រាប្ដូរ១០ចំណុច។ រាយការណ៍ភាពមិនប្រាកដនិងពិនិត្យលម្អៀងសំណាក។ ពិគ្រោះក្រុមប៉ះពាល់ និងការពារអត្តសញ្ញាណក្រុមតូច។~What can a zero gap in this sample establish?|គម្លាតសូន្យក្នុងសំណាកនេះបង្ហាញអ្វី?~Equal observed rates|អត្រាសង្កេតស្មើ~No possible harm|គ្មានផលប៉ះពាល់~Universal fairness|យុត្តិធម៌គ្រប់ករណី
+
+Define a success measure before building. The median is the middle of ordered observations. A very long completed search can pull the mean upward while leaving the median unchanged. Also record how often searches fail.|កំណត់រង្វាស់មុនបង្កើត។ មេដ្យានជាតម្លៃកណ្ដាលក្រោយតម្រៀប។ ពេលយូរខ្លាំងអាចទាញមធ្យមឡើងដោយមេដ្យានមិនប្ដូរ។ កត់ត្រាអត្រាបរាជ័យផង។~Which statistic is most sensitive to one enormous delay?|រង្វាស់ណារងឥទ្ធិពលខ្លាំងពីពេលយូរមួយ?~Mean|មធ្យម~Median|មេដ្យាន~Minimum|អប្បបរមា
+For paired trials compute each learner’s change before summarizing. Define improvement as old time minus new time, so a positive number means faster. Match tasks by difficulty and alternate order between learners.|សម្រាប់តេស្តជាគូ គណនាបម្រែបម្រួលសិស្សម្នាក់ៗមុនសរុប។ កំណត់ការកែលម្អជាពេលចាស់ដកពេលថ្មី។ វិជ្ជមានមានន័យថាលឿន។ ផ្គូផ្គងភាពលំបាកនិងប្ដូរលំដាប់។~Paired gains are −2, 3 and 7 seconds. What is the median gain?|ចំណេញជាគូ −២ ៣ និង ៧ វិនាទី។ មេដ្យានប៉ុន្មាន?~3 s~7 s~8 s
+If slower learners give up, the remaining completion times may look excellent. Define timeout rules in advance, publish completion rates alongside times and discuss which schools or devices the sample represents.|បើអ្នកយឺតបោះបង់ ពេលរបស់អ្នកសម្រេចអាចមើលទៅល្អ។ កំណត់ពេលអតិបរមាជាមុន រាយការណ៍អត្រាសម្រេចជាមួយពេល និងពិភាក្សាថាសំណាកតំណាងសាលាណា។~Which result most clearly warns of selection bias?|លទ្ធផលណាព្រមានពីលម្អៀងជម្រើស?~Faster finishers but more dropouts|អ្នកសម្រេចលឿនតែបោះបង់ច្រើន~Equal completion rates|អត្រាសម្រេចស្មើ~Identical task lists|បញ្ជីការងារដូចគ្នា
+`.trim()
+const depth=depthText.split(/\n\s*\n/).map(block=>block.trim().split('\n').map(row=>row.split('~')))
+
+// Orthographic 3D scenes with depth sorting and labels anchored in model space.
+function scene(canvas,id,a,b,phase,angle,tilt,scale){
+ const C=canvas.getContext('2d'),w=canvas.clientWidth,h=canvas.clientHeight
+ if(!w||!h)return
+ const d=Math.min(2,window.devicePixelRatio||1)
+ if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)}
+ C.setTransform(d,0,0,d,0,0);C.clearRect(0,0,w,h)
+ const s=Math.min((w-30)/11,(h-45)/7.5)*scale,ca=Math.cos(angle),sa=Math.sin(angle),ct=Math.cos(tilt),st=Math.sin(tilt)
+ function P([x,y,z]){let f=x*sa+z*ca;return [w/2+s*(ca*x-sa*z),h*.54+s*(st*f-ct*(y-.65)),f*ct+y*st]}
+ const faces=[],notes=[],green='#49e6b2',sky='#64bdff',purple='#bc9aff',hot='#ff836b',gold='#ffcc64',dim='#35556c'
+ function poly(points,color,edge='#a5ebf340',weight=.75,adjust=0){
+ let p=points.map(P)
+ faces.push({p,color,edge,weight,z:p.reduce((t,k)=>t+k[2],0)/p.length+adjust})
+ }
+ const wire=(p,q,c=sky,sw=2)=>poly([p,q],null,c,sw)
+ function label(x,y,z,text,color='#f5ffff'){notes.push([P([x,y,z]),String(text),color])}
+ function block(x,z,H,col,wide=.82,deep=.8,floor=0){
+ let base=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>[x+i*wide/2,floor,z+j*deep/2]),top=base.map(([x,y,z])=>[x,y+H,z])
+ for(let i=0;i<4;i++){let j=(i+1)%4
+ if(P(base[i])[2]+P(base[j])[2]>2*P([x,floor,z])[2])poly([base[i],top[i],top[j],base[j]],col+(i%2?'75':'b0'))}
+ poly(top,col)
+ }
+ function sphere(x,y,z,c,r=.34){let p=P([x,y,z]);faces.push({z:p[2],p,c,r:r*s})}
+ function travel(p,q,f,col=gold){sphere(...p.map((v,j)=>v+(q[j]-v)*f),col,.13)}
+ const frame=Math.min(phase,.99999),n=Math.floor(frame*a),result=roundup(labs[id][8](a,b))
+ const row=(count,fn,step=1)=>seqN(count).forEach(i=>fn(i,(i-(count-1)/2)*step))
+ for(let i=-5;i<=5;i++)wire([i,-.1,-3],[i,-.1,3],'#6af5e122',1)
+ for(let i=-3;i<=3;i++)wire([-5,-.1,i],[5,-.1,i],'#6af5e122',1)
+ // Put the reference grid behind every model.
+ faces.forEach(f=>f.z-=30)
+ switch(id){
+ case 0:
+  row(a,(i,x)=>{for(let j=0;j<b;j++)block(x,0,.46,i===n?gold:i<n?green:dim,.83,1.2,.48*j)
+   label(x,b*.48+.55,0,(i+1)*b,i===n?gold:green)})
+  break
+ case 1:
+  row(a,(i,x)=>{block(x,0,i<b?.12:1.3,i<b?dim:i===b?gold:green);label(x,i<b?.55:1.8,0,i+1)})
+  if(b<a)travel([(b-(a-1)/2),1.7,-.85],[-4.6,1.7,-.85],frame)
+  break
+ case 2:
+  ;[a,b,result].forEach((v,j)=>{let z=(j-1)*1.83;label(-3.6,.4,z,['A','B','Σ'][j])
+   row(4,(i,x)=>{let bit=(v>>(3-i))&1;block(x,z,bit?.82:.13,bit?[sky,purple,green][j]:dim,1.05,1.12);label(x,bit?1.18:.52,z,bit)},1.38)})
+  if(a+b>15){block(-3.55,1.82,.62,gold);label(-3.55,1.65,1.82,'+16',gold)}
+  break
+ case 3:
+  row(8,(i,x)=>{let l=i<a,r=i>=8-b
+   block(x,-.85,l?.9:.1,l?sky:dim);block(x,.85,r?.9:.1,r?purple:dim)
+   if(l&&r)block(x,0,1.25,gold,.68,.76)
+   label(x,1.9,0,i+1,l&&r?gold:'#fff')})
+  break
+ case 4:{
+  let steps=searchTrace(a,b),cur=steps[Math.floor(frame*steps.length)]
+  row(a,(i,x)=>{let v=i+1,color=v===cur.mid?gold:v>=cur.lo&&v<=cur.hi?sky:dim
+   block(x,0,.22+v*.15,color,8.7/a,1.05)
+   if(v===cur.mid||v===b)label(x,.93+v*.15,v===b?1.1:-.95,v,v===b?green:gold)},9.5/a)
+  break}
+ case 5:{
+  let k=0
+  for(let i=0;i<a;i+=b)for(let j of [0,1]){
+   let len=Math.min(a-i,b),dx=4.4/a
+   block(-4.4+(k+len/2)*dx,j?1:-1,.67,j?purple:sky,len*dx*.93,1.3);k+=len}
+  label(-4.7,1,-1,'A',sky);label(-4.7,1,1,'B',purple)
+  wire([-4.4+8.8*frame,1,-2.2],[-4.4+8.8*frame,1,2.2],gold,3);break}
+ case 6:
+  row(8,(i,x)=>{row(b,(j,z)=>block(x,z,.35,i===a?gold:sky,.88,.84));if(i===a)label(x,1.2,0,result,gold)})
+  break
+ case 7:{
+  let k=Math.floor(frame*(a+b+1)),on=Math.min(k,a)%2
+  for(let i of [0,1]){block(i?2:-2,-.55,.54,i===on?green:dim,2,1.9);label(i?2:-2,1.1,-.45,i)}
+  wire([-1,.52,-.55],[1,.52,-.55],sky,5);sphere(on?2:-2,1.6,-.55,gold)
+  row(a+b,(i,x)=>{block(x,2,.22,i<k?green:dim,.58,.61);label(x,.65,2,i<a?1:0)},.72);break}
+ case 8:{
+  let nodes=[[0,2.85,-.75],[-2.65,.5,1],[1.55,1.7,0],[.32,.5,1.6],[3,.5,1.6]]
+  for(let [i,j] of [[3,2],[4,2],[2,0],[1,0]]){wire(nodes[i],nodes[j]);travel(nodes[i],nodes[j],frame)}
+  nodes.forEach(([x,y,z],i)=>{sphere(x,y,z,i===0?gold:i===2?purple:green,.51);label(x,y+.14,z,['+ '+result,a,'× '+2*b,b,2][i])});break}
+ case 9:
+  row(8,(i,x)=>{for(let j of [0,1]){let pass=i<(j?b:a);block(x,j?1:-1,pass?1:.15,(i<a)!==(i<b)?hot:pass?green:dim)}
+  label(x,1.5,0,i+1)})
+  break
+ case 10:{
+  let dx=8/a
+  row(a,(i,x)=>{let v=(i+.5)*b/a;block(x,0,.4*v,sky,dx*.96,1.4);if(i===n)label(x,v*.4+.6,0,roundup(v),gold)},dx)
+  wire([-4,0,.76],[4,.4*b,.76],gold,3);label(-4,.48,1,'0');label(4,.45,1,a+'s');break}
+ case 11:
+  row(a,(i,x)=>row(b,(j,z)=>block(x,z,.16,(i+j)%2?green:sky,.97,.97)))
+  ;[[a/2,-b/2,sky,'a'],[-a/2,b/2,gold,'b']].forEach(([x,z,col,k])=>{wire([-a/2,.36,-b/2],[x,.36,z],col,4);sphere(x,.36,z,col,.14);label(x,.9,z,k,col)})
+  break
+ case 12:
+  for(let j of [0,1]){
+   let z=j?1.44:-1.44
+   block(0,z,.12,dim,9,.96)
+   row(a+b-j,(i,x)=>sphere(x,.53,z,i<a-j?green:sky,.29),.61)
+   label(0,1.45,z,(a-j)+' / '+(a+b-j))}
+  break
+ case 13:
+  row(a,(i,x)=>{block(x,-1,.6,green);sphere(x,1.05,-1,green,.23)})
+  row(b,(i,x)=>{block(x,1,.6,hot);sphere(x,1.05,1,hot,.23)})
+  label(-4.55,1,-1,'TP',green);label(-4.55,1,1,'FP',hot);break
+ case 14:
+  row(a,(i,x)=>{block(x,-2,.64,sky,1.15,.9);label(x,1.1,-2,i+1)
+   row(b,(j,z)=>{block(x,1+z,.5,green,1.12,.54);wire([x,.65,-1.6],[x,.65,z+1],sky,1)},.73)
+   travel([x,.82,-1.6],[x,.82,1+(b-1)*.365],frame)},1.65)
+  break
+ case 15:{
+  let p=[-3.6,.79,1.4],q=[0,1.6,-2],r=[3.6,.79,1.4],direct=a+b>=10
+  for(let [u,v,k,lit] of [[p,q,a,!direct],[q,r,b,!direct],[p,r,10,direct]]){
+   wire(u,v,lit?gold:dim,lit?4:2);label((u[0]+v[0])/2,1.84,(u[2]+v[2])/2,k+' ms',lit?gold:'#ebfffe')}
+  for(let [x,y,z] of [p,q,r]){block(x,z,y,sky,1,1);sphere(x,y+.19,z,green,.2)}
+  if(direct)travel(p,r,frame);else if(frame<a/(a+b))travel(p,q,frame*(a+b)/a);else travel(q,r,(frame*(a+b)-a)/b)
+  break}
+ case 16:
+  row(6,(i,x)=>{let color=i<a?(i<b?green:gold):i<b?hot:dim
+   for(let d of [-.48,.48])block(x+d,0,1.85,color,.16,.33)
+   block(x,0,.18,color,1.12,.35,1.84);if(i>=b)block(x,0,1.83,dim,.8,.19)
+   if(i<b)travel([x,.45,-1.36],[x,.45,1.46],frame,color)
+   label(x,2.55,0,i+1,color===dim?'white':color)},1.43)
+  break
+ case 17:{
+  const coord=(i,j)=>[7*i/a-3.5,.25+1.94*Math.sin(Math.PI*i/a)*Math.sin(Math.PI*j/b),5*j/b-2.5]
+  for(let i=0;i<a;i++)for(let j=0;j<b;j++){
+   let p=coord(i,j),q=coord(i+1,j),r=coord(i,j+1),v=coord(i+1,j+1)
+   poly([p,q,v],i===n?gold:'#329d97','#b1ffee');poly([p,r,v],i===n?'#eb9255':'#2879a1','#b1ffee')}
+  break}
+ case 18:
+  seqN(a).forEach(i=>{let u=2*Math.PI*i/a,x=Math.sin(u)*3.45,z=Math.cos(u)*2.35,live=i<a-b
+   block(x,z,1.1,live?green:hot,.93,.8)
+   if(live){wire([x,1.25,z],[0,1.3,0],green);travel([x,1.25,z],[0,1.3,0],frame)}})
+  sphere(0,1.3,0,result?hot:green,.5);label(0,2.4,0,(a-b)+' / '+(Math.floor(a/2)+1));break
+ case 19:{
+  const x=-3.7+a*.82
+  block(0,0,.25,dim,10,3.55);block(x,0,.18,green,.82*b,2.4,.25)
+  wire([-3.7,.51,0],[x,.51,0],gold,3);sphere(-3.7,.6,0,gold,.2);travel([-3.7,.7,0],[x,.7,0],frame,'white')
+  label(x,1.28,0,'W = '+b);label(-3.7,1.28,0,'D = '+a,gold);break}
+ case 20:
+  for(let j of [0,1]){row(10,(i,x)=>block(x,j?1.1:-1.1,i<(j?b:a)?1.09:.37,i<(j?b:a)?hot:green,.74,.98),.84);label(-4.8,1.09,j?1.1:-1.1,j?'B':'A')}
+  break
+ case 21:
+  ;[8,10,14,a,b].sort((x,y)=>x-y).forEach((v,i)=>{let x=(i-2)*1.48;block(x,0,v*.17,i===2?gold:sky,1.15,1.4);label(x,v*.17+.54,0,v+'s',i===2?gold:'#fff')})
+ }
+ for(let f of faces.sort((u,v)=>u.z-v.z)){
+  if(f.r){let [x,y]=f.p,g=C.createRadialGradient(x-.35*f.r,y-.45*f.r,0,x,y,f.r);g.addColorStop(0,'white');g.addColorStop(.3,f.c);g.addColorStop(1,'#12445a')
+   C.fillStyle=g;C.beginPath();C.arc(x,y,f.r,0,7);C.fill();continue}
+  C.beginPath();f.p.forEach(([x,y])=>C.lineTo(x,y))
+  if(f.color){C.closePath();C.fillStyle=f.color;C.fill()}
+  C.lineWidth=f.weight;C.strokeStyle=f.edge;C.stroke()
+ }
+ C.font='bold '+(w<410?11:13)+'px Arial';C.textAlign='center';C.textBaseline='middle'
+ for(let [[x,y],text,c] of notes){
+ let ww=C.measureText(text).width+10
+ C.fillStyle='#061724ec';C.beginPath();C.roundRect(x-ww/2,y-10,ww,20,5);C.fill();C.fillStyle=c;C.fillText(text,x,y+.5)}
+}
+
 const $=s=>document.getElementById(s)
 const load=(k,v)=>{try{return JSON.parse(localStorage.getItem('scc.cs.'+k))??v}catch{return v}}
 const save=(k,v)=>{try{localStorage.setItem('scc.cs.'+k,JSON.stringify(v))}catch{}}
@@ -433,19 +785,146 @@ function list(){
  let q=$('find').value.trim().toLowerCase()
  $('filters').innerHTML=[tr('All','ទាំងអស់'),...groups.map(tx)].map((s,i)=>button('filter'+i,s,filter===i-1,'aria-pressed="'+(filter===i-1)+'"')).join('')
  let results=courses.map((course,i)=>({i,course})).filter(({i,course})=>(filter===-1||group(i)===filter)&&course.slice(0,3).join(' ').toLowerCase().includes(q))
- $('cards').innerHTML=results.map(({i,course})=>'<a class="card" href="#lesson-'+(i+1)+'">'+art(i)+'<span class="caption"><small>'+(completed.has(i)?'✓ ':'')+tx(groups[group(i)])+'</small><b>'+tx(course[0])+'</b></span></a>').join('')||'<p>'+tr('No results. Try a different search or select All.','គ្មានលទ្ធផល។ សាកពាក្យថ្មី ឬជ្រើសទាំងអស់។')+'</p>'
- $('progress').textContent=completed.size+' / 22 '+tr('checks passed','សំណួរឆ្លើយត្រូវ')
+ $('cards').innerHTML=results.map(({i,course})=>'<a class="card" href="#lesson-'+(i+1)+'">'+art(i)+'<span class="caption"><small>'+tx(groups[group(i)])+'</small><b>'+tx(course[0])+'</b>'+mastery(i)+'</span></a>').join('')||'<p>'+tr('No results. Try a different search or select All.','គ្មានលទ្ធផល។ សាកពាក្យថ្មី ឬជ្រើសទាំងអស់។')+'</p>'
+ updateScore()
 }
 let selected=-1,returnHash='',origin
 const dlg=$('lesson')
-function lesson(i){
- const [title,keywords,intro,sample,question,answers,explain,code]=courses[i]
- selected=i
- dlg.innerHTML='<div class="row between"><span class="kicker">'+tx(groups[group(i)])+'</span>'+button('close',tr('Close','បិទ'))+'</div><div class="row">'+art(i)+'<h2 id="lessonTitle">'+tx(title)+'</h2></div><small>'+keywords+'</small><p>'+tx(intro)+'</p><div class="box"><strong>'+tr('Worked example','ឧទាហរណ៍')+'</strong>'+tx(sample)+(code?'<pre style="white-space:pre-wrap">'+code.replaceAll('>','&gt;')+'</pre>':'')+'</div><h3>'+tx(question)+'</h3><div class="choice">'+[0,1,2].map(j=>{let k=(i*2+j+1)%3;return button('answer'+k,tx(answers[k]))}).join('')+'</div><p id="response" role="status"></p><div class="row between">'+(i===2?button('hardware',tr('Open computer lab','បើកពិសោធន៍')):'')+button('continue',i===21?tr('All lessons','មេរៀនទាំងអស់'):tr('Next lesson','មេរៀនបន្ទាប់'),true)+'</div>'
- dlg.setAttribute('aria-labelledby','lessonTitle')
- if(!dlg.open)dlg.showModal();dlg.scrollTop=0
+const levelName=i=>tx(tiers[i])
+let tier=clamp(Math.trunc(Number(load('level',0)))||0,0,3),labA,labB,angle3,tilt3,scale3,phase3,moving=false,playing=false
+let attempts=[null,null],round=0,drag3,animId,observer3
+const wins=new Set(load('earned',[])),stamp=(i,l)=>i+'-'+l
+const gradeTabs=()=>tiers.map((name,k)=>button('tier'+k,tx(name),tier===k,'aria-pressed="'+(tier===k)+'"')).join('')
+function mastery(i){
+ const count=tiers.filter((_,l)=>wins.has(stamp(i,l))).length
+ return '<span class="marks" aria-label="'+count+' / 4">'+tiers.map((_,l)=>'<i class="'+(wins.has(stamp(i,l))?'passed':'')+'"></i>').join('')+' '+count+'/4</span>'
 }
+function updateScore(){
+ $('progress').textContent=wins.size+' / 88 '+tr('level quizzes passed','កម្រងសំណួរបានជាប់')+(completed.size?' · '+completed.size+tr(' original checks',' សំណួរដើម'):'')
+}
+function trial(id,lv,r=0){
+ const [,labelA,minA,maxA,labelB,minB,maxB,measure,fn,formula]=labs[id]
+ const a=minA+((id+lv*3+r*5+1)%(maxA-minA+1)),b=minB+((id*2+lv+r*3+2)%(maxB-minB+1))
+ const val=roundup(fn(a,b))
+ const candidates=new Set([val])
+ for(let offset=1;offset<10;offset++){
+  for(let step of [offset,-offset]){
+   candidates.add(roundup(fn(clamp(a+step,minA,maxA),b)))
+   candidates.add(roundup(fn(a,clamp(b+step,minB,maxB))))
+  }
+ }
+ for(let i=minA;i<=maxA;i++)for(let j=minB;j<=maxB;j++)candidates.add(roundup(fn(i,j)))
+ let options=[...candidates].filter(x=>x!==val).sort((x,y)=>Math.abs(x-val)-Math.abs(y-val))
+ if(options.length===1)options.push(null)
+ return {a,b,val,answers:[val,...options.slice(0,2)].map(x=>x===null?'Undefined|មិនកំណត់':String(x)),labelA,labelB,measure,formula}
+}
+function scenario(id,lv){
+ if(id===0&&lv===0)return [5,3]
+ const l=labs[id],a=l[2]+Math.floor((l[3]-l[2])*(lv+1)/5),b=l[5]+Math.round((l[6]-l[5])*[.34,.6,.2,.78][lv])
+ return [a,b]
+}
+function drawStudy(){if(dlg.open&&selected>=0&&$('studyWorld'))scene($('studyWorld'),selected,labA,labB,phase3,angle3,tilt3,scale3)}
+function drawLoop(){
+ cancelAnimationFrame(animId)
+ let prev=0
+ function frame(time){
+  if(!playing||!dlg.open||!moving)return
+  if(time-prev>55){phase3=(phase3+Math.min(100,prev?time-prev:0)/6200)%1;prev=time;drawStudy()}
+  animId=requestAnimationFrame(frame)
+ }
+ if(playing&&moving)animId=requestAnimationFrame(frame)
+}
+const animatedIds=[0,1,4,5,7,8,10,14,15,16,17,18,19]
+function reset3D(){
+ angle3=-.29;tilt3=.57;scale3=1;phase3=.52;playing=animatedIds.includes(selected)&&!matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+function labReadout(){
+ let l=labs[selected]
+ $('varAVal').textContent=labA;$('varBVal').textContent=labB
+ let value=roundup(l[8](labA,labB))
+ $('modelValue').textContent=tx(l[7])+' = '+value
+ let detail=l[9]
+ if(selected===4)detail+=' · '+searchTrace(labA,labB).map(x=>x.mid).join(' → ')
+ if(selected===2)detail+=' · '+tr('Carry ','ប៊ីតត្រា ')+Math.floor((labA+labB)/16)
+ if(selected===7)detail+=' · '+'1'.repeat(labA)+'0'.repeat(labB)
+ if(selected===18)detail+=' · '+tr('Online ','កំពុងដំណើរការ ')+(labA-labB)+' / '+labA
+ $('formula').textContent=detail
+ drawStudy()
+}
+function setup3D(){
+ const c=$('studyWorld')
+ c.onpointerdown=e=>{drag3=[e.clientX,e.clientY,angle3,tilt3];c.setPointerCapture(e.pointerId)}
+ c.onpointermove=e=>{if(drag3){angle3=drag3[2]+(e.clientX-drag3[0])*.011;tilt3=clamp(drag3[3]+(e.clientY-drag3[1])*.008,.15,1.43);drawStudy()}}
+ c.onpointerup=c.onpointercancel=()=>drag3=null
+ c.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','+','-'].includes(e.key))return
+ e.preventDefault()
+ if(e.key==='Home'){angle3=-.29;tilt3=.57;scale3=1}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight')angle3+=e.key==='ArrowLeft'?-.17:.17
+ if(e.key==='ArrowUp'||e.key==='ArrowDown')tilt3=clamp(tilt3+(e.key==='ArrowUp'?.12:-.12),.15,1.43)
+ if(e.key==='+'||e.key==='-')scale3=clamp(scale3*(e.key==='+'?1.12:.89),.64,1.8)
+ drawStudy()}
+ observer3?.disconnect()
+ observer3=new IntersectionObserver(([entry])=>{moving=entry.isIntersecting;drawStudy();drawLoop()},{root:dlg})
+ observer3.observe(c)
+ $('varA').oninput=e=>{labA=+e.target.value;labReadout()}
+ $('varB').oninput=e=>{labB=+e.target.value;labReadout()}
+ labReadout();drawLoop()
+}
+window.addEventListener('resize',drawStudy)
+function quizItems(){
+ const ex=courses[selected],r=trial(selected,tier,round),d=tier?depth[selected][tier-1]:null
+ const prompt=tx(r.labelA)+' = '+r.a+' · '+tx(r.labelB)+' = '+r.b
+ const q=tx(r.measure)+' = ?'
+ return [
+  d?[tx(d[1]),d.slice(2),tx(d[0])]:[tx(ex[4]),ex[5],tx(ex[6])],
+  [tr('Predict the result','ទស្សន៍ទាយលទ្ធផល')+' · '+q,r.answers,tx(r.measure)+' = '+r.val+' · '+r.formula,prompt]
+ ]
+}
+function buildQuiz(){
+ const finished=attempts.every(x=>x===0)
+ $('qbody').innerHTML=quizItems().map(([question,choices,why,given],k)=>{
+ let answered=attempts[k]!==null,correct=attempts[k]===0
+ let first=(selected*5+tier*7+k*2+round+1)%3
+ return '<fieldset><legend>'+(k+1)+'. '+question+'</legend>'+(given?'<p>'+given+'</p>':'')+'<div class="choice">'+[0,1,2].map(pos=>{
+  let index=(pos+first)%3,chosen=attempts[k]===index
+  return '<button data-action="pick'+k+index+'" '+(correct?'disabled ':'')+'class="'+(chosen?(correct?'good':'miss'):'')+'">'+(chosen?(correct?'✓ ':'× '):'')+tx(choices[index])+'</button>'
+ }).join('')+'</div><div class="explain" role="status">'+(answered?(correct?tr('Correct. ','ត្រឹមត្រូវ។ ')+why:k===1?tr('Try the two given values in the model.','សាកដាក់តម្លៃទាំងពីរក្នុងគំរូ។')+' '+labs[selected][9]:tr('Review the explanation, then try again.','អានការពន្យល់ ហើយសាកម្ដងទៀត។')):'')+'</div></fieldset>'
+ }).join('')
+ $('total').textContent=attempts.filter(v=>v===0).length+' / 2'+(finished?tr(' · Passed',' · ជាប់'):'')
+ $('total').className=finished?'good badge':'badge'
+ if(finished){wins.add(stamp(selected,tier));save('earned',[...wins]);list();$('earned').innerHTML=mastery(selected)}
+}
+function openStudy(i,preserve=false){
+ const [title,keys,intro,sample,,, ,code]=courses[i],l=labs[i]
+ selected=i;observer3?.disconnect();cancelAnimationFrame(animId);moving=false;drag3=null
+ if(!preserve){attempts=[null,null];round=0;[labA,labB]=scenario(i,tier);reset3D()}
+ const example='<div class="worked"><strong>'+tr('Worked example','ឧទាហរណ៍')+'</strong><p>'+tx(sample)+'</p>'+(code?'<pre>'+code.replaceAll('>','&gt;')+'</pre>':'')+'</div>'
+ dlg.innerHTML='<div class="bar row between"><b class="kicker">'+(i+1)+' / 22 · '+tx(groups[group(i)])+'</b><div class="row">'+button('language',tr('ខ្មែរ','English'))+button('close',tr('Close','បិទ'))+'</div></div><div class="body"><div class="row courseHead">'+art(i)+'<div><h2 id="lessonTitle">'+tx(title)+'</h2><small>'+keys+'</small></div><div id="earned">'+mastery(i)+'</div></div><div class="levels" role="group" aria-label="'+tr('Difficulty','កម្រិត')+'">'+gradeTabs()+'</div><div class="chapters"><div class="notes"><h3>'+tr('How it works','របៀបដំណើរការ')+'</h3><p>'+tx(intro)+'</p>'+(tier?'<p class="important">'+tx(depth[i][tier-1][0])+'</p>':'')+example+(i===2?'<div class="row">'+button('hardware',tr('Computer lab','កុំព្យូទ័រ'))+button('chip',tr('Transistor','ត្រង់ស៊ីស្ទ័រ'))+'</div>':'')+'</div><div class="bench"><h3>'+tx(l[0])+'</h3><div class="sim"><canvas id="studyWorld" tabindex="0" aria-label="'+tx(l[0])+' · '+tr('Rotate with arrow keys. Zoom with plus and minus.','ប្រើគ្រាប់ព្រួញដើម្បីបង្វិល។ ពង្រីកដោយសញ្ញាបូកនិងដក។')+'"></canvas><div class="simTop"><span>3D · '+tr('Drag to rotate','អូសដើម្បីបង្វិល')+'</span><div>'+button('minus3','−',false,'aria-label="'+tr('Zoom out','បង្រួម')+'"')+button('plus3','+',false,'aria-label="'+tr('Zoom in','ពង្រីក')+'"')+button('reset3',tr('Reset','កំណត់ឡើងវិញ'))+'</div></div><div class="simBase"><strong aria-live="polite" id="modelValue"></strong>'+(animatedIds.includes(i)?button('play3',playing?tr('Pause','ផ្អាក'):tr('Play','ចាប់ផ្ដើម')):'')+'</div></div><div class="sliders">'+slider('varA',tx(l[1]),l[2],l[3],labA)+slider('varB',tx(l[4]),l[5],l[6],labB)+'</div><div id="formula"></div><p>'+tx(l[10])+'</p></div></div><div id="quiz"><div class="row between"><h3>'+levelName(tier)+' · '+tr('Quiz','កម្រងសំណួរ')+'</h3><output id="total"></output></div><div id="qbody"></div><div class="row between">'+button('retry',tr('New practice','សាកម្ដងទៀត'))+'<div class="row">'+(tier<3?button('up',tr('Next level','កម្រិតបន្ទាប់'),true):'')+button('continue',i===21?tr('All lessons','មេរៀនទាំងអស់'):tr('Next lesson','មេរៀនបន្ទាប់'),tier===3)+'</div></div></div></div>'
+ dlg.setAttribute('aria-labelledby','lessonTitle')
+ if(!dlg.open)dlg.showModal()
+ dlg.scrollTop=0;buildQuiz();setup3D()
+}
+function changeTier(v){tier=v;save('level',tier);$('tierPicker').innerHTML=gradeTabs();if(dlg.open){openStudy(selected);dlg.querySelector('.levels .active').focus({preventScroll:true})}}
+function studyAction(a){
+ if(a.startsWith('tier'))changeTier(+a.at(-1))
+ else if(a==='up')changeTier(tier+1)
+ else if(a.startsWith('pick')){
+  const k=+a[4];attempts[k]=+a[5];buildQuiz()
+  let dest=$('qbody').querySelector('[data-action="'+a+'"]')
+  if(dest.disabled)dest=$('qbody').querySelector('button:not(:disabled)')||dlg.querySelector('[data-action=up],[data-action=continue]')
+  dest?.focus({preventScroll:true})
+ }
+ else if(a==='retry'){attempts=[null,null];round++;buildQuiz();$('quiz').scrollIntoView({block:'start'})}
+ else if(a==='language'){let pos=dlg.scrollTop;$('lang').onclick();openStudy(selected,true);dlg.scrollTop=pos}
+ else if(a==='reset3'){[labA,labB]=scenario(selected,tier);reset3D();openStudy(selected,true)}
+ else if(a==='play3'){playing=!playing;dlg.querySelector('[data-action=play3]').textContent=playing?tr('Pause','ផ្អាក'):tr('Play','ចាប់ផ្ដើម');drawLoop()}
+ else if(a==='minus3'||a==='plus3'){scale3=clamp(scale3*(a==='plus3'?1.16:1/1.16),.64,1.8);drawStudy()}
+ else if(a==='chip'){closeLesson();location.hash='mos';scrollTo(0,0)}
+}
+
+
 function closeLesson(){dlg.close();let restore=selected;history.replaceState(null,'',location.pathname+location.search+returnHash);selected=-1;if(origin?.isConnected)origin.focus({preventScroll:true});else document.querySelector('[href="#lesson-'+(restore+1)+'"]')?.focus({preventScroll:true})}
+dlg.onclose=()=>{if(!dlg.open){observer3?.disconnect();cancelAnimationFrame(animId)}}
 dlg.oncancel=e=>{e.preventDefault();closeLesson()}
 function render(){
  document.documentElement.lang=kh?'km':'en'
@@ -453,6 +932,7 @@ function render(){
  $('theme').setAttribute('aria-label',tr('Toggle dark mode','ប្ដូររបៀបងងឹត'))
  $('title').textContent=tr('Computer Science & Engineering','វិទ្យាសាស្ត្រនិងវិស្វកម្មកុំព្យូទ័រ')
  $('tabs').innerHTML=['pc','mos','courses'].map((v,i)=>button('mode'+v,art(22+i)+[tr('Computer lab','កុំព្យូទ័រ'),tr('Transistor','ត្រង់ស៊ីស្ទ័រ'),tr('22 lessons','២២ មេរៀន')][i],v===mode,'aria-pressed="'+(v===mode)+'"')).join('')
+ $('chooseTier').textContent=tr('Difficulty','កម្រិត');$('tierPicker').innerHTML=gradeTabs()
  $('lab').hidden=mode==='courses';$('libtitle').textContent=tr('Course library','បណ្ណាល័យមេរៀន')
  $('find').placeholder=tr('Search lessons','ស្វែងរកមេរៀន');$('find').setAttribute('aria-label',$('find').placeholder)
  if(mode!=='courses')panel()
@@ -462,7 +942,7 @@ function navigate(){
  let h=location.hash.slice(1),m=/^lesson-(\d+)$/.exec(h)
  if(m&&courses[+m[1]-1]){
  if(!dlg.open){origin=document.activeElement;returnHash='#'+mode}
- lesson(+m[1]-1);return
+ openStudy(+m[1]-1);return
  }
  if(dlg.open)dlg.close();selected=-1
  mode=['mos','courses'].includes(h)?h:'pc'
@@ -484,14 +964,9 @@ document.addEventListener('click',e=>{
  panel();draw()
  }else if(a==='close')closeLesson()
  else if(a==='hardware'){closeLesson();location.hash='pc';scrollTo(0,0)}
- else if(a==='continue'){if(selected===21){closeLesson();location.hash='courses'}else{history.replaceState(null,'','#lesson-'+(selected+2));lesson(selected+1)}}
- else if(a.startsWith('answer')){
- let ok=n===0
- dlg.querySelectorAll('.choice button').forEach(b=>b.classList.toggle('active',b===btn))
- $('response').textContent=ok?tr('Correct. ','ត្រឹមត្រូវ។ ')+tx(courses[selected][6]):tr('Try again. Check each step in the example.','សាកម្ដងទៀត។ ពិនិត្យជំហាននីមួយៗក្នុងឧទាហរណ៍។')
- if(ok){completed.add(selected);save('done',[...completed]);$('progress').textContent=completed.size+' / 22 '+tr('checks passed','សំណួរឆ្លើយត្រូវ');list()}
- }
- if(!btn.isConnected&&a!=='continue')document.querySelector('[data-action="'+a+'"]')?.focus({preventScroll:true})
+ else if(a==='continue'){if(selected===21){closeLesson();location.hash='courses'}else{history.replaceState(null,'','#lesson-'+(selected+2));openStudy(selected+1)}}
+ else studyAction(a)
+ if(!btn.isConnected&&a!=='continue')(dlg.open?dlg:document).querySelector('[data-action="'+a+'"]')?.focus({preventScroll:true})
 })
 if(load('dark',false))document.documentElement.classList.add('dark')
 window.addEventListener('hashchange',navigate)

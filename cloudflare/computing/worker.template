@@ -10,7 +10,7 @@ export default {
  async fetch(request,env){
   const u=new URL(request.url),p=u.pathname,head=request.method==='HEAD'
   if(!head&&request.method!=='GET')return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}})
-  if(p===path||p===path+'/'||p===path+'.html'||(p==='/'&&u.hostname.endsWith('.workers.dev')))return send(lab,'text/html; charset=utf-8',head)
+  if(p===path||p===path+'/'||p===path+'.html'||(p==='/'&&u.hostname.endsWith('.workers.dev')))return send(lab,'text/html; charset=utf-8',head,'no-cache')
   if(p===path+'.webp')return send(Uint8Array.from(atob(picture),c=>c.charCodeAt(0)),'image/webp',head)
   if(p===path+'-link.js')return send(catalog,'application/javascript; charset=utf-8',head,'no-cache')
   if(p==='/'||p===path+'-preview'){
