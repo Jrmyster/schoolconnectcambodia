@@ -973,8 +973,8 @@ function mount(host,km,level){
   return '<div class="feed '+(generated&&!failed&&!stale?'ok':'')+'"><b>USGS · '+state+'</b> '+(generated?time(generated):'')+'<br>'+(weekly?t('7 days · M4.5+','៧ ថ្ងៃ · M4.5+'):t('24 hours · M2.5+','២៤ ម៉ោង · M2.5+'))+(generated?' · '+reports.length+' '+t('earthquakes','រញ្ជួយដី'):'')+' '+button('refresh',busy?'…':t('Refresh','ផ្ទុកឡើងវិញ'),null,busy?'disabled':'')+'</div>'
  }
  let retryTimer
- async function update(retried=false){
-  if(busy||dead||document.hidden||!visible||mode===2||mode===3)return
+ async function update(retried=false,manual=false){
+  if(busy||dead||(!manual&&(document.hidden||!visible))||mode===2||mode===3)return
   clearTimeout(retryTimer)
   stamp=Date.now()
   const c=controller=new AbortController()
@@ -1000,7 +1000,7 @@ function mount(host,km,level){
    clearTimeout(timer)
    if(c===controller&&!dead){
     busy=false
-    if(failed&&!retried)retryTimer=setTimeout(()=>{if(c===controller)update(true)},1750)
+    if(failed&&!retried)retryTimer=setTimeout(()=>{if(c===controller)update(true,manual)},1750)
     if(mode<2){livePanel();paint()}
    }
   }
@@ -1125,7 +1125,7 @@ function mount(host,km,level){
   if(n===3)locateVol(0)
   if(n===2){mode=2;depth=continental?1200:1400;focus(107,18,1);spin(false);render()}
   if(n===1){mode=1;selected=null;focus(-174,12,1);spin(false);render()}
-  if(n<2&&Date.now()-stamp>=60000)update()
+  if(n<2&&Date.now()-stamp>=60000)update(false,true)
  }
  function showEvent(e){
   if(!e)return
@@ -1180,7 +1180,7 @@ function mount(host,km,level){
   else if(k==='more'||k==='less')zoomBy(k==='more'?1.36:1/1.36)
   else if(k==='names'){labelsOn=!labelsOn;controls();paint()}
   else if(k==='points'){pointsOn=!pointsOn;controls();b.setAttribute('aria-pressed',String(pointsOn));paint()}
-  else if(k==='refresh')update()
+  else if(k==='refresh')update(false,true)
   else if(k==='continent'||k==='ocean'){continental=k==='continent';render()}
   else if(k==='reset'){labelsOn=pointsOn=true;continental=true;filter=0;openMode(mode)}
   if(!b.isConnected&&e.detail===0)ui.querySelector('[data-act="'+k+'"]')?.focus({preventScroll:true})
@@ -1191,7 +1191,7 @@ function mount(host,km,level){
   if(e.target.id==='sites')locate(i)
   if(e.target.id==='vol')locateVol(i)
   if(e.target.id==='period'){
-   controller?.abort();controller=null;busy=false;stamp=0;generated=0;reports=[];weekly=!!i;failed=false;selected=null;livePanel();paint();update()
+   controller?.abort();controller=null;busy=false;stamp=0;generated=0;reports=[];weekly=!!i;failed=false;selected=null;livePanel();paint();update(false,true)
   }
   if(e.target.id==='mag'){filter=i?4+i:0;selected=null;livePanel();paint()}
   if(!e.target.isConnected)$('#'+e.target.id)?.focus({preventScroll:true})
