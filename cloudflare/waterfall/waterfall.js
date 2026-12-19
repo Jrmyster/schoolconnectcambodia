@@ -20,24 +20,24 @@ style.textContent=`
 #scc-falls[data-tone="violet"]{--veil:#f6effff7}
 #scc-falls[data-tone="night"]::after{background:linear-gradient(180deg,#03172ef7,#061b381f 56%,#0211251c 78%,#021125bd),linear-gradient(90deg,#071b37e0,transparent 80%)}
 #scc-falls.loaded ~ #root main>:is(.discover17,.cxEntry){
- background:linear-gradient(100deg,#002b25f2,#002e29d6 45%,#00282294 60%,transparent 73%)!important;
+ background:linear-gradient(100deg,#002b25f2,#002e29d6 48%,#002822b8 61%,transparent 73%)!important;
  color:#fff!important;text-shadow:0 1px 4px #001e1c;box-shadow:0 2px 9px #00191440,inset 0 0 0 1px #ffeba438;
  border-color:#ffdf995e!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important
 }
-#scc-falls.loaded ~ #root main>.discover17>span{max-width:44%;text-shadow:0 1px 3px #001e18,0 0 7px #001e18}
+#scc-falls.loaded ~ #root main>.discover17>span{max-width:37%;text-shadow:0 1px 3px #001e18,0 0 7px #001e18}
 #scc-falls.loaded ~ #root main>.cxEntry{background:linear-gradient(95deg,#002923ed,#002921cb 43%,transparent 68%,transparent 90%,#001c18b8)!important}
 #scc-falls.loaded ~ #root main>.cxEntry :is(b,svg){color:#ffe29c!important}
-#scc-falls.loaded ~ #root main>.cxEntry>svg:last-child{filter:drop-shadow(0 1px 3px #001914)}
+#scc-falls.loaded ~ #root main>.cxEntry>svg:last-child{filter:drop-shadow(0 1px 2px #001914) drop-shadow(0 0 4px #001914)}
 #scc-falls.loaded ~ #root main>:is(.discover17,.cxEntry):hover{border-color:#ffda8c!important}
 #scc-falls.loaded ~ #root main>:is(.discover17,.cxEntry):focus-visible{outline:3px solid #ffdf92;outline-offset:3px}
 #scc-falls.loaded:is([data-tone="green"],[data-tone="night"]) ~ #root main :is(h2,.library,.homeLabs>header,.desktop>header,.desktop>header a){text-shadow:0 1px 2px #001912,0 0 6px #001912,0 1px 10px #001912}
-#scc-falls.loaded ~ #root main>.desktop>header a{background:#002d27df!important;color:#ffe39e!important;border-radius:12px;padding:4px 10px}
+#scc-falls.loaded ~ #root main>.desktop :is(header,.head,.sectionHead)>a{background:#002d27df!important;color:#ffe39e!important;border-radius:12px;padding:4px 10px}
 
 .scc-water-window{position:absolute;inset:0;z-index:-2;overflow:hidden;contain:strict}
 .scc-rapids{display:block!important;position:absolute!important;inset:auto!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;background:none!important}
 @media(max-width:1050px){
  #scc-falls img{object-position:85% 47%;min-height:min(125vh,830px)}
- #scc-falls.loaded ~ #root main>.discover17>span{max-width:55%}
+ #scc-falls.loaded ~ #root main>.discover17>span{max-width:46%}
  #scc-falls.loaded ~ #root main>.cxEntry{background:linear-gradient(95deg,#002923f2,#002921bf 57%,transparent 80%,#001c1888)!important}
 }
 @media(max-width:760px){
@@ -45,12 +45,12 @@ style.textContent=`
  #scc-falls[data-tone="green"]::after{background:linear-gradient(180deg,#002d28ee,#00382d10 44%,transparent 74%,#002e268a)}
  #scc-falls.loaded ~ #root main>.discover17{
    display:block!important;padding:13px 28% 14px 12px!important;
-   background:linear-gradient(95deg,#002920e6,#002a21bf 58%,#00251d96 68%,transparent 79%)!important
+   background:linear-gradient(95deg,#002920e6,#002a21bf 58%,#00251dac 69%,transparent 79%)!important
  }
- #scc-falls.loaded ~ #root main>.discover17>img{float:left;width:clamp(44px,13vw,62px)!important;height:auto!important;aspect-ratio:1;object-fit:cover;margin:1px 10px 4px 0}
+ #scc-falls.loaded ~ #root main>.discover17>img{float:left;width:clamp(44px,12.2vw,56px)!important;min-height:0!important;height:clamp(44px,12.2vw,56px)!important;aspect-ratio:1;object-fit:cover;margin:0 10px 4px 0}
  #scc-falls.loaded ~ #root main>.discover17>span{display:block!important;max-width:none;width:auto!important}
  #scc-falls.loaded ~ #root main>.discover17>span>:is(small,strong){display:block;line-height:1.35}
- #scc-falls.loaded ~ #root main>.discover17>span>strong{margin-bottom:8px}
+ #scc-falls.loaded ~ #root main>.discover17>span>strong{margin-bottom:15px}
  #scc-falls.loaded ~ #root main>.cxEntry{background:linear-gradient(92deg,#002a22e6,#002c22af 60%,transparent 81%,#001e1a8f)!important}
  #scc-falls.loaded ~ #root main>.cxEntry>span{max-width:73%}
 }
