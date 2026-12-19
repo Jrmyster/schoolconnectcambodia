@@ -1,0 +1,38 @@
+name: SCC public navigation checks
+on:
+  push:
+    branches: [feature/computing-labs]
+    paths:
+      - 'cloudflare/computing/**'
+      - '.github/workflows/scc-public-regression.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check release code
+        working-directory: cloudflare/computing
+        run: node build.mjs --live
+      - name: Install isolated Chromium test runner
+        run: |
+          mkdir -p "$RUNNER_TEMP/scc-checks"
+          cp cloudflare/computing/*.spec.mjs cloudflare/computing/subjects.json "$RUNNER_TEMP/scc-checks/"
+          cd "$RUNNER_TEMP/scc-checks"
+          npm install --ignore-scripts --no-fund --no-audit @playwright/test@1.56.1
+          npx playwright install chromium
+      - name: Run production suite
+        env:
+          SCC_LIVE: '1'
+        run: |
+          cd "$RUNNER_TEMP/scc-checks"
+          npx playwright test navigation.spec.mjs --reporter=list --workers=1
+      - name: Check public legacy pages
+        if: success() || failure()
+        run: |
+          cd "$RUNNER_TEMP/scc-checks"
+          if test -f legacy.spec.mjs; then npx playwright test legacy.spec.mjs --reporter=list --workers=1; fi
