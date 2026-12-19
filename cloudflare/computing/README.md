@@ -4,6 +4,8 @@ The live site uses the Cloudflare Worker school-connect-computing. Its LEARNING 
 
 ## Homepage waterfall
 
+Release ab1a4991 improves visibility through the homepage Discovery and subject links. The r6 navigation script keeps the earlier r5 through r2 URLs working. The browser tests measure screenshot differences across the visible area beside Discovery at six viewport sizes, then check pausing, search, navigation and accessibility settings. The release can be rolled back to b1f527dc.
+
 Release b1f527dc adds the homepage waterfall to b5fdbb6f. The r5 navigation script includes ../waterfall/waterfall.js and still accepts the r2, r3 and r4 asset URLs. It reuses the Monsoon falls artwork at /scc-study/art/scene0.webp. The canvas uses a 1348 × 758 reference frame for the rock ledges. Update the ledges if replacing the artwork. It is decorative, excluded from the accessibility tree and ignores all pointer input. Pausing the backgrounds or choosing reduced motion leaves the still image in place. High contrast and data saving skip the effect. Leaving home removes the layers. The browser checks are in ../waterfall/waterfall.spec.mjs.
 
 ## Chemistry release

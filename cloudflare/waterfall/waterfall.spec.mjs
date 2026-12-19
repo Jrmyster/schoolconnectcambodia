@@ -28,14 +28,9 @@ for(const [width,height] of [[1366,844],[390,844],[360,740],[1920,1080],[820,118
  await expect(falls).toHaveCSS('pointer-events','none')
  await moving(water)
  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(2)
+ // Measure actual screen pixels through the page, including any layers over the water.
  const discovery=page.locator('main>.discover17')
  const bounds=await discovery.boundingBox()
- if([1366,390].includes(width)){
-   console.log('Layout '+width,await page.evaluate(()=>[...document.querySelectorAll('main > *, main>.discover17 *, main .hero > *,main .scene > *,main>.cxEntry *,main .hero .controls,main .lookup,main .hero a,main .desktop h2,main .desktop a,main .desktop button')].filter(el=>el.clientWidth&&el.getBoundingClientRect().y<innerHeight).map(el=>{
-     const {x,y,width,height}=el.getBoundingClientRect(),style=getComputedStyle(el)
-     return [el.tagName,el.className, ...[x,y,width,height].map(Math.round),style.backgroundColor, style.color,style.zIndex].join(' ')
-   })))
- }
  const frame=async()=>page.screenshot({type:'png'})
  const a=await frame()
  await page.waitForTimeout(250)
@@ -57,13 +52,9 @@ for(const [width,height] of [[1366,844],[390,844],[360,740],[1920,1080],[820,118
       const p=(y*innerWidth+x)*4,d=Math.abs(first[p+1]-second[p+1])
       n++;if(d>12)moved++;total+=d
     }
-    const preview=document.createElement('canvas')
-    preview.width=innerWidth<600?innerWidth:810;preview.height=preview.width*innerHeight/innerWidth
-    preview.getContext('2d').drawImage(s,0,0,preview.width,preview.height)
-    return {preview:preview.toDataURL('image/jpeg',.68),motion:moved/n,mean:total/n}
+    return {motion:moved/n,mean:total/n}
  },{a:a.toString('base64'),b:b.toString('base64'),bounds})
  console.log('Change in visible water',width,report.motion,report.mean)
- if([820,1366].includes(width))for(const chunk of report.preview.match(/.{1,4000}/g))console.log('View'+width+' '+chunk)
  expect(report.motion).toBeGreaterThan(.06)
  const pause=page.getByRole('button',{name:'Pause backgrounds',exact:true})
  await pause.click({timeout:5000})
