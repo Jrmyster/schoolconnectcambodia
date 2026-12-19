@@ -3,6 +3,12 @@ const path='/scc-study/computing'
 const lab=/*PAGE*/
 const picture=/*PIC*/
 const catalog=/*LINK*/
+const navigation=/*NAV*/
+const live=/*LIVE*/
+const asset=path+'-nav-r2.js'
+function enhance(html,trial=false){
+  return html.replace(/<\/head>/i,()=>'<script defer src="'+asset+'"'+(trial?' data-trial':'')+'></script></head>')
+}
 function send(data,type,head,cache='public, max-age=300'){
   return new Response(head?null:data,{headers:{'Content-Type':type,'Cache-Control':cache,'X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin'}})
 }
@@ -10,7 +16,9 @@ export default {
  async fetch(request,env){
   const u=new URL(request.url),p=u.pathname,head=request.method==='HEAD'
   if(!head&&request.method!=='GET')return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}})
-  if(p===path||p===path+'/'||p===path+'.html'||(p==='/'&&u.hostname.endsWith('.workers.dev')))return send(lab,'text/html; charset=utf-8',head,'no-cache')
+  if(p===asset)return send(navigation,'application/javascript; charset=utf-8',head,'no-cache')
+  if(p===path+'-pilot')return send(enhance(lab,true),'text/html; charset=utf-8',head,'no-store')
+  if(p===path||p===path+'/'||p===path+'.html'||(p==='/'&&u.hostname.endsWith('.workers.dev')))return send(live?enhance(lab):lab,'text/html; charset=utf-8',head,'no-cache')
   if(p===path+'.webp')return send(Uint8Array.from(atob(picture),c=>c.charCodeAt(0)),'image/webp',head)
   if(p===path+'-link.js')return send(catalog,'application/javascript; charset=utf-8',head,'no-cache')
   if(p==='/'||p===path+'-preview'){
@@ -33,7 +41,8 @@ export default {
     const withLink=html.includes('/scc-study/computing-link.js')?html:html.replace(/<\/head>/i,'<script defer src="/scc-study/computing-link.js"></script></head>')
     // SCC starts its learning router at / or /scc-study/. Normalize only the smoke-test alias.
     const view=p==='/'?withLink:withLink.replace(/<head([^>]*)>/i,'<head$1><script>history.replaceState(null,"","/"+location.hash)</script>')
-    return new Response(head?null:view,{headers})
+    const output=live||p!=='/'?enhance(view,p!=='/'):view
+    return new Response(head?null:output,{headers})
   }
   return new Response('Not found',{status:404})
  }

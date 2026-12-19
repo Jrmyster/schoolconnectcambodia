@@ -1,0 +1,101 @@
+.sc{--deep:#063e39;--mint:#d4f4e7;--gold:#ffdf96;--fg:#113d39;--line:#bed8ce;--white:#fff;--lite:#f2f9f5;--button:#05634f;color:inherit;font:600 14px/1.45 "Segoe UI",Arial,"Noto Sans Khmer",sans-serif;min-width:0;max-width:100%;box-sizing:border-box;letter-spacing:normal}
+.sc:lang(km){line-height:1.8}
+.sc *{box-sizing:border-box}
+.sc :is(a,button){font:inherit;line-height:1.5;color:var(--fg);background:var(--white);border:1px solid var(--line);border-radius:11px;padding:9px 13px;min-height:42px;height:auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;cursor:pointer;margin:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-transform:none;letter-spacing:normal;text-align:center;box-shadow:none}
+.sc :is(a,button):hover{color:#073b32;background:var(--mint);border-color:#56a890}
+.sc :is(button,a,input):focus-visible{outline:3px solid #eb9c1c!important;outline-offset:2px}
+.sc :is(a,button).scPrimary{background:var(--button);color:white;border-color:transparent}
+.sc .scNav,.sc .scTools,.sc .scStrip,.sc .scCrumbs,.sc .scGuide,.sc .scSearchOptions,.sc .scHead{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0}
+.sc .scTools{gap:4px}
+.sc .scTools button{background:transparent;border:none;color:inherit;padding:7px 10px;white-space:nowrap}
+.sc .scTools button:hover{color:#05372f;background:var(--mint)}
+.sc .scTools button[data-sc=schools]{display:none}
+.sc .scNav{margin:4px 0 13px;padding:5px;gap:3px;background:var(--deep);border-radius:15px;border:1px solid #387161;flex-wrap:nowrap}
+.sc .scNav :is(a,button){color:#fff;background:transparent;border:0;flex:1 1 auto;min-width:0;padding:7px 6px;white-space:nowrap}
+.sc .scNav :is(a,button):hover{background:#175d50}
+.sc .scNav [aria-current=page]{background:var(--gold);color:#183a30}
+.sc .scNav [aria-current=page]:hover{background:#fcebbf}
+.sc .scNav svg,.sc .scTools svg{flex:none}
+.sc .scCrumbs{gap:0 8px;font-size:13px;margin:2px 0 8px}
+.sc .scCrumbs :is(a,span){color:inherit;background:transparent;border:0;min-height:32px;padding:5px 1px;white-space:normal;border-radius:4px;text-align:left}
+.sc .scCrumbs a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:currentColor}
+.sc .scCrumbs a:hover{color:var(--deep);background:var(--mint)}
+.sc .scCrumbs i{opacity:.65;font-size:18px;font-style:normal}
+.sc .scStrip{margin:10px 0 16px}
+.sc .scGuide{border:1px solid var(--line);border-radius:16px;padding:14px;gap:9px;background:var(--lite);color:var(--fg);margin:14px 0}
+.sc .scGuide>div{flex:1 1 185px}
+.sc .scGuide progress{margin-top:7px;display:block;width:90%;height:7px;accent-color:var(--button)}
+.sc .scGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:12px}
+.sc .scGrid :is(a,button){justify-content:flex-start;text-align:left;min-height:49px}
+.sc h3{font-size:15px;letter-spacing:normal;margin:17px 0 9px;color:inherit;text-transform:none}
+.sc.scDialog,.sc.scPopup{background:var(--white);color:var(--fg);border:1px solid var(--line);box-shadow:0 24px 70px #031f2e40;overflow:auto;overscroll-behavior:contain;z-index:2147483000}
+.sc.scDialog{padding:0;border-radius:20px;margin:auto;width:min(570px,94vw);max-height:86dvh}
+.sc.scDialog::backdrop{background:#001c26a0}
+.sc.scDialog:not([open]),.sc.scPopup[hidden]{display:none!important}
+.sc .scWrap{padding:0 20px 18px}
+.sc .scHead{position:sticky;top:0;z-index:1;background:var(--white);padding:17px 0 12px;justify-content:space-between;flex-wrap:nowrap}
+.sc .scHead h2{font:700 21px/1.4 "Segoe UI",Arial,sans-serif;color:var(--fg);margin:0;letter-spacing:normal}
+.sc .scHead button{flex:none}
+.sc .scWrap p{color:var(--fg);font-size:15px;line-height:1.65;margin:6px 0 16px}
+.sc #scFind{background:var(--lite);color:var(--fg);border-radius:12px;width:100%;height:48px;border:1px solid #649d91;padding:0 14px;font:inherit;font-size:16px}
+.sc .scResult{display:flex;width:100%;justify-content:space-between;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:7px;background:transparent;padding:12px;min-height:46px;color:var(--fg)}
+.sc .scResult.scSelected{background:var(--mint)}
+.sc .scResult small{color:#08604c;font-size:12px;flex:none}
+.sc .scCount{margin:13px 0 5px}
+.sc .scSearchOptions{gap:5px;margin:9px 0}
+.sc .scSearchOptions :is(button,a){font-size:13px;background:var(--lite);color:var(--fg);padding:6px 9px}
+.sc.scPopup{position:fixed;z-index:2147483001;border-radius:14px;padding:7px}
+.sc.scToast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);border-radius:10px;background:#123b34;color:white;padding:12px 20px;z-index:2147483002}
+body.scSuggest .lookup>div{visibility:hidden!important}
+#root.scOn .sixBar,#root.scOn nav.bottom,#root.scOn .portalAccess .toneBar,#root.scOn [data-scc-computing-link]{display:none!important}
+#root.scOn .portalAccess{display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:46px;padding:0 0 4px;flex-wrap:wrap}
+#root.scOn .portalAccess .prefsRow{margin-left:auto}
+#root.scOn .portalAccess .s3Launch{order:-1}
+#root.scOn aside nav a[href="#home"],#root.scOn aside nav a[href="#pages"],#root.scOn aside nav a[href="#recent"],#root.scOn aside nav a[href="#saved"]{min-height:39px}
+#root.scOn .cxTopics{scroll-margin-top:76px}
+#root.scOn .cxCard span{max-width:93%}
+.scBar>.scTools{justify-content:flex-end}
+.scStudy .scStrip :is(button,a),.scStudy .scCrumbs{font-size:13px}
+.scStudy .scStrip{margin:0 0 13px}
+.scStudy .scStrip :is(button,a){padding:7px 10px}
+.scStudy .scCrumbs a{min-height:28px}
+@media(max-width:1100px){.sc .scNav :is(button,a){flex-direction:column;gap:3px;font-size:13px}.sc .scNav{align-items:stretch}}
+@media(max-width:800px){
+ body:has(.scBar){padding-bottom:calc(80px + env(safe-area-inset-bottom))!important}
+ #root.scOn .portalAccess{justify-content:center;gap:4px;min-height:0;border:none;margin:0 0 6px;padding:0}
+ #root.scOn .portalAccess .s3Launch{display:none!important}
+ #root.scOn .scToolsbar{flex:1}
+ .sc .scTools button[data-sc=schools]{display:inline-flex}
+ .sc .scTools{justify-content:space-around;gap:1px}
+ .sc .scTools button{padding:5px;flex:1;gap:4px;min-height:42px;font-size:13px}
+ .sc .scTools svg{width:17px}
+ .sc .scNav{position:fixed;bottom:0;left:0;right:0;width:100%;z-index:1100;margin:0;padding:5px 3px calc(5px + env(safe-area-inset-bottom));border-radius:0;border:0;border-top:1px solid #488e78;box-shadow:0 -2px 16px #001e2630}
+ .sc .scNav [data-sc=schools]{display:none}
+ .sc .scNav :is(a,button){flex:1 1 20%;font-size:12px;gap:3px;min-height:50px;white-space:normal;padding:4px 1px;line-height:1.35}
+ .sc .scNav svg{height:19px}
+ .sc .scGuide>div{flex-basis:100%}
+ .sc .scGuide progress{width:100%}
+ .sc .scGuide :is(a,button){flex:1 1 78px;min-height:46px;font-size:13px;padding:6px}
+ .sc .scStrip{gap:5px}
+ .sc .scStrip :is(a,button){padding:8px 9px;font-size:13px}
+ .sc .scCrumbs{font-size:12px;gap:0 6px}
+ .sc .scHead h2{font-size:18px}
+ .sc .scWrap{padding:0 13px 12px}
+ .sc .scGrid{gap:6px}
+ .sc .scGrid :is(a,button){padding:9px;font-size:14px}
+ .sc .scResult{padding:10px 7px}
+ .sc .scResult small{font-size:11px}
+}
+@media(max-width:365px){.sc .scTools button{font-size:12px}.sc .scNav :is(a,button){font-size:11px}.sc .scTools svg{width:15px}}
+@media(forced-colors:active){.sc [aria-current]{outline:2px solid Highlight}}
+#root.scOn main>button.shortMenu{display:none!important}
+#root.scOn .sc .scNav [aria-current] svg{color:inherit!important}
+#root.scOn .sc .scGuide button{color:#133f37!important;background:#fff!important;border:1px solid #96bcb0!important}
+#root.scOn .sc .scGuide button:hover{background:#c7f6e7!important}
+#root.scOn dialog.prefs{margin:auto;max-height:88dvh;overflow-y:auto}
+#root.scOn .scCrumbs+button{margin:0}
+#root.scOn .scNav svg{color:inherit}
+@media(max-width:800px){.sc [data-sc=sidebar]{display:none}html:has(.scBar){scroll-padding-bottom:84px}}
+#root.scOn main:has(.scCrumbs a[href="#subjects"]) > .courses > a.cxBack:first-of-type:not(:last-of-type),#root.scOn main:has(.scCrumbs a[href="#subjects"]) > .pageHead > a[href="#home"],#root.scOn main:has(.scCrumbs a[href="#subjects"]) > .courses.exCatalog > a.cxBack[href="#subjects"]{display:none}
+.sc .scNav [aria-current=page] svg,.sc .scNav [aria-current=page] path{stroke:#183a30!important}
+@media(min-width:801px){.scToolsbar .scTools{justify-content:flex-start}}

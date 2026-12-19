@@ -1,0 +1,74 @@
+// Run from this directory using @playwright/test with Chromium installed.
+// Defaults to the isolated preview. Set SCC_LIVE=1 to check production.
+import { test, expect } from '@playwright/test'
+import {readFileSync} from 'node:fs'
+const db=JSON.parse(readFileSync(new URL('./subjects.json',import.meta.url)))
+const origin='https://schoolconnectcambodia.com'
+const live=process.env.SCC_LIVE==='1'
+const base=origin+(live?'/':'/scc-study/computing-preview')
+const cs=origin+'/scc-study/computing'+(live?'':'-pilot')
+for(const width of [1366,390,360]){
+ test.describe('Navigation at '+width,()=>{
+  test.use({viewport:{width,height:844}})
+  test.beforeEach(async({page})=>{
+   await page.goto(base)
+   await expect(page.locator('.scNav')).toBeVisible()
+  })
+  test('Home, language, link target and quizzes',async({page})=>{
+   await expect(page.locator('a[href*="gofundme.com"]')).toHaveCount(1)
+   await expect(page.locator('.scNav a[href="#subjects"]')).toBeVisible()
+   for(let query of ['transistor','ត្រង់ស៊ីស្ទ័រ','transsistor']){
+    await page.locator('.lookup input').fill(query)
+    await expect(page.locator('.scPopup a').first()).toHaveAttribute('href',/computing.*#mos$/)
+    await expect(page.locator('.scPopup a').first()).toBeVisible()
+   }
+   await page.locator('.scPopup a').first().click()
+   await expect(page.locator('#status')).toContainText('nMOS')
+   await page.goto(cs+'?lang=km#lesson-3')
+   await expect(page.locator('#lessonTitle')).toHaveText(/[ក-៿]/)
+   await expect(page.locator('#lesson .levels button')).toHaveCount(4)
+   await expect(page.locator('#quiz fieldset')).toHaveCount(2)
+   await expect(page.locator('#studyWorld')).toBeVisible()
+   await page.locator('#lesson [data-action=close]').click()
+   await expect(page.locator('.brand')).toHaveAttribute('href',live?'/':'/scc-study/computing-preview')
+   await expect(page.locator('#cards a')).toHaveCount(22)
+  })
+  test('Subject indexes and visible media',async({page})=>{
+   test.setTimeout(150000)
+   await page.locator('.scNav a[href="#subjects"]').click()
+   await expect(page.locator('.cxCard')).toHaveCount(16)
+   await expect(page.locator('[data-scc-computing-link]')).toBeHidden()
+   for(let i=0;i<db.subjects.length;i++){
+    const id=db.subjects[i][0]
+    await page.goto(base+id)
+    await expect(page.locator('.scGuide')).toBeVisible()
+    await expect(page.locator('.cxTopics a')).toHaveCount(db.topics[i].length-1)
+    const refs=await page.locator('.cxTopics a,.cxLabLink').evaluateAll(el=>el.map(a=>a.getAttribute('href')))
+    expect(refs.sort()).toEqual(db.topics[i].map(a=>a[0]).sort())
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1)
+    await expect.poll(()=>page.locator('main img:visible').evaluateAll(images=>images.filter(i=>i.complete&&!i.naturalWidth).length)).toBe(0)
+   }
+  })
+  test('Existing labs, language and games remain available',async({page})=>{
+   await page.locator('.language:visible').first().click()
+   await expect(page.locator('.scNav')).toContainText('រៀន')
+   await page.locator('.language:visible').first().click()
+   for(const [hash,text] of [['#learn/math/trigonometry','Unit circle'],['#learn/computing/lab','Binary register'],['#titration','Unknown sample'],['#arcade','Angkor Spelling Bee'],['#race','Mekong Math Race']]){
+    await page.goto(base+hash)
+    await expect(page.locator('main')).toContainText(text)
+   }
+   await page.goto(origin+'/login')
+   await expect(page.locator('body')).toContainText('School & Student Portal')
+  })
+ })
+}
+test('Legacy local links do not disappear or redirect to the old homepage',async({request})=>{
+ test.setTimeout(150000)
+ for(const [path] of [...db.games,['/needs'],['/login'],['/school-inbox'],['/exam-prep']]){
+  if(!path.startsWith('/'))continue
+  const res=await request.get(origin+path,{timeout:15000})
+  expect(new URL(res.url()).pathname,path).not.toBe('/')
+  expect([200,401,403],path).toContain(res.status())
+ }
+})
+

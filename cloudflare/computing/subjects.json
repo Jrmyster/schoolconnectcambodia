@@ -1,0 +1,1740 @@
+{
+ "subjects": [
+  [
+   "#learn/math",
+   "Mathematics",
+   "គណិតវិទ្យា"
+  ],
+  [
+   "#learn/physical",
+   "Physical Sciences",
+   "វិទ្យាសាស្ត្ររូប"
+  ],
+  [
+   "#learn/life",
+   "Life Sciences",
+   "វិទ្យាសាស្ត្រជីវិត"
+  ],
+  [
+   "#learn/engineering",
+   "Engineering",
+   "វិស្វកម្ម"
+  ],
+  [
+   "#learn/computing",
+   "Computer Science & Engineering",
+   "វិទ្យាសាស្ត្រនិងវិស្វកម្មកុំព្យូទ័រ"
+  ],
+  [
+   "#learn/medicine",
+   "Medicine & Human Health",
+   "វេជ្ជសាស្ត្រ និងសុខភាព"
+  ],
+  [
+   "#learn/earth",
+   "Earth & Environmental Sciences",
+   "ផែនដី និងបរិស្ថាន"
+  ],
+  [
+   "#learn/space",
+   "Astronomy & Space Exploration",
+   "តារាសាស្ត្រ និងអវកាស"
+  ],
+  [
+   "#learn/language",
+   "Language & Linguistics",
+   "ភាសា និងភាសាវិទ្យា"
+  ],
+  [
+   "#learn/philosophy",
+   "Philosophy & Critical Thinking",
+   "ទស្សនវិជ្ជា និងការគិតបែបវិភាគ"
+  ],
+  [
+   "#learn/history",
+   "History & Civilization",
+   "ប្រវត្តិសាស្ត្រ និងអរិយធម៌"
+  ],
+  [
+   "#learn/society",
+   "Social & Behavioral Sciences",
+   "សង្គម និងអាកប្បកិរិយា"
+  ],
+  [
+   "#learn/arts",
+   "Art, Music & Theater",
+   "សិល្បៈ តន្ត្រី និងល្ខោន"
+  ],
+  [
+   "#learn/farm",
+   "Agriculture & Food Science",
+   "កសិកម្ម និងអាហារ"
+  ],
+  [
+   "#learn/skills",
+   "Practical Life & Career Skills",
+   "បំណិនជីវិត និងអាជីព"
+  ],
+  [
+   "#learn/future",
+   "Future Technologies & Civilization",
+   "បច្ចេកវិទ្យាអនាគត"
+  ]
+ ],
+ "topics": [
+  [
+   [
+    "#learn/math/lab",
+    "Build a solid",
+    "បង្កើតរាងតាន់"
+   ],
+   [
+    "#learn/math/arithmetic",
+    "Arithmetic",
+    "នព្វន្ត"
+   ],
+   [
+    "#learn/math/algebra",
+    "Algebra",
+    "ពិជគណិត"
+   ],
+   [
+    "#learn/math/geometry",
+    "Geometry",
+    "ធរណីមាត្រ"
+   ],
+   [
+    "#learn/math/trigonometry",
+    "Trigonometry",
+    "ត្រីកោណមាត្រ"
+   ],
+   [
+    "#learn/math/precalculus",
+    "Precalculus",
+    "មុនកាល់គុល"
+   ],
+   [
+    "#learn/math/calculus-i",
+    "Calculus I",
+    "កាល់គុល ១"
+   ],
+   [
+    "#learn/math/calculus-ii",
+    "Calculus II",
+    "កាល់គុល ២"
+   ],
+   [
+    "#learn/math/calculus-iii",
+    "Calculus III",
+    "កាល់គុល ៣"
+   ],
+   [
+    "#learn/math/linear-algebra",
+    "Linear Algebra",
+    "ពិជគណិតលីនេអ៊ែរ"
+   ],
+   [
+    "#learn/math/differential-equations",
+    "Differential Equations",
+    "សមីការឌីផេរ៉ង់ស្យែល"
+   ],
+   [
+    "#learn/math/probability-statistics",
+    "Probability & Statistics",
+    "ប្រូបាប៊ីលីតេ និងស្ថិតិ"
+   ],
+   [
+    "#learn/math/discrete-mathematics",
+    "Discrete Mathematics",
+    "គណិតវិទ្យាដាច់"
+   ],
+   [
+    "#learn/math/mathematical-logic",
+    "Mathematical Logic",
+    "តក្កវិទ្យាគណិត"
+   ],
+   [
+    "#learn/math/game-theory",
+    "Game Theory",
+    "ទ្រឹស្តីល្បែង"
+   ],
+   [
+    "#learn/math/chaos-theory-fractals",
+    "Chaos Theory & Fractals",
+    "ទ្រឹស្តីភាពវឹកវរ និងប្រភាគរាង"
+   ]
+  ],
+  [
+   [
+    "#learn/physical/lab",
+    "A complete circuit",
+    "សៀគ្វីពេញលេញ"
+   ],
+   [
+    "#learn/physical/general-chemistry",
+    "General Chemistry",
+    "គីមីវិទ្យាទូទៅ"
+   ],
+   [
+    "#learn/physical/organic-chemistry",
+    "Organic Chemistry",
+    "គីមីសរីរាង្គ"
+   ],
+   [
+    "#learn/physical/inorganic-chemistry",
+    "Inorganic Chemistry",
+    "គីមីអសរីរាង្គ"
+   ],
+   [
+    "#learn/physical/analytical-chemistry",
+    "Analytical Chemistry",
+    "គីមីវិភាគ"
+   ],
+   [
+    "#learn/physical/physical-chemistry",
+    "Physical Chemistry",
+    "គីមីរូប"
+   ],
+   [
+    "#learn/physical/biochemistry",
+    "Biochemistry",
+    "ជីវគីមី"
+   ],
+   [
+    "#learn/physical/quantum-mechanics",
+    "Quantum Mechanics",
+    "មេកានិចកង់ទិច"
+   ],
+   [
+    "#learn/physical/classical-mechanics",
+    "Classical Mechanics",
+    "មេកានិចបុរាណ"
+   ],
+   [
+    "#learn/physical/thermodynamics",
+    "Thermodynamics",
+    "ទែម៉ូឌីណាមិច"
+   ],
+   [
+    "#learn/physical/electromagnetism",
+    "Electromagnetism",
+    "អេឡិចត្រូម៉ាញេទិច"
+   ],
+   [
+    "#learn/physical/optics-photonics",
+    "Optics & Photonics",
+    "អុបទិក និងផូតូនិក"
+   ],
+   [
+    "#learn/physical/acoustics",
+    "Acoustics",
+    "សូរសាស្ត្រ"
+   ],
+   [
+    "#learn/physical/particle-physics",
+    "Particle Physics",
+    "រូបវិទ្យាភាគល្អិត"
+   ],
+   [
+    "#learn/physical/nuclear-physics",
+    "Nuclear Physics",
+    "រូបវិទ្យានុយក្លេអ៊ែរ"
+   ],
+   [
+    "#learn/physical/materials-science",
+    "Materials Science",
+    "វិទ្យាសាស្ត្រសម្ភារៈ"
+   ]
+  ],
+  [
+   [
+    "#learn/life/lab",
+    "Cell division",
+    "ចំណែកកោសិកា"
+   ],
+   [
+    "#learn/life/general-biology",
+    "General Biology",
+    "ជីវវិទ្យាទូទៅ"
+   ],
+   [
+    "#learn/life/cell-biology",
+    "Cell Biology",
+    "ជីវវិទ្យាកោសិកា"
+   ],
+   [
+    "#learn/life/molecular-biology",
+    "Molecular Biology",
+    "ជីវវិទ្យាម៉ូលេគុល"
+   ],
+   [
+    "#learn/life/genetics",
+    "Genetics",
+    "ពន្ធុវិទ្យា"
+   ],
+   [
+    "#learn/life/microbiology",
+    "Microbiology",
+    "មីក្រូជីវវិទ្យា"
+   ],
+   [
+    "#learn/life/immunology",
+    "Immunology",
+    "ភាពស៊ាំវិទ្យា"
+   ],
+   [
+    "#learn/life/botany",
+    "Botany",
+    "រុក្ខវិទ្យា"
+   ],
+   [
+    "#learn/life/zoology",
+    "Zoology",
+    "សត្វវិទ្យា"
+   ],
+   [
+    "#learn/life/evolutionary-biology",
+    "Evolutionary Biology",
+    "ជីវវិទ្យាវិវត្តន៍"
+   ],
+   [
+    "#learn/life/neuroscience",
+    "Neuroscience",
+    "វិទ្យាសាស្ត្រប្រសាទ"
+   ],
+   [
+    "#learn/life/ecology",
+    "Ecology",
+    "បរិស្ថានវិទ្យា"
+   ],
+   [
+    "#learn/life/marine-biology",
+    "Marine Biology",
+    "ជីវវិទ្យាសមុទ្រ"
+   ],
+   [
+    "#learn/life/biotechnology",
+    "Biotechnology",
+    "ជីវបច្ចេកវិទ្យា"
+   ],
+   [
+    "#learn/life/bioinformatics",
+    "Bioinformatics",
+    "ព័ត៌មានវិទ្យាជីវសាស្ត្រ"
+   ],
+   [
+    "#learn/life/astrobiology",
+    "Astrobiology",
+    "ជីវវិទ្យាតារាសាស្ត្រ"
+   ]
+  ],
+  [
+   [
+    "#learn/engineering/lab",
+    "Turn a lever",
+    "ដងថ្លឹង"
+   ],
+   [
+    "#learn/engineering/electrical-engineering",
+    "Electrical Engineering",
+    "វិស្វកម្មអគ្គិសនី"
+   ],
+   [
+    "#learn/engineering/mechanical-engineering",
+    "Mechanical Engineering",
+    "វិស្វកម្មមេកានិច"
+   ],
+   [
+    "#learn/engineering/biomedical-engineering",
+    "Biomedical Engineering",
+    "វិស្វកម្មជីវវេជ្ជសាស្ត្រ"
+   ],
+   [
+    "#learn/engineering/chemical-engineering",
+    "Chemical Engineering",
+    "វិស្វកម្មគីមី"
+   ],
+   [
+    "#learn/engineering/civil-engineering",
+    "Civil Engineering",
+    "វិស្វកម្មសំណង់ស៊ីវិល"
+   ],
+   [
+    "#learn/engineering/structural-engineering",
+    "Structural Engineering",
+    "វិស្វកម្មគ្រឿងបង្គុំ"
+   ],
+   [
+    "#learn/engineering/aerospace-engineering",
+    "Aerospace Engineering",
+    "វិស្វកម្មអាកាសចរណ៍ និងអវកាស"
+   ],
+   [
+    "#learn/engineering/environmental-engineering",
+    "Environmental Engineering",
+    "វិស្វកម្មបរិស្ថាន"
+   ],
+   [
+    "#learn/engineering/computer-engineering",
+    "Computer Engineering",
+    "វិស្វកម្មកុំព្យូទ័រ"
+   ],
+   [
+    "#learn/engineering/agricultural-engineering",
+    "Agricultural Engineering",
+    "វិស្វកម្មកសិកម្ម"
+   ],
+   [
+    "#learn/engineering/industrial-engineering",
+    "Industrial Engineering",
+    "វិស្វកម្មឧស្សាហកម្ម"
+   ],
+   [
+    "#learn/engineering/robotics-mechatronics",
+    "Robotics & Mechatronics",
+    "រ៉ូបូត និងមេកាត្រូនិក"
+   ],
+   [
+    "#learn/engineering/automotive-engineering",
+    "Automotive Engineering",
+    "វិស្វកម្មយានយន្ត"
+   ],
+   [
+    "#learn/engineering/systems-engineering",
+    "Systems Engineering",
+    "វិស្វកម្មប្រព័ន្ធ"
+   ],
+   [
+    "#learn/engineering/nanotechnology",
+    "Nanotechnology",
+    "ណាណូបច្ចេកវិទ្យា"
+   ],
+   [
+    "#learn/engineering/mining-geological-engineering",
+    "Mining & Geological Engineering",
+    "វិស្វកម្មរ៉ែ និងភូគព្ភសាស្ត្រ"
+   ]
+  ],
+  [
+   [
+    "#learn/computing/lab",
+    "Binary register",
+    "រ៉េជីស្ទ័រគោលពីរ"
+   ],
+   [
+    "#learn/computing/computer-programming",
+    "Computer Programming",
+    "ការសរសេរកម្មវិធី"
+   ],
+   [
+    "#learn/computing/python",
+    "Python",
+    "ភាសា Python"
+   ],
+   [
+    "#learn/computing/javascript",
+    "JavaScript",
+    "ភាសា JavaScript"
+   ],
+   [
+    "#learn/computing/c-plus-plus",
+    "C++",
+    "ភាសា C++"
+   ],
+   [
+    "#learn/computing/web-development",
+    "Web Development",
+    "ការបង្កើតគេហទំព័រ"
+   ],
+   [
+    "#learn/computing/artificial-intelligence",
+    "Artificial Intelligence",
+    "បញ្ញាសិប្បនិម្មិត"
+   ],
+   [
+    "#learn/computing/machine-learning",
+    "Machine Learning",
+    "ការរៀនរបស់ម៉ាស៊ីន"
+   ],
+   [
+    "#learn/computing/neural-networks",
+    "Neural Networks",
+    "បណ្ដាញណឺរ៉ូន"
+   ],
+   [
+    "#learn/computing/computer-vision",
+    "Computer Vision",
+    "ចក្ខុវិស័យកុំព្យូទ័រ"
+   ],
+   [
+    "#learn/computing/data-science",
+    "Data Science",
+    "វិទ្យាសាស្ត្រទិន្នន័យ"
+   ],
+   [
+    "#learn/computing/cybersecurity",
+    "Cybersecurity",
+    "សន្តិសុខសាយប័រ"
+   ],
+   [
+    "#learn/computing/computer-architecture",
+    "Computer Architecture",
+    "ស្ថាបត្យកម្មកុំព្យូទ័រ"
+   ],
+   [
+    "#learn/computing/cloud-computing",
+    "Cloud Computing",
+    "កុំព្យូទ័រពពក"
+   ],
+   [
+    "#learn/computing/quantum-computing",
+    "Quantum Computing",
+    "កុំព្យូទ័រកង់ទិច"
+   ],
+   [
+    "#learn/computing/video-game-development",
+    "Video Game Development",
+    "ការបង្កើតហ្គេម"
+   ],
+   [
+    "#learn/computing/virtual-augmented-reality",
+    "Virtual & Augmented Reality",
+    "ការពិតនិម្មិត និងការពិតបន្ថែម"
+   ],
+   [
+    "#learn/computing/3d-modeling-animation",
+    "3D Modeling & Animation",
+    "ម៉ូដែល និងចលនា 3D"
+   ],
+   [
+    "#learn/computing/autonomous-vehicles",
+    "Autonomous Vehicles",
+    "យានយន្តស្វយ័ត"
+   ]
+  ],
+  [
+   [
+    "#learn/medicine/lab",
+    "Pulse counter",
+    "វាស់ជីពចរ"
+   ],
+   [
+    "#learn/medicine/human-anatomy",
+    "Human Anatomy",
+    "កាយវិភាគវិទ្យាមនុស្ស"
+   ],
+   [
+    "#learn/medicine/human-physiology",
+    "Human Physiology",
+    "សរីរវិទ្យាមនុស្ស"
+   ],
+   [
+    "#learn/medicine/pathology",
+    "Pathology",
+    "រោគវិទ្យា"
+   ],
+   [
+    "#learn/medicine/pharmacology",
+    "Pharmacology",
+    "ឱសថវិទ្យា"
+   ],
+   [
+    "#learn/medicine/cardiology",
+    "Cardiology",
+    "ជំងឺបេះដូង"
+   ],
+   [
+    "#learn/medicine/neurology",
+    "Neurology",
+    "ប្រសាទសាស្ត្រ"
+   ],
+   [
+    "#learn/medicine/oncology",
+    "Oncology",
+    "មហារីកវិទ្យា"
+   ],
+   [
+    "#learn/medicine/dermatology",
+    "Dermatology",
+    "សើស្បែកវិទ្យា"
+   ],
+   [
+    "#learn/medicine/ophthalmology",
+    "Ophthalmology",
+    "ចក្ខុវិទ្យា"
+   ],
+   [
+    "#learn/medicine/dentistry",
+    "Dentistry",
+    "ទន្តសាស្ត្រ"
+   ],
+   [
+    "#learn/medicine/radiology",
+    "Radiology",
+    "វិទ្យុសាស្ត្រវេជ្ជសាស្ត្រ"
+   ],
+   [
+    "#learn/medicine/epidemiology",
+    "Epidemiology",
+    "អេពីដេមីសាស្ត្រ"
+   ],
+   [
+    "#learn/medicine/public-health",
+    "Public Health",
+    "សុខភាពសាធារណៈ"
+   ],
+   [
+    "#learn/medicine/nursing",
+    "Nursing",
+    "គិលានុបដ្ឋាក"
+   ],
+   [
+    "#learn/medicine/nutrition",
+    "Nutrition",
+    "អាហារូបត្ថម្ភ"
+   ],
+   [
+    "#learn/medicine/sports-medicine",
+    "Sports Medicine",
+    "វេជ្ជសាស្ត្រកីឡា"
+   ],
+   [
+    "#learn/medicine/veterinary-medicine",
+    "Veterinary Medicine",
+    "បសុពេទ្យ"
+   ]
+  ],
+  [
+   [
+    "#learn/earth/lab",
+    "Rising water",
+    "កម្ពស់ទឹក"
+   ],
+   [
+    "#learn/earth/geology",
+    "Geology",
+    "ភូគព្ភវិទ្យា"
+   ],
+   [
+    "#learn/earth/geography",
+    "Geography",
+    "ភូមិវិទ្យា"
+   ],
+   [
+    "#learn/earth/meteorology",
+    "Meteorology",
+    "ឧតុនិយម"
+   ],
+   [
+    "#learn/earth/climatology",
+    "Climatology",
+    "អាកាសធាតុវិទ្យា"
+   ],
+   [
+    "#learn/earth/oceanography",
+    "Oceanography",
+    "សមុទ្រវិទ្យា"
+   ],
+   [
+    "#learn/earth/hydrology",
+    "Hydrology",
+    "ជលសាស្ត្រ"
+   ],
+   [
+    "#learn/earth/volcanology",
+    "Volcanology",
+    "ភ្នំភ្លើងវិទ្យា"
+   ],
+   [
+    "#learn/earth/seismology",
+    "Seismology",
+    "រញ្ជួយដីវិទ្យា"
+   ],
+   [
+    "#learn/earth/mineralogy",
+    "Mineralogy",
+    "ខនិជវិទ្យា"
+   ],
+   [
+    "#learn/earth/paleontology",
+    "Paleontology",
+    "បុរាណជីវវិទ្យា"
+   ],
+   [
+    "#learn/earth/glaciology",
+    "Glaciology",
+    "ទឹកកកវិទ្យា"
+   ],
+   [
+    "#learn/earth/environmental-science",
+    "Environmental Science",
+    "វិទ្យាសាស្ត្របរិស្ថាន"
+   ],
+   [
+    "#learn/earth/renewable-energy",
+    "Renewable Energy",
+    "ថាមពលកកើតឡើងវិញ"
+   ],
+   [
+    "#learn/earth/waste-management",
+    "Waste Management",
+    "ការគ្រប់គ្រងសំណល់"
+   ],
+   [
+    "#learn/earth/conservation-biology",
+    "Conservation Biology",
+    "ជីវវិទ្យាអភិរក្ស"
+   ],
+   [
+    "#learn/earth/geographic-information-systems-gis",
+    "Geographic Information Systems (GIS)",
+    "ប្រព័ន្ធព័ត៌មានភូមិសាស្ត្រ"
+   ]
+  ],
+  [
+   [
+    "#learn/space/lab",
+    "Orbital clock",
+    "គន្លងភព"
+   ],
+   [
+    "#learn/space/the-solar-system",
+    "The Solar System",
+    "ប្រព័ន្ធព្រះអាទិត្យ"
+   ],
+   [
+    "#learn/space/stellar-evolution",
+    "Stellar Evolution",
+    "ការវិវត្តរបស់ផ្កាយ"
+   ],
+   [
+    "#learn/space/galaxies",
+    "Galaxies",
+    "កាឡាក់ស៊ី"
+   ],
+   [
+    "#learn/space/black-holes",
+    "Black Holes",
+    "ប្រហោងខ្មៅ"
+   ],
+   [
+    "#learn/space/cosmology",
+    "Cosmology",
+    "ចក្រវាលវិទ្យា"
+   ],
+   [
+    "#learn/space/relativity",
+    "Relativity",
+    "ទ្រឹស្តីធៀប"
+   ],
+   [
+    "#learn/space/exoplanets",
+    "Exoplanets",
+    "ភពក្រៅប្រព័ន្ធ"
+   ],
+   [
+    "#learn/space/spacecraft-engineering",
+    "Spacecraft Engineering",
+    "វិស្វកម្មយានអវកាស"
+   ],
+   [
+    "#learn/space/orbital-mechanics",
+    "Orbital Mechanics",
+    "មេកានិចគន្លង"
+   ],
+   [
+    "#learn/space/space-stations",
+    "Space Stations",
+    "ស្ថានីយអវកាស"
+   ],
+   [
+    "#learn/space/planetary-science",
+    "Planetary Science",
+    "វិទ្យាសាស្ត្រភព"
+   ],
+   [
+    "#learn/space/space-telescopes",
+    "Space Telescopes",
+    "តេឡេទស្សន៍អវកាស"
+   ],
+   [
+    "#learn/space/interstellar-travel",
+    "Interstellar Travel",
+    "ដំណើររវាងផ្កាយ"
+   ],
+   [
+    "#learn/space/the-search-for-extraterrestrial-life",
+    "The Search for Extraterrestrial Life",
+    "ការស្វែងរកជីវិតក្រៅផែនដី"
+   ]
+  ],
+  [
+   [
+    "#learn/language/lab",
+    "Sentence tree",
+    "ដើមឈើប្រយោគ"
+   ],
+   [
+    "#learn/language/english",
+    "English",
+    "ភាសាអង់គ្លេស"
+   ],
+   [
+    "#learn/language/khmer",
+    "Khmer",
+    "ភាសាខ្មែរ"
+   ],
+   [
+    "#learn/language/spanish",
+    "Spanish",
+    "ភាសាអេស្ប៉ាញ"
+   ],
+   [
+    "#learn/language/french",
+    "French",
+    "ភាសាបារាំង"
+   ],
+   [
+    "#learn/language/mandarin-chinese",
+    "Mandarin Chinese",
+    "ភាសាចិនកុកងឺ"
+   ],
+   [
+    "#learn/language/japanese",
+    "Japanese",
+    "ភាសាជប៉ុន"
+   ],
+   [
+    "#learn/language/korean",
+    "Korean",
+    "ភាសាកូរ៉េ"
+   ],
+   [
+    "#learn/language/grammar",
+    "Grammar",
+    "វេយ្យាករណ៍"
+   ],
+   [
+    "#learn/language/semantics",
+    "Semantics",
+    "អត្ថន័យវិទ្យា"
+   ],
+   [
+    "#learn/language/general-semantics",
+    "General Semantics",
+    "អត្ថន័យវិទ្យាទូទៅ"
+   ],
+   [
+    "#learn/language/pragmatics",
+    "Pragmatics",
+    "បរិបទវិទ្យា"
+   ],
+   [
+    "#learn/language/syntax",
+    "Syntax",
+    "វាក្យសម្ពន្ធ"
+   ],
+   [
+    "#learn/language/phonetics",
+    "Phonetics",
+    "សូរវិទ្យា"
+   ],
+   [
+    "#learn/language/etymology",
+    "Etymology",
+    "និរុត្តិវិទ្យា"
+   ],
+   [
+    "#learn/language/philosophy-of-language",
+    "Philosophy of Language",
+    "ទស្សនវិជ្ជាភាសា"
+   ],
+   [
+    "#learn/language/sociolinguistics",
+    "Sociolinguistics",
+    "សង្គមភាសាវិទ្យា"
+   ],
+   [
+    "#learn/language/language-acquisition",
+    "Language Acquisition",
+    "ការទទួលយកភាសា"
+   ],
+   [
+    "#learn/language/translation-interpretation",
+    "Translation & Interpretation",
+    "ការបកប្រែសំណេរ និងផ្ទាល់មាត់"
+   ],
+   [
+    "#learn/language/public-speaking",
+    "Public Speaking",
+    "ការនិយាយជាសាធារណៈ"
+   ],
+   [
+    "#learn/language/creative-writing",
+    "Creative Writing",
+    "ការសរសេរច្នៃប្រឌិត"
+   ]
+  ],
+  [
+   [
+    "#learn/philosophy/lab",
+    "Chain of reasoning",
+    "លំដាប់ហេតុផល"
+   ],
+   [
+    "#learn/philosophy/introduction-to-philosophy",
+    "Introduction to Philosophy",
+    "មូលដ្ឋានទស្សនវិជ្ជា"
+   ],
+   [
+    "#learn/philosophy/epistemology",
+    "Epistemology",
+    "ទ្រឹស្តីចំណេះដឹង"
+   ],
+   [
+    "#learn/philosophy/metaphysics",
+    "Metaphysics",
+    "បរមត្ថវិជ្ជា"
+   ],
+   [
+    "#learn/philosophy/ethics",
+    "Ethics",
+    "ក្រមសីលធម៌"
+   ],
+   [
+    "#learn/philosophy/formal-logic",
+    "Formal Logic",
+    "តក្កវិទ្យាទម្រង់"
+   ],
+   [
+    "#learn/philosophy/logical-fallacies",
+    "Logical Fallacies",
+    "កំហុសតក្កវិទ្យា"
+   ],
+   [
+    "#learn/philosophy/philosophy-of-science",
+    "Philosophy of Science",
+    "ទស្សនវិជ្ជាវិទ្យាសាស្ត្រ"
+   ],
+   [
+    "#learn/philosophy/philosophy-of-mind",
+    "Philosophy of Mind",
+    "ទស្សនវិជ្ជាចិត្ត"
+   ],
+   [
+    "#learn/philosophy/existentialism",
+    "Existentialism",
+    "អត្ថិភាពនិយម"
+   ],
+   [
+    "#learn/philosophy/humanism",
+    "Humanism",
+    "មនុស្សនិយម"
+   ],
+   [
+    "#learn/philosophy/determinism-free-will",
+    "Determinism & Free Will",
+    "និយតិនិយម និងឆន្ទៈសេរី"
+   ],
+   [
+    "#learn/philosophy/eastern-philosophy",
+    "Eastern Philosophy",
+    "ទស្សនវិជ្ជាបូព៌ា"
+   ],
+   [
+    "#learn/philosophy/buddhist-philosophy",
+    "Buddhist Philosophy",
+    "ទស្សនវិជ្ជាព្រះពុទ្ធសាសនា"
+   ],
+   [
+    "#learn/philosophy/scientific-skepticism",
+    "Scientific Skepticism",
+    "ការសង្ស័យបែបវិទ្យាសាស្ត្រ"
+   ],
+   [
+    "#learn/philosophy/cognitive-biases",
+    "Cognitive Biases",
+    "លម្អៀងការគិត"
+   ],
+   [
+    "#learn/philosophy/media-literacy",
+    "Media Literacy",
+    "អក្ខរកម្មប្រព័ន្ធផ្សព្វផ្សាយ"
+   ]
+  ],
+  [
+   [
+    "#learn/history/lab",
+    "Read a timeline",
+    "បន្ទាត់ពេលវេលា"
+   ],
+   [
+    "#learn/history/world-history",
+    "World History",
+    "ប្រវត្តិសាស្ត្រពិភពលោក"
+   ],
+   [
+    "#learn/history/cambodian-history",
+    "Cambodian History",
+    "ប្រវត្តិសាស្ត្រកម្ពុជា"
+   ],
+   [
+    "#learn/history/the-khmer-empire",
+    "The Khmer Empire",
+    "ចក្រភពខ្មែរ"
+   ],
+   [
+    "#learn/history/southeast-asian-history",
+    "Southeast Asian History",
+    "ប្រវត្តិសាស្ត្រអាស៊ីអាគ្នេយ៍"
+   ],
+   [
+    "#learn/history/ancient-civilizations",
+    "Ancient Civilizations",
+    "អរិយធម៌បុរាណ"
+   ],
+   [
+    "#learn/history/african-history",
+    "African History",
+    "ប្រវត្តិសាស្ត្រអាហ្វ្រិក"
+   ],
+   [
+    "#learn/history/european-history",
+    "European History",
+    "ប្រវត្តិសាស្ត្រអឺរ៉ុប"
+   ],
+   [
+    "#learn/history/asian-history",
+    "Asian History",
+    "ប្រវត្តិសាស្ត្រអាស៊ី"
+   ],
+   [
+    "#learn/history/american-history",
+    "American History",
+    "ប្រវត្តិសាស្ត្រអាមេរិក"
+   ],
+   [
+    "#learn/history/archaeology",
+    "Archaeology",
+    "បុរាណវិទ្យា"
+   ],
+   [
+    "#learn/history/anthropology",
+    "Anthropology",
+    "នរវិទ្យា"
+   ],
+   [
+    "#learn/history/history-of-science",
+    "History of Science",
+    "ប្រវត្តិវិទ្យាសាស្ត្រ"
+   ],
+   [
+    "#learn/history/history-of-technology",
+    "History of Technology",
+    "ប្រវត្តិបច្ចេកវិទ្យា"
+   ],
+   [
+    "#learn/history/agricultural-revolution",
+    "Agricultural Revolution",
+    "បដិវត្តន៍កសិកម្ម"
+   ],
+   [
+    "#learn/history/industrial-revolution",
+    "Industrial Revolution",
+    "បដិវត្តន៍ឧស្សាហកម្ម"
+   ],
+   [
+    "#learn/history/history-of-medicine",
+    "History of Medicine",
+    "ប្រវត្តិវេជ្ជសាស្ត្រ"
+   ],
+   [
+    "#learn/history/history-of-economic-systems",
+    "History of Economic Systems",
+    "ប្រវត្តិប្រព័ន្ធសេដ្ឋកិច្ច"
+   ]
+  ],
+  [
+   [
+    "#learn/society/lab",
+    "Friendship networks",
+    "បណ្ដាញមិត្តភាព"
+   ],
+   [
+    "#learn/society/psychology",
+    "Psychology",
+    "ចិត្តវិទ្យា"
+   ],
+   [
+    "#learn/society/sociology",
+    "Sociology",
+    "សង្គមវិទ្យា"
+   ],
+   [
+    "#learn/society/behavioral-science",
+    "Behavioral Science",
+    "វិទ្យាសាស្ត្រឥរិយាបថ"
+   ],
+   [
+    "#learn/society/cognitive-science",
+    "Cognitive Science",
+    "វិទ្យាសាស្ត្រពុទ្ធិ"
+   ],
+   [
+    "#learn/society/social-psychology",
+    "Social Psychology",
+    "ចិត្តវិទ្យាសង្គម"
+   ],
+   [
+    "#learn/society/child-development",
+    "Child Development",
+    "ការអភិវឌ្ឍកុមារ"
+   ],
+   [
+    "#learn/society/human-behavior",
+    "Human Behavior",
+    "អាកប្បកិរិយាមនុស្ស"
+   ],
+   [
+    "#learn/society/cultural-anthropology",
+    "Cultural Anthropology",
+    "នរវិទ្យាវប្បធម៌"
+   ],
+   [
+    "#learn/society/international-relations",
+    "International Relations",
+    "ទំនាក់ទំនងអន្តរជាតិ"
+   ],
+   [
+    "#learn/society/political-science",
+    "Political Science",
+    "វិទ្យាសាស្ត្រនយោបាយ"
+   ],
+   [
+    "#learn/society/economics",
+    "Economics",
+    "សេដ្ឋកិច្ចវិទ្យា"
+   ],
+   [
+    "#learn/society/international-development",
+    "International Development",
+    "ការអភិវឌ្ឍអន្តរជាតិ"
+   ],
+   [
+    "#learn/society/demography",
+    "Demography",
+    "ប្រជាសាស្ត្រ"
+   ],
+   [
+    "#learn/society/urban-planning",
+    "Urban Planning",
+    "ផែនការទីក្រុង"
+   ],
+   [
+    "#learn/society/peace-conflict-studies",
+    "Peace & Conflict Studies",
+    "ការសិក្សាសន្តិភាព និងជម្លោះ"
+   ],
+   [
+    "#learn/society/human-rights",
+    "Human Rights",
+    "សិទ្ធិមនុស្ស"
+   ]
+  ],
+  [
+   [
+    "#learn/arts/lab",
+    "Shadow puppet stage",
+    "ល្ខោនស្រមោល"
+   ],
+   [
+    "#learn/arts/drawing",
+    "Drawing",
+    "គំនូរខ្មៅដៃ"
+   ],
+   [
+    "#learn/arts/painting",
+    "Painting",
+    "គំនូរពណ៌"
+   ],
+   [
+    "#learn/arts/sculpture",
+    "Sculpture",
+    "ចម្លាក់"
+   ],
+   [
+    "#learn/arts/digital-art",
+    "Digital Art",
+    "សិល្បៈឌីជីថល"
+   ],
+   [
+    "#learn/arts/graphic-design",
+    "Graphic Design",
+    "រចនាក្រាហ្វិក"
+   ],
+   [
+    "#learn/arts/photography",
+    "Photography",
+    "ថតរូប"
+   ],
+   [
+    "#learn/arts/cinematography",
+    "Cinematography",
+    "សិល្បៈថតភាពយន្ត"
+   ],
+   [
+    "#learn/arts/film-production",
+    "Film Production",
+    "ផលិតភាពយន្ត"
+   ],
+   [
+    "#learn/arts/screenwriting",
+    "Screenwriting",
+    "សរសេរសាច់រឿងភាពយន្ត"
+   ],
+   [
+    "#learn/arts/animation",
+    "Animation",
+    "រូបភាពមានចលនា"
+   ],
+   [
+    "#learn/arts/theater-acting",
+    "Theater & Acting",
+    "ល្ខោន និងការសម្ដែង"
+   ],
+   [
+    "#learn/arts/music-theory",
+    "Music Theory",
+    "ទ្រឹស្តីតន្ត្រី"
+   ],
+   [
+    "#learn/arts/musical-instruments",
+    "Musical Instruments",
+    "ឧបករណ៍តន្ត្រី"
+   ],
+   [
+    "#learn/arts/music-production",
+    "Music Production",
+    "ផលិតតន្ត្រី"
+   ],
+   [
+    "#learn/arts/dance",
+    "Dance",
+    "របាំ"
+   ],
+   [
+    "#learn/arts/architecture",
+    "Architecture",
+    "ស្ថាបត្យកម្ម"
+   ],
+   [
+    "#learn/arts/fashion-design",
+    "Fashion Design",
+    "រចនាម៉ូដ"
+   ],
+   [
+    "#learn/arts/khmer-traditional-arts",
+    "Khmer Traditional Arts",
+    "សិល្បៈប្រពៃណីខ្មែរ"
+   ],
+   [
+    "#learn/arts/apsara-dance",
+    "Apsara Dance",
+    "របាំអប្សរា"
+   ],
+   [
+    "#learn/arts/cambodian-shadow-puppetry",
+    "Cambodian Shadow Puppetry",
+    "ល្ខោនស្រមោលស្បែកខ្មែរ"
+   ]
+  ],
+  [
+   [
+    "#learn/farm/lab",
+    "Irrigate rice beds",
+    "ស្រោចស្រពស្រែ"
+   ],
+   [
+    "#learn/farm/rice-cultivation",
+    "Rice Cultivation",
+    "ដំណាំស្រូវ"
+   ],
+   [
+    "#learn/farm/soil-science",
+    "Soil Science",
+    "វិទ្យាសាស្ត្រដី"
+   ],
+   [
+    "#learn/farm/plant-nutrition",
+    "Plant Nutrition",
+    "អាហារូបត្ថម្ភរុក្ខជាតិ"
+   ],
+   [
+    "#learn/farm/irrigation-systems",
+    "Irrigation Systems",
+    "ប្រព័ន្ធស្រោចស្រព"
+   ],
+   [
+    "#learn/farm/hydroponics",
+    "Hydroponics",
+    "ដាំដំណាំក្នុងទឹក"
+   ],
+   [
+    "#learn/farm/aquaponics",
+    "Aquaponics",
+    "ដាំដំណាំរួមនឹងចិញ្ចឹមត្រី"
+   ],
+   [
+    "#learn/farm/vertical-farming",
+    "Vertical Farming",
+    "កសិកម្មបញ្ឈរ"
+   ],
+   [
+    "#learn/farm/sustainable-agriculture",
+    "Sustainable Agriculture",
+    "កសិកម្មចីរភាព"
+   ],
+   [
+    "#learn/farm/agricultural-robotics",
+    "Agricultural Robotics",
+    "រ៉ូបូតកសិកម្ម"
+   ],
+   [
+    "#learn/farm/precision-agriculture",
+    "Precision Agriculture",
+    "កសិកម្មជាក់លាក់"
+   ],
+   [
+    "#learn/farm/food-chemistry",
+    "Food Chemistry",
+    "គីមីអាហារ"
+   ],
+   [
+    "#learn/farm/food-preservation",
+    "Food Preservation",
+    "ការរក្សាទុកអាហារ"
+   ],
+   [
+    "#learn/farm/aquaculture",
+    "Aquaculture",
+    "វារីវប្បកម្ម"
+   ],
+   [
+    "#learn/farm/animal-husbandry",
+    "Animal Husbandry",
+    "បសុបាលកម្ម"
+   ],
+   [
+    "#learn/farm/agricultural-economics",
+    "Agricultural Economics",
+    "សេដ្ឋកិច្ចកសិកម្ម"
+   ]
+  ],
+  [
+   [
+    "#learn/skills/lab",
+    "Market budget",
+    "ថវិកាទីផ្សារ"
+   ],
+   [
+    "#learn/skills/financial-literacy",
+    "Financial Literacy",
+    "ចំណេះដឹងហិរញ្ញវត្ថុ"
+   ],
+   [
+    "#learn/skills/entrepreneurship",
+    "Entrepreneurship",
+    "សហគ្រិនភាព"
+   ],
+   [
+    "#learn/skills/personal-budgeting",
+    "Personal Budgeting",
+    "ការរៀបចំថវិកាផ្ទាល់ខ្លួន"
+   ],
+   [
+    "#learn/skills/resume-writing",
+    "Resume Writing",
+    "សរសេរប្រវត្តិរូប"
+   ],
+   [
+    "#learn/skills/job-interviews",
+    "Job Interviews",
+    "សម្ភាសការងារ"
+   ],
+   [
+    "#learn/skills/communication-skills",
+    "Communication Skills",
+    "ជំនាញទំនាក់ទំនង"
+   ],
+   [
+    "#learn/skills/emotional-intelligence",
+    "Emotional Intelligence",
+    "បញ្ញាផ្លូវអារម្មណ៍"
+   ],
+   [
+    "#learn/skills/conflict-resolution",
+    "Conflict Resolution",
+    "ដោះស្រាយជម្លោះ"
+   ],
+   [
+    "#learn/skills/first-aid",
+    "First Aid",
+    "សង្គ្រោះបឋម"
+   ],
+   [
+    "#learn/skills/cooking",
+    "Cooking",
+    "ចម្អិនអាហារ"
+   ],
+   [
+    "#learn/skills/home-maintenance",
+    "Home Maintenance",
+    "ថែទាំផ្ទះ"
+   ],
+   [
+    "#learn/skills/automotive-maintenance",
+    "Automotive Maintenance",
+    "ថែទាំយានយន្ត"
+   ],
+   [
+    "#learn/skills/electronics",
+    "Electronics",
+    "អេឡិចត្រូនិក"
+   ],
+   [
+    "#learn/skills/carpentry",
+    "Carpentry",
+    "ជាងឈើ"
+   ],
+   [
+    "#learn/skills/plumbing",
+    "Plumbing",
+    "ប្រព័ន្ធបំពង់ទឹក"
+   ],
+   [
+    "#learn/skills/leadership",
+    "Leadership",
+    "ភាពជាអ្នកដឹកនាំ"
+   ],
+   [
+    "#learn/skills/time-management",
+    "Time Management",
+    "គ្រប់គ្រងពេលវេលា"
+   ],
+   [
+    "#learn/skills/university-preparation",
+    "University Preparation",
+    "ត្រៀមចូលសាកលវិទ្យាល័យ"
+   ],
+   [
+    "#learn/skills/scholarships-international-study",
+    "Scholarships & International Study",
+    "អាហារូបករណ៍ និងការសិក្សាក្រៅប្រទេស"
+   ]
+  ],
+  [
+   [
+    "#learn/future/lab",
+    "Solar microgrid",
+    "បណ្ដាញថាមពលព្រះអាទិត្យ"
+   ],
+   [
+    "#learn/future/the-future-of-artificial-intelligence",
+    "The Future of Artificial Intelligence",
+    "អនាគតបញ្ញាសិប្បនិម្មិត"
+   ],
+   [
+    "#learn/future/artificial-general-intelligence",
+    "Artificial General Intelligence",
+    "បញ្ញាសិប្បនិម្មិតទូទៅ"
+   ],
+   [
+    "#learn/future/robotics-automation",
+    "Robotics & Automation",
+    "រ៉ូបូត និងស្វ័យប្រវត្តិកម្ម"
+   ],
+   [
+    "#learn/future/autonomous-transportation",
+    "Autonomous Transportation",
+    "ដឹកជញ្ជូនស្វយ័ត"
+   ],
+   [
+    "#learn/future/automated-manufacturing",
+    "Automated Manufacturing",
+    "ផលិតកម្មស្វ័យប្រវត្តិ"
+   ],
+   [
+    "#learn/future/fusion-energy",
+    "Fusion Energy",
+    "ថាមពលបន្សំនុយក្លេអ៊ែរ"
+   ],
+   [
+    "#learn/future/advanced-energy-storage",
+    "Advanced Energy Storage",
+    "ការស្តុកថាមពលទំនើប"
+   ],
+   [
+    "#learn/future/smart-cities",
+    "Smart Cities",
+    "ទីក្រុងឆ្លាតវៃ"
+   ],
+   [
+    "#learn/future/circular-cities",
+    "Circular Cities",
+    "ទីក្រុងរាងរង្វង់"
+   ],
+   [
+    "#learn/future/floating-cities",
+    "Floating Cities",
+    "ទីក្រុងអណ្ដែតទឹក"
+   ],
+   [
+    "#learn/future/space-colonization",
+    "Space Colonization",
+    "ទីលំនៅក្នុងអវកាស"
+   ],
+   [
+    "#learn/future/brain-computer-interfaces",
+    "Brain–Computer Interfaces",
+    "ចំណុចប្រទាក់ខួរក្បាល និងកុំព្យូទ័រ"
+   ],
+   [
+    "#learn/future/regenerative-medicine",
+    "Regenerative Medicine",
+    "វេជ្ជសាស្ត្របង្កើតជាលិកាឡើងវិញ"
+   ],
+   [
+    "#learn/future/longevity-research",
+    "Longevity Research",
+    "ការស្រាវជ្រាវអាយុវែង"
+   ],
+   [
+    "#learn/future/programmable-matter",
+    "Programmable Matter",
+    "រូបធាតុអាចកំណត់កម្មវិធី"
+   ],
+   [
+    "#learn/future/resource-based-economics",
+    "Resource-Based Economics",
+    "សេដ្ឋកិច្ចផ្អែកលើធនធាន"
+   ],
+   [
+    "#learn/future/post-scarcity-economics",
+    "Post-Scarcity Economics",
+    "សេដ្ឋកិច្ចក្រោយភាពខ្វះខាត"
+   ],
+   [
+    "#learn/future/the-venus-project",
+    "The Venus Project",
+    "គម្រោងវីនុស"
+   ],
+   [
+    "#learn/future/the-zero-marginal-cost-society",
+    "The Zero Marginal Cost Society",
+    "សង្គមថ្លៃដើមបន្ថែមសូន្យ"
+   ],
+   [
+    "#learn/future/the-technological-singularity",
+    "The Technological Singularity",
+    "ឯកត្តភាពបច្ចេកវិទ្យា"
+   ]
+  ]
+ ],
+ "games": [
+  [
+   "#race",
+   "Mekong Math Race",
+   "ប្រណាំងគណិតវិទ្យាមេគង្គ"
+  ],
+  [
+   "/study-center/spelling-bee",
+   "Angkor Spelling Bee",
+   "ប្រកួតប្រកបពាក្យអង្គរ"
+  ],
+  [
+   "#fractions",
+   "Fraction duel",
+   "ប្រកួតប្រភាគ"
+  ],
+  [
+   "#light",
+   "Light mixer",
+   "លាយពន្លឺ"
+  ],
+  [
+   "#arcade/0",
+   "Molecule Builder",
+   "សង់ម៉ូលេគុល"
+  ],
+  [
+   "#arcade/1",
+   "Planet Architect",
+   "រចនាភព"
+  ],
+  [
+   "#arcade/2",
+   "Cambodia City Designer",
+   "រចនាទីក្រុងកម្ពុជា"
+  ],
+  [
+   "#arcade/3",
+   "Bridge Challenge",
+   "សង់ស្ពាន"
+  ],
+  [
+   "#arcade/4",
+   "Cell Explorer",
+   "រុករកកោសិកា"
+  ],
+  [
+   "#arcade/5",
+   "Equation Quest",
+   "ស្វែងរកសមីការ"
+  ],
+  [
+   "#arcade/6",
+   "Evolution Island",
+   "កោះវិវត្តន៍"
+  ],
+  [
+   "#arcade/7",
+   "Rice Farm Simulator",
+   "ល្បែងធ្វើស្រែ"
+  ],
+  [
+   "#arcade/8",
+   "Power the Village",
+   "ថាមពលភូមិ"
+  ],
+  [
+   "#arcade/9",
+   "Ocean Guardian",
+   "ការពារមហាសមុទ្រ"
+  ],
+  [
+   "#arcade/10",
+   "Robot Workshop",
+   "រោងជាងរ៉ូបូត"
+  ],
+  [
+   "#arcade/11",
+   "Future Civilization",
+   "អរិយធម៌អនាគត"
+  ],
+  [
+   "#arcade/12",
+   "Time Traveler",
+   "អ្នកធ្វើដំណើរឆ្លងពេល"
+  ],
+  [
+   "#arcade/13",
+   "Language Adventure",
+   "ដំណើរផ្សងព្រេងភាសា"
+  ],
+  [
+   "#arcade/14",
+   "Logic Detective",
+   "អ្នកស៊ើបអង្កេតតក្កវិជ្ជា"
+  ],
+  [
+   "/mathematics/target-number",
+   "Target Number",
+   "លេខគោលដៅ"
+  ],
+  [
+   "/mathematics/grid-battleship",
+   "Grid Battleship",
+   "នាវាចម្បាំង"
+  ],
+  [
+   "/science/pixel-map-reveal",
+   "Pixel Map Reveal",
+   "បង្ហាញផែនទី"
+  ],
+  [
+   "/science/historical-timeline-sorter",
+   "Timeline Sorter",
+   "រៀបព្រឹត្តិការណ៍"
+  ],
+  [
+   "/biology/escape-room",
+   "Biology Escape Room",
+   "បន្ទប់ជីវវិទ្យា"
+  ],
+  [
+   "/study-center/millionaire",
+   "Millionaire Challenge",
+   "ល្បែងសំណួរមហាសេដ្ឋី"
+  ],
+  [
+   "/study-center/jeopardy",
+   "Classroom Quiz Board",
+   "សំណួរក្នុងថ្នាក់"
+  ],
+  [
+   "/study-center/crossword",
+   "Crossword",
+   "ពាក្យឆ្លង"
+  ],
+  [
+   "/english/word-jigsaw",
+   "Word Jigsaw",
+   "ផ្គុំពាក្យ"
+  ],
+  [
+   "/english/vocabulary-mastermind",
+   "Vocabulary Mastermind",
+   "ទាយវាក្យសព្ទ"
+  ],
+  [
+   "/english/collaborative-mad-libs",
+   "Collaborative Mad Libs",
+   "បំពេញពាក្យ"
+  ],
+  [
+   "/english/sentence-scramble-relay",
+   "Sentence Scramble Relay",
+   "រៀបប្រយោគ"
+  ],
+  [
+   "/kids/adventure-map",
+   "Adventure Map",
+   "ផែនទីផ្សងព្រេង"
+  ],
+  [
+   "/spelling-forge",
+   "Spelling Forge",
+   "រៀនប្រកបពាក្យ"
+  ],
+  [
+   "/for-kids/word-popper",
+   "Word Popper",
+   "ល្បែងពាក្យ"
+  ],
+  [
+   "/for-kids/habitat-sorter",
+   "Habitat Sorter",
+   "លំនៅសត្វ"
+  ],
+  [
+   "/study-center/puzzles",
+   "Mind Gym",
+   "លំហាត់ខួរក្បាល"
+  ],
+  [
+   "#pendulum",
+   "Pendulum lab",
+   "ប៉ោល"
+  ],
+  [
+   "#flight",
+   "Ball trajectory lab",
+   "គន្លងបាល់"
+  ],
+  [
+   "#waves",
+   "Wave lab",
+   "រលក"
+  ]
+ ]
+}
