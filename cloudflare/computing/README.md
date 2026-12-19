@@ -1,6 +1,19 @@
 # SCC learning navigation and computing integration
 
-The live site uses the Cloudflare Worker school-connect-computing. Its LEARNING service binding points to school-connect-learning, the existing static Worker. Release 0b8e935d adds the Fulbright correction and versioned script. Release ad849fab supports returning browsers. The preceding version ffb4d1aa adds the resource corrections to the DNA and navigation release 8c7033e0. The previous navigation release was ce280b59. The learning site uses dec54091. The four-level release and rollback target for the navigation upgrade is a09ae46c. The previous computing release was 80b6553f.
+The live site uses the Cloudflare Worker school-connect-computing. Its LEARNING service binding points to school-connect-learning, the existing static Worker. Release b5fdbb6f adds the three chemistry labs to 0b8e935d. Release 0b8e935d adds the Fulbright correction and versioned script. Release ad849fab supports returning browsers. The preceding version ffb4d1aa adds the resource corrections to the DNA and navigation release 8c7033e0. The previous navigation release was ce280b59. The learning site uses dec54091. The four-level release and rollback target for the navigation upgrade is a09ae46c. The previous computing release was 80b6553f.
+
+## Chemistry release
+
+The chemistry module in ../chemistry/chemistry.js joins the navigation script at build time. The learning site and its titration lab stay on the original static Worker. The new module attaches to the main learning application and leaves the other routes intact. Production uses the r4 navigation asset. The earlier r2 and r3 asset names remain available.
+
+- https://schoolconnectcambodia.com/#chemistry
+- https://schoolconnectcambodia.com/#matter/motion
+- https://schoolconnectcambodia.com/#reactions
+- https://schoolconnectcambodia.com/#instruments
+
+These are classroom models. Instrument curves are illustrative and the reaction cards show selected structures. Review Khmer vocabulary with a chemistry teacher before using the examples for graded work.
+
+The standalone Playwright suite in ../chemistry/chemistry.spec.mjs runs on the published site by default. The original preflight used SCC_CANDIDATE=1 to load the chemistry script only inside the test browser before production activation. To restore the immediately preceding configuration, use Worker version 0b8e935d. No binding, DNS or route changes are needed for this rollback.
 
 ## Biology release
 

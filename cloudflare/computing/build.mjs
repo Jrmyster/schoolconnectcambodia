@@ -8,7 +8,10 @@ const js=page.split('<script>')[1].split('</script>')[0]
 const cs=vm.runInNewContext(js.slice(0,js.indexOf('// Orthographic'))+';courses.map((r,i)=>["@lesson-"+(i+1),...r[0].split("|"),r[1]])')
 const bio=read('biology.js').replace('/*BIOSTYLE*/',()=>JSON.stringify(read('biology.css')))
 new vm.Script(bio)
+const chem=read('../chemistry/chemistry.js')
+const listings=JSON.parse(chem.match(/^const directory=(.*)$/m)[1])
 const nav=read('navigation.js').replace('/*INDEX*/',()=>read('subjects.json').trim()).replace('/*CS*/',()=>JSON.stringify(cs)).replace('/*CSS*/',()=>JSON.stringify(read('navigation.css')))
+.replace('const labList=[',()=> 'const labList=[...'+JSON.stringify(listings)+',')+'\n'+chem
 new vm.Script(nav)
 const code=read('worker.template').replace('/*BIO*/',()=>JSON.stringify(bio)).replace('/*BIOACTIVE*/',()=>String(process.argv.includes('--biology')||process.argv.includes('--live'))).replace('/*PAGE*/',()=>JSON.stringify(page)).replace('/*PIC*/',()=>JSON.stringify(pic)).replace('/*LINK*/',()=>JSON.stringify(addon)).replace('/*NAV*/',()=>JSON.stringify(nav)).replace('/*LIVE*/',()=>String(process.argv.includes('--live')))
 

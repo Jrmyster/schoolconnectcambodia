@@ -28,7 +28,7 @@ assert.equal(cs.length,22)
 assert.equal(db.subjects.length,16)
 assert.equal(db.games.length,39)
 assert.equal(db.topics.flat().length,285)
-assert.equal(labs.length,24)
+assert.equal(labs.length,27)
 for(const list of [db.subjects,db.topics.flat(),cs,db.games,labs]){
  assert.equal(new Set(list.map(r=>r[0])).size,list.length)
  for(const [id,en,km] of list){
@@ -50,4 +50,3 @@ assert.equal(canonical('@lesson-3'),root+'/scc-study/computing?lang=en#lesson-3'
 assert.equal((await fetchPage(asset,'HEAD')).body,null)
 assert.equal((await fetchPage(asset,'POST')).status,405)
 console.log('Navigation checks passed for '+byId.size+' destinations, 16 guided paths, bilingual discovery, preview isolation and direct links.')
-
