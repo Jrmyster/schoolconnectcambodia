@@ -8,6 +8,8 @@ for(const width of [1366,390,820,360])test('Earth laboratory at '+width,async({b
  const page=await browser.newPage({viewport:{width,height:860},hasTouch:width<600,serviceWorkers:'block'})
  page.setDefaultTimeout(6500)
  const errors=[]
+ page.on('response',r=>{if(r.url().includes('usgs.gov/'))console.log(width,r.status(),r.url().split('/').at(-1))})
+ page.on('requestfailed',r=>{if(r.url().includes('usgs.gov/'))console.log(width,r.failure()?.errorText,r.url().split('/').at(-1))})
  page.on('pageerror',e=>{errors.push(e.message);console.log('Script error',e.message,e.stack?.slice(0,350))})
  page.on('console',e=>{if(e.text().includes('Earth lab'))console.log(e.text())})
  if(candidate){
@@ -48,8 +50,11 @@ for(const width of [1366,390,820,360])test('Earth laboratory at '+width,async({b
  await lab.locator('.events button').first().click()
  await expect(lab.locator('.detail')).toContainText('Depth')
  await fit()
+ await lab.locator('#period').scrollIntoViewIfNeeded()
  await lab.locator('#period').selectOption('1')
+ await expect(lab.locator('.feed')).toContainText('7 days')
  await expect(lab.locator('.events button').first()).toBeVisible({timeout:31000})
+ console.log('Weekly',width,await lab.locator('.feed').innerText())
  await lab.locator('#mag').selectOption('1')
  await click('mode2')
  await capture('inside')
