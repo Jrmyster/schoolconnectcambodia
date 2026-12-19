@@ -17,10 +17,10 @@ jobs:
           persist-credentials: false
       - name: Test student workflows
         env:
-          SCC_CANDIDATE: '0'
+          SCC_CANDIDATE: '1'
         run: |
           mkdir -p "$RUNNER_TEMP/geology"
-          cp cloudflare/geology/*.mjs "$RUNNER_TEMP/geology/"
+          cp cloudflare/geology/*.js cloudflare/geology/*.mjs "$RUNNER_TEMP/geology/"
           cd "$RUNNER_TEMP/geology"
           npm install --ignore-scripts --no-fund --no-audit @playwright/test@1.56.1
           npx playwright install chromium
