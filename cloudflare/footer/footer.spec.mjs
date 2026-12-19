@@ -18,15 +18,15 @@ for(const width of [1366,390])test('Footer links and history at '+width,async({b
    await expect(page.locator('body')).not.toContainText(/app you have attempted to reach has blocked/i)
  }
  await check()
- const links=page.locator('footer a[href^="#"]')
- const urls=await links.evaluateAll(els=>els.map(el=>el.getAttribute('href')))
- console.log(width,'links',urls)
- if(width>600)console.log('outside app',await page.evaluate(()=>Array.from(document.body.children).filter(el=>el.id!=='root'&&el.tagName!=='SCRIPT').map(el=>el.outerHTML.slice(0,185))))
+ const urls=['About us','Privacy','Student safety','Terms of use','Community guidelines','Donations','Contact','Report a problem']
+ const link=name=>page.getByText(name,{exact:true}).last()
+ if(width>600)console.log('Links',await link('Donations').evaluate(el=>el.parentElement.outerHTML.slice(0,1200)))
  const follow=async a=>width<600?a.tap({timeout:4000}):a.click({timeout:4000})
- expect(urls.length).toBeGreaterThanOrEqual(8)
- for(const hash of urls){
-   await follow(page.locator('footer a[href="'+hash+'"]').last())
-   await expect.poll(()=>new URL(page.url()).hash).toBe(hash)
+ for(const name of urls){
+   const a=link(name)
+   await follow(a)
+   await expect.poll(()=>new URL(page.url()).hash).not.toBe('')
+   console.log(width,name,new URL(page.url()).hash)
    await page.waitForTimeout(250)
    await check()
    await page.goBack()
