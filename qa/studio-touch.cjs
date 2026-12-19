@@ -1,0 +1,38 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict')
+const base=process.env.ORIGIN||'https://schoolconnectcambodia.com'
+;(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM||undefined,args:['--enable-unsafe-swiftshader']})
+ for(let width of [320,390,820,1440]){
+ const m=width<=820
+ const p=await browser.newPage({viewport:{width,height:820},hasTouch:m,isMobile:m})
+ let errors=[];p.on('pageerror',e=>errors.push(e.message))
+ const l=s=>p.locator(s),click=s=>m?l(s).tap():l(s).click(),id=n=>l('#llist').selectOption(String(n))
+ p.setDefaultTimeout(6500)
+ await p.goto(base+'/#lab3-309',{waitUntil:'domcontentloaded'})
+ await l('#lbit0').waitFor()
+ await click('#lbit0')
+ assert.equal(await l('#lv0').inputValue(),'136')
+ await p.screenshot({path:'qa/bits'+width+'.png'})
+ await click('#llang');await p.screenshot({path:'qa/km'+width+'.png'})
+ assert.equal(await l('#scc353').evaluate(e=>e.clientWidth>=e.scrollWidth-2),true)
+ await click('#llang');await id(3)
+ await click('#lparts')
+ const v=l('#lview'),box=await v.boundingBox(),x=box.x+box.width/2,y=box.y+box.height/2
+ await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x+box.width*.29,y-18,{steps:7});await p.mouse.up()
+ assert.notEqual(await l('#lv0').inputValue(),'-1')
+ await click('#lreset');await click('#lplay');await v.focus();await p.keyboard.press('ArrowRight')
+ await id(37);await click('#lparts')
+ await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x-45,y+15,{steps:4});await p.mouse.up()
+ await click('#lhome');await click('#lplay')
+ let target=await v.boundingBox()
+ await v[m?'tap':'click']({position:{x:target.width*.50,y:target.height*.887}})
+ assert.equal(await l('#litem1').getAttribute('aria-pressed'),'true')
+ await click('#lcheck');await click('#lsearch');await l('#lquery').fill('Pronunciation');await l('#lquery').press('Enter')
+ assert.equal(await l('#llist').inputValue(),'252')
+ await click('#lclose');await p.waitForURL(base+'/')
+ assert.deepEqual(errors,[])
+ console.log('PASS',width,'direct link, binary, km toggle, drag, tap center, search, return')
+ await p.close()
+ }
+ await browser.close()
+})().catch(e=>{console.error(e);process.exit(1)})

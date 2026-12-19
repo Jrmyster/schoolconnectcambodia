@@ -1,3 +1,4 @@
+import {studio,opener} from '../studio/build.mjs'
 import fs from 'node:fs'
 import vm from 'node:vm'
 const read=f=>fs.readFileSync(f,'utf8')
@@ -14,9 +15,9 @@ const [earthLoader,earth]=read('../geology/geology.js').split('// EARTH MODULE\n
 if(!earth)throw Error('Missing geology lab')
 new vm.Script(earth)
 const nav=read('navigation.js').replace('/*INDEX*/',()=>read('subjects.json').trim()).replace('/*CS*/',()=>JSON.stringify(cs)).replace('/*CSS*/',()=>JSON.stringify(read('navigation.css')))
-.replace('const labList=[',()=> 'const labList=[...'+JSON.stringify(listings)+',')+'\n'+chem+'\n'+read('../waterfall/waterfall.js')+'\n'+read('../footer/footer.js')+'\n'+earthLoader
+.replace('const labList=[',()=> 'const labList=[...'+JSON.stringify(listings)+',')+'\n'+chem+'\n'+read('../waterfall/waterfall.js')+'\n'+read('../footer/footer.js')+'\n'+earthLoader+'\n'+opener
 new vm.Script(nav)
-const code=read('worker.template').replace('/*EARTH*/',()=>JSON.stringify(earth)).replace('/*BIO*/',()=>JSON.stringify(bio)).replace('/*BIOACTIVE*/',()=>String(process.argv.includes('--biology')||process.argv.includes('--live'))).replace('/*PAGE*/',()=>JSON.stringify(page)).replace('/*PIC*/',()=>JSON.stringify(pic)).replace('/*LINK*/',()=>JSON.stringify(addon)).replace('/*NAV*/',()=>JSON.stringify(nav)).replace('/*LIVE*/',()=>String(process.argv.includes('--live')))
+const code=read('worker.template').replace('/*STUDIO*/',()=>JSON.stringify(studio)).replace('/*EARTH*/',()=>JSON.stringify(earth)).replace('/*BIO*/',()=>JSON.stringify(bio)).replace('/*BIOACTIVE*/',()=>String(process.argv.includes('--biology')||process.argv.includes('--live'))).replace('/*PAGE*/',()=>JSON.stringify(page)).replace('/*PIC*/',()=>JSON.stringify(pic)).replace('/*LINK*/',()=>JSON.stringify(addon)).replace('/*NAV*/',()=>JSON.stringify(nav)).replace('/*LIVE*/',()=>String(process.argv.includes('--live')))
 
 // Keep an invalid candidate out of the deployable output, even when a subprocess fails.
 import {execFileSync} from 'node:child_process'

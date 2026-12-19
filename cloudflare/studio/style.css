@@ -1,0 +1,85 @@
+#scc353{position:fixed;inset:0;margin:auto;box-sizing:border-box;background:#072d2b;color:#f5fff9;border:1px solid #397366;border-radius:22px;width:min(1160px,96vw);max-width:none;max-height:94dvh;padding:0;overflow:auto;overscroll-behavior:contain;scrollbar-color:#46796e #082e2d;font:500 16px/1.5 system-ui,'Noto Sans Khmer',sans-serif;color-scheme:dark;text-align:left}
+#scc353::backdrop{background:#011519d9}
+html:has(#scc353[open]){overflow:hidden}
+#scc353 *{box-sizing:border-box;letter-spacing:normal;min-width:0;line-height:1.46}
+#scc353 [hidden]{display:none!important}
+#scc353 :is(button,select,input){font:inherit;color:inherit;margin:0;max-width:100%;background:#103e3a;border:1px solid #46796e;border-radius:11px;min-height:44px;padding:8px 12px;outline-offset:2px;box-shadow:none;text-transform:none;cursor:pointer;width:auto;position:static;white-space:normal}
+#scc353 :is(button,select){font-weight:650;font-size:.92em}
+#scc353 :is(button,canvas,input,select):focus-visible{outline:3px solid #ffdc8d}
+#scc353 button:hover{background:#215950;border-color:#a3f4e0}
+#scc353 button:disabled{opacity:.55;cursor:default}
+#scc353 button[aria-pressed=true],#scc353 .sstgo{background:#ffe097;border-color:#ffe097;color:#102d2a}
+#scc353 .sstgo:hover{background:#fff4c5}
+#scc353 h2,#scc353 p{color:inherit;margin:0;padding:0;text-transform:none;text-shadow:none}
+#scc353 h2{font-size:clamp(1.42rem,2.3vw,2.1rem);font-weight:770;line-height:1.18;letter-spacing:-.025em}
+#scc353 small{font-size:.86rem;line-height:1.55;color:#c3dad4}
+#scc353 .ssttop,#scc353 .sstrow,#scc353 .sstfind,#scc353 .sstfoot{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#scc353 .ssttop{position:sticky;top:0;background:#062422;z-index:5;padding:10px 17px;border-bottom:1px solid #275652;flex-wrap:nowrap}
+#scc353 .ssttop strong{margin-right:auto;font-size:1.12rem;color:#adf4df}
+#scc353 .ssttop button{min-width:44px;padding-inline:10px}
+#scc353 .sstfind{padding:12px 18px}
+#scc353 .sstfind input{width:22%;cursor:text}
+#scc353 .sstfind select{flex:1;white-space:nowrap;text-overflow:ellipsis}
+#scc353 .sstgrid3{display:grid;grid-template-columns:1.24fr 1fr;align-items:start;background:#081d25}
+#scc353 .sstroom{position:relative;background:#07152a;overflow:hidden}
+#scc353 canvas{width:100%;display:block;touch-action:none;position:static;height:auto;max-height:none;background:#081a30;cursor:grab;aspect-ratio:40/23;border:0;border-radius:0}
+#scc353 .sstside{display:grid;gap:13px;padding:20px 22px 22px;background:#0a3534;min-height:100%;align-content:start}
+#scc353 .sstscene{align-self:stretch}
+#scc353 .sstviewtools{justify-content:center;padding:10px}
+#scc353 .sstviewtools button{padding:7px 12px;min-width:44px}
+#scc353 .sstcue{padding:11px 18px;color:#cee3e5;font-size:.91rem}
+#scc353 .ssttopic{color:#99e8ce;font-weight:700;font-size:.86rem}
+#scc353 .sstcallout{color:#ffe299;font-size:1.07rem;font-weight:680}
+#scc353 .sstanswers{display:grid;gap:8px}
+#scc353 .sstanswers button{text-align:left;display:flex;gap:10px;align-items:center;font-size:1rem}
+#scc353 .sstkey{font-weight:800;font-size:.87em;padding:2px 7px;border:1px solid;border-radius:8px}
+#scc353 input[type=range]{width:100%;display:block;height:38px;min-height:38px;padding:0;accent-color:#ffd377}
+#scc353 .sstreading{color:#a1ffdf;font-weight:750;font-size:1.24rem;font-variant-numeric:tabular-nums}
+#scc353 output{color:#ffe198;float:right;font-size:1.06rem;font-weight:700}
+#scc353 .sstnote{background:#082923;border-left:4px solid #f6c463;border-radius:8px;padding:10px 12px;overflow-wrap:anywhere}
+#scc353 .yes{border-color:#7df9cc;color:#b3ffe7}
+#scc353 .sstfoot{padding:13px 18px;justify-content:space-between;border-top:1px solid #33635e}
+#scc353 details{font-size:.94rem;color:#d4ede8}
+#scc353 summary{cursor:pointer;color:#aaf5d9;padding:7px 0;font-weight:700}
+#scc353 .sstlog{text-align:left;min-width:0;width:100%;margin-top:6px;font-size:.88rem}
+#scc353 .sstlog strong{color:#ffe198}
+#scc353 .sstbits{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
+#scc353 .sstbits button{padding:4px 0;font-size:.86rem}
+#scc353 .sstbits span{display:block;font-size:1.2rem}
+#scc353 .ssttryarea{height:126px;position:relative;border:1px dashed #73cebf;border-radius:11px}
+#scc353 .ssttryarea button{position:absolute;min-height:0;padding:0;border-radius:100%;background:#ffe097;color:#142240}
+#scc353 .sstplot{margin:0 15px;padding:10px;border-top:1px solid #265053}
+#scc353 .sstplot svg{display:block;width:100%;height:90px;cursor:crosshair;touch-action:pan-y}
+#scc353 .sstbadge{color:#aedcd2;font-variant-numeric:tabular-nums;font-size:.86rem}
+#scc353 .sstgap{flex:1}
+#scc353 [lang=km]{line-height:1.8}
+@media(max-width:800px){
+ #scc353{max-height:100dvh;width:100%;height:100dvh;border:none;border-radius:0}
+ #scc353 .sstgrid3{display:block}
+ #scc353 .sstscene{display:flex;flex-direction:column}
+ #scc353 .ssttop,#scc353 .sstfind,#scc353 .sstviewtools{padding:7px 10px;gap:6px}
+ #scc353 .ssttop{padding-top:max(7px,env(safe-area-inset-top))}
+ #scc353 .sstfind input{width:100%;display:none}
+ #scc353 .sstfind.sstopen input{display:block}
+ #scc353 .sstfind button{width:42px;padding-inline:1px}
+ #scc353 .sstfind select{padding:6px}
+ #scc353 .sstside{gap:11px;padding:16px}
+ #scc353 .ssttop strong{font-size:.98rem}
+ #scc353 .ssttop button{padding:7px;font-size:.84rem}
+ #scc353 .sstcue{padding:5px 12px 11px;font-size:.83rem}
+ #scc353 .sstplot svg{height:62px}
+ #scc353 .sstplot{padding:5px}
+ #scc353 .sstfoot{padding:12px 10px max(20px,env(safe-area-inset-bottom))}
+ #scc353 canvas{max-height:38dvh;object-fit:contain}
+ #scc353 .sstviewtools button{padding-inline:7px;font-size:.84rem}
+}
+@media(max-width:365px){#scc353 .ssttop strong{font-size:.84rem} #scc353 .ssttop button{min-width:37px;padding-inline:5px} #scc353 .sstviewtools button{min-width:38px}}
+@media(max-height:480px) and (min-width:620px){#scc353 .sstgrid3{display:grid;grid-template-columns:1fr 1fr}#scc353 canvas{max-height:none}}
+#scc353 .sstbits button{display:block!important;min-width:0!important;width:100%;text-align:center;line-height:1.2;white-space:normal}
+@media(max-width:480px){
+ #scc353 .sstbits{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ #scc353 .sstviewtools{gap:4px;padding:7px 4px}
+ #scc353 .sstviewtools button{font-size:.81rem;padding-inline:5px;min-width:36px}
+ #scc353 .sstplot{display:none}
+ #scc353 .sstcue{font-size:.79rem}
+}
