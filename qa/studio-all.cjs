@@ -34,10 +34,10 @@ const exe=process.env.CHROMIUM||undefined
  await page.screenshot({path:'qa/plane'+width+'.png'})
  await click('#lplay')
  await click('#lplay')
- await click('#lplus');await click('#lminus');await click('#lhome')
+ await click('#lcamera');await click('#lplus');await click('#lminus');await click('#lhome')
  await loc('#lv0').fill('2');await click('#lcheck');assert(await loc('#lfeedback').evaluate(t=>t.classList.contains('yes')))
  await click('#lsave');await click('#lreset')
- console.log(width,'Touch/click, choice, slider, animation, reset, legacy and family routes OK')
+ console.log(width,'Touch/click, choice, exact entry, animation, reset, legacy and family routes OK')
  let totals=0
  for(let chunk=0;chunk<labs.length;chunk+=16){
  let result=await page.evaluate(({start,rows,src,targets})=>{
@@ -51,6 +51,20 @@ const exe=process.env.CHROMIUM||undefined
      const correct=src[r.id-1].split('|').slice(1).map(t=>t.split('=')[0])
      if(targets[r.id]){
        const fields=document.querySelectorAll('#linputs input')
+       if(document.querySelector('#scc353 input[type=range]'))throw Error('unexpected slider')
+       for(let i=0;i<fields.length;i++){
+         const el=fields[i],opts=$('field'+i).querySelectorAll('[data-opt]')
+         if(opts.length){
+           for(let j of [0,opts.length-1]){opts[j].click();if(el.value!==opts[j].dataset.opt||opts[j].getAttribute('aria-pressed')!=='true')throw Error('tap option mismatch')}
+         }else{
+           set(el,el.min);if(!$('sub'+i).disabled)throw Error('lower bound')
+           $('add'+i).click()
+           if(Math.abs(+el.value-Number(el.min)-Number(el.step))>1e-6)throw Error('step size')
+           set(el,el.max);if(!$('add'+i).disabled)throw Error('upper bound')
+           set(el,'');if(!$('check').disabled||$('err'+i).hidden)throw Error('blank input')
+           set(el,el.min)
+         }
+       }
        for(let i=0;i<fields.length;i++){let el=fields[i];set(el,el.min);set(el,el.max);set(el,targets[r.id][i])}
        if(r.id===351)for(let k=0;k<3;k++)$('press').click()
        if(!$('output').innerText.trim()||/NaN|undefined|Infinity/.test($('output').innerText))throw Error('output malformed')

@@ -165,7 +165,11 @@ function render(canvas,row,turn=-.28,tilt=.32,t=.72,state){
   break
  case 'route':{
   let theta=X*Math.PI/180
-  const pos=f=>[-2.75+5.5*sin(2*theta)*f,.15+10.9*f*(1-f)*sin(theta)**2,0]
+  const pos=(f,a=theta)=>[-2.75+5.5*sin(2*a)*f,.15+10.9*f*(1-f)*sin(a)**2,0]
+  for(let j=0;j<=20;j++)s(...pos(j/20,Math.PI/6),.037,mint)
+  const target=pos(1,Math.PI/6)
+  ring(target[0],target[1],0,.22,mint)
+  tag('30°',target[0],.51,0,mint,.27)
   line(Array.from({length:41},(_,j)=>pos(j/40)),g,.026);s(...pos((t/TAU)%1),.166,w);break}
  case 'conic':
   spin(20,a=>{let x=cos(a)*1.38,z=sin(a)*1.38;edge([x,0,z],[0,2.33,0],h,.021)})
@@ -295,7 +299,7 @@ function render(canvas,row,turn=-.28,tilt=.32,t=.72,state){
  case 'wave':case 'sound':case 'stairs':case 'chart':case 'spectrum':case 'bars':
   if(n===330&&key==='wave'){let points=[];for(let j=0;j<=120;j++)points.push([j/24-2.5,1+.78*Math.sin(Math.PI*X*j/120)*Math.cos(t*2.5),0]);points[120][1]=1;line(points,c,.052);for(let j=0;j<=X;j++)s(5*j/X-2.5,1,0,.085,g);break}
   if(n===162||n===295||n===235||n===242||n===324||n===325||n===342||n===267||n===272||n===200||n===41||n===29){
-    for(let j=0;j<12;j++){let h=.1+1.98*state.sample(j/11);b((j-5.5)*.196,h/2,0,.165,h,.47,Math.round(state.fraction*11)===j?g:c)}break}
+    for(let j=0;j<12;j++){let h=.1+1.98*state.sample(j/11);b((j-5.5)*.196,h/2,0,.165,h,.47,Math.round((state.curveF??state.fraction)*11)===j?g:c)}break}
   spin(11,(a,j)=>{let y=key==='stairs'?.16+j*.171:key==='chart'?.36+1.55*abs(sin(j*1.5+n)):1.07+.82*sin(a+t);let x=(j-5)*.233;b(x,y/2,0,.177,y,key==='stairs'?1.26:.48,key==='spectrum'?colors[(j+1)%8]:j%2?h:B)});break
  case 'river':case 'sea':case 'pool':for(let i=0;i<6;i++){let a=[];spin(14,(q,j)=>a.push([j*.2-1.3,.4+.19*sin(q+t+i*.44),i*.31-.75]));line(a,i%2?c:u,.077)}break
  case 'cloud':case 'rain':case 'storm':
@@ -334,11 +338,11 @@ function render(canvas,row,turn=-.28,tilt=.32,t=.72,state){
   s(0,1.36,0,.52,g);tag(word||"KHR",0,1.39,.6,w,.42);break
  case 'gate':case 'door':
   for(let d of [-1,1])b(.74*d,.95,0,.21,1.9,.35,h);b(0,1.93,0,1.83,.23,.4,g)
-  pivot(-.6,0,0,1,()=>b(.62,.89,0,1.22,1.76,.16,wood),-.79-.68*ss);break
+  pivot(-.6,0,0,1,()=>b(.62,.89,0,1.22,1.76,.16,wood),n===323?-1.57*V/100:-.79-.68*ss);break
  case 'lock':b(0,.68,0,1.42,1.14,.75,h);ring(0,1.38,0,.51,w,1.57,0,.121);s(0,.74,.39,.173,k);break
  case 'key':ring(-.55,1.07,0,.44,g,1.57,0,.12);edge([-.16,1.07,0],[1.05,1.07,0],g,.106);for(let j of [.47,.84])edge([j,1.07,0],[j,.76,0],g,.094);break
  case 'bulb':s(0,1.32,0,.77,g);for(let j=0;j<3;j++)ring(0,.28+j*.16,0,.32,w,0,0,.093);break
- case 'battery':b(0,.9,0,1.36,1.6,.87,k);for(let j=0;j<4;j++)b(0,.38+.33*j,.45,1.09,.25,.05,j===3?g:mint);b(0,1.8,0,.61,.19,.47,w);break
+ case 'battery':b(0,.9,0,1.36,1.6,.87,k);for(let j=0;j<4;j++)b(0,.38+.33*j,.45,1.09,.25,.05,n===320?(V>50*j?mint:'#31415b'):j===3?g:mint);b(0,1.8,0,.61,.19,.47,w);break
  case 'panel':b(0,.56,0,.21,.94,.21,w);for(let i=0;i<12;i++)b((i%4-1.5)*.59,1.47-Math.floor(i/4)*.21,(Math.floor(i/4)-1)*.45,.54,.13,.46,u);break
  case 'tower':for(let d of [-1,1])edge([d*.64,0,0],[0,1.86,0],w,.067);s(0,1.93,0,.171,p);for(let i=1;i<4;i++)ring(0,1.93,0,i*.32,c,0,0,.028);break
  case 'pipe':line([[-1.06,.13,0],[-1.06,1.34,0],[.85,1.34,0],[.85,.57,0]],h,.168);s(.85,.25+.17*ss,0,.125,c);break
@@ -407,8 +411,16 @@ function render(canvas,row,turn=-.28,tilt=.32,t=.72,state){
   // Place the manipulated pieces in model space before projection.
   const on=state.pick,idx=state.active,chosen=idx===i
   if(state.numeric){
+    if(n===3&&i===0){
+      edge([-1.8,.14,1],[1.8,.14,1],w,.024)
+      for(let j=-3;j<=3;j++)edge([j*.60,.13,.91],[j*.60,.13,1.09],j?mint:g,.045)
+      const cg=(X*Y-200)/(100+Y)*.60
+      edge([cg,.15,1],[cg,2.04,1],V===0?mint:g,.018)
+      b(-1.2,.38,.53,.5,.47,.44,p)
+      tag('100 kg',-1.2,.91,.53,w,.24)
+    }
     if(n===3&&key==='durian'){x=X*.60;q=.34+Y/650;y=.16}
-    if(n===3&&key==='sign'){x=(X*Y-200)/(100+Y)*.60;y=1.94;z=0}
+    if(n===3&&key==='sign'){x=(X*Y-200)/(100+Y)*.60;y=2.01;z=1;q=.4;word=V===0?'CG ✓':'CG'}
     if(n===4&&i===1)word=X+' × '+Y
     if(n===4&&i!==1){
       for(let j=0;j<(i?Y:X);j++)pivot(x+(j%2-.5)*.75,.63*Math.floor(j/2),0,.4,()=>model(key))
@@ -418,7 +430,55 @@ function render(canvas,row,turn=-.28,tilt=.32,t=.72,state){
     if(n===10&&i===2){x=1.95+(V===0?0:Math.sign(V)*((t*.27%1)-.5)*2.1);y=Y*.06}
     if(n===10&&i===1){y=X*.053;tag(V>0?'→ Lake':V<0?'← Mekong':'Level',0,2.34,0,w,.39)}
     if(n===14&&i===1)x=V===0?0:Math.sign(V)*((t*.5%1)-.5)*1.8
-    if(n===15&&i>0)word=i===1?'Z '+X:'A '+V
+    if(n===15&&i===0){
+      const center=[-1.63,1.18,0]
+      for(let j=0;j<V;j++){
+        const a=j*2.4,ht=1-2*(j+.5)/V,rad=.56*sqrt(1-ht*ht)
+        s(center[0]+rad*cos(a),center[1]+.55*ht,rad*sin(a),.238,j<X?p:c)
+      }
+      tag(['Be','B','C','N','O','F'][X-4]+'-'+V,-1.64,2.34,0,w,.36)
+      return
+    }
+    if(n===15&&i>0)word=i===1?'p⁺ '+X:'n '+Y
+    if(n===26&&i===2){word=V+' H₂O';q=.45+.04*V;tag(word,x,2.18,0,c,.31)}
+    if(n===29||n===324){
+      if(key==='drop'){q*=.8;y+=.2-.4*((t*1.3)%1)}
+      if(key==='flask'){
+       const tintColor=V<0?'#79d9f9':V===0?'#ffbde3':'#ee5ba6'
+       pivot(x,y,z,q,()=>model(key,tintColor))
+       tag(n===29?(V===0?'Equal':V<0?'Acid':'Base'):(V<0?'Before':V===0?'End point':'Past'),x,2.3,z,tintColor,.28)
+       return
+      }
+    }
+    if(n===43&&i===1)q=.55+.5*(V+10000)/30000
+    if(n===59&&i===1)y=.12*Y
+    if(n===100&&i===2)word=fmt(V)+'×'
+    if(n===110&&i!==1)word=i===0?'Aa '+Y:'E '+X/2
+    if(n===116&&i===2)tag(Y+' NH₃',x,2.1,z,w,.3)
+    if(n===116&&i===1)tag(X+' H₂',x,2.38,z,w,.32)
+    if(n===151&&i===1)q=.51+.006*(X+2*Y)
+    if(n===164&&i===0){
+     const gridW=X*.074,gridH=Y*.074,x0=-2.12
+     b(x0,1.36,0,gridW,gridH,.12,tea)
+     for(let j=0;j<=X;j++)edge([x0-gridW/2+j*.074,1.36-gridH/2,.074],[x0-gridW/2+j*.074,1.36+gridH/2,.074],mint,.006,false)
+     for(let j=0;j<=Y;j++)edge([x0-gridW/2,1.36-gridH/2+j*.074,.074],[x0+gridW/2,1.36-gridH/2+j*.074,.074],mint,.006,false)
+     return
+    }
+    if(n===187&&i===2)tag((V>=0?'+':'')+V,x,2.31,z,V<0?p:mint,.29)
+    if(n===193&&i===2)tag(V<0?'—':String(V),x,2.25,z,V<25?p:mint,.34)
+    if(n===215&&i===1){for(const d of [-1,1])b(d*X/10,1,0,.1,1.91,1,V<0?p:mint);b(0,.71,.35,1.90,.71,.8,g);return}
+    if(n===217&&i===1){x=1.4*((t*V/10)%2-1);tag(X<Y?'Cut':X===Y?'Equal':'Pack',0,2.26,0,w,.32)}
+    if(n===222&&i===1)q=.41+.76/(1+V)
+    if(n===243&&i===0)x=-2.33+X*.025
+    if(n===269&&key==='sound'){
+     const curve=[];for(let j=0;j<=100;j++)curve.push([-1.43+.0286*j,1+.63*sin(TAU*(j*.01*X/220)-t),0]);line(curve,g,.037);return
+    }
+    if(n===299&&key==='bulb')q=.47+.062*Y
+    if(n===318&&i===2)tag(V<0?'—':String(V),x,2.3,z,mint,.34)
+    if(n===320&&key==='battery')tag(fmt(Math.max(0,V))+' Wh',x,2.06,z,V<0?p:mint,.3)
+    if(n===336&&i===0)tag('n = '+X,x,2.53,z,c,.3)
+    if(n===337&&i===0)tag(X+' ticks',x,2.48,z,g,.30)
+    if(n===351&&key==='target')q*=X/50
     if(n===19&&key==='gas')q=.44+X*.063
     if(n===21&&key==='sign')word=i?'+'+X:String(-2*Y)
     if(n===22&&key==='dots')return
@@ -446,7 +506,21 @@ function render(canvas,row,turn=-.28,tilt=.32,t=.72,state){
       }return
     }
     if(n===71&&key==='palm')q=.46+V*.046
-    if(n===72){if(i===1){x=X*.39;z=-Y*.39;q=.45}if(i===2)word=X+', '+Y}
+    if(n===72){if(i===0){
+      for(let j=-4;j<=4;j++){let m=j*.39
+       edge([m,0,-1.56],[m,0,1.56],j?u:w,j?.011:.025)
+       edge([-1.56,0,m],[1.56,0,m],j?u:w,j?.011:.025)
+      }
+      line([[0,.05,0],[X*.39,.05,0],[X*.39,.05,-Y*.39]],g,.04)
+      return
+    }if(i===1){x=X*.39;z=-Y*.39;q=.45}if(i===2)word=X+', '+Y}
+    if(n===95){
+     if(i)return
+     for(let j=-5;j<=5;j++){let a=j*.32;edge([a,0,-1.6],[a,0,1.6],j?u:w,.012);edge([-1.6,0,a],[1.6,0,a],j?u:w,.012)}
+     let end=[X*.32,.14,-Y*.32]
+     edge([0,.13,0],end,mint,.05);s(...end,.14,g);tag(X+', '+Y,end[0],.66,end[2],w,.33)
+     return
+    }
     if(n===73&&key==='bars'){for(let j=0;j<X;j++){const h=(j/X)**2*2.14;b((j/X-.5)*2.6,h*.5,0,2.56/X,h,.55,j%2?c:g)}return}
     if(n===75&&i===2)x=.64+1.46*X
     if(n===76&&key==='fruit'){

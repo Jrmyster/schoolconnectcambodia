@@ -15,8 +15,9 @@ const get=(key,alt)=>{try{return JSON.parse(localStorage.getItem('scc.353.'+key)
 const put=(key,value)=>{try{localStorage.setItem('scc.353.'+key,JSON.stringify(value));return true}catch{return false}}
 const solved=new Set([get('done',[])].flat().filter(x=>Number.isInteger(x)&&x>=1&&x<=353))
 let r,st,opts,km=false,filter='',list=labs,order=[],steps=[],logs=[],motion,drag,clock,turn,tilt,anim,stamp,choice,angle=0,check,taps=0,miss=0,tapTime=0,match=false,goal=0
-const t=(a,b)=>km?b:a,topic=x=>km?x.kh:x.topic,letter=n=>'ABCD'[n],unit=n=>fmt(n)+' '+r.unit
-const nums=()=>r.controls.map((_,i)=>+$('v'+i).value)
+const t=(a,b)=>km?b:a,topic=x=>km?x.kh:x.topic,letter=n=>'ABCD'[n],unit=n=>is(324)?(n===0?t('At endpoint','ដល់ចំណុចបញ្ចប់'):Math.abs(n)+(Math.abs(n)===1?' drop':' drops')+(n<0?' to endpoint':' past endpoint')):is(10)?(n===0?'0 m · '+t('Level','ស្មើ'):fmt(Math.abs(n))+' m → '+(n>0?t('Lake','បឹង'):t('Mekong','មេគង្គ'))):fmt(n)+' '+r.unit
+const nums=()=>[st.x,st.y].slice(0,r.controls.length)
+/*CONTROLS*/
 const button=(id,label,title='')=>'<button type="button" id="l'+id+'" '+(title?'aria-label="'+safe(title)+'" title="'+safe(title)+'"':'')+'>'+label+'</button>'
 function header(){
  dlg.innerHTML='<div class="ssttop"><strong>◈ '+t('3D Labs','ពិសោធន៍ 3D')+'</strong><span class="sstbadge" id="lcount"></span>'+button('lang',km?'English':'ខ្មែរ')+button('close','✕',t('Close','បិទ'))+'</div>'+
@@ -55,24 +56,34 @@ function shuffle(){
  for(let j=order.length-1;j>0;j--){const i=Math.floor(Math.random()*(j+1));[order[i],order[j]]=[order[j],order[i]]}
  if(r.order&&order.every((x,i)=>x===i))order.push(order.shift())
 }
-function resetPose(){st.focus=-1;st.offset=[];st.moving=false;if($('parts'))$('parts').setAttribute('aria-pressed','false');turn=is(98)?-.63:-.26;tilt=.33;st.zoom=1;clock=.72;angle=0;drag=null}
+function resetPose(){st.focus=-1;st.offset=[];st.moving=false;if($('parts'))$('parts').setAttribute('aria-pressed','false');turn=is(98)?-.63:-.26;tilt=.33;st.zoom=1;clock=is(329)?0:.72;angle=0;drag=null}
 function show(keep){
  cancelAnimationFrame(anim);populate()
  const title=safe(r.title),group=groups[r.cat],prev=keep?[st.x,st.y]:[]
  const classic=r.path.startsWith('/')&&!opts.cs
  const hasLink=r.id>=305||r.path.startsWith('/')
- $('main').innerHTML='<div class="sstgrid3"><div class="sstscene"><div class="sstroom"><canvas width="880" height="506" id="lview" tabindex="0" aria-label="'+title+' · '+t('Drag or use arrow keys to rotate','អូស ឬប្រើព្រួញដើម្បីបង្វិល')+'"></canvas></div>'+
- '<div class="sstrow sstviewtools">'+button('play','')+button('parts',r.controls?t('Adjust','កែប្រែ'):t('Move','ផ្លាស់ទី'))+button('minus','−',t('Zoom out','បង្រួម'))+button('plus','+',t('Zoom in','ពង្រីក'))+button('home','↺ '+t('View','ទិដ្ឋភាព'),t('Reset view','កំណត់ទិដ្ឋភាពឡើងវិញ'))+button('reset',t('Restart','ចាប់ផ្ដើមម្ដងទៀត'))+'</div>'+
- '<div id="lplot" class="sstplot" hidden></div><div id="lcue" class="sstcue"></div></div>'+
+ $('main').innerHTML='<div class="sstgrid3"><div class="sstscene"><div class="sststage"><div class="sstroom"><canvas width="880" height="506" id="lview" tabindex="0" aria-label="'+title+' · '+t('Drag or use arrow keys to rotate','អូស ឬប្រើព្រួញដើម្បីបង្វិល')+'"></canvas></div>'+
+ '<div class="sstrow sstviewtools">'+button('play','')+button('parts',r.controls?t('Adjust','កែប្រែ'):t('Move','ផ្លាស់ទី'))+button('camera','⊹ '+t('View','មើល'))+button('reset','↺ '+t('Restart','ចាប់ផ្ដើមឡើងវិញ'))+'</div>'+
+ '<div class="sstrow cameraTools" id="lcameraPanel" hidden>'+button('left','←',t('Turn left','បង្វិលឆ្វេង'))+button('right','→',t('Turn right','បង្វិលស្ដាំ'))+button('up','↑',t('Tilt up','ផ្អៀងឡើង'))+button('down','↓',t('Tilt down','ផ្អៀងចុះ'))+button('minus','−',t('Zoom out','បង្រួម'))+button('plus','+',t('Zoom in','ពង្រីក'))+button('home','↺',t('Reset view','កំណត់ទិដ្ឋភាពឡើងវិញ'))+'</div></div>'+
+ '<div id="lcue" class="sstcue"></div></div>'+
  '<div class="sstside"><div class="ssttopic">'+num(r.id)+' · '+safe(topic(r))+'</div><h2 lang="en" id="ltitle">'+title+'</h2>'+
- '<div class="sstcallout" id="lgoal" lang="en"></div><div id="linputs" class="sstanswers"></div><div id="lextra"></div>'+
- '<div id="loutput" class="sstreading" role="status"></div>'+
+ '<div class="sstcallout" id="lgoal" lang="en"></div><div id="ltool" class="instrument" hidden></div><div id="lsequence" class="sequence" hidden></div><div id="linputs" class="sstanswers"></div><div id="lextra"></div>'+
+ '<div class="measure" id="lmeasure"><div id="loutput" class="sstreading" role="status"></div><div class="sstrow" id="lcompare" hidden><span id="lreference"></span><b id="ldiff"></b>'+button('back','↶ '+t('Restore','ស្ដារ'))+'</div></div>'+
  '<div class="sstrow">'+button('check',t('Check','ពិនិត្យ'))+button('undo',t('Undo','ថយក្រោយ'))+button('save',t('Record trial','កត់ត្រា'))+button('remix',t('New challenge','សាកល្បងបន្ថែម'))+'</div>'+
  '<div class="sstnote" id="lfeedback" role="status" hidden></div><div id="llog" hidden></div>'+
+ '<details id="lgraph" hidden><summary>'+t('Explore the graph','ស្វែងយល់ពីក្រាហ្វ')+'</summary><div id="lplot" class="sstplot"></div></details>'+
  '<details id="labout"><summary>'+t('Explore further','ស្វែងយល់បន្ថែម')+'</summary><p lang="en">'+safe(r.idea)+'</p><p style="margin-top:8px" lang="km">'+safe(group[2])+'</p><small>'+safe(group[3])+'</small><p><small>'+t('This is a simplified model. Sizes and timing are illustrative.','នេះជាគំរូសាមញ្ញ។ ទំហំ និងពេលវេលាសម្រាប់បង្ហាញប៉ុណ្ណោះ។')+'</small></p></details></div></div>'+
  '<div class="sstfoot"><div class="sstrow">'+(classic?button('old',t('Original lab & quiz','ពិសោធន៍ និងសំណួរដើម')):'')+(hasLink?button('lesson',t('Open lesson','បើកមេរៀន')):'')+button('copy',t('Copy link','ចម្លងតំណ'))+'</div>'+button('move',t('Next lab →','ពិសោធន៍បន្ទាប់ →'))+'</div>'
  $('check').className='sstgo';$('move').className='sstgo'
  $('goal').textContent=r.task
+ $('measure').hidden=!r.controls
+ $('sequence').hidden=!r.order
+ $('graph').hidden=!r.controls
+ if(!r.controls)$('measure').classList.add('stepFact')
+ if(r.controls&&matchMedia('(min-width:801px)').matches){$('cue').after($('graph'));$('graph').open=innerHeight>=960}
+ $('camera').setAttribute('aria-expanded','false')
+ $('camera').setAttribute('aria-controls','lcameraPanel')
+ viewTools()
  $('undo').hidden=!r.order
  $('save').hidden=!r.controls
  $('remix').hidden=!!r.controls||!solved.has(r.id)
@@ -82,10 +93,12 @@ function show(keep){
  $('parts').onclick=()=>{st.moving=!st.moving;$('parts').setAttribute('aria-pressed',String(st.moving));hint();paint()}
  $('home').onclick=()=>{resetPose();hint();paint()}
  $('check').onclick=verify
- $('undo').onclick=()=>{steps.pop();choice=steps.at(-1)??-1;changed();controlsState()}
+ $('undo').onclick=()=>{steps.pop();choice=steps.at(-1)??-1;changed();controlsState();paint()}
  $('remix').onclick=()=>{choice=-1;steps=[];shuffle();match=r.order?false:!match;goal=match?(goal+1)%order.length:goal;changed();drawChoices();controlsState();paint()}
- $('save').onclick=()=>{let line=r.controls.map((c,i)=>c.name+' '+fmt(nums()[i])).join(' · ')+' → '+unit(st.value)
- if(logs.at(-1)!==line)logs=[...logs.slice(-2),line];logView()}
+ $('save').onclick=()=>{
+  if(!commitNumbers(true)||st.limit)return
+  logs=[...logs.slice(-2),capture()];logView()
+ }
  if(classic)$('old').onclick=()=>{dlg.close();opts.classic(r.path.split('#')[0])}
  $('lesson').onclick=()=>{
   const dst=r.path.startsWith('@')?'/scc-study/computing?lang='+(km?'km':'en')+'#'+r.path.slice(1):r.path.startsWith('#')?'/'+r.path:r.path
@@ -93,8 +106,7 @@ function show(keep){
  }
  $('copy').onclick=async()=>{const url=location.origin+'/#lab3-'+r.id;try{await navigator.clipboard.writeText(url);$('copy').textContent=t('Copied ✓','បានចម្លង ✓')}catch{$('copy').textContent=url}}
  if(r.controls){
-  $('inputs').innerHTML=r.controls.map(({name,min,max,step,start},i)=>'<label>'+safe(name)+'<output for="lv'+i+'" id="lz'+i+'"></output><input type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+(prev[i]??start)+'" id="lv'+i+'"></label>').join('')
-  r.controls.forEach((_,i)=>$('v'+i).oninput=()=>{changed();numeric()})
+  controlLayout(prev)
   addExtra();numeric();logView()
  }else{drawChoices();controlsState()}
  if(!r.controls)addExtra()
@@ -123,13 +135,20 @@ function controlsState(){
  })
  $('undo').disabled=!steps.length
  $('check').disabled=r.order?steps.length!==order.length:choice<0
- $('output').textContent=r.order?steps.map(x=>r.choices[x][0]).join(' → '):''
- $('output').hidden=!r.order||!steps.length
- $('cue').textContent=r.order?t('Tap the letters in order. Drag the scene to turn it.','ចុចតាមលំដាប់ ហើយអូសដើម្បីបង្វិល។'):t('Drag to rotate. Tap a letter to try a choice, then check your prediction.','អូសដើម្បីបង្វិល។ ចុចអក្សរដើម្បីជ្រើសរើស រួចពិនិត្យ។')
+ sequenceView()
+ $('output').textContent=''
+ $('measure').hidden=!r.order||!steps.length
+ $('output').hidden=$('measure').hidden
+ if(r.order&&choice>=0)$('output').textContent=r.choices[choice][1]
+ if(!r.order&&choice>=0&&st.review&&!match){
+   $('measure').hidden=$('output').hidden=false
+   $('output').textContent=r.choices[choice][1]
+ }
+
  hint();if(is(1)){turn=[.6,0,0][choice]??-.26;st.zoom=choice===1?1.4:1}
 }
 function verify(){
- if($('check').disabled)return
+ if($('check').disabled||(r.controls&&(!commitNumbers(true)||st.limit)))return
  let ok,why
  if(r.controls){
   ok=st.win&&(!is(351)||taps>=3);why=r.why
@@ -141,31 +160,29 @@ function verify(){
   why=r.choices[choice][1]
  }
  check=ok;st.reveal=true
+ if(r.choices&&!r.order){
+  $('measure').hidden=true
+  if(ok)st.review=true
+ }
  $('feedback').hidden=false;$('feedback').className='sstnote'+(ok?' yes':'')
  $('feedback').textContent=(ok?t('✓ Solved! ','✓ ត្រឹមត្រូវ! '):t('Try again. ','សាកល្បងម្ដងទៀត។ '))+why
+ if(ok&&r.choices&&!r.order&&!match)$('feedback').textContent+=' '+t('Tap another choice to compare.','ចុចចម្លើយផ្សេងដើម្បីប្រៀបធៀប។')
  if(ok){solved.add(r.id);put('done',Array.from(solved));populate();if(r.choices)$('remix').hidden=false}
  paint()
 }
-function logView(){
- $('log').hidden=!logs.length;$('log').innerHTML=logs.map((v,i)=>'<div class="sstlog"><strong>'+letter(i)+'</strong> '+safe(v)+'</div>').join('')
-}
 function numeric(){
- const [a,b=0]=nums()
+ const [a,b=0]=r.controls.map((c,i)=>snap(c,parseValue($('v'+i).value)))
  const [val,win]=r.calculate(a,b),c=r.controls[0]
  const limit=(is(145)&&b>a)||(is(193)&&val<0)||(is(318)&&val<0)
- const points=Array.from({length:41},(_,i)=>r.calculate(snap(c,c.min+(c.max-c.min)*i/40),b)[0])
- const lo=Math.min(...points,val),hi=Math.max(...points,val),scale=v=>(v-lo)/((hi-lo)||1)
- Object.assign(st,{x:a,y:b,value:val,win:win&&!limit,fraction:(a-c.min)/(c.max-c.min),sample:f=>scale(points[Math.round(f*40)])})
- r.controls.forEach((p,i)=>$('z'+i).textContent=fmt(i?b:a))
- $('output').textContent=limit?t('Exceeds available water','លើសបរិមាណទឹក'):unit(val)+(is(4)?' · '+a+' + '+b+' = '+(a+b):is(10)?val<0?' · Outflow':val>0?' · Inflow':' · Level':is(264)?' · '+(7-a)+' in second pile':is(309)?' · '+a.toString(2).padStart(8,'0'):is(163)?' · '+fmt(100-val)+'% second':is(295)?' · '+a*a+'× drag':is(284)?' · '+2**a+' pieces':is(336)?' · '+a+' linear':is(330)&&!Number.isInteger(a)?' · off resonance':'')
- $('save').disabled=limit
- $('cue').textContent=t('Drag the model to turn it. Tap the graph to change ','អូសគំរូដើម្បីបង្វិល។ ចុចក្រាហ្វដើម្បីប្ដូរ ')+c.name+'.'
- const plot=$('plot');plot.hidden=false
- const x=8+384*st.fraction,y=78-69*scale(val)
- plot.innerHTML='<div class="sstrow"><small>'+safe(r.unit)+' · '+fmt(lo)+' – '+fmt(hi)+'</small><span class="sstgap"></span><small>'+safe(c.name)+'</small></div><svg viewBox="0 0 400 88" preserveAspectRatio="none" role="img" aria-label="'+safe(c.name+' → '+r.unit)+'"><path d="M8 8V78H392" fill="none" stroke="#638995"/><polyline fill="none" stroke="#81f4d5" stroke-width="2.8" points="'+points.map((v,i)=>(8+i*9.6)+','+(78-69*scale(v))).join(' ')+'"/><path d="M'+x+' 6V80" stroke="#ffdc97" stroke-dasharray="4 3"/><circle cx="'+x+'" cy="'+y+'" r="6" fill="#ffdc97"/></svg><div class="sstrow"><small>'+c.min+'</small><span class="sstgap"></span><small>'+c.max+'</small></div>'
- plot.onclick=e=>{let rect=plot.querySelector('svg').getBoundingClientRect();$('v0').value=snap(c,c.min+(c.max-c.min)*((e.clientX-rect.left)/rect.width*400-8)/384);$('v0').oninput()}
+ Object.assign(st,{x:a,y:b,value:val,limit,invalid:false,win:win&&!limit,fraction:(a-c.min)/(c.max-c.min)})
+ st.start??=capture()
+ refreshControls()
+ $('output').textContent=limit?t('Exceeds available water','លើសបរិមាណទឹក'):unit(val)+(is(4)?' · '+a+' + '+b+' = '+(a+b):is(10)?'':is(264)?' · '+(7-a)+' in second pile':is(309)?' · '+a.toString(2).padStart(8,'0'):is(163)?' · '+fmt(100-val)+'% second':is(295)?' · '+a*a+'× drag':is(284)?' · '+2**a+' pieces':is(336)?' · '+a+' linear':is(330)&&!Number.isInteger(a)?' · off resonance':'')
+ $('check').disabled=$('save').disabled=limit
+ trialView()
+ renderPlot()
  if(is(309))for(let j=0;j<8;j++){const on=!!(a&(128>>j));$('bit'+j).setAttribute('aria-pressed',String(on));$('bit'+j).lastChild.textContent=on?'1':'0'}
- if(is(351)){taps=miss=tapTime=0;target()}
+ if(is(351)){if(st.targetSize!==a)taps=miss=tapTime=0;st.targetSize=a;target()}
  hint()
  paint()
 }
@@ -209,7 +226,15 @@ function target(){
 function hint(){
  let el=$('cue')
  if(st.moving)el.textContent=st.numeric?t('Drag across the model to change ','អូសដើម្បីប្ដូរ ')+r.controls[0].name+(r.controls[1]?t('. Drag up or down for ', '។ អូសឡើងចុះដើម្បីប្ដូរ ')+r.controls[1].name:'')+'.':t('Drag a piece to rearrange the scene. Use ↺ to restore it.','អូសដើម្បីផ្លាស់ទីវត្ថុ។ ចុច ↺ ដើម្បីដាក់ទីតាំងដើម។')
- else el.textContent=st.numeric?t('Drag to rotate. Use Adjust to change values on the model.','អូសដើម្បីបង្វិល។ ចុច កែប្រែ ដើម្បីប្ដូរតម្លៃ។'):r.order?t('Tap the letters in order. Drag the scene to turn it.','ចុចតាមលំដាប់ ហើយអូសដើម្បីបង្វិល។'):t('Drag to rotate. Pick a letter, then check your prediction.','អូសដើម្បីបង្វិល។ ជ្រើសរើសអក្សរ រួចពិនិត្យ។')
+ else el.textContent=st.numeric?(
+ is(3)?t('Drag the durian to move the load. Drag the sky to rotate.','អូសផ្លែទុរេនដើម្បីផ្លាស់ទី។ អូសផ្ទៃមេឃដើម្បីបង្វិល។'):
+ is(309)?t('Tap a lantern to turn its bit on or off.','ចុចចង្កៀងដើម្បីបើក ឬបិទប៊ីត។'):
+ is(29,324)?t('Tap the drop to add a dose. Drag the background to rotate.','ចុចដំណក់ដើម្បីបន្ថែម។ អូសផ្ទៃខាងក្រោយដើម្បីបង្វិល។'):
+ is(7)?t('Tap the turbine to open or close the channel.','ចុចទួរប៊ីនដើម្បីបើក ឬបិទច្រក។'):
+ is(64)?t('Swap the rows and columns. Does the total change?','ប្ដូរជួរដេក និងជួរឈរ។ តើចំនួនសរុបប្រែប្រួលទេ?'):
+ is(264)?t('Tap the mango to move one fruit to the left.','ចុចផ្លែស្វាយដើម្បីផ្លាស់ទីមួយទៅឆ្វេង។'):
+ t('Drag to turn the model. Change one value and watch what happens.','អូសដើម្បីបង្វិលគំរូ។ ប្ដូរតម្លៃមួយ ហើយមើលអ្វីដែលកើតឡើង។')):
+ r.order?t('Tap the steps in order. Tap a numbered step to remove it.','ចុចតាមលំដាប់។ ចុចជំហានមានលេខដើម្បីលុបវា។'):t('Pick a prediction. Drag to rotate or tap a letter on the model.','ជ្រើសរើសចម្លើយ។ អូសដើម្បីបង្វិល ឬចុចអក្សរលើគំរូ។')
 }
 function bindView(){
  const v=$('view')
@@ -217,21 +242,26 @@ function bindView(){
  const zoom=dz=>{st.zoom=Math.max(.55,Math.min(1.9,st.zoom+dz));paint()}
  $('minus').onclick=()=>zoom(-.12);$('plus').onclick=()=>zoom(.12)
  v.onpointerdown=e=>{if(!e.isPrimary)return;drag=[e.clientX,e.clientY,turn,tilt];v.setPointerCapture(e.pointerId)
-  if(st.moving){
+  if(st.moving||is(3)){
    let rect=v.getBoundingClientRect(),scale=Math.min(rect.width/v.width,rect.height/v.height)
    const x=(e.clientX-rect.left-rect.width/2)/scale+v.width/2,y=(e.clientY-rect.top-rect.height/2)/scale+v.height/2
    drag.scale=scale;drag.initial=[st.x,st.y]
    const target=st.hits.map(p=>({...p,dist:Math.hypot(x-p.x,y-p.y)})).sort((a,b)=>a.dist-b.dist)[0]
+   if(is(3)&&!st.moving){
+    let fruit=st.hits.find(p=>p.i===1)
+    if(fruit&&Math.hypot(x-fruit.x,y-fruit.y)<fruit.r)drag.cargo=true
+   }
    if(!st.numeric&&target){drag.id=st.focus=target.i;drag.base=st.offset[target.i]||[0,0,0]}
   }}
  v.onpointermove=e=>{
   if(!drag||!e.isPrimary)return
   let dx=e.clientX-drag[0],dy=e.clientY-drag[1]
-  if(st.moving&&(drag[4]||Math.abs(dx)+Math.abs(dy)>5)){
+  if((st.moving||drag.cargo)&&(drag[4]||Math.abs(dx)+Math.abs(dy)>5)){
     drag[4]=true
     if(st.numeric){
-      r.controls.forEach((c,i)=>{$('v'+i).value=snap(c,drag.initial[i]+(i?-dy/337:dx/610)/drag.scale*(c.max-c.min))})
-      changed();numeric();hint()
+      if(drag.axis===undefined)drag.axis=drag.cargo||r.controls.length===1||Math.abs(dx)>=Math.abs(dy)?0:1
+      const i=drag.axis,c=r.controls[i],fraction=drag.cargo?dx/(360*st.zoom*drag.scale)*(Math.cos(turn)<0?-1:1):(i?-dy/337:dx/610)/drag.scale
+      setNumber(i,drag.initial[i]+fraction*(c.max-c.min))
     }else if(drag.base){
       const clamp=(v,a,b)=>Math.min(b,Math.max(a,v))
       const move=dx/(drag.scale*100*st.zoom)
@@ -255,6 +285,8 @@ function bindView(){
     if(j>=0){$('bit'+j).click();return}
   }
   if(obj){
+    if(is(7)&&obj.i===1){setNumber(1,1-st.y);return}
+    if((is(29)&&obj.i===1)||(is(324)&&obj.i===0)||is(264)&&obj.i===1){nudge(0,1);return}
     let label=r.scene.split(' ')[obj.i].split('@')[0].replace(/^[^a-z]*/,'').replace(':',' · ').replaceAll('_',' ')
     $('cue').textContent=topic(r)+' · '+label
     st.focus=obj.i;paint()
@@ -297,7 +329,7 @@ function paint(){
 }
 function play(run){
  cancelAnimationFrame(anim);motion=run;stamp=0
- $('play').textContent=run?t('Ⅱ Pause','ផ្អាក'):t('▶ Play','លេង')
+ $('play').textContent=run?t('Ⅱ Pause','ផ្អាក'):t('▷ Play','លេង')
  paint()
  if(run&&dlg.open&&!document.hidden)anim=requestAnimationFrame(tick)
 }

@@ -37,7 +37,7 @@ function fetchStudio(){
  if(api)return Promise.resolve(api)
  if(!load)load=new Promise((res,rej)=>{
    let script=document.createElement('script')
-   script.src='/scc-study/computing-studio-v2.js'
+   script.src='/scc-study/computing-studio-v3.js'
    script.onload=()=>window.SCCstudio?res(api=window.SCCstudio):rej()
    script.onerror=()=>rej()
    document.head.append(script)

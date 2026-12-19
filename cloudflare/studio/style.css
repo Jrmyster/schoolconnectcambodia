@@ -33,7 +33,6 @@ html:has(#scc353[open]){overflow:hidden}
 #scc353 .sstanswers{display:grid;gap:8px}
 #scc353 .sstanswers button{text-align:left;display:flex;gap:10px;align-items:center;font-size:1rem}
 #scc353 .sstkey{font-weight:800;font-size:.87em;padding:2px 7px;border:1px solid;border-radius:8px}
-#scc353 input[type=range]{width:100%;display:block;height:38px;min-height:38px;padding:0;accent-color:#ffd377}
 #scc353 .sstreading{color:#a1ffdf;font-weight:750;font-size:1.24rem;font-variant-numeric:tabular-nums}
 #scc353 output{color:#ffe198;float:right;font-size:1.06rem;font-weight:700}
 #scc353 .sstnote{background:#082923;border-left:4px solid #f6c463;border-radius:8px;padding:10px 12px;overflow-wrap:anywhere}
@@ -80,6 +79,110 @@ html:has(#scc353[open]){overflow:hidden}
  #scc353 .sstbits{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
  #scc353 .sstviewtools{gap:4px;padding:7px 4px}
  #scc353 .sstviewtools button{font-size:.81rem;padding-inline:5px;min-width:36px}
- #scc353 .sstplot{display:none}
  #scc353 .sstcue{font-size:.79rem}
 }
+/* The stage stays in view while the learner changes the experiment. */
+#scc353 .sststage{position:sticky;top:65px;z-index:2;background:#081d25}
+#scc353 .sstscene{align-self:start;position:sticky;top:65px}
+#scc353 .sstside{background:linear-gradient(150deg,#0e3b38,#082b2c);gap:14px}
+#scc353 .sstviewtools{border-bottom:1px solid #174340}
+#scc353 .sstviewtools button,#scc353 .cameraTools button{padding:6px 12px;background:#123435;border-color:#366161}
+#scc353 .sstviewtools button:is([aria-pressed=true],[aria-expanded=true]){background:#8cf3d7;color:#0a2826}
+#scc353 .cameraTools{justify-content:center;padding:7px 5px;gap:5px}
+#scc353 .cameraTools button{font:600 1.18rem/1 system-ui;min-width:44px;padding:5px}
+#scc353 .variable{border:1px solid #39645e;border-radius:15px;background:#082b2be8;padding:11px 13px 13px}
+#scc353 .vlabel{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:7px}
+#scc353 .vlabel b{font-size:.97rem;color:#eafff6}
+#scc353 .vlabel small{white-space:nowrap}
+#scc353 .variable:focus-within{border-color:#85e6cc}
+#scc353 .dialrow,#scc353 .segments{display:grid;gap:6px;grid-template-columns:minmax(65px,1fr) minmax(90px,1.5fr) minmax(65px,1fr)}
+#scc353 .segments{display:flex;flex-wrap:wrap;gap:5px}
+#scc353 .segments button{flex:1 1 39px;padding:5px 1px;font-size:1.05rem;justify-content:center}
+#scc353 .dialrow input{color:#fff8e0;padding:4px;width:100%;font:700 1.25rem/1.2 system-ui;text-align:center;border-color:#59837a;background:#021f21;cursor:text;font-variant-numeric:tabular-nums}
+#scc353 .dialrow button{background:#164841;color:#a3f4e3;padding:5px 2px;justify-content:center;font-weight:900;font-size:1.32rem;gap:3px;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#scc353 .dialrow button span{font-size:.92rem;font-weight:650}
+#scc353 .dialrow button:enabled:hover,#scc353 .instrument button:hover{background:#22665c}
+#scc353 .dialrow button:enabled:active,#scc353 .instrument button:active{background:#99f3d9;color:#092423}
+#scc353 .dialrow input[aria-invalid=true]{border-color:#f4a795}
+#scc353 .verror{display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:#ffbaa4;font-size:.92rem;margin-top:5px}
+#scc353 .instrument,#scc353 .sequence{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#scc353 .instrument button{flex:auto;padding:7px 8px;font-size:.9rem;font-weight:680}
+#scc353 .drawing{gap:12px;display:grid;grid-template-columns:112px 1fr;grid-template-rows:1fr auto}
+#scc353 .drawing small{align-self:center;font-size:.91rem}
+#scc353 .drawing .pad{cursor:crosshair;width:112px;height:112px;grid-row:1/3;grid-column:1;border-radius:11px;border:1px solid #76a59e;touch-action:none;background:#041f29}
+#scc353 .pad svg{width:100%;height:100%;display:block;overflow:visible;pointer-events:none}
+#scc353 .drawing button{color:#07322d;background:#98efd5}
+#scc353 .sequence button{flex:1 1 auto;color:#aef7e2;padding:6px 9px}
+#scc353 .sequence button:disabled{border-style:dashed;background:#082728;opacity:.85;color:#bdd8d5}
+#scc353 .measure{display:grid;gap:3px;border:1px solid #387368;background:#062728;border-radius:14px;padding:10px 14px}
+#scc353 #lcompare{color:#bdded6;font-size:.91rem;gap:6px 10px}
+#scc353 #ldiff{color:#ffdd91;font-variant-numeric:tabular-nums}
+#scc353 #lback{margin-left:auto;padding:5px 9px}
+#scc353 #llog{display:grid;gap:6px}
+#scc353 #llog button{font-size:.92rem;text-align:left;padding:8px 10px;line-height:1.55}
+#scc353 .sstscene #lgraph{padding:0 18px 12px}
+#scc353 .sstplot{margin:0;padding:7px 0 0}
+#scc353 #laxes button{font-size:.88rem;min-height:40px;padding:6px 9px}
+#scc353 #lspan{padding-top:5px}
+#scc353 summary{min-height:44px}
+#scc353 #linputs button,#scc353 #lextra button{touch-action:manipulation}
+#scc353 #lcheck{padding-inline:21px}
+#scc353 :is(button,input,select){scroll-margin-top:85px}
+#scc353 .sstanswers button[aria-pressed=true]:disabled{opacity:.89}
+@media(max-width:800px){
+ #scc353 .sstgrid3{display:grid;grid-template-columns:100%;grid-template-areas:'stage' 'side' 'cue'}
+ #scc353 .sstscene{display:contents}
+ #scc353 .sststage{top:calc(51px + max(7px,env(safe-area-inset-top)));grid-area:stage;align-self:start}
+ #scc353 .sstside{grid-area:side;gap:10px;padding:13px 15px}
+ #scc353 .sstcue{grid-area:cue;padding:10px 15px}
+ #scc353 .sstroom canvas{max-height:29dvh}
+ #scc353 .sstviewtools{gap:5px;padding:6px 5px}
+ #scc353 .sstviewtools button{padding:5px 8px;font-size:.85rem;flex:auto}
+ #scc353 .cameraTools{gap:3px}
+ #scc353 .cameraTools button{flex:1;padding:5px 2px;min-width:36px}
+ #scc353 .variable{padding:9px 10px}
+ #scc353 .vlabel{margin-bottom:5px}
+ #scc353 h2{font-size:1.34rem}
+ #scc353 .sstcallout{font-size:1rem}
+ #scc353 .ssttopic{font-size:.85rem}
+ #scc353 :is(button,input,select,summary){scroll-margin-top:calc(29dvh + 140px)}
+ #scc353 :is(.ssttop,.sstfind) :is(button,input,select){scroll-margin-top:60px}
+ #scc353 .sstgrid3 .sststage button{scroll-margin-top:60px}
+ #scc353 .sstfind input{flex:1 0 100%}
+ #scc353 .sstplot svg{height:84px}
+}
+@media(max-width:375px){
+ #scc353 .sstside{padding:11px 10px}
+ #scc353 .sstviewtools button{padding:4px 2px;font-size:.79rem}
+ #scc353 .sstbadge{font-size:.75rem}
+ #scc353 .segments{gap:4px}
+ #scc353 .segments button{flex-basis:37px}
+ #scc353 .dialrow{grid-template-columns:1fr 1.25fr 1fr}
+ #scc353 .dialrow button span{font-size:.82rem}
+ #scc353 .measure{padding:9px}
+}
+@media(max-height:500px){
+ #scc353 .sstscene,#scc353 .sststage{position:static}
+ #scc353 :is(button,input,select,summary){scroll-margin-top:74px}
+}
+@media(max-height:500px) and (min-width:620px){
+ #scc353 .sstgrid3{display:grid;grid-template-areas:'stage side' 'cue side';grid-template-columns:1fr 1fr}
+ #scc353 .sstroom canvas{max-height:55dvh}
+}
+#scc353 .stepFact .sstreading{font-size:.96rem;line-height:1.56;font-weight:520}
+#scc353 #lview {touch-action:none}
+#scc353 [type=search]::placeholder{color:#b7ccc8}
+#scc353 #lsearch{font-size:1.2rem;min-width:44px}
+#scc353 #linputs>button{justify-content:flex-start}
+#scc353 .sstbits button span {line-height:1.25}
+#scc353 .sstviewtools button{touch-action:manipulation}
+@media (min-width:801px){
+ #scc353 .sstfind input{width:26%}
+ #scc353 .sststage{position:relative;top:auto}
+}
+
+#scc353 .vlabel button{font-size:1.2rem;padding:2px 8px;min-height:38px;min-width:44px;margin:-5px 0;line-height:1}
+#scc353 .vlabel b{margin-right:auto}
+#scc353 .vlabel:has(button){align-items:center}
+#scc353 #linputs .segments button{line-height:1.25;font-size:.97rem}
+#scc353 :is(#lback,#lcheck,#lsave,#lremix){touch-action:manipulation}

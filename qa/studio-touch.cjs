@@ -23,7 +23,7 @@ const base=process.env.ORIGIN||'https://schoolconnectcambodia.com'
  await click('#lreset');await click('#lplay');await v.focus();await p.keyboard.press('ArrowRight')
  await id(37);await click('#lparts')
  await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x-45,y+15,{steps:4});await p.mouse.up()
- await click('#lhome');await click('#lplay')
+ await click('#lcamera');await click('#lhome');await click('#lcamera');await click('#lplay')
  let target=await v.boundingBox()
  await v[m?'tap':'click']({position:{x:target.width*.50,y:target.height*.887}})
  assert.equal(await l('#litem1').getAttribute('aria-pressed'),'true')
