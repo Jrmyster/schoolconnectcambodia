@@ -2,9 +2,13 @@
 
 The live site uses the Cloudflare Worker school-connect-computing. Its LEARNING service binding points to school-connect-learning, the existing static Worker. Release b5fdbb6f adds the three chemistry labs to 0b8e935d. Release 0b8e935d adds the Fulbright correction and versioned script. Release ad849fab supports returning browsers. The preceding version ffb4d1aa adds the resource corrections to the DNA and navigation release 8c7033e0. The previous navigation release was ce280b59. The learning site uses dec54091. The four-level release and rollback target for the navigation upgrade is a09ae46c. The previous computing release was 80b6553f.
 
+## Homepage waterfall
+
+Release b1f527dc adds the homepage waterfall to b5fdbb6f. The r5 navigation script includes ../waterfall/waterfall.js and still accepts the r2, r3 and r4 asset URLs. It reuses the Monsoon falls artwork at /scc-study/art/scene0.webp. The canvas uses a 1348 × 758 reference frame for the rock ledges. Update the ledges if replacing the artwork. It is decorative, excluded from the accessibility tree and ignores all pointer input. Pausing the backgrounds or choosing reduced motion leaves the still image in place. High contrast and data saving skip the effect. Leaving home removes the layers. The browser checks are in ../waterfall/waterfall.spec.mjs.
+
 ## Chemistry release
 
-The chemistry module in ../chemistry/chemistry.js joins the navigation script at build time. The learning site and its titration lab stay on the original static Worker. The new module attaches to the main learning application and leaves the other routes intact. Production uses the r4 navigation asset. The earlier r2 and r3 asset names remain available.
+The chemistry module in ../chemistry/chemistry.js joins the navigation script at build time. The learning site and its titration lab stay on the original static Worker. The new module attaches to the main learning application and leaves the other routes intact. The chemistry release introduced the r4 navigation asset. The earlier r2 and r3 asset names remain available.
 
 - https://schoolconnectcambodia.com/#chemistry
 - https://schoolconnectcambodia.com/#matter/motion

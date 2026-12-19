@@ -22,7 +22,6 @@ for(const width of [1366,390,360])test('Decorative waterfall at '+width,async({b
  })).toBe(true)}
  await page.goto(root)
  await expect(page.locator('main .hero')).toBeVisible()
- console.log(width,await page.evaluate(()=>[document.documentElement.className,JSON.stringify(document.documentElement.dataset),[...document.querySelectorAll('.hero button')].map(el=>el.getAttribute('aria-label')).join(',')]))
  await expect(page.locator('#scc-falls.loaded')).toHaveCount(1)
  await expect(falls).toHaveAttribute('aria-hidden','true')
  await expect(falls).toHaveCSS('pointer-events','none')
