@@ -1,0 +1,27 @@
+name: Public footer checks
+on:
+  push:
+    branches: [feature/computing-labs]
+    paths:
+      - 'cloudflare/footer/**'
+      - '.github/workflows/scc-footer.yml'
+permissions:
+  contents: read
+jobs:
+  footer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Test student workflows
+        env:
+          SCC_CANDIDATE: '0'
+        run: |
+          mkdir -p "$RUNNER_TEMP/footer"
+          cp cloudflare/footer/*.mjs "$RUNNER_TEMP/footer/"
+          cd "$RUNNER_TEMP/footer"
+          npm install --ignore-scripts --no-fund --no-audit @playwright/test@1.56.1
+          npx playwright install chromium
+          npx playwright test footer.spec.mjs --reporter=list --workers=1
