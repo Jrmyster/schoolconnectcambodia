@@ -10,7 +10,7 @@ const bio=read('biology.js').replace('/*BIOSTYLE*/',()=>JSON.stringify(read('bio
 new vm.Script(bio)
 const nav=read('navigation.js').replace('/*INDEX*/',()=>read('subjects.json').trim()).replace('/*CS*/',()=>JSON.stringify(cs)).replace('/*CSS*/',()=>JSON.stringify(read('navigation.css')))
 new vm.Script(nav)
-const code=read('worker.template').replace('/*BIO*/',()=>JSON.stringify(bio)).replace('/*BIOACTIVE*/',()=>String(process.argv.includes('--biology'))).replace('/*PAGE*/',()=>JSON.stringify(page)).replace('/*PIC*/',()=>JSON.stringify(pic)).replace('/*LINK*/',()=>JSON.stringify(addon)).replace('/*NAV*/',()=>JSON.stringify(nav)).replace('/*LIVE*/',()=>String(process.argv.includes('--live')))
+const code=read('worker.template').replace('/*BIO*/',()=>JSON.stringify(bio)).replace('/*BIOACTIVE*/',()=>String(process.argv.includes('--biology')||process.argv.includes('--live'))).replace('/*PAGE*/',()=>JSON.stringify(page)).replace('/*PIC*/',()=>JSON.stringify(pic)).replace('/*LINK*/',()=>JSON.stringify(addon)).replace('/*NAV*/',()=>JSON.stringify(nav)).replace('/*LIVE*/',()=>String(process.argv.includes('--live')))
 
 // Keep an invalid candidate out of the deployable output, even when a subprocess fails.
 import {execFileSync} from 'node:child_process'

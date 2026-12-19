@@ -23,12 +23,12 @@ type TrackerLink = {
 
 const TRACKERS: TrackerLink[] = [
   {
-    href: "http://ffw.mrcmekong.org/",
+    href: "https://www.mrcmekong.org/flood-and-drought-forecasting/",
     nameEn: "Mekong River Commission — Flood Forecasting",
     nameKh: "គណៈកម្មការទន្លេមេគង្គ — ការព្យាករណ៍ទឹកជំនន់",
-    descEn: "Real-time water levels at Stung Treng, Kratie, Kompong Cham, Phnom Penh, and more.",
-    descKh: "កម្រិតទឹកពេលបច្ចុប្បន្ននៅស្ទឹងត្រែង ក្រចេះ កំពង់ចាម ភ្នំពេញ និងកន្លែងជាច្រើនទៀត។",
-    badgeEn: "Live Data", badgeKh: "ទិន្នន័យបន្តផ្ទាល់",
+    descEn: "Learn how the Mekong River Commission forecasts floods and droughts.",
+    descKh: "ស្វែងយល់ពីការព្យាករណ៍ទឹកជំនន់ និងគ្រោះរាំងស្ងួតនៅទន្លេមេគង្គ។",
+    badgeEn: "Resources", badgeKh: "ធនធាន",
   },
   {
     href: "https://portal.mrcmekong.org/",
@@ -39,12 +39,12 @@ const TRACKERS: TrackerLink[] = [
     badgeEn: "Regional", badgeKh: "តំបន់",
   },
   {
-    href: "https://ncdm.gov.kh/",
-    nameEn: "National Committee for Disaster Management (NCDM)",
-    nameKh: "គណៈកម្មាធិការជាតិគ្រប់គ្រងគ្រោះមហន្តរាយ (NCDM)",
-    descEn: "Cambodia's official disaster authority — alerts, news, and provincial warnings.",
-    descKh: "អាជ្ញាធរផ្លូវការនៃកម្ពុជាសម្រាប់គ្រោះមហន្តរាយ — ការព្រមាន ព័ត៌មាន និងការជូនដំណឹងតាមខេត្ត។",
-    badgeEn: "Official", badgeKh: "ផ្លូវការ",
+    href: "https://cambodia.peopleinneed.net/en/ews1294-alerts-for-all-13441gp",
+    nameEn: "EWS1294 · Cambodia’s early warning system",
+    nameKh: "EWS1294 · ប្រព័ន្ធប្រកាសឱ្យដឹងមុននៅកម្ពុជា",
+    descEn: "People in Need explains how communities receive storm and flood alerts.",
+    descKh: "ស្វែងយល់ពីរបៀបដែលសហគមន៍ទទួលការព្រមានអំពីព្យុះ និងទឹកជំនន់។",
+    badgeEn: "Guide", badgeKh: "មគ្គុទ្ទេសក៍",
   },
 ];
 
@@ -128,8 +128,8 @@ export function DisasterPrepPage() {
         <section>
           <SectionHeading
             kicker={kh ? "ទិន្នន័យក្នុងតំបន់" : "Local Data"}
-            titleEn="Real-time Flood & Disaster Trackers"
-            titleKh="ឧបករណ៍តាមដានទឹកជំនន់ និងគ្រោះមហន្តរាយពេលបច្ចុប្បន្ន"
+            titleEn="Flood forecasts and early warnings"
+            titleKh="ការព្យាករណ៍ទឹកជំនន់ និងការព្រមានជាមុន"
             kh={kh}
           />
 
@@ -140,7 +140,7 @@ export function DisasterPrepPage() {
               <div className="bg-yellow-300 inline-flex items-center gap-2 px-3 py-1.5 rounded-md border-2 border-stone-900 shadow-sm">
                 <Activity className="w-5 h-5 text-stone-900" />
                 <span className={`text-sm font-extrabold uppercase tracking-wider text-stone-900 ${kh ? "font-khmer normal-case tracking-normal" : ""}`}>
-                  {kh ? "ទិន្នន័យពេលបច្ចុប្បន្ន" : "Live Data"}
+                  {kh ? "ធនធាន" : "Resources"}
                 </span>
               </div>
             </div>
@@ -148,8 +148,8 @@ export function DisasterPrepPage() {
             <div className="p-5 sm:p-7 bg-gradient-to-br from-yellow-50 to-orange-50">
               <p className={`text-sm text-stone-800 mb-4 leading-relaxed max-w-3xl ${kh ? "font-khmer leading-loose text-base" : ""}`}>
                 {kh
-                  ? "ភ្ជាប់ដោយផ្ទាល់ទៅទិន្នន័យពេលបច្ចុប្បន្នពីច្រាំងទន្លេមេគង្គ និងគណៈកម្មាធិការជាតិគ្រប់គ្រងគ្រោះមហន្តរាយ។ ពិនិត្យតំបន់របស់អ្នក មុនពេលរដូវវស្សាមកដល់!"
-                  : "Direct links to real-time data from the Mekong River and Cambodia's National Committee for Disaster Management. Check your area before the rainy season arrives!"}
+                  ? "ស្វែងយល់ពីទិន្នន័យទន្លេមេគង្គ និងរបៀបដែលសហគមន៍នៅកម្ពុជាទទួលការព្រមានអំពីទឹកជំនន់។"
+                  : "Explore Mekong river data and learn how flood warnings reach communities in Cambodia."}
               </p>
 
               <div className="grid md:grid-cols-3 gap-3">

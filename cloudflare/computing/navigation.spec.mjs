@@ -99,3 +99,54 @@ for(const width of [1366,390,360]){
  })
 }
 
+
+const checkedResources={
+  "/disaster-prep": [
+    [
+      "http://ffw.mrcmekong.org/",
+      "https://www.mrcmekong.org/flood-and-drought-forecasting/"
+    ],
+    [
+      "https://ncdm.gov.kh/",
+      "https://cambodia.peopleinneed.net/en/ews1294-alerts-for-all-13441gp"
+    ]
+  ],
+  "/charities": [
+    [
+      "https://www.egets.com.kh/",
+      "https://play.google.com/store/apps/details?hl=en&id=com.egets.takeaways"
+    ],
+    [
+      "https://www.sabbay.com/",
+      "https://www.thefairtradevillage.com/"
+    ]
+  ],
+  "/launchpad": [
+    [
+      "https://www.kh.emb-japan.go.jp/itpr_en/jis_mext.html",
+      "https://www.kh.emb-japan.go.jp/itpr_en/11_000001_01278.html"
+    ]
+  ]
+}
+for(const width of [1366,390,360]){
+ test('Public resources and legacy Biology at '+width,async({browser})=>{
+   test.setTimeout(90000)
+   const page=await browser.newPage({viewport:{width,height:844}})
+   try{
+     for(const [path,links] of Object.entries(checkedResources)){
+       await page.goto(origin+path)
+       for(const [before,after] of links){
+         await expect(page.locator('a[href="'+after+'"]').first()).toBeVisible()
+         await expect(page.locator('a[href="'+before+'"]')).toHaveCount(0)
+       }
+       expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1)
+     }
+     await page.goto(origin+'/biology')
+     const lab=page.locator('#dna-lab')
+     await lab.locator('[data-bio="tab2"]').click()
+     await expect(lab.locator('svg')).toContainText('Phosphate')
+     await expect(lab.locator('h3')).toHaveText('One nucleotide')
+     expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1)
+   }finally{await page.close()}
+ })
+}

@@ -19,7 +19,7 @@ export default {
  async fetch(request,env){
   const u=new URL(request.url),p=u.pathname,head=request.method==='HEAD'
   if(!head&&request.method!=='GET')return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}})
-  // Only the named, public Launchpad chunk. Do not propagate visitor metadata to the service.
+  // Public page entries. Do not propagate visitor metadata to the service.
   if(p==='/biology'||p==='/launchpad'||p===path+'-legacycheck'){
    const check=p===path+'-legacycheck'
    const origin=await env.LEGACY.fetch('https://schoolconnectcambodia.com'+(check?'/biology':p))
@@ -31,19 +31,134 @@ export default {
    headers.set('cache-control','no-cache')
    return new Response(head?null:html.replace('</head>','<script defer src="'+bioURL+'"></script></head>'),{headers})
   }
-  const chunk='/assets/career-data-DLZXjhC9.js'
-  if(p===chunk||p===path+'-launchcheck'){
-    const original=await env.LEGACY.fetch('https://schoolconnectcambodia.com'+chunk)
-    if(!original.ok||!/(javascript|ecmascript)/i.test(original.headers.get('content-type')||'')){
-      if(p!==chunk)return send('Source unavailable','text/plain',head,'no-store')
-      return original
+  const resources={
+ "/assets/DisasterPrepPage-B9ZnIAOo.js": [
+  [
+   "Direct links to real-time data from the Mekong River and Cambodia's National Committee for Disaster Management. Check your area before the rainy season arrives!",
+   "Explore Mekong river data and learn how flood warnings reach communities in Cambodia."
+  ],
+  [
+   "ភ្ជាប់ដោយផ្ទាល់ទៅទិន្នន័យពេលបច្ចុប្បន្នពីច្រាំងទន្លេមេគង្គ និងគណៈកម្មាធិការជាតិគ្រប់គ្រងគ្រោះមហន្តរាយ។ ពិនិត្យតំបន់របស់អ្នក មុនពេលរដូវវស្សាមកដល់!",
+   "ស្វែងយល់ពីទិន្នន័យទន្លេមេគង្គ និងរបៀបដែលសហគមន៍នៅកម្ពុជាទទួលការព្រមានអំពីទឹកជំនន់។"
+  ],
+  [
+   "អាជ្ញាធរផ្លូវការនៃកម្ពុជាសម្រាប់គ្រោះមហន្តរាយ — ការព្រមាន ព័ត៌មាន និងការជូនដំណឹងតាមខេត្ត។",
+   "ស្វែងយល់ពីរបៀបដែលសហគមន៍ទទួលការព្រមានអំពីព្យុះ និងទឹកជំនន់។"
+  ],
+  [
+   "Real-time water levels at Stung Treng, Kratie, Kompong Cham, Phnom Penh, and more.",
+   "Learn how the Mekong River Commission forecasts floods and droughts."
+  ],
+  [
+   "កម្រិតទឹកពេលបច្ចុប្បន្ននៅស្ទឹងត្រែង ក្រចេះ កំពង់ចាម ភ្នំពេញ និងកន្លែងជាច្រើនទៀត។",
+   "ស្វែងយល់ពីការព្យាករណ៍ទឹកជំនន់ និងគ្រោះរាំងស្ងួតនៅទន្លេមេគង្គ។"
+  ],
+  [
+   "Cambodia's official disaster authority — alerts, news, and provincial warnings.",
+   "People in Need explains how communities receive storm and flood alerts."
+  ],
+  [
+   "ឧបករណ៍តាមដានទឹកជំនន់ និងគ្រោះមហន្តរាយពេលបច្ចុប្បន្ន",
+   "ការព្យាករណ៍ទឹកជំនន់ និងការព្រមានជាមុន"
+  ],
+  [
+   "National Committee for Disaster Management (NCDM)",
+   "EWS1294 · Cambodia’s early warning system"
+  ],
+  [
+   "គណៈកម្មាធិការជាតិគ្រប់គ្រងគ្រោះមហន្តរាយ (NCDM)",
+   "EWS1294 · ប្រព័ន្ធប្រកាសឱ្យដឹងមុននៅកម្ពុជា"
+  ],
+  [
+   "Real-time Flood & Disaster Trackers",
+   "Flood forecasts and early warnings"
+  ],
+  [
+   "http://ffw.mrcmekong.org/",
+   "https://www.mrcmekong.org/flood-and-drought-forecasting/"
+  ],
+  [
+   "ទិន្នន័យពេលបច្ចុប្បន្ន",
+   "ធនធាន"
+  ],
+  [
+   "https://ncdm.gov.kh/",
+   "https://cambodia.peopleinneed.net/en/ews1294-alerts-for-all-13441gp"
+  ],
+  [
+   "ទិន្នន័យបន្តផ្ទាល់",
+   "ធនធាន"
+  ],
+  [
+   "Live Data",
+   "Resources"
+  ],
+  [
+   "Official",
+   "Guide"
+  ],
+  [
+   "ផ្លូវការ",
+   "មគ្គុទ្ទេសក៍"
+  ]
+ ],
+ "/assets/CharityDirectory-ayLRlZYl.js": [
+  [
+   "A community-driven Cambodian shopping platform celebrating local crafts, fashion, and lifestyle products.",
+   "Explore locally made Cambodian handicrafts from artisans in Siem Reap."
+  ],
+  [
+   "A growing Cambodian e-commerce platform offering a wide range of products from local sellers and brands.",
+   "Find the E-GetS food and drink delivery app on Google Play."
+  ],
+  [
+   "វេទិកាពាណិជ្ជកម្មឌីជីថលកម្ពុជាដែលកំពុងរីកចម្រើន ផ្តល់ជម្រើសផលិតផលចម្រុះពីអ្នកលក់ និងម៉ាកក្នុងស្រុក។",
+   "ស្វែងរកកម្មវិធីដឹកជញ្ជូនអាហារ និងភេសជ្ជៈ E-GetS នៅលើ Google Play។"
+  ],
+  [
+   "វេទិកាទិញទំនិញតាមសហគមន៍ខ្មែរ លើកកម្ពស់សិល្បៈ ម៉ូដ និងផលិតផលរបៀបរស់នៅក្នុងស្រុក។",
+   "ស្វែងយល់ពីសិប្បកម្មខ្មែរដែលផលិតដោយសិប្បករនៅខេត្តសៀមរាប។"
+  ],
+  [
+   "https://www.egets.com.kh/",
+   "https://play.google.com/store/apps/details?hl=en&id=com.egets.takeaways"
+  ],
+  [
+   "https://www.sabbay.com/",
+   "https://www.thefairtradevillage.com/"
+  ],
+  [
+   "Sabbay — ទំនិញសប្បាយ",
+   "Fair Trade Village — សិប្បកម្មខ្មែរ"
+  ],
+  [
+   "Sabbay",
+   "Fair Trade Village"
+  ]
+ ]
+}
+  const report=p===path+'-linkcheck'
+  if(report||Object.hasOwn(resources,p)){
+    const result=[]
+    for(const chunk of report?Object.keys(resources):[p]){
+      const original=await env.LEGACY.fetch('https://schoolconnectcambodia.com'+chunk)
+      if(!original.ok||!/(javascript|ecmascript)/i.test(original.headers.get('content-type')||'')){
+        if(report){result.push('Source unavailable '+chunk);continue}
+        return original
+      }
+      let script=await original.text()
+      const misses=[]
+      for(const [i,[old,value]] of resources[chunk].entries()){
+        const escaped=old.replace(/[^\x00-\x7f]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'))
+        const upper=escaped.replace(/\\u(\w{4})/g,(_,h)=>'\\u'+h.toUpperCase())
+        const found=[old,escaped,upper].find(key=>script.includes(key))
+        if(!found)misses.push(i)
+        else script=script.replaceAll(found,value)
+      }
+      if(report){result.push(chunk+' unmatched '+JSON.stringify(misses));continue}
+      return send(script,'application/javascript; charset=utf-8',head,'no-cache')
     }
-    const previous='https://www.kh.emb-japan.go.jp/itpr_en/jis_mext.html'
-    const next='https://www.kh.emb-japan.go.jp/itpr_en/11_000001_01278.html'
-    const script=await original.text()
-    const patched=script.replaceAll(previous,next)
-    if(p!==chunk)return send(patched.includes(next)&&!patched.includes(previous)?'MEXT destination verified':'No matching link','text/plain',head,'no-store')
-    return send(patched,'application/javascript; charset=utf-8',head,'no-cache')
+    return send(result.join('\n'),'text/plain',head,'no-store')
   }
   if(p===bioURL)return send(biology,'application/javascript; charset=utf-8',head,'no-cache')
   if(p===asset||p===path+'-nav-r2.js')return send(navigation,'application/javascript; charset=utf-8',head,'no-cache')
