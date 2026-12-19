@@ -5,9 +5,12 @@ const picture=/*PIC*/
 const catalog=/*LINK*/
 const navigation=/*NAV*/
 const live=/*LIVE*/
-const asset=path+'-nav-r2.js'
+const asset=path+'-nav-r3.js'
+const biology=/*BIO*/
+const showBiology=/*BIOACTIVE*/
+const bioURL=path+'-dna-v3.js'
 function enhance(html,trial=false){
-  return html.replace(/<\/head>/i,()=>'<script defer src="'+asset+'"'+(trial?' data-trial':'')+'></script></head>')
+  return html.replace(/<\/head>/i,()=>'<script defer src="'+asset+'"'+(trial?' data-trial':'')+(trial||showBiology?' data-biology':'')+'></script>'+(trial||showBiology?'<script defer src="'+bioURL+'"></script>':'')+'</head>')
 }
 function send(data,type,head,cache='public, max-age=300'){
   return new Response(head?null:data,{headers:{'Content-Type':type,'Cache-Control':cache,'X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin'}})
@@ -16,7 +19,34 @@ export default {
  async fetch(request,env){
   const u=new URL(request.url),p=u.pathname,head=request.method==='HEAD'
   if(!head&&request.method!=='GET')return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}})
-  if(p===asset)return send(navigation,'application/javascript; charset=utf-8',head,'no-cache')
+  // Only the named, public Launchpad chunk. Do not propagate visitor metadata to the service.
+  if(p==='/biology'||p==='/launchpad'||p===path+'-legacycheck'){
+   const check=p===path+'-legacycheck'
+   const origin=await env.LEGACY.fetch('https://schoolconnectcambodia.com'+(check?'/biology':p))
+   if(!origin.ok||!origin.headers.get('content-type')?.includes('text/html'))return check?send('Unavailable','text/plain',head,'no-store'):origin
+   const html=await origin.text()
+   if(check)return send(html.includes('</head>')&&html.includes('id="root"')?'Legacy entry ready':'Verify entry','text/plain',head,'no-store')
+   const headers=new Headers(origin.headers)
+   for(const key of ['etag','content-length','content-encoding','last-modified','content-md5','accept-ranges'])headers.delete(key)
+   headers.set('cache-control','no-cache')
+   return new Response(head?null:html.replace('</head>','<script defer src="'+bioURL+'"></script></head>'),{headers})
+  }
+  const chunk='/assets/career-data-DLZXjhC9.js'
+  if(p===chunk||p===path+'-launchcheck'){
+    const original=await env.LEGACY.fetch('https://schoolconnectcambodia.com'+chunk)
+    if(!original.ok||!/(javascript|ecmascript)/i.test(original.headers.get('content-type')||'')){
+      if(p!==chunk)return send('Source unavailable','text/plain',head,'no-store')
+      return original
+    }
+    const previous='https://www.kh.emb-japan.go.jp/itpr_en/jis_mext.html'
+    const next='https://www.kh.emb-japan.go.jp/itpr_en/11_000001_01278.html'
+    const script=await original.text()
+    const patched=script.replaceAll(previous,next)
+    if(p!==chunk)return send(patched.includes(next)&&!patched.includes(previous)?'MEXT destination verified':'No matching link','text/plain',head,'no-store')
+    return send(patched,'application/javascript; charset=utf-8',head,'no-cache')
+  }
+  if(p===bioURL)return send(biology,'application/javascript; charset=utf-8',head,'no-cache')
+  if(p===asset||p===path+'-nav-r2.js')return send(navigation,'application/javascript; charset=utf-8',head,'no-cache')
   if(p===path+'-pilot')return send(enhance(lab,true),'text/html; charset=utf-8',head,'no-store')
   if(p===path||p===path+'/'||p===path+'.html'||(p==='/'&&u.hostname.endsWith('.workers.dev')))return send(live?enhance(lab):lab,'text/html; charset=utf-8',head,'no-cache')
   if(p===path+'.webp')return send(Uint8Array.from(atob(picture),c=>c.charCodeAt(0)),'image/webp',head)

@@ -6,9 +6,11 @@ const pic=fs.readFileSync('../../artifacts/chuy-sala/public/computing.webp').toS
 const addon=read("computing-link.js").replace("document.querySelector('main a[href=\"#learn/computing\"]')?.parentElement","document.querySelector('main .cxGrid a[href=\"#learn/computing\"]')?.parentElement")
 const js=page.split('<script>')[1].split('</script>')[0]
 const cs=vm.runInNewContext(js.slice(0,js.indexOf('// Orthographic'))+';courses.map((r,i)=>["@lesson-"+(i+1),...r[0].split("|"),r[1]])')
+const bio=read('biology.js').replace('/*BIOSTYLE*/',()=>JSON.stringify(read('biology.css')))
+new vm.Script(bio)
 const nav=read('navigation.js').replace('/*INDEX*/',()=>read('subjects.json').trim()).replace('/*CS*/',()=>JSON.stringify(cs)).replace('/*CSS*/',()=>JSON.stringify(read('navigation.css')))
 new vm.Script(nav)
-const code=read('worker.template').replace('/*PAGE*/',()=>JSON.stringify(page)).replace('/*PIC*/',()=>JSON.stringify(pic)).replace('/*LINK*/',()=>JSON.stringify(addon)).replace('/*NAV*/',()=>JSON.stringify(nav)).replace('/*LIVE*/',()=>String(process.argv.includes('--live')))
+const code=read('worker.template').replace('/*BIO*/',()=>JSON.stringify(bio)).replace('/*BIOACTIVE*/',()=>String(process.argv.includes('--biology'))).replace('/*PAGE*/',()=>JSON.stringify(page)).replace('/*PIC*/',()=>JSON.stringify(pic)).replace('/*LINK*/',()=>JSON.stringify(addon)).replace('/*NAV*/',()=>JSON.stringify(nav)).replace('/*LIVE*/',()=>String(process.argv.includes('--live')))
 
 // Keep an invalid candidate out of the deployable output, even when a subprocess fails.
 import {execFileSync} from 'node:child_process'
@@ -16,5 +18,5 @@ const args=process.argv.includes('--live')?['--live']:[]
 fs.rmSync('worker.mjs',{force:true})
 try{
  fs.writeFileSync('worker.mjs',code)
- for(const check of ['verify.mjs','check-lessons.mjs','check-navigation.mjs'])execFileSync(process.execPath,[check,...args],{stdio:'inherit'})
+ for(const check of ['verify.mjs','check-lessons.mjs','check-navigation.mjs','check-biology.mjs'])execFileSync(process.execPath,[check,...args],{stdio:'inherit'})
 }catch(err){fs.rmSync('worker.mjs',{force:true});throw err}

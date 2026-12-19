@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import vm from 'node:vm'
 const live=process.argv.includes('--live')
-const strip=h=>h.replace(/<script defer src="\/scc-study\/computing-nav-r\d+\.js"( data-trial)?><\/script>/,'')
+const strip=h=>h.replace(/<script defer src="\/scc-study\/computing-dna-v\d+.js"><\/script>/,'').replace(/<script defer src="\/scc-study\/computing-nav-r\d+\.js"( data-trial)?( data-biology)?><\/script>/,'')
 let calls=[]
 const handle=(path,method='GET')=>worker.fetch(new Request('https://schoolconnectcambodia.com'+path,{method,headers:{Cookie:'private'}}),{LEARNING:{fetch:async(...args)=>{calls.push(args);return new Response('<head><title>SCC</title></head><body>Original</body>',{headers:{'content-type':'text/html','etag':'test'}})}}})
 const pc=await (await handle('/scc-study/computing?lang=km')).text()

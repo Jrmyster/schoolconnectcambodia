@@ -1,6 +1,7 @@
 // SCC navigation. Independent of the learning app so old routes, tools and records remain intact.
 (()=>{
 'use strict'
+const biologyOn=document.currentScript.hasAttribute('data-biology')
 const trial=document.currentScript.hasAttribute('data-trial')
 const db=/*INDEX*/,cs=/*CS*/,css=/*CSS*/
 const $=(s,p=document)=>p?.querySelector(s), all=(s,p=document)=>[...(p?.querySelectorAll(s)||[])]
@@ -18,6 +19,7 @@ const make=(tag,cls)=>{const e=document.createElement(tag);e.className=cls;retur
 let km=false
 const t=(a,b)=>km?b:a, name=r=>r?.[km?2:1]||r?.[1]||''
 const labList=[
+ ...(biologyOn?[['#learn/life/molecular-biology','DNA helix · RNA and proteins','ខ្សែទ្វេ DNA · RNA និងប្រូតេអ៊ីន','DNA RNA mRNA chromosomes genetic code ribosome protein transcription translation nucleotides molecular biology ក្រូម៉ូសូម ប្រូតេអ៊ីន']]:[]),
  ['@pc','Inside a computer','ក្នុងកុំព្យូទ័រ','computer lab pc cpu processor hardware gpu graphics card ram memory hdd disk hard drive power supply psu រឹង អង្គចងចាំ'],
  ['@mos','Transistor simulator','ពិសោធន៍ត្រង់ស៊ីស្ទ័រ','transistor semiconductor mosfet nmos switch gate electronics voltage ត្រង់ស៊ីស្ទ័រ ត្រង់ស៊ីស្ត័រ'],
  ['#titration','Acid–base titration','ទីត្រាស្យុងអាស៊ីតបាស','chemistry burette concentration neutralization គីមី អាស៊ីត'],
@@ -360,6 +362,13 @@ function sync(){
  if(c&&c.textContent!==v)c.textContent=v
  const title=$('.courses.exCatalog h1')
  if(title&&i===4&&id===subjects[4][0]&&title.textContent!==v)title.textContent=v
+ if(biologyOn){
+ const related=['#learn/life','#learn/life/general-biology','#learn/life/genetics','#learn/life/cell-biology','#learn/life/biotechnology','#subject-1','#original']
+ if(related.includes(id)&&!$('.cxPlay')){
+ const entry=$('.courses .cxFind')||$('.courses .cxNav')||$('.oldLib .oldBack')||$('main h1')
+ slot('DNA',entry,'<div class="scStrip">'+a('#learn/life/molecular-biology',t('Explore DNA · Helix, RNA and proteins →','សិក្សា DNA · ខ្សែទ្វេ RNA និងប្រូតេអ៊ីន →'),'scPrimary')+'</div>','after',key)
+ }else $('#scDNA')?.remove()
+ }
  if(id===subjects[i]?.[0]){
  slot('Guide',$('.courses .shortLevel')||$('.courses .cxLevels'),guide(i),'before',key+finished().length)
  }else $('#scGuide')?.remove()

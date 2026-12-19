@@ -66,7 +66,7 @@ const SCHOLARSHIPS: Scholarship[] = [
       "Japan's premier government scholarship covers tuition, monthly stipend, and round-trip airfare for undergraduate, master's, and PhD study at Japanese universities. Strong tracks in engineering, robotics, medicine, and Japanese studies.",
     descKh:
       "អាហារូបករណ៍រដ្ឋាភិបាលជប៉ុនដ៏ល្បីបំផុត ដែលគ្របដណ្តប់ថ្លៃសិក្សា ប្រាក់ឧបត្ថម្ភប្រចាំខែ និងសំបុត្រយន្តហោះទៅ-មកសម្រាប់សិក្សាបរិញ្ញាបត្រ បរិញ្ញាបត្រជាន់ខ្ពស់ និងបណ្ឌិតនៅសាកលវិទ្យាល័យជប៉ុន។ មានកម្មវិធីខ្លាំងផ្នែកវិស្វកម្ម មនុស្សយន្ត វេជ្ជសាស្ត្រ និងសិក្សាជប៉ុន។",
-    url: "https://www.kh.emb-japan.go.jp/itpr_en/jis_mext.html",
+    url: "https://www.kh.emb-japan.go.jp/itpr_en/11_000001_01278.html",
   },
   {
     key: "chevening",

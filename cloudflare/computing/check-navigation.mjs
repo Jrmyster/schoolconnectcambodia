@@ -10,11 +10,11 @@ for(const path of ['/','/scc-study/computing','/scc-study/computing-preview','/s
  const res=await fetchPage(path)
  assert.equal(res.status,200)
  const html=await res.text()
- const scripts=[...html.matchAll(/src="(\/scc-study\/computing-nav-r\d+.js)"( data-trial)?/g)]
+ const scripts=[...html.matchAll(/src="(\/scc-study\/computing-nav-r\d+.js)"( data-trial)?( data-biology)?/g)]
  const staged=path.endsWith('preview')||path.endsWith('pilot')
  assert.equal(scripts.length,Number(live||staged))
  if(scripts.length){assert.equal(!!scripts[0][2],staged);asset=scripts[0][1]}
- if(path.endsWith('pilot'))assert.equal(html.replace(/<script defer src="[^"]+" data-trial><\/script>/,''),readFileSync('../../artifacts/chuy-sala/public/computing.html','utf8'))
+ if(path.endsWith('pilot'))assert.equal(html.replace(/<script defer src="[^"]+dna-v\d+.js"><\/script>/,'').replace(/<script defer src="[^"]+" data-trial data-biology><\/script>/,''),readFileSync('../../artifacts/chuy-sala/public/computing.html','utf8'))
 }
 const res=await fetchPage(asset)
 assert.equal(res.status,200)
@@ -22,13 +22,13 @@ const code=await res.text()
 new vm.Script(code)
 assert.match(res.headers.get('content-type'),/javascript/)
 const cut=(a,b)=>{assert.ok(code.indexOf(a)>=0&&code.indexOf(b)>code.indexOf(a),a);return code.slice(code.indexOf(a),code.indexOf(b))}
-const script=[cut('const db=','const $='),'let trial=false,isCS=false;const home="/",comp="/scc-study/computing";',cut('let km=false','const titles='),cut('const plan=i=>','const finished='),';({db,cs,byId,labs,rank,plan,subjectIndex,category,canonical})'].join('\n')
+const script=[cut('const db=','const $='),'let trial=false,isCS=false,biologyOn=true;const home="/",comp="/scc-study/computing";',cut('let km=false','const titles='),cut('const plan=i=>','const finished='),';({db,cs,byId,labs,rank,plan,subjectIndex,category,canonical})'].join('\n')
 const {db,cs,byId,labs,rank,plan,subjectIndex,category,canonical}=vm.runInNewContext(script,{location:{origin:root}})
 assert.equal(cs.length,22)
 assert.equal(db.subjects.length,16)
 assert.equal(db.games.length,39)
 assert.equal(db.topics.flat().length,285)
-assert.equal(labs.length,23)
+assert.equal(labs.length,24)
 for(const list of [db.subjects,db.topics.flat(),cs,db.games,labs]){
  assert.equal(new Set(list.map(r=>r[0])).size,list.length)
  for(const [id,en,km] of list){

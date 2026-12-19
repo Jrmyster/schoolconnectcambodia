@@ -72,3 +72,30 @@ test('Legacy local links do not disappear or redirect to the old homepage',async
  }
 })
 
+
+for(const width of [1366,390,360]){
+ test('DNA lab and expression sequence at '+width,async({browser})=>{
+  const page=await browser.newPage({viewport:{width,height:844}})
+  await page.goto(base+'#learn/life/molecular-biology')
+  const lab=page.locator('#dna-lab')
+  await expect(lab.locator('svg')).toBeVisible()
+  await expect(lab.locator('svg')).toContainText('Sugar')
+  const tab=async n=>lab.locator('[data-bio="tab'+n+'"]').click()
+  for(const [i,label] of ['Inside a cell','DNA double helix','One nucleotide','Transcription','Translation'].entries()){
+   await tab(i)
+   await expect(lab.locator('h3')).toHaveText(label)
+   await expect(lab.locator('svg')).toBeVisible()
+   await expect(lab.locator('button[data-bio=answerYes]')).toHaveCount(1)
+   await lab.locator('button[data-bio=answerYes]').click()
+   await expect(lab.locator('.feedback')).toContainText('Correct')
+   await lab.locator('input[type=range]').press('End')
+   if(i===3)await expect(lab.locator('.seq')).toContainText('AUG GCU UUC AAG GGU UAA')
+   if(i===4)await expect(lab.locator('svg')).toContainText('Met – Ala – Phe – Lys – Gly')
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1)
+  }
+  await page.locator('.language:visible').first().click()
+  await expect(lab.locator('h2')).toContainText('ប្រូតេអ៊ីន')
+  await page.close()
+ })
+}
+

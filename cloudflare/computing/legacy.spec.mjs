@@ -41,7 +41,8 @@ test('Audit all original entries and their public links',async({browser,request}
   }catch(e){problems.push([id,width,e.message.split('\n')[0].slice(0,99)])}
  }
  const pages=await Promise.all([0,1,2,3].map(()=>context.newPage()))
- for(const width of [1366,390,360]){
+ const widths=process.env.SCC_LEGACY_WIDTHS?.split(',').map(Number)||[1366,390,360]
+ for(const width of widths){
   let next=0
   await Promise.all(pages.map(async p=>{
    await p.setViewportSize({width,height:844})
@@ -64,13 +65,14 @@ test('Audit all original entries and their public links',async({browser,request}
   }catch{errors.push([u,'connection',links.get(u)])}
  }
  const publicOrigins=new Set(["https://thevenusproject.com","https://www.moeys.gov.kh","https://australiaawardscambodia.org","https://www.kh.emb-japan.go.jp","https://www.chevening.org","https://kh.usembassy.gov","https://www.campuschina.org","http://ffw.mrcmekong.org","https://portal.mrcmekong.org","https://ncdm.gov.kh","https://registry.opendata.aws","https://github.com","https://www.naturalearthdata.com","https://data.opendevelopmentcambodia.net","https://creativecommons.org","https://eycambodia.org","https://cambodia.savethechildren.net","https://cambodianchildrenstrust.org","https://www.pepyempoweringyouth.org","https://sipar.org","https://friends-international.org","https://cyncambodia.org","https://www.globalteer.org","https://teachforcambodia.org","https://donboscocambodia.org","https://khmercancer.com","https://www.l192.com","https://www.khmer24.com","https://www.egets.com.kh","https://www.sabbay.com","https://khmerenglishexam.com","https://tpocambodia.org","https://mothersheartcambodia.org","https://rhac.org.kh","https://mariestopes.org.kh","https://racha.org.kh","https://www.tinkercad.com","https://www.sketchup.com","https://www.onshape.com","https://www.autodesk.com"])
+ for(const site of ['https://phet.colorado.edu','https://www.nasa.gov','https://www.esa.int','https://global.jaxa.jp','https://www.uhs.edu.kh','https://www.puthisastra.edu.kh','https://www.iu.edu.kh','https://norton-u.com','https://fistulafoundation.org','https://www.mopotsyo.org','https://www.rupp.edu.kh','https://www.facebook.com','https://itc.edu.kh','https://www.rua.edu.kh','https://rule.edu.kh','http://www.num.edu.kh','https://finlitkh.com','https://restcountries.com'])publicOrigins.add(site)
  const omitted=new Set()
  for(const u of ex){
   const a=new URL(u)
   if(!publicOrigins.has(a.origin)||!safe(u)||a.username||a.password||a.port||/token|auth|key=|signature|secret/i.test(u)){omitted.add(a.origin);continue}
   try{
    const res=await request.get(u,{timeout:6500,failOnStatusCode:false,maxRedirects:0})
-   console.log('OUTBOUND',res.status(),a.origin+a.pathname)
+   console.log('OUTBOUND',res.status(),a.origin+a.pathname);if([404,410].includes(res.status()))errors.push([a.origin+a.pathname,res.status()])
    await res.dispose()
   }catch{console.log('OUTBOUND','unconfirmed',a.origin+a.pathname)}
  }
@@ -79,7 +81,7 @@ test('Audit all original entries and their public links',async({browser,request}
  console.log('ADDITIONAL',extra.length,JSON.stringify(errors))
  console.log('FRAGMENTS',JSON.stringify([...links.keys()].filter(l=>l.startsWith('/#')).slice(0,100)))
  console.log('EXTERNAL ORIGINS',JSON.stringify([...new Set([...ex].map(u=>new URL(u).origin))].slice(0,40)))
- console.log('SUMMARY',routes.length*3,problems.length,errors.length)
+ console.log('SUMMARY',routes.length*widths.length,problems.length,errors.length)
  await context.close()
  expect(problems.length+errors.length).toBe(0)
 })

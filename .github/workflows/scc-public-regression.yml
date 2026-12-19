@@ -17,7 +17,7 @@ jobs:
           persist-credentials: false
       - name: Check release code
         working-directory: cloudflare/computing
-        run: node build.mjs --live
+        run: node build.mjs --live --biology
       - name: Install isolated Chromium test runner
         run: |
           mkdir -p "$RUNNER_TEMP/scc-checks"
