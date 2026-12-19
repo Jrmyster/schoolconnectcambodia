@@ -1,0 +1,27 @@
+name: Homepage waterfall checks
+on:
+  push:
+    branches: [feature/computing-labs]
+    paths:
+      - 'cloudflare/waterfall/**'
+      - '.github/workflows/scc-waterfall.yml'
+permissions:
+  contents: read
+jobs:
+  waterfall:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Test student workflows
+        env:
+          SCC_CANDIDATE: '1'
+        run: |
+          mkdir -p "$RUNNER_TEMP/falls"
+          cp cloudflare/waterfall/*.js cloudflare/waterfall/*.mjs "$RUNNER_TEMP/falls/"
+          cd "$RUNNER_TEMP/falls"
+          npm install --ignore-scripts --no-fund --no-audit @playwright/test@1.56.1
+          npx playwright install chromium
+          npx playwright test waterfall.spec.mjs --reporter=list --workers=1
