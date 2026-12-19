@@ -8,7 +8,7 @@ test('Audit all original entries and their public links',async({browser,request}
  await index.goto(origin+'/#original')
  const cards=index.locator('.oldGrid a')
  await expect(cards).toHaveCount(371)
- const routes=await cards.evaluateAll(els=>els.map(e=>new URL(e.href).pathname+new URL(e.href).hash))
+ const routes=await cards.evaluateAll(els=>els.map(e=>new URL(e.href).pathname+new URL(e.href).search+new URL(e.href).hash))
  expect(new Set(routes).size).toBe(routes.length)
  const links=new Map(),problems=[],protectedPages=new Set(),codes=new Map(),ex=new Set()
  async function visit(p,id,width){
@@ -32,7 +32,7 @@ test('Audit all original entries and their public links',async({browser,request}
     }
     const bad=[...document.images].filter(i=>i.currentSrc&&i.complete&&!i.naturalWidth&&i.getBoundingClientRect().height>0&&i.currentSrc.startsWith(location.origin)).map(i=>new URL(i.currentSrc).pathname)
     const delta=document.documentElement.scrollWidth-innerWidth
-    return {path:location.pathname+location.hash,title:document.querySelector('h1')?.innerText?.slice(0,60),empty:t.length<12,fail:/page not found|404 page|page doesn.t exist|404 not found|cannot get \/|something went wrong|failed to fetch dynamically imported/i.test(t.slice(0,1000)),loading:/^(Loading|Preparing)[… .]*$/i.test(t),seen,bad,delta}
+    return {path:location.pathname+location.search+location.hash,title:document.querySelector('h1')?.innerText?.slice(0,60),empty:t.length<12,fail:/page not found|404 page|page doesn.t exist|404 not found|cannot get \/|something went wrong|failed to fetch dynamically imported/i.test(t.slice(0,1000)),loading:/^(Loading|Preparing)[… .]*$/i.test(t),seen,bad,delta}
    })
    if(state.path.startsWith('/login')&&id!='/login'){protectedPages.add(id);return}
    let failure=state.empty?'blank':state.fail?'error':state.loading?'loading':(['/','/#home'].includes(state.path)||state.title==='What do you want to learn?')?'home':null
