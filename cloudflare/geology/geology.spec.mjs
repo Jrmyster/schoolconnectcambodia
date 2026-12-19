@@ -43,13 +43,13 @@ for(const width of [1366,390,820,360])test('Earth laboratory at '+width,async({b
  await lab.locator('#sites').selectOption('8')
  await expect(lab.locator('.notes')).toContainText('Cambodia')
  await click('mode1')
- await expect(lab.locator('.events button').first()).toBeVisible({timeout:18000})
+ await expect(lab.locator('.events button').first()).toBeVisible({timeout:31000})
  console.log('USGS',width,await lab.locator('.feed').innerText(),await lab.locator('.events button').count())
  await lab.locator('.events button').first().click()
  await expect(lab.locator('.detail')).toContainText('Depth')
  await fit()
  await lab.locator('#period').selectOption('1')
- await expect(lab.locator('.events button').first()).toBeVisible({timeout:15000})
+ await expect(lab.locator('.events button').first()).toBeVisible({timeout:31000})
  await lab.locator('#mag').selectOption('1')
  await click('mode2')
  await capture('inside')
@@ -91,8 +91,8 @@ test('Outage, delayed data, keyboard and lesson controls',async({page})=>{
   await page.route('**/computing-nav-r*.js',async r=>{const response=await r.fetch();await r.fulfill({response,body:(await response.text())+'\n'+loader})})
   await page.route('**/computing-earth-v1.js',r=>r.fulfill({contentType:'application/javascript',body:src}))
  }
- let stale=false
- await page.route('https://earthquake.usgs.gov/**',r=>stale?r.fulfill({json:{metadata:{generated:Date.now()-7200000},features:[]}}):r.abort())
+ let stale=false,attempts=0
+ await page.route('https://earthquake.usgs.gov/**',r=>++attempts&&stale?r.fulfill({json:{metadata:{generated:Date.now()-7200000},features:[]}}):r.abort())
  await page.emulateMedia({reducedMotion:'reduce'})
  await page.goto(dest)
  const lab=page.locator('#earth-lab')
@@ -101,7 +101,7 @@ test('Outage, delayed data, keyboard and lesson controls',async({page})=>{
  await expect(lab.locator('.events button')).toHaveCount(0)
  await expect(lab.locator('[data-act=spin]')).toContainText('Rotate')
  stale=true
- await lab.locator('[data-act=refresh]').click()
+ await expect.poll(()=>attempts).toBe(2)
  await expect(lab.locator('.feed')).toContainText('Earlier report')
  await lab.locator('[data-act=mode2]').click()
  await lab.locator('canvas').press('ArrowRight')

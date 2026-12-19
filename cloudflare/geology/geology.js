@@ -972,8 +972,10 @@ function mount(host,km,level){
   const state=!generated?(failed?t('Feed unavailable','គ្មានទិន្នន័យ'):t('Connecting','កំពុងភ្ជាប់')):failed||stale?t('Earlier report','ទិន្នន័យចាស់'):t('Updated','បានធ្វើបច្ចុប្បន្នភាព')
   return '<div class="feed '+(generated&&!failed&&!stale?'ok':'')+'"><b>USGS · '+state+'</b> '+(generated?time(generated):'')+'<br>'+(weekly?t('7 days · M4.5+','៧ ថ្ងៃ · M4.5+'):t('24 hours · M2.5+','២៤ ម៉ោង · M2.5+'))+(generated?' · '+reports.length+' '+t('earthquakes','រញ្ជួយដី'):'')+' '+button('refresh',busy?'…':t('Refresh','ផ្ទុកឡើងវិញ'),null,busy?'disabled':'')+'</div>'
  }
- async function update(){
+ let retryTimer
+ async function update(retried=false){
   if(busy||dead||document.hidden||!visible||mode===2||mode===3)return
+  clearTimeout(retryTimer)
   stamp=Date.now()
   const c=controller=new AbortController()
   busy=true
@@ -998,6 +1000,7 @@ function mount(host,km,level){
    clearTimeout(timer)
    if(c===controller&&!dead){
     busy=false
+    if(failed&&!retried)retryTimer=setTimeout(()=>{if(c===controller)update(true)},1750)
     if(mode<2){livePanel();paint()}
    }
   }
@@ -1188,7 +1191,7 @@ function mount(host,km,level){
   if(e.target.id==='sites')locate(i)
   if(e.target.id==='vol')locateVol(i)
   if(e.target.id==='period'){
-   controller?.abort();controller=null;busy=false;generated=0;reports=[];weekly=!!i;failed=false;selected=null;livePanel();paint();update()
+   controller?.abort();controller=null;busy=false;stamp=0;generated=0;reports=[];weekly=!!i;failed=false;selected=null;livePanel();paint();update()
   }
   if(e.target.id==='mag'){filter=i?4+i:0;selected=null;livePanel();paint()}
   if(!e.target.isConnected)$('#'+e.target.id)?.focus({preventScroll:true})
@@ -1233,7 +1236,7 @@ function mount(host,km,level){
  document.addEventListener('visibilitychange',resume)
  render();resize();ro.observe(canvas);io.observe(host);resume()
  return {host,km,level,paint,destroy(){
-  dead=true;controller?.abort();clearInterval(intervals);cancelAnimationFrame(anim)
+  dead=true;controller?.abort();clearInterval(intervals);clearTimeout(retryTimer);cancelAnimationFrame(anim)
   ro.disconnect();io.disconnect();motion.disconnect();media.removeEventListener('change',reduce)
   document.removeEventListener('visibilitychange',resume);host.remove()
  }}
