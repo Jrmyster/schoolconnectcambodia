@@ -1,0 +1,27 @@
+name: Geology classroom checks
+on:
+  push:
+    branches: [feature/computing-labs]
+    paths:
+      - 'cloudflare/geology/**'
+      - '.github/workflows/scc-geology.yml'
+permissions:
+  contents: read
+jobs:
+  geology:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Test student workflows
+        env:
+          SCC_CANDIDATE: '0'
+        run: |
+          mkdir -p "$RUNNER_TEMP/geology"
+          cp cloudflare/geology/*.mjs "$RUNNER_TEMP/geology/"
+          cd "$RUNNER_TEMP/geology"
+          npm install --ignore-scripts --no-fund --no-audit @playwright/test@1.56.1
+          npx playwright install chromium
+          npx playwright test geology.spec.mjs --reporter=list --workers=1
