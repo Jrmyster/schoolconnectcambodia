@@ -24,21 +24,21 @@ style.textContent=`
  color:#fff!important;text-shadow:0 1px 4px #001e1c;box-shadow:0 2px 9px #00191440,inset 0 0 0 1px #ffeba438;
  border-color:#ffdf995e!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important
 }
-#scc-falls.loaded ~ #root main>.discover17>span{max-width:37%;text-shadow:0 1px 3px #001e18,0 0 7px #001e18}
+#scc-falls.loaded ~ #root main>.discover17>span{max-width:37%;text-wrap:balance;text-shadow:0 1px 3px #001e18,0 0 7px #001e18}
 #scc-falls.loaded ~ #root main>.cxEntry{background:linear-gradient(95deg,#002923ed,#002921cb 43%,transparent 68%,transparent 90%,#001c18b8)!important}
 #scc-falls.loaded ~ #root main>.cxEntry :is(b,svg){color:#ffe29c!important}
 #scc-falls.loaded ~ #root main>.cxEntry>svg:last-child{filter:drop-shadow(0 1px 2px #001914) drop-shadow(0 0 4px #001914)}
 #scc-falls.loaded ~ #root main>:is(.discover17,.cxEntry):hover{border-color:#ffda8c!important}
 #scc-falls.loaded ~ #root main>:is(.discover17,.cxEntry):focus-visible{outline:3px solid #ffdf92;outline-offset:3px}
 #scc-falls.loaded:is([data-tone="green"],[data-tone="night"]) ~ #root main :is(h2,.library,.homeLabs>header,.desktop>header,.desktop>header a){text-shadow:0 1px 2px #001912,0 0 6px #001912,0 1px 10px #001912}
-#scc-falls.loaded ~ #root main>.desktop :is(header,.head,.sectionHead)>a{background:#002d27df!important;color:#ffe39e!important;border-radius:12px;padding:4px 10px}
+#scc-falls.loaded ~ #root main>.desktop :is(a[href="#subjects"],h2 ~ a,h2 ~ button,:has(>h2) > a,:has(>h2) > button){background:#002d27df!important;color:#ffe39e!important;border-radius:12px;padding:4px 10px}
 
 .scc-water-window{position:absolute;inset:0;z-index:-2;overflow:hidden;contain:strict}
 .scc-rapids{display:block!important;position:absolute!important;inset:auto!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;background:none!important}
 @media(max-width:1050px){
  #scc-falls img{object-position:85% 47%;min-height:min(125vh,830px)}
  #scc-falls.loaded ~ #root main>.discover17>span{max-width:46%}
- #scc-falls.loaded ~ #root main>.cxEntry{background:linear-gradient(95deg,#002923f2,#002921bf 57%,transparent 80%,#001c1888)!important}
+ #scc-falls.loaded ~ #root main>.cxEntry{background:linear-gradient(95deg,#002923f2,#002921c7 65%,transparent 82%,#001c1888)!important}
 }
 @media(max-width:760px){
  #scc-falls img{object-position:85% 50%;min-height:min(126vh,786px)}

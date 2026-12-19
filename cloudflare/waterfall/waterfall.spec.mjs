@@ -31,7 +31,7 @@ for(const [width,height] of [[1366,844],[390,844],[360,740],[1920,1080],[820,118
  const discovery=page.locator('main>.discover17')
  const bounds=await discovery.boundingBox()
  if([1366,390].includes(width)){
-   console.log('Layout '+width,await page.evaluate(()=>[...document.querySelectorAll('main > *, main>.discover17 *, main .hero > *,main .scene > *,main>.cxEntry *,main .hero .controls,main .lookup,main .hero a')].filter(el=>el.clientWidth&&el.getBoundingClientRect().y<innerHeight).map(el=>{
+   console.log('Layout '+width,await page.evaluate(()=>[...document.querySelectorAll('main > *, main>.discover17 *, main .hero > *,main .scene > *,main>.cxEntry *,main .hero .controls,main .lookup,main .hero a,main .desktop h2,main .desktop a,main .desktop button')].filter(el=>el.clientWidth&&el.getBoundingClientRect().y<innerHeight).map(el=>{
      const {x,y,width,height}=el.getBoundingClientRect(),style=getComputedStyle(el)
      return [el.tagName,el.className, ...[x,y,width,height].map(Math.round),style.backgroundColor, style.color,style.zIndex].join(' ')
    })))
@@ -63,7 +63,7 @@ for(const [width,height] of [[1366,844],[390,844],[360,740],[1920,1080],[820,118
     return {preview:preview.toDataURL('image/jpeg',.68),motion:moved/n,mean:total/n}
  },{a:a.toString('base64'),b:b.toString('base64'),bounds})
  console.log('Change in visible water',width,report.motion,report.mean)
- if([1366,390,320,820].includes(width))for(const chunk of report.preview.match(/.{1,4000}/g))console.log('View'+width+' '+chunk)
+ if([820,1366].includes(width))for(const chunk of report.preview.match(/.{1,4000}/g))console.log('View'+width+' '+chunk)
  expect(report.motion).toBeGreaterThan(.06)
  const pause=page.getByRole('button',{name:'Pause backgrounds',exact:true})
  await pause.click({timeout:5000})
