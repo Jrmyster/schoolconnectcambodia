@@ -1,0 +1,105 @@
+@media screen and (forced-colors:none) and (prefers-contrast:no-preference){
+[data-scc-art]{
+ --sc-halo:color-mix(in srgb,var(--sc-shine) 45%,transparent);
+ --sc-bloom:color-mix(in srgb,var(--sc-sun) 26%,transparent);
+ --sc-soft:color-mix(in srgb,var(--sc-edge) 26%,transparent);
+ --sc-border:color-mix(in srgb,var(--sc-line) 67%,var(--sc-deep));
+ --sc-focus:linear-gradient(108deg,var(--sc-hot),#fff1c7);
+ --sc-plinth:linear-gradient(var(--sc-angle),var(--sc-card),var(--sc-deep));
+ --sc-film:radial-gradient(ellipse at 110% 5%,var(--sc-halo),transparent 61%),linear-gradient(140deg,var(--sc-card),var(--sc-base));
+ --sc-lane:radial-gradient(ellipse at 86% 0%,var(--sc-halo),transparent 59%),linear-gradient(125deg,var(--sc-deep),var(--sc-side));
+ --sc-sky:var(--sc-texture),radial-gradient(ellipse at 14% 8%,var(--sc-halo),transparent 56%),radial-gradient(ellipse at 80% 113%,var(--sc-bloom),transparent 62%),linear-gradient(var(--sc-angle),var(--sc-base),#090e23);
+ --sc-hero:var(--sc-art) right top/min(68%,780px) auto no-repeat,var(--sc-texture),radial-gradient(ellipse 70% 310px at var(--sc-x) 0,var(--sc-halo),transparent),radial-gradient(ellipse 38% 305px at 96% 106px,var(--sc-bloom),transparent),linear-gradient(var(--sc-angle),var(--sc-card),var(--sc-deep) 60%,var(--sc-side));
+ --sc-scene:radial-gradient(ellipse 62% 490px at var(--sc-x) 12%,var(--sc-halo),transparent),radial-gradient(ellipse 44% 720px at 8% 700px,var(--sc-bloom),transparent),var(--sc-texture),linear-gradient(145deg,var(--sc-deep),var(--sc-base) 65%,var(--sc-side));
+ --sc-pastel:radial-gradient(ellipse 80% 500px at 95% 18%,color-mix(in srgb,var(--sc-accent) 60%,transparent),transparent),radial-gradient(ellipse 67% 640px at 0% 890px,color-mix(in srgb,var(--sc-hot) 40%,transparent),transparent),linear-gradient(135deg,var(--sc-paper),var(--sc-tint) 65%,var(--sc-paper));
+}
+:root[data-scc-art][data-scc-view=portal]:not(.sccContrast){
+ & main{background:var(--sc-scene)}
+ & main .courses,& main .pageHead,& main :is(.titra,.s18,.ptPage,.six:not(.films,.lessonTools)){
+  background:var(--sc-art) right top/min(50%,580px) auto no-repeat;
+ }
+ & main .pageHead{background-size:auto 100%}
+ & main .courses{--cxCard:var(--sc-deep);--cxLine:var(--sc-border);--cxPop:var(--sc-hot)}
+ & main .courses>h1{border-color:var(--sc-hot);text-shadow:0 2px 5px var(--sc-base)}
+ & main .courses :is(.cxPanel,.mxBoard,.mxPredict,.mxStudio,.mxLesson,.mxRead,.cxGrid>a,.cxTopics>a,.cxPlay),& main :is(.sixBox,.lesson,.panel18,.lessonTools,.films,.cxEntry){
+  background-color:var(--sc-deep);background-image:var(--sc-plinth);border-color:var(--sc-border)
+ }
+ & main .courses :is(.mxStage,.cxStage){background:var(--sc-sky)}
+ & main :is(.cxGrid,.cxTopics)>a:nth-child(3n+2),& main .lesson:nth-child(3n+2){background-image:var(--sc-lane)}
+ & main :is(.cxGrid,.cxTopics)>a:nth-child(3n),& main .lesson:nth-child(3n){background-image:radial-gradient(ellipse at 100% 130%,var(--sc-bloom),transparent 72%),var(--sc-plinth)}
+ & main :is(.cxGrid,.cxTopics)>a:hover,& main .lesson:hover{border-color:var(--sc-hot);box-shadow:0 5px 24px var(--sc-soft)}
+ & main section.knowledge{background:var(--sc-plinth);border-color:var(--sc-border)}
+ & main #kPage{background:var(--sc-hero)}
+ & main section.knowledge :is(.kSteps>*,.kCheck,.kCard){background:var(--sc-plinth);border-color:var(--sc-border)}
+ & main section.knowledge :is(button,a):not(:hover,[aria-pressed=true],.kMain){background:var(--sc-card);border-color:var(--sc-line)}
+ & main section.knowledge :is(button[aria-pressed=true],.kMain){background:var(--sc-focus);color:#16162b}
+ & main section.knowledge :is(small,output){color:var(--sc-accent)}
+ & main #lab353Entry{background:linear-gradient(112deg,var(--sc-side),var(--sc-card))!important;border-color:var(--sc-hot)!important}
+ & main .courses :is(.cxLevels,.cxNav) button[aria-pressed=false]{background:var(--sc-card);color:#fff;border-color:var(--sc-line)}
+ & main .courses .cxLevels button[aria-pressed=true]{color:#151629;background:var(--sc-focus);border-color:var(--sc-hot)}
+}
+:root[data-scc-art][data-scc-view=portal]:is([data-background=purple],[data-background=white]):not(.sccContrast){
+ & main{background:var(--sc-pastel)}
+ & main .courses{--cxCard:var(--sc-paper);--cxLine:var(--tone-edge);--cxPop:var(--sc-strong)}
+ & main .courses>h1{color:var(--sc-ink);text-shadow:none;border-color:var(--sc-strong)}
+ & main .courses :is(.cxPanel,.mxBoard,.mxPredict,.mxStudio,.mxLesson,.mxRead,.cxGrid>a,.cxTopics>a,.cxPlay),& main :is(.sixBox,.lesson,.panel18,.lessonTools,.films,.cxEntry){
+  background:linear-gradient(125deg,#ffffff,var(--sc-paper) 48%,var(--sc-tint));border-color:var(--tone-edge);color:var(--sc-ink)
+ }
+ & main :is(.cxGrid,.cxTopics)>a:nth-child(3n+2),& main .lesson:nth-child(3n+2){background-image:linear-gradient(110deg,#fff,var(--sc-tint) 60%,color-mix(in srgb,var(--sc-hot) 24%,white))}
+ & main :is(.cxGrid,.cxTopics)>a:nth-child(3n),& main .lesson:nth-child(3n){background-image:linear-gradient(110deg,#fff,var(--sc-paper),color-mix(in srgb,var(--sc-accent) 40%,white))}
+ & main :is(.cxPanel,.lesson,.cxEntry) :is(small,b,strong){color:var(--sc-strong)}
+ & main .courses :is(.cxLevels,.cxNav) button[aria-pressed=false]{background:var(--sc-paper);border-color:var(--sc-line);color:var(--sc-ink)}
+ & main .courses .cxLevels button[aria-pressed=true]{background:var(--sc-strong);color:white}
+}
+:root[data-scc-art][data-scc-view=classic]:not(.sccContrast){
+ & main>#sccLevelsClassic{box-sizing:border-box;display:flex!important;align-items:center;min-height:clamp(74px,9vw,116px);padding:14px clamp(12px,5vw,94px)!important;margin:0!important;border-radius:0!important;border-bottom:2px solid var(--sc-hot);background:var(--sc-art) right center/auto 118% no-repeat,var(--sc-texture),var(--sc-lane)!important;color:#fff!important}
+ & main>#sccLevelsClassic+div.min-h-screen:where(.from-background,.bg-background,.bg-gray-50,.bg-slate-50,.bg-white){background-image:var(--sc-pastel)}
+ & main>#sccLevelsClassic+div>div>header.relative.overflow-hidden{background:var(--sc-hero)}
+}
+:root[data-scc-art][data-scc-view=computer]{
+ & body{background:var(--sc-pastel)}
+ & .intro,& #lesson .body{background-image:var(--sc-art);background-size:min(42%,490px) auto;background-repeat:no-repeat;background-position:right top}
+ & #lesson .body{background-position:right 75px}
+ & #lesson :is(.notes,.worked,.bench),& .card{background-image:linear-gradient(125deg,transparent,var(--sc-tint));border-color:var(--sc-line)}
+ &.dark body{background:var(--sc-scene)}
+ &.dark :is(#lesson,.layout,.card),&.dark #lesson :is(.notes,.worked,.bench){background:var(--sc-plinth)}
+ &.dark .stage,& #lesson .sim{background:var(--sc-sky)}
+}
+#scc353[data-scc-art]{
+ background:var(--sc-scene);border-color:var(--sc-line);
+ & .ssttop{background:var(--sc-lane);border-color:var(--sc-border)}
+ & .sstfind,& .sstscene,& .sststage,& .sstfoot{background:var(--sc-plinth);border-color:var(--sc-border)}
+ & .sstside{background:var(--sc-hero)}
+ & .ssttopic{color:var(--sc-hot)}
+ & :is(.labStudy,.variable,.measure,.sstcallout){background:linear-gradient(132deg,var(--sc-card),var(--sc-base));border-color:var(--sc-border)}
+ & :is(button:not([aria-pressed=true],.sstgo,#lpvalidate,[data-opt][aria-pressed=true]),input,select,textarea):not(.lpgrid *,#lpress){background-color:var(--sc-deep);border-color:var(--sc-line);color:white}
+ & button[aria-pressed=true],& .sstgo,& #lpvalidate{background:var(--sc-focus);color:#141827;border-color:var(--sc-hot)}
+ & :is(.sstcue,small,.labStudy label){color:#e5e6fa}
+}
+@media(max-width:760px){
+ :root[data-scc-art][data-scc-view=portal] main :is(.courses,.pageHead,.titra,.s18,.ptPage,.six){background-size:55% auto}
+ :root[data-scc-art][data-scc-view=classic] main>#sccLevelsClassic{background-size:52% auto,auto,auto!important}
+ #scc353[data-scc-art] .sstside{background:var(--sc-film)}
+}
+}
+@media screen and (forced-colors:none) and (prefers-contrast:no-preference){
+ :root[data-scc-art][data-scc-view=portal]:not(.sccContrast) main{
+  & .courses h1:first-of-type{padding-right:min(29%,350px);overflow-wrap:anywhere;text-wrap:balance}
+  & #kPage>h1{max-width:65%;overflow-wrap:anywhere}
+  & .labDeck{background:var(--sc-hero);border-color:var(--sc-line)}
+  & .labDeck :is(.labControl,.labResponse,.labInputs){background:var(--sc-plinth)}
+  & .ptPage{background-image:none}
+  & .titra .tiModes{background:var(--sc-deep);border-radius:13px}
+ }
+ :root[data-scc-art][data-scc-view=computer] .intro{background-image:none}
+ #scc353[data-scc-art] .sstside h2{text-shadow:0 2px 4px var(--sc-base);padding-right:26%}
+ :root[data-scc-art][data-scc-view=classic] main>#sccLevelsClassic+div>div>header.relative.overflow-hidden{background-size:min(52%,520px) auto,auto,auto,auto,auto}
+ @media(max-width:760px){
+  :root[data-scc-art][data-scc-view=portal]:not(.sccContrast) main{
+   & .courses h1:first-of-type{padding-right:26%;text-wrap:wrap}
+   & .ptPage{background-image:var(--sc-art);background-size:50% auto}
+   & #kPage>h1{max-width:100%}
+  }
+  #scc353[data-scc-art] .sstside h2{padding-right:0}
+ }
+}

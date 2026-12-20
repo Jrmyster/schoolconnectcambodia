@@ -1,0 +1,24 @@
+@media screen and (forced-colors:none) and (prefers-contrast:no-preference){
+section{
+ --mint:var(--sc-accent,#94f9dc);--gold:var(--sc-hot,#ffe3a3);--pale:#e4ddf7;--line:var(--sc-border,#456479);
+ background:var(--sc-hero);border-color:var(--sc-line);box-shadow:0 16px 40px #110e3921
+}
+section h1{text-shadow:0 2px 10px #10112d}
+#lab353Entry{background:linear-gradient(118deg,var(--sc-card),var(--sc-side))!important;border-color:var(--sc-hot)!important}
+section :is(button,select,input[type=search],nav a){background:var(--sc-deep);color:#f8f5ff;border-color:var(--sc-line)}
+section :is(button.on,button.go,nav a[aria-current]){background:var(--sc-focus);border-color:var(--gold);color:#19182e}
+section :is(button:not(.on,.go),nav a:not([aria-current])):hover{background:var(--sc-side);border-color:var(--mint)}
+section .pane,section details,section .card{background:var(--sc-plinth)}
+section .pane:nth-child(even){background:radial-gradient(ellipse at 100% 0%,var(--sc-soft),transparent 60%),linear-gradient(131deg,var(--sc-side),var(--sc-base))}
+section :is(.path,.molecule){background:var(--sc-base);color:white}
+section .notice{background:linear-gradient(115deg,var(--sc-soft),var(--sc-side));border-color:var(--sc-hot);color:#fff}
+section canvas,section .chart{background:var(--sc-sky);border-color:var(--sc-border)}
+section input[type=range]{accent-color:var(--sc-hot)}
+section .stat{background:var(--sc-film)}
+section .stat:nth-child(2){background:radial-gradient(ellipse at 103% 132%,var(--sc-bloom),transparent 78%),var(--sc-plinth)}
+section .stat:last-child{background:var(--sc-lane)}
+section .stat:last-child strong{color:#98fff1}
+section .card:nth-child(2){background:var(--sc-lane)}
+section .card:nth-child(3){background:linear-gradient(134deg,var(--sc-side),var(--sc-card))}
+@container(max-width:690px){section{background-size:68% auto,auto,auto,auto,auto}section h1{font-size:clamp(24px,6cqw,32px)}}
+}

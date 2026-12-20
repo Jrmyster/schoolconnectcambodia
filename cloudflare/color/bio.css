@@ -1,0 +1,6 @@
+@media screen and (forced-colors:none) and (prefers-contrast:no-preference){
+section{background:var(--sc-hero);border-color:var(--sc-line)}
+section :is(.read,.note,.quiz,.seq){background:var(--sc-plinth);border-color:var(--sc-border)}
+section .diagram{background:var(--sc-sky)}
+button:not([aria-pressed=true],[data-bio=next]){background:var(--sc-card);border-color:var(--sc-line)}
+}

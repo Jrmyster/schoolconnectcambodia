@@ -11,7 +11,9 @@ function render(canvas,row,turn=-.28,tilt=.32,t=.72,state){
  const ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height,yBase=H*.687,Z=state.zoom*Math.min(W/8.74,H/5.11)*Math.min(1,.464/Math.max(.46,sin(tilt)))
  const n=row.id,A=colors[(n*5+2)%8],B=colors[(n*5+5)%8],P=(n%6),ss=sin(t),cc=cos(t)
  const grad=ctx.createRadialGradient(W*.5,H*.45,3,W*.5,H*.45,W*.67)
- grad.addColorStop(0,tint(A,.33));grad.addColorStop(.68,'#0b1a35');grad.addColorStop(1,'#050f25')
+ const hues=state.hues||[204+n*17%143,198+n*23%145,31+n*7%32]
+ const wash=(i,s,l)=>'hsl('+hues[i]+','+s+'%,'+l+'%)'
+ grad.addColorStop(0,wash(1,53,30));grad.addColorStop(.68,wash(0,57,15));grad.addColorStop(1,wash(0,56,9))
  ctx.fillStyle=grad;ctx.fillRect(0,0,W,H)
  for(let i=0;i<61;i++){
   ctx.fillStyle=i%4?'#d4edff55':'#d4edff99';ctx.beginPath();ctx.arc(W*((i*i*93+13*n*i+5)%977)/977,H*((i*127+33*n)%239)/239,Z*(i%5===0?.018:.010),0,TAU);ctx.fill()
@@ -82,7 +84,7 @@ function render(canvas,row,turn=-.28,tilt=.32,t=.72,state){
   for(let i=0;i<4;i++)ring(0,.1,0,1.46+i*.67,tint(A,.68),.027,-.08,.011);flush()
  }else if(outdoor||water){
   const sky=ctx.createLinearGradient(0,0,0,H)
-  sky.addColorStop(0,'#12284c');sky.addColorStop(.59,n%2?'#d36e68':'#44b9a9');sky.addColorStop(.6,'#144864');sky.addColorStop(1,'#082841');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H)
+  sky.addColorStop(0,wash(0,52,17));sky.addColorStop(.59,wash(n%2?2:1,59,57));sky.addColorStop(.6,'#144864');sky.addColorStop(1,'#082841');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H)
   let ax=W*(n%2?.77:.22),ay=H*.258
   ctx.fillStyle='#ffdfa3';ctx.beginPath();ctx.arc(ax,ay,Z*.526,0,TAU);ctx.fill()
   for(let j=0;j<3;j++){

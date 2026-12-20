@@ -1,0 +1,12 @@
+@media screen and (forced-colors:none) and (prefers-contrast:no-preference){
+details{background:var(--sc-plinth);border-color:var(--sc-line)}
+summary{background:radial-gradient(ellipse at 100% 0%,var(--sc-bloom),transparent 54%),var(--sc-texture),linear-gradient(107deg,var(--sc-side),var(--sc-card),var(--sc-deep));color:#fff1bc}
+nav{background:var(--sc-base)}
+button,input,select,textarea{background:var(--sc-deep);border-color:var(--sc-line)}
+button[aria-pressed=true],button:hover,#check{background:var(--sc-focus);color:#19182b}
+.art{background:var(--sc-sky)}
+.work{background:radial-gradient(ellipse at 110% 0%,var(--sc-soft),transparent 61%),var(--sc-plinth)}
+.target{background:var(--sc-lane);border-left-color:var(--sc-hot)}
+small{color:#e6e7fa}label,#trials{color:#e5edff}b,strong{color:#ffdfa1}
+.result:not(:empty){background:var(--sc-base)}
+}

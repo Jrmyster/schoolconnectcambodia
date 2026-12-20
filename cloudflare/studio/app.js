@@ -59,6 +59,7 @@ function shuffle(){
 }
 function resetPose(){st.focus=-1;st.offset=[];st.moving=false;if($('parts'))$('parts').setAttribute('aria-pressed','false');turn=is(98)?-.63:-.26;tilt=.33;st.zoom=1;clock=is(329)?0:.72;angle=0;drag=null}
 function show(keep){
+ st.hues=window.sccIllustrate?.(dlg,r.path,r.cat)
  cancelAnimationFrame(anim);populate()
  const title=safe(r.title),group=groups[r.cat],prev=keep?[st.x,st.y]:[]
  const classic=r.path.startsWith('/')&&!opts.cs

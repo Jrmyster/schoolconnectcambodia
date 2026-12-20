@@ -1,0 +1,6 @@
+@media screen and (forced-colors:none) and (prefers-contrast:no-preference){
+section{background:var(--sc-plinth);border-color:var(--sc-line)}
+header,.credit,.lower{background:var(--sc-lane)}
+.sky{background:var(--sc-sky)}
+.metrics>div,.commands button{background:var(--sc-card)}
+}
