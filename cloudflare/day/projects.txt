@@ -1,0 +1,78 @@
+Clean energy|ថាមពលស្អាត|#ffda75|ADB|https://www.adb.org/projects/52287-001/main
+School solar|សូឡាសម្រាប់សាលា|Kampong Chhnang|កំពង់ឆ្នាំង|engineering/electrical-engineering future/advanced-energy-storage math/arithmetic
+Can the roof power an afternoon class?|តើដំបូលអាចផ្គត់ផ្គង់ភ្លើងសម្រាប់ថ្នាក់រសៀលបានទេ?
+A school near the solar park wants 12 kWh each day for fans and computers. Each panel is rated at 0.4 kW. Peak sun hours express the day’s sunlight as equivalent hours at full power.|សាលានៅក្បែរឧទ្យានសូឡាត្រូវការ 12 kWh ក្នុងមួយថ្ងៃសម្រាប់កង្ហារ និងកុំព្យូទ័រ។ ផ្ទាំងនីមួយៗមានអានុភាព 0.4 kW។ ម៉ោងពន្លឺថ្ងៃសមមូលគឺចំនួនម៉ោងដែលផ្ទាំងផលិតថាមពលពេញអានុភាព។
+Peak sun hours|ម៉ោងពន្លឺថ្ងៃសមមូល|2 4 5|8 panels|៨ ផ្ទាំង|12 panels|១២ ផ្ទាំង|kWh / day|kWh ក្នុងមួយថ្ងៃ
+Panels × 0.4 kW × hours × 0.8. We assume 20% losses. Extra panels take up roof space. A battery can shift energy to the evening but cannot create it.|ចំនួនផ្ទាំង × 0.4 kW × ម៉ោង × 0.8។ យើងសន្មតថាបាត់បង់ ២០%។ ផ្ទាំងច្រើនត្រូវការផ្ទៃដំបូលច្រើន។ អាគុយអាចរក្សាថាមពលសម្រាប់ពេលល្ងាច ប៉ុន្តែមិនអាចបង្កើតថាមពលបានទេ។
+Find when 8 panels meet the target|រកពេលដែល ៨ ផ្ទាំងផ្គត់ផ្គង់បានគ្រប់|Calculate the shortfall on a 2-hour day|គណនាថាមពលដែលខ្វះនៅថ្ងៃមានពន្លឺ ២ ម៉ោង|Draw a timetable for fans and computers|គូរកាលវិភាគប្រើកង្ហារ និងកុំព្យូទ័រ
+Cooling a classroom|ការធ្វើឱ្យថ្នាក់រៀនត្រជាក់|Phnom Penh|ភ្នំពេញ|physical/thermodynamics arts/architecture medicine/public-health
+What if the west wall stayed in shade?|បើជញ្ជាំងខាងលិចស្ថិតក្នុងម្លប់ តើមានអ្វីប្រែប្រួល?
+Sunlight through windows adds heat. Suppose each square metre of glass admits 300 W in the afternoon. An awning blocks 60% of that heat. Compare the heat entering the room.|ពន្លឺតាមបង្អួចបន្ថែមកម្ដៅ។ សន្មតថាកញ្ចក់មួយម៉ែត្រការ៉េឱ្យកម្ដៅចូល 300 W នៅពេលរសៀល។ សំយាបរារាំងកម្ដៅនោះ ៦០%។ ប្រៀបធៀបកម្ដៅចូលបន្ទប់។
+Window area (m²)|ផ្ទៃបង្អួច (m²)|2 4 8|Bare glass|កញ្ចក់គ្មានម្លប់|With awning|មានសំយាប|W|W
+Area × 300 W/m². Shade leaves 40% of this heat. A deeper awning may also reduce daylight. Heat flow alone cannot predict indoor temperature.|ផ្ទៃ × 300 W/m²។ ម្លប់ទុកឱ្យកម្ដៅនេះចូល ៤០%។ សំយាបវែងក៏អាចបន្ថយពន្លឺដែរ។ លំហូរកម្ដៅតែមួយមុខមិនអាចទាយសីតុណ្ហភាពក្នុងបន្ទប់បានទេ។
+Sketch the path of afternoon sunlight|គូរផ្លូវពន្លឺថ្ងៃពេលរសៀល|Calculate the heat blocked at 4 m²|គណនាកម្ដៅដែលទប់បាននៅ 4 m²|Design a shade that preserves reading light|រចនាម្លប់ដែលរក្សាពន្លឺសម្រាប់អាន
+Water & rice|ទឹក និងស្រូវ|#91eabe|World Bank|https://www.worldbank.org/en/news/press-release/2024/06/21/world-bank-approves-major-investment-in-water-security-for-cambodia
+Sharing a canal|ចែកទឹកប្រឡាយ|Battambang|បាត់ដំបង|farm/irrigation-systems earth/hydrology philosophy/ethics
+Will water reach the last rice field?|តើទឹកទៅដល់ស្រែចុងក្រោយទេ?
+Four farms share a canal. Water seeps into the soil along the way. Compare equal shares if 30% seeps out along an earthen canal or 10% along a lined one.|កសិដ្ឋានបួនប្រើប្រឡាយរួម។ ទឹកជ្រាបចូលដីតាមផ្លូវ។ ប្រៀបធៀបចំណែកស្មើគ្នា បើទឹកជ្រាបចេញ ៣០% ពីប្រឡាយដី ឬ ១០% ពីប្រឡាយមានស្រទាប់ការពារ។
+Water released (m³)|ទឹកបញ្ចេញ (m³)|200 400 800|Earth canal|ប្រឡាយដី|Lined canal|ប្រឡាយមានស្រទាប់ការពារ|m³ / farm|m³ ក្នុងមួយកសិដ្ឋាន
+Released water × fraction arriving ÷ 4. Lining delivers more to fields but costs money and may reduce groundwater recharge. Agreeing on a schedule still matters.|ទឹកបញ្ចេញ × សមាមាត្រទឹកទៅដល់ ÷ 4។ ការក្រាលប្រឡាយផ្ដល់ទឹកច្រើនជាង តែចំណាយថវិកា និងអាចបន្ថយទឹកជ្រាបបំពេញក្រោមដី។ ត្រូវព្រមព្រៀងគ្នាលើកាលវិភាគផងដែរ។
+Draw four outlets along the canal|គូរច្រកទឹកបួនតាមប្រឡាយ|Compare each share at 400 m³|ប្រៀបធៀបចំណែកនៅ 400 m³|Propose a dry-season allocation rule|ស្នើច្បាប់ចែកទឹកពេលប្រាំង
+Rain storage|ស្តុកទឹកភ្លៀង|Kampong Thom|កំពង់ធំ|earth/meteorology engineering/environmental-engineering farm/sustainable-agriculture
+How much rain could a school garden use?|តើសួនសាលាអាចប្រើទឹកភ្លៀងប៉ុន្មាន?
+One millimetre of rain on one square metre gives one litre. A 100 m² roof directs 80% of the rain into an empty garden tank. The rest misses the tank.|ភ្លៀងមួយមិល្លីម៉ែត្រលើផ្ទៃមួយម៉ែត្រការ៉េផ្ដល់ទឹកមួយលីត្រ។ ដំបូល 100 m² បញ្ជូនទឹកភ្លៀង ៨០% ទៅធុងទទេសម្រាប់សួន។ ទឹកដែលនៅសល់មិនចូលធុងទេ។
+Rainfall (mm)|កម្ពស់ទឹកភ្លៀង (mm)|5 15 30|1,000 L tank|ធុង 1,000 L|2,000 L tank|ធុង 2,000 L|L saved|លីត្ររក្សាទុក
+Rain × 100 × 0.8, capped by tank capacity. A large tank only helps when runoff exceeds the smaller tank’s capacity. Plan a place for overflow.|កម្ពស់ទឹកភ្លៀង × 100 × 0.8 ត្រឹមចំណុះធុង។ ធុងធំជួយបានតែពេលទឹកប្រមូលលើសចំណុះធុងតូច។ រៀបចំកន្លែងទទួលទឹកហៀរ។
+Trace water from roof to garden|គូរផ្លូវទឹកពីដំបូលទៅសួន|Find the overflow at 30 mm|រកទឹកហៀរនៅ 30 mm|Justify which tank to buy|បញ្ជាក់ហេតុផលជ្រើសទិញធុង
+Getting around|ការធ្វើដំណើរ|#82dfff|World Bank|https://www.worldbank.org/en/news/feature/2026/02/09/connecting-communities-and-boosting-opportunity-resilient-roads-transform-rural-cambodia
+School journey|ផ្លូវទៅសាលា|Kampong Cham|កំពង់ចាម|society/urban-planning engineering/civil-engineering math/algebra
+When is a longer route quicker?|ពេលណាផ្លូវវែងចំណាយពេលតិចជាង?
+A school bus has two possible routes. A riverside route takes 20 minutes on a normal morning, plus a delay during the rains. A raised road takes 32 minutes with no delay in this model.|រថយន្តសាលាមានផ្លូវពីរ។ ផ្លូវមាត់ទន្លេចំណាយ ២០ នាទីនៅព្រឹកធម្មតា បូកការយឺតពេលភ្លៀង។ ក្នុងគំរូនេះ ផ្លូវលើកកម្ពស់ចំណាយ ៣២ នាទី ដោយគ្មានការពន្យារ។
+Rain delay (min)|ពេលយឺតដោយភ្លៀង (នាទី)|0 12 30|Riverside|ផ្លូវមាត់ទន្លេ|Raised road|ផ្លូវលើកកម្ពស់|min|នាទី
+Compare 20 + delay with 32. Faster travel is one benefit. A new road could also change drainage and leave homes far from stops.|ប្រៀបធៀប 20 + ពេលយឺត ជាមួយ 32។ ការធ្វើដំណើរលឿនជាអត្ថប្រយោជន៍មួយ។ ផ្លូវថ្មីក៏អាចប្ដូរផ្លូវទឹក និងធ្វើឱ្យផ្ទះខ្លះឆ្ងាយពីចំណត។
+Map homes, stops and school|គូរផែនទីផ្ទះ ចំណត និងសាលា|Find the delay where travel times match|រកពេលយឺតដែលធ្វើឱ្យពេលធ្វើដំណើរស្មើគ្នា|Suggest a stop for an underserved village|ស្នើចំណតសម្រាប់ភូមិដែលខ្វះសេវា
+Market shuttle|រថយន្តទៅផ្សារ|Siem Reap|សៀមរាប|engineering/automotive-engineering society/economics skills/personal-budgeting
+How full should an electric shuttle be?|តើរថយន្តអគ្គិសនីគួរដឹកអ្នកដំណើរប៉ុន្មាននាក់?
+A cooperative can hire an electric van for 48,000 riel per trip or pay 6,000 riel per passenger on a scheduled bus. The van seats 12. Compare equal shares.|សហគមន៍អាចជួលរថយន្តអគ្គិសនីតម្លៃ ៤៨០០០ រៀលក្នុងមួយជើង ឬបង់ថ្លៃរថយន្តក្រុង ៦០០០ រៀលក្នុងម្នាក់។ រថយន្តជួលមាន ១២ កៅអី។ ប្រៀបធៀបការចែកថ្លៃស្មើគ្នា។
+Passengers|អ្នកដំណើរ|4 8 12|Shared van|ឡានជួលរួម|Bus fare|ថ្លៃរថយន្តក្រុង|៛ / person|៛ ក្នុងម្នាក់
+Divide the fixed hire cost by the number riding. The bus fare stays flat. Waiting for a full van could make a vendor miss the morning market.|ចែកថ្លៃជួលថេរនឹងចំនួនអ្នកដំណើរ។ ថ្លៃរថយន្តក្រុងថេរ។ ការរង់ចាំឱ្យឡានពេញអាចធ្វើឱ្យអ្នកលក់ខកផ្សារពេលព្រឹក។
+Identify fixed and variable costs|សម្គាល់ចំណាយថេរ និងចំណាយប្រែប្រួល|Find the break-even passenger count|រកចំនួនអ្នកដំណើរដែលថ្លៃទាំងពីរស្មើគ្នា|Draft a departure and fare policy|រៀបចំគោលការណ៍ចេញដំណើរ និងថ្លៃឈ្នួល
+Digital learning|ការរៀនឌីជីថល|#bcb0ff|UNICEF|https://www.unicef.org/cambodia/stories/unlocking-potential-digital-education-mle-schools
+Offline library|បណ្ណាល័យក្រៅបណ្ដាញ|Ratanakiri|រតនគិរី|computing/computer-architecture language/khmer philosophy/media-literacy
+Can one download serve a whole class?|តើការទាញយកមួយដងអាចបម្រើសិស្សមួយថ្នាក់ទេ?
+A Khmer video lesson uses 50 MB. Students can stream it individually or watch a permitted copy from a school server over local Wi-Fi. Count only data crossing the internet connection.|វីដេអូមេរៀនភាសាខ្មែរមួយប្រើ 50 MB។ សិស្សអាចមើលរៀងៗខ្លួនតាមអ៊ីនធឺណិត ឬមើលច្បាប់ចម្លងដែលមានការអនុញ្ញាតពីម៉ាស៊ីនមេសាលាតាម Wi-Fi ក្នុងសាលា។ រាប់តែទិន្នន័យដែលឆ្លងអ៊ីនធឺណិត។
+Students|សិស្ស|5 15 30|Streaming|មើលតាមអ៊ីនធឺណិត|Local copy|ច្បាប់ចម្លងក្នុងសាលា|MB|MB
+Streaming uses 50 MB × viewers. The shared file needs one 50 MB download. The school still needs devices, power and a way to update the copy.|ការមើលតាមអ៊ីនធឺណិតប្រើ 50 MB × ចំនួនអ្នកមើល។ ឯកសាររួមត្រូវការទាញយក 50 MB មួយដង។ សាលានៅតែត្រូវការឧបករណ៍ ភ្លើង និងវិធីធ្វើបច្ចុប្បន្នភាព។
+Draw the two network paths|គូរផ្លូវបណ្ដាញទាំងពីរ|Calculate data saved for 30 students|គណនាទិន្នន័យដែលសន្សំបានសម្រាប់សិស្ស ៣០ នាក់|Plan access for a student without a phone|រៀបចំវិធីរៀនសម្រាប់សិស្សគ្មានទូរសព្ទ
+Satellite maps|ផែនទីផ្កាយរណប|Tonlé Sap|ទន្លេសាប|space/orbital-mechanics earth/geographic-information-systems-gis computing/data-science
+Which map can show a narrow channel?|តើផែនទីណាបង្ហាញព្រែកតូចបាន?
+A geography class maps changes along the lake shore. One satellite image represents 10 metres per pixel, another 30 metres. Estimate how many pixel widths span a channel.|ថ្នាក់ភូមិវិទ្យាគូរផែនទីការប្រែប្រួលច្រាំងបឹង។ រូបភាពផ្កាយរណបមួយតំណាង ១០ ម៉ែត្រក្នុងមួយភីកសែល និងមួយទៀត ៣០ ម៉ែត្រ។ ប៉ាន់ស្មានទទឹងជាភីកសែលរបស់ព្រែក។
+Channel width (m)|ទទឹងព្រែក (m)|15 30 90|10 m image|រូបភាព 10 m|30 m image|រូបភាព 30 m|pixels across|ភីកសែលតាមទទឹង
+Width ÷ metres per pixel. Half a pixel means a mixed signal. Finer detail requires more storage for the same area. Clouds can obscure either view.|ទទឹង ÷ ម៉ែត្រក្នុងមួយភីកសែល។ កន្លះភីកសែលមានន័យថាសញ្ញាចម្រុះ។ រូបភាពលម្អិតត្រូវការទំហំផ្ទុកច្រើនជាងសម្រាប់តំបន់ស្មើគ្នា។ ពពកអាចបាំងទាំងពីរ។
+Draw two pixel grids|គូរក្រឡាភីកសែលពីរ|Compare the 15 m channel on both grids|ប្រៀបធៀបព្រែក 15 m លើក្រឡាទាំងពីរ|Explain why the same season matters|ពន្យល់ពីសារៈសំខាន់នៃការប្រៀបធៀបក្នុងរដូវដូចគ្នា
+Living heritage|បេតិកភណ្ឌរស់|#ffab9a|UNESCO|https://whc.unesco.org/en/list/668/
+Digital heritage|បេតិកភណ្ឌឌីជីថល|Angkor|អង្គរ|history/archaeology computing/3d-modeling-animation arts/khmer-traditional-arts
+How much detail can a museum share?|តើសារមន្ទីរអាចចែករំលែកព័ត៌មានលម្អិតប៉ុន្មាន?
+A class plans a virtual exhibition of Khmer carvings using authorized images. A detailed 3D model takes 40 MB. A simplified phone version takes 5 MB. The school has 300 MB to spare.|សិស្សរៀបចំពិព័រណ៍និម្មិតចម្លាក់ខ្មែរ ដោយប្រើរូបដែលមានការអនុញ្ញាត។ គំរូ 3D លម្អិតប្រើ 40 MB។ កំណែទូរសព្ទប្រើ 5 MB។ សាលាមានទំហំទំនេរ 300 MB។
+Carvings|ចម្លាក់|4 8 16|Full detail|លម្អិតពេញ|Phone model|គំរូទូរសព្ទ|MB|MB
+Multiply file size by the number of objects. A small model can load quickly but lose fine inscriptions. Consider keeping a single detailed example alongside a lighter collection.|គុណទំហំឯកសារនឹងចំនួនវត្ថុ។ គំរូតូចអាចផ្ទុកលឿន តែបាត់អក្សរឆ្មារៗ។ សាករក្សាគំរូលម្អិតមួយជាមួយបណ្ដុំគំរូតូច។
+Find the first set that exceeds 300 MB|រកបណ្ដុំដំបូងដែលលើស 300 MB|Budget for one large and 15 small files|គណនាទំហំឯកសារធំមួយ និងតូច ១៥|Write a label separating evidence from reconstruction|សរសេរស្លាកបែងចែកភស្តុតាងពីការសន្មតរូបដើម
+Khmer stories|រឿងរ៉ាវខ្មែរ|Kampong Chhnang|កំពង់ឆ្នាំង|language/translation-interpretation history/cambodian-history arts/film-production
+Can technology help preserve a potter’s story?|តើបច្ចេកវិទ្យាអាចជួយរក្សារឿងរបស់ជាងក្អមទេ?
+With permission, a class captions a potter’s recorded story. Hand transcription takes 6 minutes per minute of audio. An automated draft needs 10 minutes of setup and 2 minutes of human review per audio minute.|ដោយមានការអនុញ្ញាត សិស្សដាក់អក្សររត់លើវីដេអូរឿងជាងក្អម។ ការសរសេរតាមសំឡេងដោយដៃចំណាយ ៦ នាទីក្នុងសំឡេងមួយនាទី។ កម្មវិធីស្វ័យប្រវត្តិត្រូវការរៀបចំ ១០ នាទី និងមនុស្សពិនិត្យ ២ នាទីក្នុងសំឡេងមួយនាទី។
+Audio minutes|នាទីសំឡេង|2 10 20|By hand|ដោយដៃ|AI + review|AI និងការពិនិត្យ|min|នាទី
+Compare 6 × minutes with 10 + 2 × minutes. Fast captions can still distort names and craft terms. Let the speaker review the final Khmer and decide what can be shared.|ប្រៀបធៀប 6 × នាទី ជាមួយ 10 + 2 × នាទី។ អក្សររត់រហ័សអាចខុសឈ្មោះ និងពាក្យសិប្បកម្ម។ ឱ្យម្ចាស់សំឡេងពិនិត្យភាសាខ្មែរ និងសម្រេចថាអ្វីអាចចែករំលែកបាន។
+Compare a short and a long recording|ប្រៀបធៀបសំឡេងខ្លី និងវែង|List three terms a person must check|រាយពាក្យបីដែលមនុស្សត្រូវពិនិត្យ|Draft a consent and review plan|រៀបផែនការសុំការយល់ព្រម និងពិនិត្យ
+Circular cities|ទីក្រុងកែច្នៃធនធាន|#bfe77b|World Bank|https://documents1.worldbank.org/curated/en/099335201042338914/pdf/P17097607446500030bb7201d190944a590.pdf#page=15
+Market scraps|កាកសំណល់ផ្សារ|Battambang|បាត់ដំបង|earth/waste-management life/ecology future/circular-cities
+How much food waste reaches the dump?|តើសំណល់អាហារប៉ុន្មានទៅដល់ទីលានចាក់សំរាម?
+Vendors separate vegetable scraps for a composting service. Compare two collection systems that divert 25% or 70% of the scraps. Count the mass still going to disposal.|អ្នកលក់ញែកសំណល់បន្លែសម្រាប់សេវាធ្វើជីកំប៉ុស។ ប្រៀបធៀបប្រព័ន្ធប្រមូលពីរដែលយកសំណល់ទៅប្រើឡើងវិញ ២៥% ឬ ៧០%។ គណនាម៉ាសដែលនៅត្រូវចាក់ចោល។
+Daily scraps (kg)|សំណល់ប្រចាំថ្ងៃ (kg)|40 100 200|25% diverted|យកទៅប្រើ ២៥%|70% diverted|យកទៅប្រើ ៧០%|kg / day|គីឡូក្រាមក្នុងមួយថ្ងៃ
+Multiply the original mass by 0.75 or 0.30. A second collection route needs workers, space and fuel. It could fail if the composting service cannot take all the scraps.|គុណម៉ាសដើមនឹង 0.75 ឬ 0.30។ ផ្លូវប្រមូលបន្ថែមត្រូវការកម្មករ កន្លែង និងឥន្ធនៈ។ វាអាចបរាជ័យបើសេវាធ្វើជីមិនអាចទទួលសំណល់ទាំងអស់។
+Diagram both waste streams|គូរផ្លូវសំណល់ទាំងពីរ|Calculate the weekly difference at 100 kg/day|គណនាផលខុសគ្នាប្រចាំសប្ដាហ៍នៅ 100 kg ក្នុងមួយថ្ងៃ|Design signs for a sorting station|រចនាស្លាកសម្រាប់កន្លែងញែកសំរាម
+Repair café|មជ្ឈមណ្ឌលជួសជុល|Phnom Penh|ភ្នំពេញ|skills/entrepreneurship future/robotics-automation engineering/industrial-engineering
+Should a repair shop automate inspections?|តើហាងជួសជុលគួរប្រើម៉ាស៊ីនត្រួតពិនិត្យទេ?
+A neighbourhood workshop checks donated bicycles before repair. Manual checks take 12 minutes each. A sensor station takes 60 minutes to set up each day and 4 minutes per bike. Assume equal accuracy.|រោងជាងសហគមន៍ពិនិត្យកង់អំណោយមុនជួសជុល។ ការពិនិត្យដោយដៃប្រើ ១២ នាទីក្នុងមួយកង់។ ម៉ាស៊ីនចាប់សញ្ញាត្រូវការរៀបចំ ៦០ នាទីរាល់ថ្ងៃ និង ៤ នាទីក្នុងមួយកង់។ សន្មតថាភាពត្រឹមត្រូវស្មើគ្នា។
+Bikes per day|កង់ក្នុងមួយថ្ងៃ|4 10 20|Manual check|ពិនិត្យដោយដៃ|Sensor station|ម៉ាស៊ីនចាប់សញ្ញា|min|នាទី
+Compare 12 × bikes with 60 + 4 × bikes. A faster inspection leaves more time for repairs only if tools, parts and trained people are available.|ប្រៀបធៀប 12 × ចំនួនកង់ ជាមួយ 60 + 4 × ចំនួនកង់។ ការពិនិត្យលឿនផ្ដល់ពេលជួសជុលច្រើនជាង លុះត្រាតែមានឧបករណ៍ គ្រឿងបន្លាស់ និងអ្នកជំនាញ។
+Find the first whole number of bikes that saves time|រកចំនួនកង់គត់តិចបំផុតដែលសន្សំពេល|Identify the next bottleneck|សម្គាល់កត្តារាំងស្ទះបន្ទាប់|Plan a new role for the inspection team|រៀបផែនការតួនាទីថ្មីសម្រាប់ក្រុមត្រួតពិនិត្យ
