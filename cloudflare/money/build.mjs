@@ -1,10 +1,13 @@
 import fs from 'node:fs'
 import vm from 'node:vm'
 import assert from 'node:assert/strict'
+import {scene} from './observatory.mjs'
 const file=f=>new URL(f,import.meta.url)
 const read=f=>fs.readFileSync(file(f),'utf8')
 const root='/scc-study/computing-automation'
 const poster=fs.readFileSync(file('poster.webp')).toString('base64')
+const garden=fs.readFileSync(file('observatory.webp')).toString('base64')
+const gardenSmall=fs.readFileSync(file('observatory-small.webp')).toString('base64')
 const captions={en:read('en.vtt'),km:read('km.vtt')}
 const client=read('lesson.js')
 new vm.Script(client)
@@ -17,11 +20,12 @@ function page(lang){
  const title=t('Automation, wages and the future of money','ស្វ័យប្រវត្តិកម្ម ប្រាក់ឈ្នួល និងអនាគតនៃប្រាក់')
  const back=t('Future Technologies & Civilization','បច្ចេកវិទ្យាអនាគត និងអរិយធម៌')
  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
- <title>${title} · School Connect Cambodia</title><meta name="theme-color" content="#062624"><style>${read('lesson.css')}</style></head>
- <body id="top"><nav><a href="/#home"><img alt="" width="57" height="55" src="/scc-study/computing-logo-b75614ea.webp">School Connect Cambodia</a>
+ <title>${title} · School Connect Cambodia</title><meta name="theme-color" content="#06242c"><style>${read('lesson.css')}${read('observatory.css')}</style></head>
+ <body id="top">${scene(root)}<nav><a href="/#home"><img alt="" width="57" height="55" src="/scc-study/computing-logo-b75614ea.webp">School Connect Cambodia</a>
+ <button hidden id="ambience" type="button"><svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="stop" d="M4 3H8V17H4ZM12 3H16V17H12Z"/><path class="play" d="M5 2L18 10L5 18Z"/></svg><span></span></button>
  <a class="pill" lang="${t('km','en')}" href="?lang=${t('km','en')}">${t('ខ្មែរ','English')}</a></nav>
  <main><header><a href="/#learn/future">← ${back}</a>
- <h1>${title}</h1><p>${t('A machine cuts the cost of making a shirt. Why might the person who made it afford fewer shirts?', 'ម៉ាស៊ីនជួយកាត់បន្ថយថ្លៃផលិតអាវមួយ។ ហេតុអ្វីបានជាអ្នកដេរអាវអាចទិញអាវបានតិចជាងមុន?')}</p></header>
+ <h1>${title.replace(t('the future of money','អនាគតនៃប្រាក់'),'<em>$&</em>')}</h1><p>${t('A machine cuts the cost of making a shirt. Why might the person who made it afford fewer shirts?', 'ម៉ាស៊ីនជួយកាត់បន្ថយថ្លៃផលិតអាវមួយ។ ហេតុអ្វីបានជាអ្នកដេរអាវអាចទិញអាវបានតិចជាងមុន?')}</p></header>
  <div class="grid"><figure><video width="960" height="540" playsinline controls preload="none" poster="${root}-v1.webp" aria-label="${title}" src="${root}-v1.mp4">
  <track kind="captions" label="English" srclang="en" src="${root}-en.vtt">
  <track kind="captions" label="ខ្មែរ" srclang="km" src="${root}-km.vtt"></video>
@@ -63,5 +67,5 @@ function page(lang){
  </main><footer><a href="/#learn/future">← ${back}</a><a href="/#learn/future/post-scarcity-economics">${t('Post-Scarcity Economics','សេដ្ឋកិច្ចក្រោយភាពខ្វះខាត')} →</a><a class="pill" href="#top">↑ ${t('Top','ខាងលើ')}</a></footer>
  <script>${client}</script></body></html>`
 }
-export const moneyData={poster,captions,en:page('en'),km:page('km')}
+export const moneyData={poster,garden,gardenSmall,captions,en:page('en'),km:page('km')}
 export const moneyWorker=read('serve.js')

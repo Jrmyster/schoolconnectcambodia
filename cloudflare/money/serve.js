@@ -5,6 +5,10 @@ async function serveMoney(request,u,head){
  if(!key)return send(moneyData[u.searchParams.get('lang')==='km'?'km':'en'],'text/html; charset=utf-8',head,'no-cache')
  if(key==='-en.vtt'||key==='-km.vtt')return send(moneyData.captions[key.slice(1,3)],'text/vtt; charset=utf-8',head)
  const immutable='public, max-age=31536000, immutable'
+ if(key==='-garden-v1.webp'||key==='-garden-sm-v1.webp'){
+  const bytes=key==='-garden-v1.webp'?moneyData.garden:moneyData.gardenSmall
+  return send(head?null:Uint8Array.from(atob(bytes),c=>c.charCodeAt(0)),'image/webp',head,immutable)
+ }
  if(key==='-v1.webp')return send(Uint8Array.from(atob(moneyData.poster),c=>c.charCodeAt(0)),'image/webp',head,immutable)
  if(key!=='-v1.mp4')return new Response('Not found',{status:404})
  const size=1650306

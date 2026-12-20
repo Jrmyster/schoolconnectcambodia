@@ -2,6 +2,29 @@
  const $=s=>document.querySelector(s)
  const km=document.documentElement.lang==='km',t=(e,k)=>km?k:e
  const video=$('video'),select=$('#cc')
+ const control=$('#ambience'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ const preference='scc.automation.sky'
+ let still=reduce.matches
+ try{still=still||localStorage.getItem(preference)==='still'}catch{}
+ function atmosphere(){
+  const paused=still||document.hidden||!video.paused
+  document.documentElement.dataset.sky=paused?'still':'moving'
+  control.toggleAttribute('data-still',still)
+  const label=still?t('Play background','ចាក់ចលនាផ្ទៃក្រោយ'):t('Pause background','ផ្អាកចលនាផ្ទៃក្រោយ')
+  control.title=label
+  control.setAttribute('aria-label',label)
+  control.querySelector('span').textContent=label
+ }
+ control.onclick=()=>{
+  still=!still
+  try{localStorage.setItem(preference,still?'still':'moving')}catch{}
+  atmosphere()
+ }
+ reduce.addEventListener?.('change',e=>{if(e.matches){still=true;atmosphere()}})
+ document.addEventListener('visibilitychange',atmosphere)
+ for(const event of ['play','pause','ended','error'])video.addEventListener(event,atmosphere)
+ atmosphere()
+ control.hidden=false
  function sync(){
   for(const track of Array.from(video.textTracks))track.mode=track.language===select.value?'showing':'disabled'
  }
