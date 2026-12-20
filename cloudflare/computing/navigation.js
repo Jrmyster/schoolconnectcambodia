@@ -16,6 +16,28 @@ const get=(k,v=null)=>{try{return JSON.parse(localStorage.getItem(storageName(k)
 const save=(k,v)=>{try{localStorage.setItem(storageName(k),JSON.stringify(v))}catch{}}
 const esc=v=>String(v??'').replace(/[<>&"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const make=(tag,cls)=>{const e=document.createElement(tag);e.className=cls;return e}
+// Return to the current page's beginning without navigating away.
+const up=make('button','sccUp')
+up.type='button'
+up.hidden=true
+up.innerHTML='<svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M4 18Q9 18 16 7Q23 18 28 18M16 9V25" stroke-width="3"/><path d="M7 23Q10 22 12 19M25 23Q22 22 20 19" stroke-width="1.8"/><path d="M16 2L18 5L16 7L14 5Z" fill="currentColor" stroke="none"/></svg>'
+document.body.append(up)
+function updateUp(){
+ const hide=window.scrollY<260
+ if(up.hidden!==hide)up.hidden=hide
+}
+up.onclick=()=>{
+ const start=$('main')||root
+ if(!start.hasAttribute('tabindex')){
+  start.tabIndex=-1
+  start.addEventListener('blur',()=>start.removeAttribute('tabindex'),{once:true})
+ }
+ start.focus({preventScroll:true})
+ window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+}
+addEventListener('scroll',updateUp,{passive:true})
+addEventListener('pageshow',updateUp)
+updateUp()
 let km=false
 const t=(a,b)=>km?b:a, name=r=>r?.[km?2:1]||r?.[1]||''
 const labList=[
@@ -360,6 +382,7 @@ function sync(){
  const main=$('main')
  if(!main)return
  km=readLang()
+ up.title=t("Back to top","ត្រឡប់ទៅខាងលើ");up.setAttribute("aria-label",up.title)
  const id=route(),i=subjectIndex(id),key=id+'/'+km
  syncVoices(main,id)
  const levelNode=levelButtons()[0]
