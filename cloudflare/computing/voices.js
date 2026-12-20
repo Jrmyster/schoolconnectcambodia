@@ -2,8 +2,8 @@
 const syncVoices=(()=>{
  if(isCS)return ()=>{}
  const rows=/*VOICES*/
- const categories=['Physics & astronomy','Chemistry & materials','Biology & medicine','Computing, maths & engineering','Earth & environment','Society & social theory','Linguistics','Philosophy']
- const category=i=>[15,25,40,55,60,85,110,140].findIndex(n=>i<n)
+ const categories=['Physics & astronomy','Chemistry & materials','Biology & medicine','Computing, maths & engineering','Earth & environment','Society & social theory','Linguistics','Philosophy','Systems & design']
+ const category=i=>[15,25,40,55,60,85,110,140,rows.length].findIndex(n=>i<n)
  const notes={0:'On the gold foil experiment',10:'Letter to Einstein',21:'With A. E. Mirsky',28:'Essay title',29:'On blood groups',45:'Message at the London Olympics',52:'Reported remark',66:'On the purpose of a social settlement',68:'On self-fulfilling prophecy',86:'Example sentence',139:'On narrative imagination'}
  const deck=rows.map((_,i)=>i)
  for(let i=deck.length-1;i>0;--i){
@@ -13,8 +13,9 @@ const syncVoices=(()=>{
  let pos=0,card,dialog,clock,lang,paused=false,resize
  const date=s=>s.length===4?t('Born ','កើតឆ្នាំ ')+s:s
  const info=i=>{
-  const [person,field,years,quote]=rows[i]
-  return '<blockquote lang="en">“'+esc(quote)+'”</blockquote><strong>'+esc(person)+'</strong><small>'+esc(field)+' · '+date(years)+'</small>'
+  const [person,field,years,quote,,,translation,khField]=rows[i]
+  const useKh=km&&translation
+  return '<blockquote lang="'+(useKh?'km':'en')+'">“'+esc(useKh?translation:quote)+'”</blockquote><strong>'+esc(person)+'</strong><small>'+esc(useKh?khField:field)+' · '+date(years)+'</small>'
  }
  const link=(href,label)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(href)+'">'+label+' ↗</a>'
  const glyph=(d)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'
@@ -42,10 +43,10 @@ const syncVoices=(()=>{
   const input=dialog.querySelector('input'),select=dialog.querySelector('select')
   const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
   const needle=fold(input.value.trim())
-  const found=rows.map((_,i)=>i).filter(i=>(!select.value||category(i)===+select.value)&&fold(rows[i].slice(0,4).join(' ')).includes(needle))
+  const found=rows.map((_,i)=>i).filter(i=>(!select.value||category(i)===+select.value)&&fold([...rows[i].slice(0,4),...rows[i].slice(6)].join(' ')).includes(needle))
   dialog.querySelector('output').textContent=found.length+' / '+rows.length
   const results=dialog.querySelector('.vResults')
-  results.innerHTML=found.map(i=>'<article>'+info(i)+(notes[i]?'<p>'+esc(notes[i])+'</p>':'')+'<div>'+link(rows[i][4],t('Quote source','ប្រភពសម្រង់'))+link(rows[i][5],t('Biography','ជីវប្រវត្តិ'))+'</div></article>').join('')||'<p>'+t('No matches. Try another name.','រកមិនឃើញ។ សូមសាកឈ្មោះផ្សេង។')+'</p>'
+  results.innerHTML=found.map(i=>'<article>'+info(i)+(km&&rows[i][6]?'<blockquote lang="en">“'+esc(rows[i][3])+'”</blockquote>':'')+((notes[i]||rows[i][8])?'<p>'+esc(notes[i]||rows[i][8])+'</p>':'')+'<div>'+link(rows[i][4],t('Quote source','ប្រភពសម្រង់'))+link(rows[i][5],t('Biography','ជីវប្រវត្តិ'))+'</div></article>').join('')||'<p>'+t('No matches. Try another name.','រកមិនឃើញ។ សូមសាកឈ្មោះផ្សេង។')+'</p>'
   results.scrollTop=0
  }
  function openList(){
@@ -82,7 +83,7 @@ const syncVoices=(()=>{
   card.innerHTML='<button class="vHead" type="button" data-voice="fold" aria-expanded="true"><b aria-hidden="true">“</b>'+title+glyph('M5 9L12 16L19 9')+'</button><div class="vText" aria-live="off"></div><div class="vControls">'+button('list',t('Browse all quotes','មើលសម្រង់ទាំងអស់'),t('All ','')+rows.length)+button('prev',t('Previous quote','មុន'),glyph('M15 5L8 12L15 19'))+toggle()+button('next',t('Next quote','បន្ទាប់'),glyph('M9 5L16 12L9 19'))+'</div>'
   dialog=make('dialog','vDialog')
   dialog.setAttribute('aria-labelledby','vHeading')
-  dialog.innerHTML='<div class="vTop"><h2 id="vHeading">'+title+'</h2>'+button('close',t('Close','បិទ'),'×')+'</div><p>'+t('English quotations, translations and reported remarks. Ellipses mark excerpts.','សម្រង់ជាភាសាអង់គ្លេស រួមទាំងការបកប្រែ។ សញ្ញា … សម្គាល់ការដកស្រង់។')+'</p><div class="vSearch"><input type="search" placeholder="'+t('Find a name or quote','ស្វែងរកឈ្មោះ ឬសម្រង់')+'" aria-label="'+t('Search quotes','ស្វែងរកសម្រង់')+'"><select aria-label="'+t('Field of study','មុខវិជ្ជា')+'"><option value="">'+t('All fields','គ្រប់មុខវិជ្ជា')+'</option>'+categories.map((v,i)=>'<option value="'+i+'">'+esc(v)+'</option>').join('')+'</select><output></output></div><div class="vResults" tabindex="0"></div>'
+  dialog.innerHTML='<div class="vTop"><h2 id="vHeading">'+title+'</h2>'+button('close',t('Close','បិទ'),'×')+'</div><p>'+t('English quotations, translations and reported remarks. Ellipses mark excerpts.','សម្រង់ខ្លះមានការបកប្រែជាភាសាខ្មែរ។ សញ្ញា … សម្គាល់ការដកស្រង់។')+'</p><div class="vSearch"><input type="search" placeholder="'+t('Find a name or quote','ស្វែងរកឈ្មោះ ឬសម្រង់')+'" aria-label="'+t('Search quotes','ស្វែងរកសម្រង់')+'"><select aria-label="'+t('Field of study','មុខវិជ្ជា')+'"><option value="">'+t('All fields','គ្រប់មុខវិជ្ជា')+'</option>'+categories.map((v,i)=>'<option value="'+i+'">'+esc(i===8?t(v,'ប្រព័ន្ធ និងការរចនា'):v)+'</option>').join('')+'</select><output></output></div><div class="vResults" tabindex="0"></div>'
   dialog.querySelector('button').onclick=()=>dialog.close()
   dialog.onclose=schedule
   dialog.oninput=browse

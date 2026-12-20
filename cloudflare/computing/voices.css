@@ -88,3 +88,6 @@ body:has(.vDialog[open]){overflow:hidden}
 }
 .sccVoices.vTiny .vText{padding:0}
 .sccVoices.vTiny .vControls{margin-top:3px}
+
+.sccVoices .vText blockquote[lang=km],.vDialog blockquote[lang=km]{font-family:"Noto Sans Khmer","Khmer OS",sans-serif;line-height:1.6;letter-spacing:normal}
+.vDialog blockquote[lang=km]~blockquote{color:var(--cool);margin:10px 0 5px;font-size:16px}
