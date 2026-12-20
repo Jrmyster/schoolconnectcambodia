@@ -25,7 +25,8 @@ const voices=JSON.parse(read('voices.json'))
 if(voices.length!==140||new Set(voices.map(v=>v[0])).size!==140||voices.some(v=>v.length!==6||v.some(x=>!x)||!v.slice(4).every(x=>x.startsWith('https://'))))throw Error('Check the quote collection')
 const shelf=read('voices.js').replace('/*VOICES*/',()=>JSON.stringify(voices))
 const goTop=read('return.js').replace('/*UPCSS*/',()=>JSON.stringify(read('return.css')))
-const sharedBar=read('gamebar-2b96d1926330.js')+'\n'+goTop+'\n'+read('legacy-links.js')+'\n'+corrections+'\n'+boot+'\n'+colors+'\n'+loadDay
+const mathArt='\n;(()=>{\n'+read('atlas/figures.js')+'\n'+read('atlas/mount.js').replace('/*CONCEPTS*/',()=>read('atlas/concepts.json').trim()).replace('/*ATLAS_CSS*/',()=>JSON.stringify(read('atlas/atlas.css')))+'\n})()'
+const sharedBar=read('gamebar-2b96d1926330.js')+'\n'+goTop+'\n'+read('legacy-links.js')+'\n'+corrections+'\n'+boot+'\n'+colors+'\n'+loadDay+mathArt
 new vm.Script(sharedBar)
 const nav=goTop+'\n'+read('navigation.js').replace('/*SERIES*/',()=>read('series/lesson.js')).replace('/*CURRICULUM*/',()=>JSON.stringify(curriculum)).replace('/*INQUIRY*/',()=>inquiry.replace('/*PATHWAY*/',()=>pathway)).replace('/*SHELF*/',()=>shelf).replace('/*INDEX*/',()=>read('subjects.json').trim()).replace('/*CS*/',()=>JSON.stringify(cs)).replace('/*CSS*/',()=>JSON.stringify(read('navigation.css')+'\n'+read('voices.css')+'\n'+knowledgeCSS+'\n'+pathStyle+'\n'+read('series/lesson.css')))
 .replace('const labList=[',()=> 'const labList=[...'+JSON.stringify(listings)+',')+'\n'+chem+'\n'+read('../waterfall/waterfall.js')+'\n'+read('../footer/footer.js')+'\n'+earthLoader+'\n'+opener+'\n'+boot+'\n'+colors+'\n'+loadDay+"\n"+feature
