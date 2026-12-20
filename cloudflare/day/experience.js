@@ -100,7 +100,8 @@ function city(el,scores,full){
   return
  }
  const i=place,n=scores[i],goal=n<1?1:n<3?3:6
- el.innerHTML='<div class="sdMast">'+intro+'<p>'+note+' '+local+'</p></div><div class="sdTown">'+landscape(scores,period,i)+
+ if(!q('#fcHub',el)||el.dataset.lang!==String(km)||el.dataset.lite!==String(lite)||el.dataset.total!==String(count))mountFuture(el,scores,cityName,local)
+ q('#fcCity',el).innerHTML='<div class="fcMapHead"><div>'+intro.replace(cityName,t('My city map','ផែនទីទីក្រុងខ្ញុំ'))+'</div><p>'+note+'</p></div><div class="sdTown">'+landscape(scores,period,i)+
  '<div class="sdPlans"><label for="sdPlot">'+t('Choose a project','ជ្រើសគម្រោង')+'</label><select id="sdPlot">'+subjects.map((s,j)=>'<option value="'+j+'" '+(i===j?'selected':'')+'>'+(scores[j]?'✓ ':'')+label(parcels[j],0)+'</option>').join('')+'</select>'+
  '<div role="status"><h3>'+label(subjects[i],1)+'</h3><p>'+t('Achievements','សមិទ្ធផល')+' · '+n+'</p><progress value="'+Math.min(n,6)+'" max="6" aria-label="'+label(parcels[i],0)+'"></progress>'+
  '<div class="sdSteps">'+[t('1 · Build','១ · សាងសង់'),t('3 · Plant','៣ · ដាំដើមឈើ'),t('6 · Light','៦ · បំភ្លឺ')].map((s,j)=>'<span class="'+(n>=[1,3,6][j]?'lit':'')+'">'+(n>=[1,3,6][j]?'✓ ':'')+s+'</span>').join('')+'</div>'+
