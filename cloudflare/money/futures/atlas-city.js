@@ -333,6 +333,7 @@ function atlasCity(place,s,night,plans,wet){
   if(front&&port&&i<1){
    for(let k=-2;k<=2;k++)for(let a of [-1,1])B(x+k*.82,y+.02,z+a*.87,.76,.54+.43*rnd(),1.54,choice([clay,glass,teal,cream,gold]));return
   }
+  if(showConcepts&&innovationBlock(mesh,i,j,x,y,z,place,clip((tech-100)/70,0,1)))return
   if(capital&&i===-2&&j===-1){grove(x,z,y);bazaar(x,z,y);return}
   if(capital&&i===1&&j===-1){
    terrace(x,z,y,4.25,3.45)
@@ -384,7 +385,7 @@ function atlasCity(place,s,night,plans,wet){
  }
  for(let z of [-8,-2,3])for(let x=-17;x<=16;x+=1.55){
   if(Math.abs(((x+32)%6)-3)>2.45)continue
-  if(z===3&&port&&x<4)continue
+  if(z===3&&(port&&x<4||showConcepts&&Math.abs(x+.7)<3.68))continue
   if(z===3||rnd()>.3)tree(x,z+.72,.49,z===3?1.1+rnd()*.83:.72+rnd()*.63,z===3||rnd()>.58)
   if(Math.floor(x)%3===0){
    L([x,.51,z-.47],[x,1.27,z-.47],.032,iron)
@@ -466,6 +467,11 @@ function atlasCity(place,s,night,plans,wet){
  }
  if(tech>117||port)for(let i=0;i<4;i++)mill(-12+3.82*i,-15,.48,1.08)
  marks.push([2.81,1.1,2.28,places[place][1].split(' · ')[0],-2,false,1])
+ if(showConcepts){
+  if(railCities.includes(place))transit(mesh,35.8,2.58,-8)
+  F(0,.579,3.556,33,.292,0x168371)
+  for(let i=-16;i<=16;i++)F(i,.585,3.668,.52,.026,seaLight,1)
+ }
  const data=mesh.data()
  return {mesh:data,sun:atlasSun(data),turbines,lamps,marks,water:port?0x007fa7:lake?0x267f82:0x158995,back,bank:shore}
 }

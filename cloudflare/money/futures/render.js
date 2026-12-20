@@ -48,7 +48,10 @@ function world(g,cx,cy,r,s){
  const d=s.open>i,px=(start[0]+end[0])/2,py=(start[1]+end[1])/2-r*.23
  g.beginPath();g.moveTo(...start.slice(0,2));g.quadraticCurveTo(px,py,end[0],end[1]);g.strokeStyle=d?'#82ffdb':'#ff9977';g.lineWidth=2;g.setLineDash(d?[]:[4,5]);g.stroke();g.setLineDash([])
  ball(g,end[0],end[1],4,d?'#41edcb':'#ff7744')
- const q=(clock*.22+i/6)%1,k=1-q;if(d)ball(g,k*k*start[0]+2*q*k*px+q*q*end[0],k*k*start[1]+2*q*k*py+q*q*end[1],4.6,'#ffee74')
+ const q=(clock*.22+i/6)%1,k=1-q;if(d){
+  const x=k*k*start[0]+2*q*k*px+q*q*end[0],y=k*k*start[1]+2*q*k*py+q*q*end[1]
+  g.fillStyle='#ffe182';g.fillRect(x-7,y-2,14,4);g.fillStyle='#64fff1';g.fillRect(x-5,y-6,6,4);g.fillStyle='#f4faff';g.fillRect(x+2,y-4,3,2)
+ }
  }
  if(start[2]>0){ball(g,start[0],start[1],7,'#ffce65');g.fillStyle='#fff9df';g.font='bold 14px system-ui';g.textAlign='center';g.shadowColor='#001e26';g.shadowBlur=4;g.fillText(t('Cambodia','កម្ពុជា'),start[0],start[1]-13);g.shadowBlur=0}
  }
@@ -63,11 +66,12 @@ function paint(){
  const tone=['#207871','#38508b','#a85a32','#633887','#783537','#354259'][s.world]||'#125465'
  sky.addColorStop(0,'#071429');sky.addColorStop(.68,tone);sky.addColorStop(1,'#071927')
  g.setTransform(d,0,0,d,0,0)
- if(s.civ){paintCambodia(g,w,h,s.civ);return}
+ if(s.civ){districtCache=null;paintCambodia(g,w,h,s.civ);return}
  g.fillStyle=sky;g.fillRect(0,0,w,h)
  for(let i=0;i<90;i++){g.fillStyle='rgba(239,255,246,'+(.5+.34*sin(i+clock))+')';g.fillRect((i*187.53)%w,(i*71.4)%h,1.6,1.6)}
  points=[]
  if(s.globe){world(g,x0,h*.5,H*.408*zoom,s);return}
+ if(!s.object&&s.world!==4&&s.world!==5&&(s.era==null||s.era>=6)){drawDistrict(g,w,h,s);return}
  const items=[],ca=cos(yaw),sa=sin(yaw),unit=H*zoom/(s.object?8.5:12.7),tilt=s.object?.34:.53
  const pt=([x,y,z])=>{const depth=z*ca+x*sa;return [x0+(ca*x-sa*z)*unit,y0+(s.object?.25:1.16)*unit+(depth*tilt-y*Math.sqrt(1-tilt*tilt))*unit,depth*Math.sqrt(1-tilt*tilt)+y*tilt]}
  const poly=(vs,col,shade=0,stroke=0)=>{const v=vs.map(pt);items.push([v.reduce((sum,p)=>sum+p[2],0)/v.length,v,col,shade,stroke])}
@@ -142,7 +146,8 @@ function paint(){
    for(let i=0;i<(phase?14:4);i++){
     let a=T*i/(phase?14:4)+clock*.19
     let X=r*cos(a),Y=sin(a)*(j*.7-1),Z=r*sin(a)
-    box(X,Y,Z,.48,.11,.28,'#528eff');dot([X,Y+.1,Z],.075,'#ffed9b')
+    box(X,Y,Z,.167,.19,.24,'#f6d794');dot([X,Y+.18,Z],.065,'#fff697')
+    for(let side of [-1,1]){box(X+.26*side,Y+.04,Z,.294,.061,.23,'#408cf3');wire([X+.12*side,Y+.12,Z],[X+.362*side,Y+.12,Z],'#76e8fd',.022)}
    }
   }
  }else if(s.object==='tech'){
@@ -177,7 +182,7 @@ function paint(){
  }
 }
 function loop(now){
- if(!active)return
+ if(!active||document.body.classList.contains("ftActive"))return
  if(!paused&&!document.hidden&&video.paused&&now-last>52){clock+=Math.min((now-last)/1000,.1);last=now;if(tab!==5||civPlace<0||now>=atlasDragTime)paint()}
  if(!paused&&!document.hidden&&video.paused)frame=requestAnimationFrame(loop)
 }

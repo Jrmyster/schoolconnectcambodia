@@ -8,7 +8,8 @@ const atMix=(c,d,f)=>{
 const atRGB=(r,g,b)=>Math.min(255,Math.max(0,r))<<16|Math.min(255,Math.max(0,g))<<8|Math.min(255,Math.max(0,b))
 const atPixel=c=>0xff000000|(c&255)<<16|c&65280|c>>16
 function atlasMesh(dark){
- let mesh=new Float32Array(110000),used=0
+ let mesh=new Float32Array(110000),used=0,ox=0,oy=0,oz=0,r=1,signX=1
+ function frame(x,y,z,size,dir){ox=x;oy=y;oz=z;r=size;signX=dir}
  function tri(a,b,c,color,lit=0){
   if(used+10>=mesh.length){const n=new Float32Array(mesh.length*2);n.set(mesh);mesh=n}
   let x=b[0]-a[0],y=b[1]-a[1],z=b[2]-a[2],X=c[0]-a[0],Y=c[1]-a[1],Z=c[2]-a[2]
@@ -16,10 +17,10 @@ function atlasMesh(dark){
   if(ny<0){nx=-nx;ny=-ny;nz=-nz}
   const len=Math.sqrt(nx*nx+ny*ny+nz*nz)||1
   const k=Math.max(0,(-.73*nx+ny+.48*nz)/len*.753),v=.65+.48*k+.073*ny/len
-  const r=color>>16,g=color>>8&255,bv=color&255
-  let col=dark?lit===1?color:atRGB(5+r*v*.265,10+g*v*.42,23+bv*v*.64):atRGB(r*(v+.09*k),g*v,bv*(v+.16-.24*k))
+  const red=color>>16,g=color>>8&255,bv=color&255
+  let col=dark?lit===1?color:atRGB(5+red*v*.265,10+g*v*.42,23+bv*v*.64):atRGB(red*(v+.09*k),g*v,bv*(v+.16-.24*k))
   if(lit===2)col=color
-  for(const p of [a,b,c]){mesh[used++]=p[0];mesh[used++]=p[1];mesh[used++]=p[2]}
+  for(const p of [a,b,c]){mesh[used++]=ox+p[0]*r*signX;mesh[used++]=oy+p[1]*r;mesh[used++]=oz+p[2]*r}
   mesh[used++]=col
  }
  function quad(a,b,c,d,col,lit){tri(a,b,c,col,lit);tri(a,c,d,col,lit)}
@@ -51,7 +52,7 @@ function atlasMesh(dark){
   }
   if(Math.abs(a[1]-b[1])<.06)quad([a[0],a[1]+r,a[2]],[b[0],b[1]+r,b[2]],[b[0],b[1]-r,b[2]],[a[0],a[1]-r,a[2]],c,lit)
  }
- return {tri,quad,prism,flat,cone,beam,data:()=>mesh.subarray(0,used)}
+ return {frame,tri,quad,prism,flat,cone,beam,data:()=>mesh.subarray(0,used)}
 }
 // Scan-convert triangles into a depth buffer. A second orthographic view
 // along the sun direction provides the shadow height at each ground point.
@@ -78,8 +79,8 @@ function atlasDraw(arr,W,H,dep,rgb,ax,az,bx,by,bz,cx,cy,cz,sx,sy){
   }
  }
 }
-function atlasSun(mesh){
- const W=1280,S=W/48,hmap=new Float32Array(W*W)
+function atlasSun(mesh,W=1280,span=48){
+ const S=W/span,hmap=new Float32Array(W*W)
  // Bake light-space vertices once, including the entire city centre.
  const a=new Float32Array(mesh)
  for(let j=0;j<a.length;j+=10)for(let k=j;k<j+9;k+=3){a[k]+=.73*a[k+1];a[k+2]-=.48*a[k+1]}

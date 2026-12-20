@@ -72,6 +72,7 @@ root.addEventListener('click',e=>{
 })
 root.addEventListener('change',e=>{
  const el=e.target
+ if(el.id==='ftConcepts'){showConcepts=el.checked;if(atlasStop>4)civCamera(civPlace);show();$('#ftConcepts')?.focus({preventScroll:true});return}
  if(el.id==='fxLevel'){L=+el.value;if(!L){wage=60000;pass=50;fixed=600000;resource=90;power=1}if(L<2){shock=0;waste=10;growth=12}save('level',L);confirmRestart=false;show()}
  else if(el.hasAttribute('data-pick'))act(el,'data-pick',+el.value)
  else if(el.hasAttribute('data-num')){
@@ -107,5 +108,6 @@ document.addEventListener('click',e=>{
 })
 window.addEventListener('hashchange',()=>route(true))
 atlasControls()
+installTech()
 route(pathsIds.includes(location.hash))
 })()

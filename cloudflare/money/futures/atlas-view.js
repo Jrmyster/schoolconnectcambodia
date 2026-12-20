@@ -2,7 +2,7 @@ let atlasUnits=28,atlasRain=false,atlasWide=false,atlasReq=0
 const atlasPointers=new Map()
 function cityScene(g,w,h,s,pin){
  const place=civPlace,night=civNight,plan=sub===4?getPlan(place):0
- const key=[place,night,sub===4,s.builds.join('.'),s.local.join('.'),plan,atlasRain].join('/')
+ const key=[place,night,showConcepts,sub===4,s.builds.join('.'),s.local.join('.'),plan,atlasRain].join('/')
  if(!atlasCache||key!==atlasCache.key)atlasCache={key,world:atlasCity(place,s,night,plan,atlasRain)}
  const cache=atlasCache,world=cache.world
  const moving=performance.now()<atlasDragTime
@@ -26,8 +26,16 @@ function cityScene(g,w,h,s,pin){
  }
  const tints=[0xe76c37,0xfcd665,0x2cafa9,0xffffff,0xac5063,0x78c0f5]
  const glow=[]
- for(let i=0;i<Math.round(s.econ[0]*.235);i++){
-  const side=i%2?1:-1,z=[3,-2,-8,-14][(i>>1)%4]+side*.2,x=side*((i*10.7+tm*(1.6+i%4*.26))%33-17)
+ const cars=Math.round(s.econ[0]*.235)
+ for(let i=0;i<cars;i++){
+  const lane=i%8,side=i%2?1:-1,z=[3,-2,-8,-14][(lane>>1)]+side*.2
+  const perLane=Math.ceil((cars-lane)/8),spacing=33/perLane
+  const x=side*((16.5+Math.floor(i/8)*spacing+lane*3.81+tm*(1.6+i%4*.26))%33-16.5)
+  if(showConcepts&&(lane===0||i%3===0||s.econ[3]>=125&&i%3===1)){
+   machine(dyn,0,x,.557,z,.372,tm,false,false,side)
+   if(night)glow.push([x+.53*side,.69,z])
+   continue
+  }
   let size=i%4===0?1.23:.8
   B(x,.61,z,size,.18,.349,tints[i%6])
   B(x-.063*side,.79,z,size*.69,.15,.307,0x245378,tints[i%6])
@@ -52,7 +60,10 @@ function cityScene(g,w,h,s,pin){
  for(let i=0;i<(place===4?8:4);i++){
   const x=(i*9.12+clock*(.69+i%3*.41))%37-18.5
   let z=place===4?9+(i%4)*1.78:place===3?8.3+i%2*1.27:place===5?6.5+i%2*.79+.33*sin(x*.34):place===0?6.23+i%3*1.48:5.69+i%2*.96
-  if(place===4&&(i%2)){
+  if(showConcepts&&i%2===0){
+   if(place===0)z=6.18+i*.694
+   machine(dyn,4,x,.073+.027*sin(tm*2+i),z,.59,tm,i===0)
+  }else if(place===4&&(i%2)){
    B(x,.06,z,3.7,.3,.86,0x374559,0xc7c9b1)
    B(x-1.29,.39,z,.59,.73,.68,0xfcf7df)
    for(let j=0;j<4;j++)B(x-.55+j*.609,.37,z,.56,.48,.74,tints[(i+j)%6])
@@ -63,7 +74,8 @@ function cityScene(g,w,h,s,pin){
   }
   for(let j of [-1,1])L([x-.72,.02,z+.13*j],[x-1.66,.02,z+.31*j],.035,0xb4f4db)
  }
- if(s.econ[3]>=108)for(let i=0;i<Math.min(6,(s.econ[3]-107)/9);i++){
+ if(showConcepts)movingCity(dyn,place,s,tm)
+ else if(s.econ[3]>=108)for(let i=0;i<Math.min(6,(s.econ[3]-107)/9);i++){
   const x=10*sin(tm*.26+i*3),z=cos(tm*.4+i)*4,y=3.86+sin(i+tm*.84)*.44
   B(x,y,z,.36,.2,.37,0x1d7883,0xeeeedd)
   for(let j of [-1,1])for(let k of [-1,1]){
@@ -153,7 +165,7 @@ function atlasControls(){
   const direction={w:[0,70],a:[70,0],s:[0,-70],d:[-70,0]}[e.key.toLowerCase()]
   if(direction){e.preventDefault();atlasPan(...direction);wake()}
  })
- window.addEventListener('keydown',e=>{if(e.key==='Escape'&&atlasWide){atlasExpand(false);show()}})
+ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&atlasWide&&!document.body.classList.contains('ftActive')){atlasExpand(false);show()}})
 }
 
 

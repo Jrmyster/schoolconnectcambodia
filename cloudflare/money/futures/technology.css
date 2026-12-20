@@ -1,0 +1,43 @@
+#futures [data-open-tech]{color:#092c37;border-color:#7effdb;background:linear-gradient(115deg,#83f2ce,#b9ecfa);font-weight:800}
+#futures [data-open-tech]:hover{background:var(--gold)}
+#ftEntry{text-align:center;padding:9px 12px;background:linear-gradient(105deg,#0b3742,#102c45);border-bottom:1px solid #497078}
+#ftEntry button{padding:7px 12px;min-height:41px}
+.civActive #ftEntry{display:none}
+#futures #atlasBar #ftLayer{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 8px;font-size:14px;cursor:pointer;margin:0;color:#d9ffef}
+#futures #ftLayer input{accent-color:#66f2d5;width:18px;height:18px;margin:0;min-height:18px;cursor:pointer}
+body.ftActive{overflow:hidden}
+#futureLab{background:#092d37;color:#edfafa;border:1px solid #8dc0b1;box-shadow:0 22px 80px #00151aa6;border-radius:21px;width:min(94vw,806px);max-width:none;max-height:94vh;max-height:94dvh;padding:0;font:inherit;overscroll-behavior:contain;color-scheme:dark}
+#futureLab::backdrop{background:#001322c9}
+#futureLab :is(button,select){font:inherit;font-size:15px;font-weight:730;line-height:1.52;color:#f5fff8;min-height:43px;padding:7px 13px;border-radius:11px;border:1px solid #508687;background:#134751;cursor:pointer;max-width:100%}
+#futureLab button:hover{border-color:#f6cb6f}
+#futureLab :focus-visible{outline:3px solid #ffe088;outline-offset:1px}
+#futureLab .ftHead,#futureLab .ftSelect,#futureLab .ftActions,#futureLab .ftFoot{padding:12px 17px;display:flex;align-items:center;justify-content:space-between;gap:9px}
+#futureLab .ftHead{background:#0b3442;border-bottom:1px solid #6ab7b55e;position:sticky;top:0;z-index:3}
+#futureLab #ftTitle{font-size:20px;line-height:1.5;font-weight:800;color:#ffdf86}
+#futureLab #ftClose{white-space:nowrap}
+#futureLab .ftSelect select{min-width:0;flex:1;background:#0a2231;font-size:17px}
+#futureLab .ftSelect button{font-size:27px;line-height:1;width:44px;min-width:44px;padding:0}
+#futureLab .ftScene{position:relative;overflow:hidden;background:radial-gradient(ellipse at 51% 46%,#14686e,transparent 64%),linear-gradient(145deg,#14214b,#091c32 67%);border-block:1px solid #427a84}
+#futureLab .ftScene:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#77fff858 .87px,transparent 1px);background-size:23px 23px;pointer-events:none}
+#futureLab #ftModel{position:relative;display:block;cursor:grab;width:100%;height:clamp(250px,46vh,455px);touch-action:none;outline-offset:-4px}
+#futureLab #ftModel:active{cursor:grabbing}
+#ftTag,#futureLab #ftPause{position:absolute;background:#082538ed;border:1px solid #44868d;line-height:1.65;font-weight:750;border-radius:10px;font-size:14px;padding:6px 10px}
+#ftTag{top:11px;left:12px;color:#92f7dc}
+#futureLab #ftPause{right:10px;bottom:10px}
+#futureLab .ftActions{justify-content:center;flex-wrap:wrap}
+#futureLab #ftChange{color:#0a2930;background:#ffe093;border-color:#ffdb74}
+#futureLab #ftText{margin:0;padding:0 18px 12px;line-height:1.6;color:#f7fffc;min-height:60px}
+#futureLab #ftText:lang(km){line-height:1.91}
+#futureLab .ftFoot{border-top:1px solid #447174;font-size:14px;color:#b3dad6;flex-wrap:wrap}
+#futureLab [hidden]{display:none!important}
+@media(max-width:520px){
+ #futureLab .ftHead,#futureLab .ftSelect,#futureLab .ftActions,#futureLab .ftFoot{padding:9px;gap:6px}
+ #futureLab #ftTitle{font-size:16px}
+ #futureLab :is(button,select),#futureLab .ftSelect select{font-size:14px;padding-inline:8px}
+ #futureLab #ftModel{height:clamp(253px,82vw,368px)}
+ #futureLab #ftText{padding:0 12px 10px;font-size:15px}
+ #ftTag{font-size:12px;top:6px;left:6px;padding:4px 8px}
+ #futureLab #ftPause{font-size:13px;padding:2px 7px;right:5px;bottom:5px}
+}
+@media(max-height:520px) and (orientation:landscape){#futureLab .ftHead{position:static}#futureLab #ftModel{height:60dvh}}
+

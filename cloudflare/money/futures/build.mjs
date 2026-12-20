@@ -2,9 +2,9 @@ import fs from 'node:fs'
 import {gameGuide} from './guide.mjs'
 import vm from 'node:vm'
 const read=f=>fs.readFileSync(new URL(f,import.meta.url),'utf8')
-export const js=['base','catalog','render','city','policies','meaning','civ-map','civ-model','atlas-relief','atlas-engine','atlas-city','atlas-view','atlas-activities','civ-render','civ-game','challenges','app'].map(f=>read(f+'.js')).join('\n')
+export const js=['base','catalog','render','city','policies','meaning','civ-map','civ-model','atlas-relief','atlas-engine','machines','tech-landscape','tech-district','tech-lab','atlas-city','atlas-view','atlas-activities','civ-render','civ-game','challenges','app'].map(f=>read(f+'.js')).join('\n')
 new vm.Script(js)
-export const css=read('style.css')+read('civ.css')+read('atlas.css')+read('guide.css')
+export const css=read('style.css')+read('civ.css')+read('atlas.css')+read('guide.css')+read('technology.css')
 export function labs(t){
  return `<section id="futures" aria-labelledby="fxHeading"><div class="fxHead"><div>
  <span class="tag">SCC · 2026 — 2100</span><h2 id="fxHeading">${t('Design a future for Cambodia','រចនាអនាគតសម្រាប់កម្ពុជា')}</h2>
@@ -15,7 +15,7 @@ export function labs(t){
  <div id="fxGate" hidden></div>
  <div id="fxPanel">
   <div class="fxVision">
-   <div class="fxStage"><div id="civNav"></div><div id="atlasBar"></div><canvas tabindex="0" width="560" height="385"></canvas>
+   <div class="fxStage"><div id="ftEntry"><button type="button" data-open-tech>◇ ${t('Explore 11 future technologies','ស្វែងយល់ពីបច្ចេកវិទ្យាអនាគត ១១ ប្រភេទ')}</button></div><div id="civNav"></div><div id="atlasBar"></div><canvas tabindex="0" width="560" height="385"></canvas>
     <div id="civQuick"></div><div class="fxTools">
     <button data-camera="left" aria-label="${t('Rotate left','បង្វិលឆ្វេង')}">↶</button>
     <button data-camera="right" aria-label="${t('Rotate right','បង្វិលស្ដាំ')}">↷</button>

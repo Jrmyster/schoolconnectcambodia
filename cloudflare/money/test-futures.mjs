@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import vm from 'node:vm'
 import fs from 'node:fs'
 import {moneyData} from './build.mjs'
-const modules=['base','catalog','city','policies','meaning','civ-model','atlas-relief','atlas-engine','atlas-city','atlas-view','atlas-activities','civ-render','civ-game','challenges']
+const modules=['base','catalog','city','policies','meaning','civ-model','atlas-relief','atlas-engine','machines','tech-landscape','tech-district','tech-lab','atlas-city','atlas-view','atlas-activities','civ-render','civ-game','challenges']
 const src=modules.map(n=>fs.readFileSync(new URL('./futures/'+n+'.js',import.meta.url),'utf8')).join('\n')
 for (const lang of ['en','km']){
  const html=moneyData[lang]
@@ -17,10 +17,26 @@ for (const lang of ['en','km']){
  const root={dataset:{},querySelector:()=>({})}
  const document={documentElement:{lang},getElementById:()=>root,querySelector:()=>({})}
  vm.runInNewContext(src+`
+  const PI=Math.PI,T=2*PI,sin=Math.sin,cos=Math.cos
   let scene,output,yaw,zoom,clock=1,paused=false
   view=(...args)=>output=args.join(' ')
   assert.equal(stages.length,6)
   assert.equal(tech.length,15)
+  assert.equal(inventions.length,11)
+  assert.equal(inventionStatus.length,11)
+  for(let i=0;i<11;i++){
+   assert.equal(inventions[i].length,5)
+   const [city,j]=inventionViews[i]
+   assert(technologyRoutes(city)[j]||i===4)
+   const drawings=[false,true].map(on=>{
+    const m=atlasMesh(false)
+    experimentModel(m,i,2.61,on,2.61)
+    const v=m.data()
+    assert(v.length>1000&&v.every(Number.isFinite))
+    return v
+   })
+   assert.notDeepEqual(drawings[0],drawings[1])
+  }
   assert.equal(industry.length,10)
   assert.equal(worlds.length,6)
   assert.equal(models.length,10)

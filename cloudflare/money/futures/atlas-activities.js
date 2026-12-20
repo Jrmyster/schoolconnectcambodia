@@ -54,7 +54,9 @@ function atlasBar(){
  visiting?btn(t('↻ Rotate','↻ បង្វិល'),()=>atlasMove=false,!atlasMove)+btn(t('✥ Pan','✥ ផ្លាស់ទី'),()=>atlasMove=true,atlasMove):'',
  visiting?btn(atlasRain?t('☂ Monsoon','☂ វស្សា'):t('☀ Dry','☀ ប្រាំង'),()=>atlasRain=!atlasRain,atlasRain):'',
  visiting?btn(t('Map','ផែនទី'),()=>civGo(-1)):'',
- btn(sub===4?t('Back to play','ត្រឡប់ទៅលេង'):tabs[5][4],()=>{civReset();sub=sub===4?0:4;if(sub===4)civGo(visiting?i:0)},sub===4),visiting&&sub!==4?tourMenu(i):'')+
+ btn(sub===4?t('Back to play','ត្រឡប់ទៅលេង'):tabs[5][4],()=>{civReset();sub=sub===4?0:4;if(sub===4)civGo(visiting?i:0)},sub===4),visiting&&sub!==4?tourMenu(i):'',
+ '<button type="button" data-open-tech>◇ '+t('Future tech · 11','បច្ចេកវិទ្យាអនាគត · ១១')+'</button>',
+ visiting?'<label id="ftLayer"><input type="checkbox" id="ftConcepts" '+(showConcepts?'checked':'')+'>'+t('Future overlay · Scores stay the same','គំរូអនាគត · ពិន្ទុនៅដដែល')+'</label>':'')+
  (visiting&&sub===4?missionStats(i):'')
 }
 
@@ -75,11 +77,12 @@ function tourView(n){
  atlasStop=n
  const focus=[[1,-6.8,1.59,.38,.52],[-5,-7.9,1.53,-.31,.7],[1,-2.9,1.87,.31,.56],[0,5.21,1.9,-.47,.45],[-5.7,4.5,1.62,.47,.55],[1,-.67,2,.46,.51]]
  const pos=[null,focus[i],[0,i===4?10:6.6,1.23,-.48,.51],[24,-10.7,1.19,-.37,.71],[0,0,.65,.01,.87]][n]
+ if(n>4){[atlasX,atlasZ,zoom,yaw,civTilt]=technologyRoutes(i)[n-5].slice(1);return}
  if(pos)[atlasX,atlasZ,zoom,yaw,civTilt]=pos
 }
 function tourMenu(i){
  const tips=['',fieldTrip[i][1],t('Watch the boats. Where would a new landing connect the most homes to jobs?','មើលទូក។ តើផែថ្មីនៅទីណាអាចភ្ជាប់ផ្ទះច្រើនបំផុតទៅកន្លែងធ្វើការ?'),t('Follow the road to the hills. How would slope affect the cost of a new route?','តាមផ្លូវទៅតំបន់ភ្នំ។ តើជម្រាលប៉ះពាល់ដល់ថ្លៃសាងសង់ផ្លូវថ្មីដូចម្ដេច?'),t('Find a low area near water and a higher site. Which would you choose for a school, and why?','រកទីទាបក្បែរទឹក និងទីខ្ពស់។ តើអ្នកជ្រើសទីណាសម្រាប់សាលា ហេតុអ្វី?')]
  const label=t('Viewpoints','ទិដ្ឋភាព')
- return '<div class="atlasTour">'+pick(label,[label,fieldTrip[i][0],t('Waterfront','មាត់ទឹក'),t('Hills','តំបន់ភ្នំ'),t('From above','មើលពីលើ')],atlasStop,tourView)+'</div>'+(atlasStop?'<span class="atlasField">'+tips[atlasStop]+'</span>':'')
+ return '<div class="atlasTour">'+pick(label,[label,fieldTrip[i][0],t('Waterfront','មាត់ទឹក'),t('Hills','តំបន់ភ្នំ'),t('From above','មើលពីលើ'),...(showConcepts?technologyRoutes(i).map(r=>r[0]):[])],atlasStop,tourView)+'</div>'+(atlasStop?'<span class="atlasField">'+(atlasStop>4?t('Imagined technology · Open Future tech to test the model.','បច្ចេកវិទ្យាសន្មត · ចុចបច្ចេកវិទ្យាអនាគតដើម្បីសាកល្បងគំរូ។'):tips[atlasStop])+'</span>':'')
 }
 
