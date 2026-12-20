@@ -88,7 +88,34 @@ const syncSeries=(()=>{
   const button=(key,txt)=>'<button type="button" data-sq="'+key+'">'+txt+'</button>'
   const list=(arr,prefix,sel)=>arr.map((s,i)=>'<button type="button" data-sq="'+prefix+i+'" aria-pressed="'+(sel===i)+'">'+(prefix==='l'?rankIcon(i):prefix==='m'?glyph(sparks[i]):'')+s+'</button>').join('')
   const title=km?name(seriesRow).replace('និងស៊េរី','<span>និងស៊េរី</span>'):name(seriesRow).replace('and Series','<span>and Series</span>')
-  root.innerHTML='<header><div><div class="sqTrail"><a href="#learn/math">← '+name(subjects[0])+'</a> <i>›</i> '+a('#learn/math/calculus-ii')+'</div><h1>'+title+'</h1></div></header>'+
+  // S_n = 1 - 2^(-n). The top of each column is its exact partial sum.
+  const staircase=()=>{
+   const x=n=>48+n*65,y=n=>36+160*2**(-n)
+   const colors=['#38ffdc','#25dcfa','#5198ff','#9676ff','#d971ff','#ff87cc','#ff98ac']
+   const steps=colors.map((c,i)=>{
+    const n=i+1,a=x(n)-24,b=y(n),h=196-b,depth=Math.min(6,(b-36)*.58),id='sqPrism'+n
+    return '<linearGradient id="'+id+'" x2="0" y2="100%"><stop stop-color="'+c+'" stop-opacity=".95"/><stop offset="1" stop-color="'+c+'" stop-opacity=".14"/></linearGradient>'+
+     '<g class="sqPrism" style="--delay:'+i*90+'ms" stroke="'+c+'" stroke-width="1.2">'+
+     '<rect x="'+a+'" y="'+b+'" width="48" height="'+h+'" fill="url(#'+id+')"/>'+
+     '<path d="M'+(a+48)+' '+b+'l10 -'+depth+'v'+h+'l-10 '+depth+'Z" fill="'+c+'" fill-opacity=".32"/>'+
+     '<path d="M'+a+' '+b+'l10 -'+depth+'h48l-10 '+depth+'Z" fill="'+c+'"/>'+
+     '<path d="M'+a+' '+b+'h48" stroke="white" stroke-opacity=".8"/></g>'+
+     '<text x="'+x(n)+'" y="222">'+n+'</text>'
+   }).join('')
+   const points=colors.map((_,i)=>x(i+1)+','+y(i+1)).join(' ')
+   const label=L('Each column shows a partial sum. One half, three quarters, seven eighths and so on approach 1.','សសរនីមួយៗបង្ហាញផលបូកផ្នែក។ ១/២, ៣/៤, ៧/៨ និងបន្តបន្ទាប់ទៀត ខិតទៅរក ១។')
+   return '<svg class="sqStairs" viewBox="0 0 580 236" role="img" aria-label="'+label+'" text-anchor="middle">'+
+    '<path d="M48 76H540M48 116H540M48 156H540" fill="none" stroke="#9aadff" stroke-opacity=".3" stroke-dasharray="3 5"/>'+
+    '<path d="M43 19L48 11L53 19M48 11V196H555L547 191M555 196L547 201" fill="none" stroke="#c8dfff" stroke-width="1.8"/>'+
+    '<text x="23" y="203">0</text><text x="23" y="123">½</text><text x="23" y="43" fill="#ffda80">1</text><text x="555" y="222" font-style="italic">n</text>'+
+    steps+'<path d="M48 36H555" stroke="#ffe28d" stroke-dasharray="7 6" stroke-width="2" opacity=".88"/>'+
+    '<text x="164" y="24" class="sqLimit">Sₙ → 1</text>'+
+    '<polyline points="'+points+'" class="sqTrace" fill="none" stroke="#ffdc76" stroke-width="3.4" pathLength="1"/>'+
+    colors.map((_,i)=>'<circle class="sqDot" cx="'+x(i+1)+'" cy="'+y(i+1)+'" r="5.5" fill="#fff2a2" stroke="#563771" stroke-width="1.8" style="--delay:'+i*90+'ms"/>').join('')+
+    ['½','¾','⅞'].map((f,i)=>'<text class="sqFraction" x="'+x(i+1)+'" y="'+(y(i+1)+38)+'">'+f+'</text>').join('')+'</svg>'
+  }
+  const equation='<div class="sqEquality" aria-label="'+L('The sum of one half, one quarter, one eighth and so on is one.','ផលបូកនៃ ១/២, ១/៤, ១/៨ និងបន្តបន្ទាប់ទៀត ស្មើនឹង ១។')+'" role="img"><span class="sqSum"><small>∞</small>∑<small>k = 1</small></span><span class="sqFrac">1<span>2<sup>k</sup></span></span> = ½ + ¼ + ⅛ + ⋯ <b>= 1</b></div>'
+  root.innerHTML='<header><div><div class="sqTrail"><a href="#learn/math">← '+name(subjects[0])+'</a> <i>›</i> '+a('#learn/math/calculus-ii')+'</div><h1>'+title+'</h1>'+equation+'</div>'+staircase()+'</header>'+
    '<div class="sqRow" id="sqLevels">'+list(levels.map(v=>L(...v)),'l',level)+'</div>'+
    '<div class="sqDef"><div><i>a<sub>n</sub></i><div><b>'+L('Sequence','ស្វ៊ីត')+'</b>'+L('An ordered list. Read one term at position n.','បញ្ជីមានលំដាប់។ អានតួមួយនៅទីតាំង n។')+'<strong>2, 5, 8, 11, …</strong></div></div><div><i>S<sub>n</sub></i><div><b>'+L('Series','ស៊េរី')+'</b>'+L('Add the terms. Stop at n for a partial sum.','បូកតួទាំងឡាយ។ ឈប់ត្រឹមតួទី n ដើម្បីបានផលបូកផ្នែក។')+'<strong>S₄ = 2 + 5 + 8 + 11 = 26</strong></div></div></div>'+
    '<div class="sqIntro"><h2>'+heading+'</h2><p>'+question+'</p></div><div class="sqRow" id="sqModes">'+list(names,'m',mode)+'</div>'+

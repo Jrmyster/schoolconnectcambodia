@@ -6,9 +6,8 @@ main .courses .cxTopics a#sqLink{flex-direction:column;align-items:flex-start;ma
 #sqLink small{display:block;color:#dcfffa;font-size:15px}
 main #sqPage{
  --space:clamp(16px,2.5vw,34px);--aqua:#72f3d8;--gold:#ffdb83;--ink:#09182d;
- --hero:url('/scc-study/computing-day/series-sunset.webp');
  container-type:inline-size;isolation:isolate;position:relative;overflow:clip;
- background:radial-gradient(ellipse 84% 500px at 0 24%,#0f414b,transparent),radial-gradient(ellipse 70% 600px at 100% 10%,#4d285d,transparent),linear-gradient(160deg,#131936,#0d1e39 48%,#191b39 80%,#102b40);
+ background:radial-gradient(ellipse 84% 500px at 0 24%,#0f414b,transparent),radial-gradient(ellipse 70% 600px at 100% 10%,#38296b,transparent),linear-gradient(160deg,#101b41,#0d1e39 48%,#191b39 80%,#102b40);
  color:#f2f6ff;font:500 16px/1.65 Inter,system-ui,sans-serif;
  width:100%;min-width:0;max-width:1160px;margin:12px auto 112px;padding:0 var(--space) var(--space);border:1px solid #9eb2f549;border-radius:24px;overflow-wrap:anywhere;text-align:left;box-shadow:0 20px 45px #040c2138
 }
@@ -19,13 +18,43 @@ main #sqPage :is(h1,h2,h3):lang(km){line-height:1.7;letter-spacing:0}
 main #sqPage h3{font-size:20px;margin:15px 0}
 main #sqPage p{font:inherit;color:inherit;margin:9px 0 16px}
 main #sqPage :is(a,summary){color:var(--aqua);cursor:pointer}
-main #sqPage header{display:flex;align-items:center;position:relative;isolation:isolate;min-height:clamp(228px,26.5cqw,294px);background:#112845;color:inherit;padding:24px var(--space) 43px;margin:0 calc(-1 * var(--space));border:0;overflow:hidden}
-#sqPage header:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#101f39 0%,transparent 20%),linear-gradient(90deg,#071634cc 0%,#0615308c 28%,transparent 61%),var(--hero) 50% 52%/cover no-repeat}
+main #sqPage header{
+ display:grid;grid-template-columns:42% 58%;align-items:center;position:relative;isolation:isolate;
+ background:radial-gradient(ellipse 40% 110% at 83% 37%,#5936bc80,transparent),radial-gradient(ellipse 48% 88% at 40% 105%,#00647caa,transparent),linear-gradient(118deg,#091735,#112453 64%,#23154b);
+ color:inherit;padding:clamp(20px,2.65cqw,32px) var(--space) 53px;margin:0 calc(-1 * var(--space));border:0;overflow:hidden
+}
+#sqPage header:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#9fd4ff1f 1px,transparent 1px),linear-gradient(90deg,#9fd4ff1f 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(105deg,#0003,#000 75%)}
+main #sqPage header .sqStairs{display:block;width:100%;height:auto!important;max-height:none;overflow:visible;fill:#dfedff;font:500 19px Inter,sans-serif}
+#sqPage header .sqStairs .sqLimit{font:italic bold 28px Georgia,serif;fill:#ffdf89}
+#sqPage header .sqStairs .sqFraction{font:bold 27px Georgia,serif;fill:#051836}
+#sqPage header .sqDot{filter:drop-shadow(0 0 5px #ffbf32)}
+#sqPage header .sqTrace{filter:drop-shadow(0 0 4px #ffad3180)}
+#sqPage header .sqEquality{display:flex;gap:.36em;align-items:center;margin-top:20px;font:500 clamp(20px,2.55cqw,30px)/1 Georgia,serif;color:#eff7ff;white-space:nowrap}
+#sqPage header .sqEquality b{color:var(--gold);font-weight:600}
+#sqPage header .sqSum,#sqPage header .sqFrac{display:grid;justify-items:center;align-items:center;color:var(--aqua)}
+#sqPage header .sqSum{font-size:1.32em;line-height:1.08}
+#sqPage header .sqSum small{font-size:.45em}
+#sqPage header .sqSum small:first-child{font-size:.6em;line-height:.6}
+#sqPage header .sqFrac{font-size:.85em}
+#sqPage header .sqFrac span{border-top:1.5px solid;margin-top:.13em;padding:.14em .18em 0}
+#sqPage header .sqFrac sup{font:italic .68em Georgia,serif;vertical-align:.5em;line-height:0}
+@media(prefers-reduced-motion:no-preference){
+ #sqPage .sqPrism{animation:sqLight .35s ease var(--delay) backwards}
+ #sqPage .sqDot{animation:sqLight .32s ease calc(.36s + var(--delay)) backwards}
+ #sqPage .sqTrace{stroke-dasharray:1 1;animation:sqDraw .62s ease-out .42s backwards}
+ @keyframes sqDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+ @keyframes sqLight{from{opacity:0}to{opacity:1}}
+}
+main #sqPage header .sqEquality:lang(km),main #sqPage header .sqEquality :lang(km){font-family:Georgia,serif;line-height:1.08}
+main #sqPage header .sqEquality sup:lang(km){line-height:0}
+main #sqPage header .sqEquality .sqFrac span{display:flex;align-items:flex-start;padding:.14em .18em 0;line-height:1}
+main #sqPage header .sqEquality .sqFrac sup{display:block;position:static;transform:none;margin:0;padding:0;line-height:.9;font-size:.65em}
+main #sqPage header .sqEquality .sqFrac span:before{content:"";height:1.1em}
 main #sqPage .sqTrail{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-weight:680;font-size:14px;text-shadow:0 1px 5px #080c25;margin-bottom:16px}
 main #sqPage .sqTrail a{color:#b3ffed;text-decoration:none}
 main #sqPage .sqTrail a:hover{text-decoration:underline}
 #sqPage .sqTrail i{font-style:normal;color:var(--gold)}
-main #sqPage h1{color:#fffdf0;text-shadow:0 3px 22px #0915369e;font-size:clamp(44px,6.2cqw,70px);letter-spacing:-.042em;line-height:1.06}
+main #sqPage h1{color:#76ffe4;text-shadow:0 3px 22px #0915369e;font-size:clamp(44px,6.2cqw,70px);letter-spacing:-.042em;line-height:1.06}
 main #sqPage h1:lang(km){font-size:clamp(34px,5.1cqw,55px);line-height:1.44}
 #sqPage h1 span{display:block;color:var(--gold)}
 #sqPage .sqRow,#sqPage .sc{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -47,7 +76,7 @@ main #sqPage #sqLevels button[aria-pressed=true]{background:linear-gradient(110d
 main #sqPage #sqLevels button[aria-pressed=true] svg{color:inherit}
 #sqPage .sqDef,#sqLab{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin:22px 0}
 #sqPage .sqDef>div{--accent:var(--aqua);display:flex;gap:18px;align-items:center;padding:clamp(16px,2.1cqw,25px);border:1px solid #58debf66;border-radius:18px;background:radial-gradient(ellipse at 0 100%,#13837270,transparent 85%),linear-gradient(135deg,#0e454a,#102b42)}
-#sqPage .sqDef>div+div{--accent:var(--gold);border-color:#ffbc6d66;background:radial-gradient(ellipse at 0 100%,#9e4b4b80,transparent 85%),linear-gradient(135deg,#63314d,#302344)}
+#sqPage .sqDef>div+div{--accent:var(--gold);border-color:#ffbc6d66;background:radial-gradient(ellipse at 0 100%,#9e4b4b80,transparent 85%),linear-gradient(135deg,#573570,#292357)}
 #sqPage .sqDef i{flex:none;display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;width:clamp(52px,6.2cqw,70px);aspect-ratio:1;border-radius:50%;font:italic 700 35px Georgia,serif;color:var(--accent);box-shadow:0 0 0 1px currentColor,inset 0 0 18px #ffffff15;background:#110e2d36}
 #sqPage .sqDef i sub{font-size:.56em;position:relative;top:8px}
 #sqPage .sqDef b,#sqPage .sqDef strong,#sqPage .sqNumbers b{display:block}
@@ -107,10 +136,7 @@ main #sqPage #sqQuiz output button{background:var(--gold);color:#152435}
 #sqPage .scStrip{flex:auto;gap:8px}
 main #sqPage .scStrip a{color:#143c3b;background:#def8ee}
 main #sqPage .scStrip a.scPrimary{background:#ffe49b}
-@media(prefers-reduced-motion:no-preference){
- #sqPage header:before{animation:sqSun 1.15s ease-out both}
- @keyframes sqSun{from{opacity:.75}to{opacity:1}}
-}
+
 @container(max-width:840px){
  #sqLab{grid-template-columns:1fr}
  #sqPage .sqDef>div{align-items:flex-start;gap:11px}
@@ -125,8 +151,6 @@ main #sqPage .scStrip a.scPrimary{background:#ffe49b}
  #sqPage .sqDef>div{align-items:center;padding:12px 14px;gap:15px;font-size:15px}
  #sqPage .sqDef b{font-size:18px}
  #sqPage .sqDef strong{font-size:16px}
- main #sqPage header{min-height:242px;padding-bottom:44px}
- main #sqPage header:before{background-position:50% 50%,50% 50%,68% 50%}
  #sqPage #sqLevels,#sqPage #sqModes{grid-template-columns:1fr 1fr}
  main #sqPage .sqKnobs{display:flex;align-items:stretch;gap:0}
  #sqPage .sqKnobs [data-sq=reset]{align-self:flex-start}
@@ -138,8 +162,6 @@ main #sqPage .scStrip a.scPrimary{background:#ffe49b}
  #sqPage table{font-size:13px}
 }
 @container(max-width:520px){
- main #sqPage header{align-items:flex-start;min-height:clamp(240px,66cqw,290px);padding-top:16px}
- main #sqPage header:before{background:linear-gradient(0deg,#121f39,transparent 22%),linear-gradient(135deg,#0a1336 1%,#0a133692 34%,transparent 62%),var(--hero) 74% 48%/cover no-repeat}
  main #sqPage .sqTrail{font-size:13px;gap:8px;margin-bottom:12px}
  main #sqPage h1{font-size:clamp(30px,9.5cqw,42px);line-height:1.08}
  main #sqPage h1:lang(km){font-size:30px}
@@ -165,4 +187,20 @@ main #sqPage #sqLevels button svg{stroke:none}
  main #sqPage .sqKnobs [data-sq=play]{flex:1;margin:0}
  #sqPage .sqNumbers b{font-size:clamp(15px,4.85cqw,18px)}
  #sqPage .sqKnobs .sqRow{gap:4px}
+}
+
+@container(max-width:680px){
+ main #sqPage header{grid-template-columns:1fr;gap:16px;text-align:center;padding-top:18px;padding-bottom:43px}
+ main #sqPage .sqTrail,main #sqPage header .sqEquality{justify-content:center}
+ main #sqPage h1{text-align:center;font-size:clamp(30px,7.3cqw,46px)}
+ main #sqPage h1 span{display:inline}
+ main #sqPage h1:lang(km) span:before{content:" "}
+ main #sqPage header .sqEquality{margin-top:14px;font-size:clamp(18px,5cqw,24px)}
+ main #sqPage header .sqStairs{max-width:440px;margin:auto}
+ #sqPage header .sqStairs text{font-size:22px}
+}
+@container(max-width:350px){
+ main #sqPage h1{font-size:clamp(24px,8.7cqw,30px)}
+ main #sqPage header .sqEquality{font-size:clamp(16px,6.7cqw,20px)}
+ main #sqPage header{gap:10px}
 }
