@@ -327,6 +327,7 @@ function learningView(id){
  (id!=='#recent'?section(t('Pinned lessons','មេរៀនបានរក្សាទុក'),links(s)):'')+
  (id!=='#saved'?section(t('Resume a lesson','បន្តរៀន'),links(id==='#progress'?r.slice(0,4):r)):'')
 }
+/*SHELF*/
 let prevKey='',prevLevelNode=null
 // The SVG uses the original 1254px art coordinates. Key out the green field
 // using the red channel, preserving the gold highlights and their soft edges.
@@ -360,6 +361,7 @@ function sync(){
  if(!main)return
  km=readLang()
  const id=route(),i=subjectIndex(id),key=id+'/'+km
+ syncVoices(main,id)
  const levelNode=levelButtons()[0]
  if(levelNode&&prevLevelNode!==levelNode&&(!isCS||!prevLevelNode)){
  prevLevelNode=levelNode

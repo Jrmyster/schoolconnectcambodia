@@ -1,0 +1,90 @@
+.sccVoices,.vDialog{
+ --ink:#fff9e9;--shine:#ffdd86;--cool:#9aefda;--edge:#ffdc8052;
+ color:var(--ink);background:#032d28;text-align:left;font:500 15px/1.38 "Segoe UI",Arial,sans-serif
+}
+.sccVoices{
+ width:100%;max-width:34rem;margin:20px 0;border:1px solid var(--edge);border-radius:14px;
+ padding:12px 12px 6px;background:radial-gradient(ellipse at 0 0,#105545,transparent 72%),#022a26;
+ box-shadow:inset 0 2px #e6bf683d;display:flex;flex-direction:column
+}
+.sccVoices blockquote,.vDialog blockquote{
+ font:500 17px/1.28 Georgia,"Times New Roman",serif;margin:0 0 9px;color:var(--ink);text-wrap:pretty;overflow-wrap:anywhere
+}
+.sccVoices blockquote::first-letter{color:var(--shine)}
+.sccVoices strong,.vDialog strong{font-weight:700;display:block;color:var(--shine);line-height:1.25}
+.sccVoices small,.vDialog small{font-size:13px;color:#d1e7df;line-height:1.35;display:block;margin:3px 0}
+.vText{overflow:auto;min-height:0;scrollbar-width:thin;flex:1;display:flex;flex-direction:column;justify-content:safe center}
+.vControls,.vDialog .vTop,.vDialog .vSearch,.vResults article div{display:flex;align-items:center;gap:4px}
+.vControls{border-top:1px solid var(--edge);margin-top:7px;padding-top:4px;justify-content:space-between}
+.sccVoices button,.vDialog button{
+ min-height:40px;min-width:36px;background:none;color:var(--ink);border:1px solid transparent;
+ border-radius:10px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px;font-weight:700;font-size:14px;line-height:1.25;cursor:pointer
+}
+.sccVoices button svg{width:18px;height:18px;stroke-width:2;color:inherit}
+.sccVoices button[data-voice=list]{font-size:13px;color:var(--cool);margin-right:auto;text-decoration:underline;text-underline-offset:4px}
+.sccVoices button[data-voice=toggle]{color:var(--shine);border-color:var(--edge);border-radius:50%;width:37px;min-height:37px}
+.sccVoices button:hover,.vDialog button:hover{background:#ffffff21}
+.vDialog{width:min(94vw,710px);margin:auto;padding:18px;border:1px solid #cdad66;border-radius:17px;max-height:88dvh}
+.vDialog[open]{display:flex;flex-direction:column}
+.vDialog::backdrop{background:#001413bd}
+.vDialog .vTop{justify-content:space-between}
+.vDialog .vTop button{font-size:26px}
+.vDialog h2{font:700 26px Georgia,serif;margin:0;color:var(--shine)}
+.vDialog p{color:#c6ded6;margin:4px 0 10px;font-size:13px}
+.vDialog input,.vDialog select{font:inherit;font-size:16px;color:#fff;background:#103e35;border:1px solid #ffffff52;min-width:0;flex:1;padding:9px 7px;border-radius:8px;color-scheme:dark}
+.vDialog input::placeholder{color:#d8e8e2}
+.vDialog output{font-size:13px;padding-left:6px;color:var(--cool)}
+.vResults{overflow:auto;overscroll-behavior:contain;min-height:0;margin-top:12px;scrollbar-width:thin}
+.vResults article{padding:16px;border-top:1px solid var(--edge);border-left:3px solid transparent}
+.vResults article.vSelected{background:#0b473b;border-left-color:var(--shine)}
+.vResults article div{flex-wrap:wrap;gap:0 22px}
+.vResults a{font-size:14px;color:var(--cool);text-decoration:underline;text-underline-offset:3px;min-height:36px}
+@media(min-width:801px) and (min-height:530px){
+ #root.withVoices aside{bottom:var(--vHeight,260px)!important;height:auto!important}
+ #root.withVoices .sccVoices{position:fixed;left:0;bottom:0;z-index:11;width:var(--side);height:min(45dvh,268px);margin:0;border-radius:0;border:0;border-top:1px solid #deb65e;border-right:2px solid #d9b34e}
+ .sccVoices blockquote{font-size:clamp(15px,1.19vw,18px);line-height:1.24}
+}
+@media(max-width:500px){
+ .vDialog{padding:12px}
+ .vDialog .vSearch{display:grid;grid-template-columns:1fr auto}
+ .vSearch input{grid-column:1/-1}
+ .vResults article{padding:12px}
+ .vControls button{min-width:42px;min-height:44px}
+}
+.vDialog .vSearch input{width:100%}
+.vDialog :is(input,select,button,a):focus-visible,.sccVoices button:focus-visible{outline:2px solid var(--shine)!important;outline-offset:-2px}
+body:has(.vDialog[open]){overflow:hidden}
+.sccVoices button.vHead{width:100%;color:var(--shine);font-size:12px;letter-spacing:.12em;text-transform:uppercase;min-height:30px;gap:8px;padding:0 1px}
+.sccVoices .vHead svg{margin-left:auto;width:16px}
+.sccVoices .vHead b{font:700 35px/18px Georgia;height:16px;transform:translateY(5px)}
+.sccVoices .vHead[aria-expanded=false] svg{transform:rotate(180deg)}
+.sccVoices{padding-top:6px;height:246px}
+.sccVoices .vText{padding:3px 0}
+.sccVoices.vSmall blockquote{font-size:14px;line-height:1.2;margin-bottom:5px}
+.sccVoices.vTiny blockquote{font-size:13.5px;line-height:1.16}
+.sccVoices.vTiny small{font-size:12px}
+.sccVoices.vTiny strong{font-size:14px}
+.sccVoices.vFold,#root.withVoices .sccVoices.vFold{height:46px}
+.sccVoices.vFold .vText,.sccVoices.vFold .vControls{display:none}
+@media(min-width:801px) and (min-height:530px){
+ #root.withVoices .sccVoices{height:min(48dvh,266px)}
+}
+@media(min-width:801px) and (max-width:950px){
+ #root.withVoices .sccVoices{padding-inline:8px}
+ .sccVoices .vControls{gap:1px}
+ .sccVoices button[data-voice=list]{white-space:nowrap;font-size:12px;padding:0}
+ .sccVoices .vControls button{min-width:33px}
+}
+@media(max-width:800px){
+ .sccVoices{height:257px}
+ .sccVoices button.vHead{min-height:34px}
+ .sccVoices button[data-voice=toggle]{min-width:40px;min-height:40px}
+}
+@media(min-width:761px) and (max-width:800px){
+ #root.withVoices aside{bottom:calc(62px + env(safe-area-inset-bottom))}
+}
+@media(max-width:800px),(max-height:529px){
+ .sccVoices{scroll-margin-block:85px}
+}
+.sccVoices.vTiny .vText{padding:0}
+.sccVoices.vTiny .vControls{margin-top:3px}
