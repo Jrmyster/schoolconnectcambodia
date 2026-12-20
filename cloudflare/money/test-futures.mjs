@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import vm from 'node:vm'
 import fs from 'node:fs'
 import {moneyData} from './build.mjs'
-const modules=['base','catalog','city','policies','meaning','civ-model','civ-render','civ-game','challenges']
+const modules=['base','catalog','city','policies','meaning','civ-model','atlas-relief','atlas-engine','atlas-city','atlas-view','atlas-activities','civ-render','civ-game','challenges']
 const src=modules.map(n=>fs.readFileSync(new URL('./futures/'+n+'.js',import.meta.url),'utf8')).join('\n')
 for (const lang of ['en','km']){
  const html=moneyData[lang]
@@ -47,6 +47,14 @@ for (const lang of ['en','km']){
    assert(output.length>50&&!/undefined|NaN|Infinity/.test(output))
   }
   for(L=0;L<4;L++){
+   assert.equal(survey.length,6)
+   for(let i=0;i<6;i++){
+    assert.equal(survey[i].length,7)
+    assert(Array.from({length:8},(_,k)=>k).some(k=>[true,false].every(r=>evaluateDistrict(i,k,r).ok)))
+    assert(!evaluateDistrict(i,7,false).ok)
+    assert(!evaluateDistrict(i,0,false).ok)
+    assert(!/undefined|NaN/.test(missionUI(i)))
+   }
    for(tab=0;tab<6;tab++)for(sub=0;sub<tabs[tab].length;sub++)
     display([cityLab,worldsLab,shareLab,riskLab,spaceLab,gameLab][tab])
    tab=5;sub=0

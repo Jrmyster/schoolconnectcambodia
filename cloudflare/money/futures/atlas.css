@@ -1,0 +1,43 @@
+#atlasBar{display:none}
+body:has(.civActive) main{width:min(1720px,97%)}
+#futures.civActive{padding:clamp(10px,1.35vw,24px)}
+.civActive #fxPanel{grid-template-columns:minmax(0,1fr) clamp(318px,28vw,425px)}
+#futures.civActive canvas{height:clamp(476px,68vh,820px)}
+.civActive #atlasBar{display:block;padding:0 10px 9px;background:#0d3442}
+#atlasBar .fxRow{gap:6px;justify-content:center}
+#futures #atlasBar button{padding:6px 11px;font-size:14px;min-height:40px}
+#futures #atlasBar button:last-child{border-color:#d6bb72}
+.atlasStats{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 12px;font-size:14px;padding-top:9px}
+.atGood{color:#89efd0}.atBad{color:#ffcc89}
+#futures.civActive .fxBench{padding:clamp(13px,1.2vw,21px)}
+body.sccCityOpen{overflow:hidden}
+#futures.civActive.atlasWide .fxStage{position:fixed;inset:0;z-index:2147483600;width:100%;max-width:none;height:100vh;height:100dvh;overflow:auto;overscroll-behavior:contain;border-radius:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#futures.civActive:is(.atlasWide,.atlasMoving) canvas{touch-action:none}
+#futures.civActive.atlasWide canvas{flex:1 1 auto;min-height:206px;height:0}
+#futures.civActive.atlasWide :is(#civTime,#fxHint,#civQuick){display:none}
+#futures.civActive.atlasWide :is(#civNav,#atlasBar,.fxTools){flex-shrink:0}
+#futures.civActive.atlasWide .fxTools{padding:5px}
+@media(max-width:790px){
+ #futures.civActive{padding:8px}
+ #futures.civActive canvas{height:clamp(330px,98vw,510px)}
+ .civActive #civNav{padding:9px 6px;gap:5px}
+ #futures #civNav select{padding-inline:6px;font-size:14px}
+ #futures #civNav strong{font-size:14px}
+ #futures #civNav button{padding-inline:7px;font-size:14px}
+ .civActive #atlasBar{padding:0 4px 6px}
+ #futures #atlasBar button{padding:4px 8px;font-size:13px}
+ .civActive #fxSub button:last-child{grid-column:1/-1}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #futures.civActive.atlasWide .fxStage{display:grid;grid-template-columns:minmax(0,1fr) 130px;grid-template-rows:auto minmax(0,1fr) auto}
+ #futures.civActive.atlasWide canvas{grid-column:1;grid-row:2;height:100%;min-height:0}
+ #futures.civActive.atlasWide #civNav{padding:3px 9px}
+ #futures.civActive.atlasWide #atlasBar{grid-column:2;grid-row:1/4;padding:6px;overflow:auto}
+ #futures.civActive.atlasWide #atlasBar button{width:100%}
+}
+.atlasTour .fxPick{font-size:0;margin:0}
+#futures .atlasTour select{width:auto;max-width:185px;padding:5px 10px;min-height:40px;font-size:14px;margin:0;background:#103844}
+.atlasField{flex-basis:100%;font-size:14px;text-align:center;color:#f3f4d8}
+#futures.civActive.atlasWide #atlasBar .atlasField{line-height:1.5}
+@media(max-height:500px) and (orientation:landscape){#futures.civActive.atlasWide .atlasTour select{width:100%;font-size:12px;padding-inline:2px}.atlasTour{max-width:100%}}
+@media(max-width:520px){#futures .atlasTour select{font-size:13px;max-width:148px}}

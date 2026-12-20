@@ -11,9 +11,11 @@ function civGo(place){
  if(place>=0)civStart=performance.now()-1000
 }
 function civHit(x,y){
- const hit=civHits.find(a=>Math.abs(x-a.x)<=a.W/2+3&&Math.abs(y-a.y)<=a.ht/2+6)||civHits.find(a=>Math.hypot(a.X-x,a.Y-y)<21)
+ if(jumpOverview(x,y))return
+ const hit=civHits.find(a=>Math.abs(x-a.x)<=a.W/2+3&&Math.abs(y-a.y)<=a.ht/2+6)||civHits.slice().sort((a,b)=>Math.hypot(a.X-x,a.Y-y)-Math.hypot(b.X-x,b.Y-y)).find(a=>Math.hypot(a.X-x,a.Y-y)<(civPlace<0?29:22))
  if(!hit)return
  if(civPlace<0)civGo(hit.id)
+ else if(sub===4&&hit.id<=-10)togglePlan(-10-hit.id)
  else civDetail=hit.id===civDetail?-1:hit.id
  show()
 }
@@ -74,18 +76,19 @@ function gameLab(){
  const tt=btn(t('↵ Current year','↵ ឆ្នាំបច្ចុប្បន្ន'),top)
  const location=pick(t('Explore','ស្វែងយល់'),[civHome,...places.map(v=>v[0])],civPlace+1,i=>civGo(i-1))
  $('#civNav').innerHTML=`<strong>${caption} · ${s.year}</strong>${location}`+btn(civNight?t('☀ Day','☀ ថ្ងៃ'):t('☾ Night','☾ យប់'),()=>civNight=!civNight,civNight)
- const timeline=yearsGame.map((y,j)=>btn(y,()=>{if(j===turn&&!civRun)top();else toYear(j,civRun)},j===N,j>record.length)).join('')
- const narr=civDetail===-2?[places[here][1]+' · '+localNames[here]+' '+s.local[here]+'/100',places[here][s.local[here]>initial.local[here]?2:3]]:focus==null?null:projects[focus]
- $('#civQuick').innerHTML=(past?tt:sub!==0?btn(t('Back to play','ត្រឡប់ទៅលេង'),top):preview?
+ const timeline=yearsGame.map((y,j)=>btn(y,()=>{if(sub===4)sub=1;if(j===turn&&!civRun)top();else toYear(j,civRun)},j===N,j>record.length)).join('')
+ const narr=sub===4?null:civDetail===-2?[places[here][1]+' · '+localNames[here]+' '+s.local[here]+'/100',places[here][s.local[here]>initial.local[here]?2:3]]:focus==null?null:projects[focus]
+ atlasBar()
+ $('#civQuick').innerHTML=sub===4?'<button type="button" data-jump="fxTitle">'+t('Project guide ↓','មើលគម្រោង ↓')+'</button>':(past?tt:sub!==0?btn(t('Back to play','ត្រឡប់ទៅលេង'),top):preview?
   '<div class="civSimple">'+events[turn][futureChoice+1]+' · '+t('Budget','ថវិកា')+' '+candidate.budget+' ◆</div>'+
   row(btn(civBefore?t('After','ក្រោយ'):t('Before','មុន'),()=>civBefore=!civBefore,civBefore),btn(t('Adopt → ','អនុវត្ត → ')+candidate.year,apply),'<button type="button" data-jump="fxTitle">'+t('Compare','ប្រៀបធៀប')+'</button>'):
   '<button type="button" data-jump="fxTitle">'+(done?t('Results ↓','លទ្ធផល ↓'):t('Choose a policy ↓','ជ្រើសគោលនយោបាយ ↓'))+'</button>')
  $('#civTime').innerHTML=`<div class="civTrail" aria-label="${t('Years','ឆ្នាំ')}">${timeline}</div>`+
  row(btn(t('Map','ផែនទី'),()=>civGo(-1),civPlace===-1),btn(t('Tilt','មុំមើល'),()=>civTilt=civTilt>.78?.42:civTilt+.2),
  btn(civTimer?t('Stop replay','ឈប់ចាក់'):t('▶ Replay','▶ ចាក់ឡើងវិញ'),()=>{
-  if(civTimer){clearInterval(civTimer);civTimer=0}else civTick(0,civRun,true)
+  if(sub===4)sub=1;if(civTimer){clearInterval(civTimer);civTimer=0}else civTick(0,civRun,true)
  },!!civTimer,record.length===0),past?tt:'')+
- (civPlace<0?p(t('Tap a city to visit. Brighter routes carry more output.','ចុចក្រុងដើម្បីទៅទស្សនា។ ផ្លូវភ្លឺតំណាងផលិតកម្មកើន។')):narr?
+ (sub===4?p(t('Tap a site to build. Tap again to remove it. Local plans have their own budget.','ចុចទីតាំងដើម្បីសង់ ហើយចុចម្ដងទៀតដើម្បីដក។ គម្រោងក្រុងមានថវិកាដាច់ដោយឡែក។')):civPlace<0?p(t('Tap a city to visit. Brighter routes carry more output.','ចុចក្រុងដើម្បីទៅទស្សនា។ ផ្លូវភ្លឺតំណាងផលិតកម្មកើន។')):narr?
  `<div class="civCaption"><b>${narr[0]} · ${civDetail===-2?s.year:yearsGame[Math.floor(focus/3)+1]}</b> ${narr[1]}</div>`:
  p(t('Explore the neighbourhood. A new decision can change this place.','ស្វែងយល់ពីតំបន់នេះ។ ការសម្រេចថ្មីអាចផ្លាស់ប្ដូរទីនេះ។')))
  const delta=(a,b)=>`<em class="${a<b?'civDown':''}">${sign(a-b)}</em>`
@@ -97,7 +100,7 @@ function gameLab(){
  const info=`<details><summary>${t('How this simulation works','របៀបដំណើរការគំរូនេះ')}</summary>`+
  p(t('All people, projects, routes, scores and future events are fictional. Each turn adds 10 and 7 to two scores and takes 4 from another. The event subtracts 5 plus level (0–3), reduced by 3 when resilience reaches 65. Debt costs 5 resilience each turn.','តួអង្គ គម្រោង ផ្លូវ ពិន្ទុនិងព្រឹត្តិការណ៍អនាគតសុទ្ធតែសន្មត។ វេនមួយបន្ថែម 10 និង 7 ដល់ពីរផ្នែក ហើយដក 4 ពីមួយ។ ហេតុការណ៍ដក 5 បូកកម្រិត (0–3) បន្ថយ 3 ពេលភាពធន់ដល់ 65។ បំណុលដកភាពធន់ 5 រាល់វេន។'))+
  p(t('Nature below 45 costs 3 food points. Peace below 45 costs 3 well-being points. Learning above 65 adds 2 science points. A local score combines 60% of one national score, 40% of another and 4 points per local project, capped at 100.','ធម្មជាតិក្រោម 45 ដកអាហារ 3។ សន្តិភាពក្រោម 45 ដកសុខុមាលភាព 3។ ការសិក្សាលើស 65 បន្ថែមវិទ្យាសាស្ត្រ 2។ ពិន្ទុតំបន់ប្រើពិន្ទុជាតិពីរ 60% និង 40% បូក 4 ក្នុងគម្រោងមួយ អតិបរមា 100។'))+
- p(t('The economy starts at 100. Each event and response add points. Output affects traffic and towers, paid work affects foot traffic, buying power changes roofs and technology brings drones and turbines. Map relief and city layouts are illustrative.','សេដ្ឋកិច្ចចាប់ផ្ដើមពី 100។ ព្រឹត្តិការណ៍និងជម្រើសបន្ថែមពិន្ទុ។ ផលិតកម្មប្ដូរចរាចរណ៍និងអគារ ការងារប្ដូរអ្នកថ្មើរជើង អំណាចទិញប្ដូរដំបូល និងបច្ចេកវិទ្យាបន្ថែមដ្រូននិងទួរប៊ីន។ ផែនទីនិងទីក្រុងជារូបតំណាង។'))+link('https://www.naturalearthdata.com/','Natural Earth · 1:50m')+'</details>'
+ p(t('The economy starts at 100. Each event and response add points. Output affects traffic and towers, paid work affects foot traffic, buying power changes roofs and technology brings drones and turbines. Map relief and city layouts are illustrative.','សេដ្ឋកិច្ចចាប់ផ្ដើមពី 100។ ព្រឹត្តិការណ៍និងជម្រើសបន្ថែមពិន្ទុ។ ផលិតកម្មប្ដូរចរាចរណ៍និងអគារ ការងារប្ដូរអ្នកថ្មើរជើង អំណាចទិញប្ដូរដំបូល និងបច្ចេកវិទ្យាបន្ថែមដ្រូននិងទួរប៊ីន។ ផែនទីនិងទីក្រុងជារូបតំណាង។'))+link('https://www.naturalearthdata.com/','Natural Earth · 1:50m')+link('https://registry.opendata.aws/terrain-tiles/','Mapzen · Terrain Tiles')+p(t('National relief uses sampled elevations with exaggerated height. The city layouts and terrain are fictional.','ផែនទីប្រទេសប្រើទិន្នន័យកម្ពស់ដែលបង្ហាញឱ្យខ្ពស់ជាងពិត។ ប្លង់និងសណ្ឋានដីក្រុងជាការសន្មត។')+' SRTM / GMTED2010 · USGS, ETOPO1 · NOAA.')+'</details>'
  const mostRecent=last!=null?note(events[N-1][moves[N-1]+1]+' · '+places[civDest[N-1]][0]+
  '<br>'+V.map((n,i)=>n!==prior.score[i]?indicators[i]+' '+sign(n-prior.score[i]):'').filter(Boolean).join(' · ')):''
  const overview=numbers+p(t('Index starts at 100. Changes are since the last turn.','សន្ទស្សន៍ដើម 100។ បម្រែបម្រួលពីវេនមុន។'))+
@@ -139,14 +142,15 @@ function gameLab(){
  row(btn(t('Compare a new run','ប្រៀបធៀបការលេងថ្មី'),restart),btn(t('Review decisions','មើលជម្រើស'),()=>sub=1))
  const controls=()=>row(btn(t('Undo','ថយមួយវេន'),()=>{G.moves.pop();civReset();persist();civGo(-1)},null,!turn),btn(t('Restart','ចាប់ថ្មី'),()=>confirmRestart=!confirmRestart,null,!turn),confirmRestart?btn(t('Confirm restart','យល់ព្រមចាប់ថ្មី'),restart):'')
  let panel
- if(sub===1)panel=history()
+ if(sub===4)panel=missionUI(civPlace)
+ else if(sub===1)panel=history()
  else if(sub===2)panel=p(t('Fictional lives · compare local scores with 2026.','ជីវិតសន្មត · ប្រៀបនឹងពិន្ទុតំបន់ឆ្នាំ 2026។'))+places.map((_,i)=>card(i)).join('')
  else if(sub===3)panel=economyPanel()
  else if(past)panel=history()
  else if(done)panel=ending()+goal+controls()
  else panel=(preview?report():'')+`<div class="civDecision"><b>${places[civDest[turn]][0]} · ${yearsGame[turn]} → ${yearsGame[turn+1]}</b>${p(events[turn][0])}</div>`+
  (preview?t('Compare another response','ប្រៀបធៀបជម្រើសផ្សេង'):t('Preview a response','មើលជម្រើសជាមុន'))+options()+goal+controls()
- view('Civilization 2100 · '+s.year,status+panel+
+ view(sub===4?(civPlace<0?civHome:places[civPlace][0])+' · '+s.year:'Civilization 2100 · '+s.year,(sub===4?'':status)+panel+
  p(stored?t('Saved on this device for this level.','រក្សាទុកក្នុងឧបករណ៍នេះតាមកម្រិត។'):t('Storage unavailable. Progress lasts for this visit.','មិនអាចរក្សាទុក។ ដំណើរការសម្រាប់ការចូលនេះ។')),overview)
 }
 

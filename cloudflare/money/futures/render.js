@@ -178,7 +178,7 @@ function paint(){
 }
 function loop(now){
  if(!active)return
- if(!paused&&!document.hidden&&video.paused&&now-last>52){clock+=Math.min((now-last)/1000,.1);last=now;paint()}
+ if(!paused&&!document.hidden&&video.paused&&now-last>52){clock+=Math.min((now-last)/1000,.1);last=now;if(tab!==5||civPlace<0||now>=atlasDragTime)paint()}
  if(!paused&&!document.hidden&&video.paused)frame=requestAnimationFrame(loop)
 }
 let frame=0
@@ -189,7 +189,7 @@ new IntersectionObserver(es=>{active=es[0].isIntersecting;wake()}).observe(cv)
 new ResizeObserver(()=>paint()).observe(cv)
 let drag
 cv.onpointerdown=e=>{drag=[e.clientX,yaw,e.clientY];cv.setPointerCapture(e.pointerId)}
-cv.onpointermove=e=>{if(drag){yaw=drag[1]+(e.clientX-drag[0])*.012;paint()}}
+cv.onpointermove=e=>{if(tab===5&&civPlace>=0)return;if(drag){yaw=drag[1]+(e.clientX-drag[0])*.012;paint()}}
 cv.onpointercancel=()=>drag=null
 cv.onpointerup=e=>{
  if(!drag)return
@@ -207,8 +207,8 @@ cv.onpointerup=e=>{
 cv.onkeydown=e=>{if(['ArrowLeft','ArrowRight','+','-'].includes(e.key)){e.preventDefault();camera({'ArrowLeft':'left','ArrowRight':'right','+':'in','-':'out'}[e.key])}}
 function camera(action){
  if(action==='left'||action==='right')yaw+=(action==='right'?1:-1)*.32
- if(action==='in'||action==='out')zoom=clip(zoom+(action==='in'?1:-1)*.12,.67,1.44)
- if(action==='center'){if(tab===5)civCamera(civPlace);else{zoom=1;yaw=scene.globe?.5:.51}}
+ if(action==='in'||action==='out')zoom=tab===5&&civPlace>=0?clip(zoom*(action==='in'?1.22:1/1.22),.64,3.4):clip(zoom+(action==='in'?1:-1)*.12,.67,1.44)
+ if(action==='center'){if(tab===5){civCamera(civPlace);show();return}else{zoom=1;yaw=scene.globe?.5:.51}}
  if(action==='pause'){
   paused=!paused;pauseLabel()
   if(paused&&tab===5&&civTimer){clearInterval(civTimer);civTimer=0;show()}

@@ -9,10 +9,10 @@ function pauseLabel(){$('[data-camera=pause]').textContent=paused?t('▶ Play','
 function show(){
  handlers=[]
  root.classList.toggle('civActive',tab===5)
- if(tab!==5){civReset();$('#civNav').innerHTML='';$('#civQuick').innerHTML='';$('#civTime').innerHTML=''}
+ if(tab!==5){atlasCache=atlasRelief=atlasInset=null;if(atlasWide)atlasExpand(false);civReset();$('#atlasBar').innerHTML='';$('#civNav').innerHTML='';$('#civQuick').innerHTML='';$('#civTime').innerHTML=''}
  if(!once){paused=matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.sky==='still';once=true}
  refreshNav()
- $('#fxSub').innerHTML=tabs[tab].map((s,i)=>btn(s,()=>{if(tab===5&&i===0)civReset();sub=i;zoom=1;confirmRestart=false},i===sub)).join('')
+ $('#fxSub').innerHTML=tabs[tab].map((s,i)=>btn(s,()=>{if(tab===5&&(i===0||i===4))civReset();if(tab===5&&i===4)civGo(civPlace<0?(civDest[games[L].moves.length]??0):civPlace);sub=i;zoom=1;confirmRestart=false},i===sub)).join('')
  $('#fxQuestion').textContent=stages[tab][1]
  $('#fxTip').textContent=[t('Pick a preset, then predict one change.','ជ្រើសគំរូ ហើយទាយការប្រែប្រួលមួយ។'),t('Enter whole numbers. Compare a before and after.','បញ្ចូលចំនួនគត់។ ប្រៀបធៀបមុននិងក្រោយ។'),t('Meet a constraint and explain the trade-off.','សាកបំពេញលក្ខខណ្ឌ និងពន្យល់ការដោះដូរ។'),t('Change one assumption, capture two trials and explain uncertainty.','ប្ដូរសម្មតិកម្មមួយ កត់ពីរដង និងពន្យល់ភាពមិនប្រាកដ។')][L]
  $('#fxNext').textContent=stages[(tab+1)%6][0]+' →'
@@ -28,6 +28,8 @@ function show(){
  cv.setAttribute('aria-label',$('#fxTitle').textContent+' · '+t('3D model, use arrow keys to rotate','គំរូ 3D ប្រើព្រួញដើម្បីបង្វិល'))
  $('#fxHint').textContent=t('Drag to rotate. Use + and − to zoom.','អូសដើម្បីបង្វិល។ ប្រើ + និង − ដើម្បីពង្រីក ឬបង្រួម។')+(tab===0&&!sub?' '+t('Tap a district.','ចុចតំបន់មួយ។'):'')
  if(tab===5)$('#fxHint').textContent=t('Drag to rotate · Tap a label · Choose a year to revisit','អូសដើម្បីបង្វិល · ចុចស្លាក · ជ្រើសឆ្នាំដើម្បីមើលឡើងវិញ')
+ root.classList.toggle('atlasMoving',atlasMove&&civPlace>=0)
+ if(tab===5&&civPlace>=0)$('#fxHint').textContent=t('Drag to rotate or pan · Pinch or use + and − · Tap the inset to travel · WASD to move','អូសដើម្បីបង្វិល ឬប្ដូរទៅផ្លាស់ទី · ប្រើម្រាមដៃពីរ ឬ + និង − · ចុចផែនទីតូចដើម្បីទៅទីនោះ · WASD ដើម្បីផ្លាស់ទី')
  pauseLabel();challenge();wake()
 }
 function navigate(i){
@@ -36,7 +38,7 @@ function navigate(i){
 }
 function route(scroll){
  const i=pathsIds.indexOf(location.hash)
- if(i>=0){civReset();civGo(-1);tab=i;sub=0;zoom=1;yaw=i===5?0:.51;confirmRestart=false;show();if(scroll)(i===5?$('#fxQuestion'):root).scrollIntoView({block:'start',behavior:'instant'})}
+ if(i>=0){if(atlasWide)atlasExpand(false);civReset();civGo(-1);tab=i;sub=0;zoom=1;yaw=i===5?0:.51;confirmRestart=false;show();if(scroll)(i===5?$('#fxQuestion'):root).scrollIntoView({block:'start',behavior:'instant'})}
  else if(!once)show()
  document.querySelector('nav a.pill').hash=i>=0?pathsIds[i]:location.hash
 }
@@ -81,7 +83,7 @@ $('#fxLevel').innerHTML=levels.map((a,i)=>'<option value="'+i+'">'+a+'</option>'
 const trials=[]
 $('#fxSave').onclick=()=>{
  const inputs=Array.from($('#fxInputs').querySelectorAll('select,input'),el=>el.tagName==='INPUT'?el.getAttribute('aria-label')+'='+el.value:el.selectedOptions[0].textContent)
- const data=[stages[tab][0],tabs[tab][sub],levels[L],inputs.join(' / '),$('#fxTitle').textContent,$('#fxObservation').innerText.trim(),JSON.stringify({cityIndex,era,exhibit,owner,model,wage,hazard,historyIndex,think,peer,power,autos,share,pass,shock,quantity,variable,fixed,waste,mix,weather,pathA,pathB,prevent,stress,rules,years,growth,resource,open,backup,shade,buffer,protect,century,scale,hours,game:games[L],displayedYear:scene.civ?.year,preview:futureChoice,place:civPlace,uncertainty})]
+ const data=[stages[tab][0],tabs[tab][sub],levels[L],inputs.join(' / '),$('#fxTitle').textContent,$('#fxObservation').innerText.trim(),JSON.stringify({cityIndex,era,exhibit,owner,model,wage,hazard,historyIndex,think,peer,power,autos,share,pass,shock,quantity,variable,fixed,waste,mix,weather,pathA,pathB,prevent,stress,rules,years,growth,resource,open,backup,shade,buffer,protect,century,scale,hours,game:games[L],displayedYear:scene.civ?.year,preview:futureChoice,place:civPlace,uncertainty,cityProjects:plans[L],monsoon:atlasRain})]
  trials.push(data)
  const opt=document.createElement('details'),head=document.createElement('summary'),txt=document.createElement('p')
  head.textContent=trials.length+' · '+data[4];txt.textContent=data[3]+' · '+data[5];opt.append(head,txt);$('#fxTrials').prepend(opt)
@@ -102,5 +104,6 @@ document.addEventListener('click',e=>{
  if(a&&a.hash===location.hash&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();route(true)}
 })
 window.addEventListener('hashchange',()=>route(true))
+atlasControls()
 route(pathsIds.includes(location.hash))
 })()
