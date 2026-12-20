@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 const read=f=>fs.readFileSync(new URL(f,import.meta.url),'utf8')
 const json=f=>JSON.parse(read(f+'.json'))
 const names=['inter','plus-jakarta-sans','kantumruy-pro','noto-sans-khmer']
-export const resources=Object.fromEntries([...names.map(n=>n+'.woff2'),'angkor.webp'].map(f=>[f,read(f+'.b64').trim()]))
+export const resources=Object.fromEntries([...names.map(n=>n+'.woff2'),'angkor.webp','riverside.webp'].map(f=>[f,read(f+'.b64').trim()]))
 resources['licenses.txt']=names.map(n=>read(n+'.LICENSE')).join('\n\n')
 const cards=json('scenes'),subjects=json('../computing/subjects').subjects.map(([id,name,kh])=>[id.slice(7),name,kh])
 const days=read('days.txt').trim().split('\n').map(s=>s.split('|'))
@@ -32,7 +32,24 @@ const extra=json('../progression/catalog207').slice(355-207).map((r,i)=>index(pa
 const pathIds=paths.map((s,i)=>i<307?index(s):i<355?Math.floor((i-307)/3):extra[i-355])
 const specials=Object.fromEntries(paths.slice(307).map((p,i)=>[p,pathIds[i+307]]))
 assert([...studio,...pathIds].every(i=>Number.isInteger(i)&&i>=0&&i<16))
-const payload=JSON.stringify({cards,subjects,days,studio,pathIds,specials,css:read('look.css')})
-export const day=";(()=>{'use strict';\nif(window.sccCampus)return;window.sccCampus=true;\nconst {cards,subjects,days,studio,pathIds,specials,css}="+payload+"\n"+['city.js','guide.js','experience.js'].map(read).join('\n')+"\n})()"
+const courseMap=new Map(json('../computing/subjects').topics.flat().map(r=>[r[0].slice(7),r.slice(0,3)]))
+const rows=read('projects.txt').trim().split('\n').map(s=>s.split('|'))
+assert.equal(rows.length,78)
+const outlook=read("outlook.txt").trim().split("\n").map(s=>s.split("|"))
+assert.equal(outlook.length,18)
+outlook.forEach((r,i)=>assert.equal(r.length,i%3===2?2:4))
+const plans=Array.from({length:6},(_,i)=>{
+ const [path,...r]=rows.slice(13*i,13*i+13)
+ assert(path.length===5&&path[4].startsWith('https://'))
+ return [path,...[0,6].map(start=>{
+  const pack=r.slice(start,start+6)
+  assert.deepEqual(pack.map(p=>p.length),[5,2,2,9,2,6])
+  const links=pack[0].pop().split(' ').map(key=>{assert(courseMap.has(key),key);return courseMap.get(key)})
+  assert.equal(links.length,3)
+  return [...pack,links]
+ })]
+})
+const payload=JSON.stringify({outlook,plans,cards,subjects,days,studio,pathIds,specials,css:read('look.css')+'\n'+read('future.css')})
+export const day=";(()=>{'use strict';\nif(window.sccCampus)return;window.sccCampus=true;\nconst {outlook,plans,cards,subjects,days,studio,pathIds,specials,css}="+payload+"\n"+['city.js','future.js','guide.js','experience.js'].map(read).join('\n')+"\n})()"
 new vm.Script(day)
 export const loadDay=";(()=>{if(document.getElementById('sccDayScript'))return;const s=document.createElement('script');s.id='sccDayScript';s.src='/scc-study/computing-day-v1.js';s.defer=true;document.head.append(s)})()"
