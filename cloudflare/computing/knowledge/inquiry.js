@@ -18,6 +18,7 @@ const syncKnowledge=(()=>{
    for(const v of all('textarea[data-note]',n))v.value=notes.get(key+v.dataset.note)||''
    if($('#kSearch',n))search()
    if($('#kCalc',n))calculate()
+   if($('[data-bench]',n))recalc($('[data-bench]',n))
   }
   return n
  }
@@ -138,11 +139,12 @@ const syncKnowledge=(()=>{
   if(j===136)return check(t('Choose a formal morning greeting for your teacher.','ជ្រើសពាក្យស្វាគមន៍គ្រូជាផ្លូវការនៅពេលព្រឹក។'),['ជម្រាបសួរលោកគ្រូ','សួស្តីសម្លាញ់','ជម្រាបលាលោកគ្រូ'],t('The first phrase in ជម្រាបសួរលោកគ្រូ is a respectful greeting. សម្លាញ់ addresses a friend. ជម្រាបលា is a farewell.','ជម្រាបសួរ ជាពាក្យគួរសម។ សម្លាញ់ សម្រាប់មិត្ត។ ជម្រាបលា ប្រើពេលលាគ្នា។'))
   return ''
  }
+ /*PATHWAY*/
  function practice(j,i,l){
   const start=[0,1,2,1][l],r=steps[j]
   const q=[t('Which is the starting point?','តើចំណុចណាជាចំណុចចាប់ផ្តើម?'),t('Which step links the starting point to the result?','តើជំហានណាភ្ជាប់ចំណុចចាប់ផ្តើមទៅលទ្ធផល?'),t('Which is the outcome of this model?','តើអ្វីជាលទ្ធផលនៃគំរូនេះ?'),t('Identify the intermediate step, then state an assumption it needs.','រកជំហានកណ្ដាល ហើយបញ្ជាក់សម្មតិកម្មដែលវាត្រូវការ។')][l]
   const terms=r.map(v=>pair(v,0))
-  return '<small>'+t('Warm-up · unscored','លំហាត់ត្រៀម · មិនដាក់ពិន្ទុ')+'</small>'+(special(j)||check(q,[terms[start],...terms.filter((_,n)=>n!==start)],terms.join(' → ')))+'<p>'+esc(prompt(i,l))+'</p>'+write('quiz'+j,l)+button('continue',t('Continue to the 10 questions →','បន្តទៅសំណួរ១០ →'))
+  return '<small>'+t('Warm-up · unscored','លំហាត់ត្រៀម · មិនដាក់ពិន្ទុ')+'</small>'+(cards[j]?problem(cards[j]):special(j)||check(q,[terms[start],...terms.filter((_,n)=>n!==start)],terms.join(' → ')))+'<p>'+esc(prompt(i,l))+'</p>'+write('quiz'+j,l)+button('continue',t('Continue to the 10 questions →','បន្តទៅសំណួរ១០ →'))
  }
 
  document.addEventListener('input',e=>{
@@ -202,9 +204,15 @@ const syncKnowledge=(()=>{
   const old=$('#kPractice')?.dataset.key
   const warm=pick('kPractice',()=>practice(j,i,l),quiz,'before',key)
   if(warm&&old!==key){warm.hidden=false;warm.classList.add('kWait')}
-  const pred=ready&&!quiz&&(j===136||j===17)&&$('.mxPredict')
-  pick('kPredict',()=>special(j),pred,'before',key)
+  const anchor=j>=0&&!quiz&&$('.courses')&&($('.courses .cxNav')||$('.courses .cxHint'))
+  pick('sccPath',()=>guide(j,i,l),anchor,'after',key)
+  const pred=ready&&!quiz&&(j===136||j===17||$('.mxPredict .exQuestion'))&&$('.mxPredict')
+  pick('kPredict',()=>prediction(j,i,l),pred,'before',key)
   if(ready){
+   if(l===2&&!quiz){
+    const original=t('Derive the result from the starting conditions and identify one assumption.','ទាញលទ្ធផលពីលក្ខខណ្ឌដើម រួចកំណត់ការសន្មតមួយ។')
+    for(const para of all('.courses p'))if(para.textContent.endsWith(original)&&!para.children.length)para.textContent=para.textContent.replace(original,prompt(i,l))
+   }
    const goal=normalized(flat[j][1]).replace(/^(introduction to |general |the )/,'')
    for(const film of all('.courses .films .film')){
     const title=normalized($('span',film)?.firstChild?.textContent||'')

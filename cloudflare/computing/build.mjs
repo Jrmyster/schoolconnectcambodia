@@ -1,3 +1,4 @@
+import {pathway,pathStyle} from './pathway/build.mjs'
 import {feature,moneyData,moneyWorker} from '../money/build.mjs'
 import {day,resources,loadDay} from '../day/build.mjs'
 import {colors} from '../color/build.mjs'
@@ -25,7 +26,7 @@ const shelf=read('voices.js').replace('/*VOICES*/',()=>JSON.stringify(voices))
 const goTop=read('return.js').replace('/*UPCSS*/',()=>JSON.stringify(read('return.css')))
 const sharedBar=read('gamebar-2b96d1926330.js')+'\n'+goTop+'\n'+read('legacy-links.js')+'\n'+corrections+'\n'+boot+'\n'+colors+'\n'+loadDay
 new vm.Script(sharedBar)
-const nav=goTop+'\n'+read('navigation.js').replace('/*CURRICULUM*/',()=>JSON.stringify(curriculum)).replace('/*INQUIRY*/',()=>inquiry).replace('/*SHELF*/',()=>shelf).replace('/*INDEX*/',()=>read('subjects.json').trim()).replace('/*CS*/',()=>JSON.stringify(cs)).replace('/*CSS*/',()=>JSON.stringify(read('navigation.css')+'\n'+read('voices.css')+'\n'+knowledgeCSS))
+const nav=goTop+'\n'+read('navigation.js').replace('/*CURRICULUM*/',()=>JSON.stringify(curriculum)).replace('/*INQUIRY*/',()=>inquiry.replace('/*PATHWAY*/',()=>pathway)).replace('/*SHELF*/',()=>shelf).replace('/*INDEX*/',()=>read('subjects.json').trim()).replace('/*CS*/',()=>JSON.stringify(cs)).replace('/*CSS*/',()=>JSON.stringify(read('navigation.css')+'\n'+read('voices.css')+'\n'+knowledgeCSS+'\n'+pathStyle))
 .replace('const labList=[',()=> 'const labList=[...'+JSON.stringify(listings)+',')+'\n'+chem+'\n'+read('../waterfall/waterfall.js')+'\n'+read('../footer/footer.js')+'\n'+earthLoader+'\n'+opener+'\n'+boot+'\n'+colors+'\n'+loadDay+"\n"+feature
 new vm.Script(nav)
 const code=read('worker.template').replace("/*MONEY*/",()=>moneyWorker.replace("/*MONEY_DATA*/",()=>JSON.stringify(moneyData))).replace('/*CAMPUS*/',()=>JSON.stringify(day)).replace('/*ASSETS*/',()=>JSON.stringify(resources)).replace('/*LEVELS*/',()=>JSON.stringify(progression)).replace('/*BAR*/',()=>JSON.stringify(sharedBar)).replace('/*MARK*/',()=>JSON.stringify(read('school-mark.webp.b64').trim())).replace('/*HOMELOGO*/',()=>JSON.stringify(read('home-logo.webp.b64').trim())).replace('/*STUDIO*/',()=>JSON.stringify(studio)).replace('/*EARTH*/',()=>JSON.stringify(earth)).replace('/*BIO*/',()=>JSON.stringify(bio)).replace('/*BIOACTIVE*/',()=>String(process.argv.includes('--biology')||process.argv.includes('--live'))).replace('/*PAGE*/',()=>JSON.stringify(page)).replace('/*PIC*/',()=>JSON.stringify(pic)).replace('/*LINK*/',()=>JSON.stringify(addon)).replace('/*NAV*/',()=>JSON.stringify(nav)).replace('/*LIVE*/',()=>String(process.argv.includes('--live')))
