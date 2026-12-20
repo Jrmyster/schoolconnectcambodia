@@ -387,6 +387,7 @@ function render(canvas,row,turn=-.28,tilt=.32,t=.72,state){
  if(state.numeric&&![309,329,328].includes(n)){
   const handles=row.controls
   handles.forEach((m,i)=>{
+   if(state.fixed&&i)return
    const value=i?Y:X,amount=(value-m.min)/(m.max-m.min)
    const h=.1+1.5*amount,x=i?3.17:-3.17
    const color=i?g:mint
@@ -397,6 +398,27 @@ function render(canvas,row,turn=-.28,tilt=.32,t=.72,state){
   })
  }
 
+ if(n===318&&state.beds){
+  const shares=[X,Y,V],loss=state.tier>=2
+  shares.forEach((a,i)=>{
+   const x=2.04*(i-1),net=loss?a*(1-i*.1):a,color=net>=18?mint:p
+   b(x,.08,0,1.85,.16,2.6,wood)
+   b(x,.19,0,1.7,.08,2.45,tea)
+   for(let k=0;k<5;k++){
+    const z=(k-2)*.46
+    for(const dx of [-.55,.55]){
+     edge([x+dx,.25,z],[x+dx,.72,z],l,.03)
+     edge([x+dx,.47,z],[x+dx+.13,.62,z],mint,.025)
+    }
+   }
+   const h=Math.max(0,net)/27
+   b(x,.26+h/2,0,.52,.015+h,2.4,c)
+   if(loss&&i)b(x,.26+h+Math.max(0,a-net)/54,0,.52,.01+Math.max(0,a-net)/27,2.4,p)
+   if(state.tier!==1||i!==2)tag('ABC'[i]+' '+(net<0?'—':fmt(net)),x,2.47,0,color,.31)
+   for(let j=0;j<4&&net>0;j++)s(x,.31+h,2.4*((t*.22+j/4)%1)-1.2,.062,w)
+  })
+  flush();return
+ }
  objs.forEach((item,i)=>{
   let [label,pose]=item.split('@'),[raw,word]=label.split(':'),key=raw.replace(/[^a-z]/g,''),D=i-(len-1)/2
   let [x,y,z,q]=pose?pose.split(',').map(Number):[D*(len>3?1.68:2.18),0,abs(D)*-.28,len===1?1.3:len===2?1.13:len===3?(i===1?1.07:.79):.67]
@@ -605,6 +627,8 @@ function render(canvas,row,turn=-.28,tilt=.32,t=.72,state){
 
   if(state.offset[i]){const [dx,dy,dz]=state.offset[i];x+=dx;y+=dy;z+=dz}
   if(q<=0)return
+  if(!state.numeric&&state.tier===2&&state.active===i)tag('?',x,2.75,z,g,.4)
+  if(!state.numeric&&state.tier===3)ring(x,.08,z,q*1.12,chosen?g:v,0,0,.025)
   if(state.focus===i)ring(x,.04,z,q*1.14,mint,0,0,.034)
   if(row.order&&state.sequence?.includes(i)){
     const j=state.sequence.indexOf(i)

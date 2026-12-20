@@ -55,7 +55,7 @@ function controlLayout(prev){
  makeInstrument()
 }
 function nudge(i,d){const c=r.controls[i];setNumber(i,nums()[i]+c.step*d)}
-function setNumber(i,v){$('v'+i).value=fmt(snap(r.controls[i],v));commitNumbers(true)}
+function setNumber(i,v){if(st.fixed&&i===1)return;$('v'+i).value=fmt(snap(r.controls[i],v));commitNumbers(true)}
 function commitNumbers(finish){
  const values=[],old=nums();let valid=true
  r.controls.forEach((c,i)=>{

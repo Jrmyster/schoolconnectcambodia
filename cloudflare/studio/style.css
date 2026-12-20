@@ -186,3 +186,16 @@ html:has(#scc353[open]){overflow:hidden}
 #scc353 .vlabel:has(button){align-items:center}
 #scc353 #linputs .segments button{line-height:1.25;font-size:.97rem}
 #scc353 :is(#lback,#lcheck,#lsave,#lremix){touch-action:manipulation}
+#scc353 .labTiers,#scc353 .lpframes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0 0 12px}
+#scc353 .lpframes{grid-template-columns:repeat(2,minmax(0,1fr));text-align:center;font-size:13px;margin:8px 0}
+#scc353 .lpframes canvas{display:block;width:100%;height:auto;border-radius:10px}
+#scc353 .labTiers button{white-space:normal;font-size:14px;padding:6px;line-height:1.4}
+#scc353 .labTiers button[aria-pressed=true],#scc353 #lpvalidate{background:#ffdd91;color:#143135}
+#scc353 .labStudy{padding:13px;border:1px solid #427b72;border-radius:15px;background:#071f2b;margin:10px 0;overflow-wrap:anywhere;font-size:15px}
+#scc353 .labStudy label,#scc353 .labStudy small{display:block;margin:7px 0;color:#a8f1df}
+#scc353 .labStudy :is(input,select,textarea){width:100%;min-width:0;display:block;border:1px solid #5f9387;border-radius:9px;font:inherit;font-size:16px;color:white;background:#0b3836;padding:8px;min-height:44px;white-space:normal}
+#scc353 .labStudy button{margin:4px 0}
+#scc353 .lpgrid{display:grid;max-height:180px;overflow:auto;gap:2px;padding:3px}
+#scc353 .lpgrid button{margin:0;border:0;min-width:0;min-height:26px;padding:0;line-height:1;font-size:12px;border-radius:3px;color:#143937}
+#scc353 .lpBlind :is(#lmeasure,#lgraph,#lsave,#llog){display:none!important}
+@media(max-width:680px){#scc353 .labTiers{grid-template-columns:repeat(2,minmax(0,1fr))}}

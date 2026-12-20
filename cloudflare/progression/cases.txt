@@ -1,0 +1,42 @@
+286|Queue A, B, C|Remove the oldest job|B, C
+288|{2, 4} and {3, 4}|Keep only shared members|{4}
+289|Sorted 1, 3, 5, 7, 9|Seek 7, compare with 5|Search the right half
+291|Array at byte 100|Next 4-byte integer|Byte 104
+292|Start in even state|Read one symbol|Odd state
+293|Parse 2 + 3 × 4|Multiply before addition|14
+294|Age must be at least 16|Try 15 then 16|Reject then accept
+295|Transfer 12 MB in 4 s|Divide by elapsed time|3 MB/s on average
+299|Student has key 42|Join attendance on student key|Keep matching rows for 42
+301|Read-only report|Remove edit access|Readers still see the report
+303|Five voters|More than half must agree|Three votes suffice
+304|A small touch target|Increase size and spacing|Compare missed taps
+305|Two groups of 50|5 vs 10 errors|10% vs 20% error
+306|Search takes 3 s|Goal is under 2 s|Record a failed test
+356|A place to learn|sch + oo + l|school
+358|Red light|Add green light equally|Yellow light
+359|One oxygen and two hydrogen atoms|Connect each H to O|H–O–H
+361|A neighborhood lacks a school|Place a school beside a footpath|Measure the change in walking time
+365|Different island birds|Some leave more offspring|Inherited traits can change frequency
+366|Sow rice|Seedlings develop|Mature grain
+368|Floating plastic|Trace its source upstream|Compare waste before and after collection
+371|Event A in 1953|Event B ten years later|1963
+372|Morning in English|Choose a greeting|Good morning
+373|All birds have feathers|A heron is a bird|A heron has feathers
+377|1953|Ten years later|1963
+378|Cell boundary|Controls passage|Plasma membrane
+379|Which planet is nearest the Sun?|First orbit|Mercury
+380|Oxygen|Find its symbol|O
+381|A river in Cambodia|Six letters starting with M|Mekong
+382|sun|Add light|sunlight
+383|A synonym for rapid|Think of speed|fast
+384|Birds ___ high|Insert a plural present verb|Birds fly high
+385|The students|read|The students read books.
+386|Start facing north|Turn right once|Face east
+387|r_ce|Insert the vowel i|rice
+388|A tool for writing|Graphite core|pencil
+389|Freshwater fish|Choose a freshwater habitat|Tonlé Sap
+390|2, 4, 8|Double each term|16
+395|Load an image file|Transfer to RAM|GPU draws the image
+396|Enhancement nMOS initially off|Raise gate voltage above threshold|A conducting channel forms
+399|CH₃CH₂OH|Locate the hydroxyl on a saturated carbon|Alcohol
+400|Separate a mixture|A detector records a response|Interpret the signal against standards

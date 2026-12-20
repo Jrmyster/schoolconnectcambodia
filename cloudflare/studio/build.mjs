@@ -44,7 +44,7 @@ for(const r of data){
 }
 console.log(count+' quantitative labs, '+tries+' states, '+data.filter(x=>x.order).length+' sequences, '+data.filter(x=>x.choices&&!x.order).length+' decision activities')
 const code=JSON.stringify(data).replace(/"@calc([^"]+)@end"/g,'$1')
-export const studio=read('app.js').replace('/*CONTROLS*/',()=>read('controls.js')).replace('/*MODELS*/',()=>read('models.js')).replace('/*DATA*/',()=>code).replace('/*GROUPS*/',()=>JSON.stringify(groups)).replace('/*STYLE*/',()=>JSON.stringify(read('style.css')))
+export const studio=read('app.js').replace('/*TIERS*/',()=>read('tiers.js')).replace('/*CONTROLS*/',()=>read('controls.js')).replace('/*MODELS*/',()=>read('models.js')).replace('/*DATA*/',()=>code).replace('/*GROUPS*/',()=>JSON.stringify(groups)).replace('/*STYLE*/',()=>JSON.stringify(read('style.css')))
 export const opener=read('loader.js').replace('/*ROUTES*/',()=>JSON.stringify(routes.map(a=>a[0])))
 new vm.Script(studio)
 new vm.Script(opener)

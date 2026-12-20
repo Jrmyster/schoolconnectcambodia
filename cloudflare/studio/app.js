@@ -18,6 +18,7 @@ let r,st,opts,km=false,filter='',list=labs,order=[],steps=[],logs=[],motion,drag
 const t=(a,b)=>km?b:a,topic=x=>km?x.kh:x.topic,letter=n=>'ABCD'[n],unit=n=>is(324)?(n===0?t('At endpoint','ដល់ចំណុចបញ្ចប់'):Math.abs(n)+(Math.abs(n)===1?' drop':' drops')+(n<0?' to endpoint':' past endpoint')):is(10)?(n===0?'0 m · '+t('Level','ស្មើ'):fmt(Math.abs(n))+' m → '+(n>0?t('Lake','បឹង'):t('Mekong','មេគង្គ'))):fmt(n)+' '+r.unit
 const nums=()=>[st.x,st.y].slice(0,r.controls.length)
 /*CONTROLS*/
+/*TIERS*/
 const button=(id,label,title='')=>'<button type="button" id="l'+id+'" '+(title?'aria-label="'+safe(title)+'" title="'+safe(title)+'"':'')+'>'+label+'</button>'
 function header(){
  dlg.innerHTML='<div class="ssttop"><strong>◈ '+t('3D Labs','ពិសោធន៍ 3D')+'</strong><span class="sstbadge" id="lcount"></span>'+button('lang',km?'English':'ខ្មែរ')+button('close','✕',t('Close','បិទ'))+'</div>'+
@@ -112,7 +113,7 @@ function show(keep){
  if(!r.controls)addExtra()
  hint()
  if(keep&&check!=null)verify()
- bindView();play(motion);dlg.scrollTop=0
+ bindView();levels353();play(motion);dlg.scrollTop=0
 }
 function drawChoices(){
  $('goal').textContent=match?'Match the observation to a choice. “'+r.choices[goal][1]+'”':r.task
@@ -148,6 +149,7 @@ function controlsState(){
  hint();if(is(1)){turn=[.6,0,0][choice]??-.26;st.zoom=choice===1?1.4:1}
 }
 function verify(){
+ unmask()
  if($('check').disabled||(r.controls&&(!commitNumbers(true)||st.limit)))return
  let ok,why
  if(r.controls){
@@ -320,7 +322,7 @@ function paint(){
    })
  }
  const heading=st.numeric?$('output').textContent.split(' · ')[0]:choice>=0?r.choices[choice][0]:''
- if(heading&&!(r.id===309&&st.zoom>1.22)){
+ if(!view.closest('.lpBlind')&&heading&&!(r.id===309&&st.zoom>1.22)){
   context.font='bold 27px system-ui'
   let wid=Math.min(835,context.measureText(heading).width+36)
   context.fillStyle='#031a2ce8';context.beginPath();context.roundRect(440-wid/2,13,wid,51,13);context.fill()
@@ -351,7 +353,7 @@ dlg.addEventListener('close',()=>{
 })
 window.SCCstudio={
  open(id,options){
-  opts=options;km=options.km;filter='';header()
+  tierOverride=undefined;opts=options;km=options.km;filter='';header()
   if(!dlg.open)dlg.showModal()
   const last=get('last',3);choose(id||(Number.isInteger(last)?last:3))
   $('close').focus({preventScroll:true})
