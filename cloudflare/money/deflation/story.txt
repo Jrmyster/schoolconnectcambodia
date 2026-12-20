@@ -1,0 +1,40 @@
+0|Imagine a future Cambodia where machines do most of the work.|សូមស្រមៃថា នៅកម្ពុជានាពេលអនាគត ម៉ាស៊ីនធ្វើការងារភាគច្រើន។
+0|Shops are full. Prices keep falling. So why are families cutting back?|ហាងមានទំនិញពេញ ហើយតម្លៃចេះតែធ្លាក់។ ហេតុអ្វីគ្រួសារជាច្រើនបែរជាកាត់បន្ថយការចំណាយ?
+1|This is a thought experiment. Follow a bag of rice from farm to market.|នេះជាការសាកល្បងតាមការស្រមៃ។ តោះតាមដានអង្ករមួយបាវពីស្រែទៅផ្សារ។
+1|Drones spot dry patches. Smart pumps send water only where it's needed.|ដ្រូនរកឃើញកន្លែងដីស្ងួត។ ម៉ាស៊ីនបូមទឹកឆ្លាតវៃបញ្ជូនទឹកតែទៅកន្លែងដែលត្រូវការ។
+2|At the warehouse, cameras guide robot arms. Driverless trucks take the rice to shops.|នៅឃ្លាំង កាមេរ៉ាជួយបញ្ជាដៃរ៉ូបូត។ ឡានគ្មានអ្នកបើកដឹកអង្ករទៅហាង។
+2|One technician now oversees ten packing lines. Each bag takes fewer hours of paid work.|ឥឡូវអ្នកបច្ចេកទេសម្នាក់ត្រួតពិនិត្យខ្សែវេចខ្ចប់ដប់។ អង្ករមួយបាវត្រូវការម៉ោងពលកម្មតិចជាងមុន។
+3|Machines still cost money to buy, power and repair. But suppose the savings are bigger.|ការទិញម៉ាស៊ីន ប្រើភ្លើង និងជួសជុលនៅតែចំណាយប្រាក់។ ឧបមាថាប្រាក់ដែលសន្សំបានមានច្រើនជាងចំណាយទាំងនេះ។
+3|Rival shops lower prices to win customers. A monopoly might keep more of the savings.|ហាងប្រកួតគ្នាបញ្ចុះតម្លៃដើម្បីទាក់ទាញអតិថិជន។ អ្នកលក់ផ្តាច់មុខអាចរក្សាផលចំណេញច្រើនជាងនេះ។
+4|Cheaper rice alone isn't deflation. Now imagine automation spreading to clothing, transport and services.|អង្ករចុះថ្លៃមួយមុខមិនមែនជាបរិត្តផរណាទេ។ ស្រមៃថាស្វ័យប្រវត្តិកម្មរាលដាលដល់សម្លៀកបំពាក់ ការដឹកជញ្ជូន និងសេវាកម្ម។
+4|When the overall price level keeps falling, economists call it deflation.|ពេលកម្រិតថ្លៃទូទៅបន្តធ្លាក់ចុះ អ្នកសេដ្ឋកិច្ចហៅបាតុភូតនេះថា បរិត្តផរណា។
+5|Track the same basket of goods and services each week. A year ago it cost 200,000 riel.|យើងតាមដានថ្លៃទំនិញ និងសេវាកម្មដដែលមួយកញ្ចប់រាល់សប្ដាហ៍។ មួយឆ្នាំមុន វាថ្លៃ ២០០ ០០០ រៀល។|Track the same basket of goods and services each week. A year ago it cost two hundred thousand ree-el.
+5|Today it costs 150,000. That's a huge drop of 25 percent in our fictional economy.|ថ្ងៃនេះវាថ្លៃ ១៥០ ០០០ រៀល។ ក្នុងសេដ្ឋកិច្ចសន្មតនេះ តម្លៃធ្លាក់ចុះខ្លាំងរហូតដល់ ២៥ ភាគរយ។|Today it costs one hundred and fifty thousand. That's a huge drop of twenty five percent in our fictional economy.
+6|With the same income, you'd be better off. But Dara used to pack those bags.|បើចំណូលនៅដដែល អ្នកនឹងទិញបានច្រើនជាងមុន។ ប៉ុន្តែពីមុនដារាជាអ្នកវេចខ្ចប់អង្ករទាំងនោះ។
+6|She earned 10,000 riel an hour for 40 hours. That's 400,000 a week.|នាងរកបាន ១០ ០០០ រៀលក្នុងមួយម៉ោង ហើយធ្វើការ ៤០ ម៉ោង។ សរុបបាន ៤០០ ០០០ រៀលក្នុងមួយសប្ដាហ៍។|She earned ten thousand ree-el an hour for forty hours. That's four hundred thousand a week.
+7|After the robots arrive, many people compete for the few remaining shifts.|ក្រោយរ៉ូបូតមកដល់ មនុស្សជាច្រើនប្រជែងគ្នាយកវេនការងារតិចតួចដែលនៅសល់។
+7|Dara finds 25 hours at 8,000 an hour. Her weekly pay falls by half.|ដារារកការងារបាន ២៥ ម៉ោង ក្នុងតម្លៃ ៨ ០០០ រៀលក្នុងមួយម៉ោង។ ប្រាក់ឈ្នួលប្រចាំសប្ដាហ៍របស់នាងធ្លាក់ចុះពាក់កណ្ដាល។|Dara finds twenty five hours at eight thousand an hour. Her weekly pay falls by half.
+8|Before, she could buy two baskets. With 200,000 riel now, how many can she afford?|ពីមុននាងអាចទិញបានពីរកញ្ចប់។ ឥឡូវមាន ២០០ ០០០ រៀល តើនាងអាចទិញបានប៉ុន្មានកញ្ចប់?|Before, she could buy two baskets. With two hundred thousand ree-el now, how many can she afford?
+9|One full basket, with 50,000 left. That's enough for a third of another basket.|មួយកញ្ចប់ពេញ ហើយសល់ ៥០ ០០០ រៀល។ ប្រាក់នេះទិញបានមួយភាគបីនៃកញ្ចប់មួយទៀត។|One full basket, with fifty thousand left. That's enough for a third of another basket.
+9|Each riel buys more. Yet her weekly pay buys a third less than before.|ប្រាក់មួយរៀលទិញបានច្រើនជាងមុន។ ប៉ុន្តែប្រាក់ឈ្នួលមួយសប្ដាហ៍របស់នាងទិញបានតិចជាងមុនមួយភាគបី។|Each ree-el buys more. Yet her weekly pay buys a third less than before.
+10|Now add a loan. Dara owes the same 100,000 riel payment every week.|ឥឡូវបន្ថែមបំណុល។ ដារាត្រូវបង់សងចំនួន ១០០ ០០០ រៀលដដែលរាល់សប្ដាហ៍។|Now add a loan. Dara owes the same hundred thousand ree-el payment every week.
+10|It used to take a quarter of her pay. Now it takes half. What's left won't cover one basket.|មុននេះនាងបង់អស់មួយភាគបួននៃប្រាក់ឈ្នួល។ ឥឡូវអស់ពាក់កណ្ដាល។ ប្រាក់នៅសល់មិនគ្រប់ទិញមួយកញ្ចប់ទេ។
+11|What happens when millions of households face that choice? They still need dinner tonight.|បើគ្រួសាររាប់លានប្រឈមជម្រើសនេះ តើនឹងមានអ្វីកើតឡើង? ពួកគេនៅតែត្រូវការអាហារពេលល្ងាចនេះ។
+11|But a family expecting another price cut might wait to buy a motorbike.|ប៉ុន្តែគ្រួសារដែលគិតថាតម្លៃនឹងធ្លាក់ថែមទៀត អាចពន្យារពេលទិញម៉ូតូ។
+12|The dealer has unsold bikes. He cuts prices and cancels the next factory order.|អ្នកលក់នៅសល់ម៉ូតូលក់មិនដាច់។ គាត់បញ្ចុះតម្លៃ ហើយលុបចោលការបញ្ជាទិញបន្ទាប់ពីរោងចក្រ។
+12|The factory drops a shift. Those workers spend less, so even the café nearby loses customers.|រោងចក្រកាត់វេនមួយ។ កម្មករចំណាយតិចជាងមុន សូម្បីតែហាងកាហ្វេក្បែរនោះក៏បាត់បង់អតិថិជនដែរ។
+13|The first price cuts came from better technology. Now prices fall because too few people can buy.|ដំបូងតម្លៃធ្លាក់ដោយសារបច្ចេកវិទ្យាកាន់តែប្រសើរ។ ឥឡូវតម្លៃធ្លាក់ដោយសារមនុស្សតិចពេកមានលទ្ធភាពទិញ។
+13|If each round of cuts leads to another, that's a deflationary spiral. It can be interrupted.|បើការធ្លាក់ចុះមួយជុំនាំឱ្យធ្លាក់ចុះមួយជុំទៀត នោះជាវដ្តបរិត្តផរណា។ យើងអាចទប់ស្កាត់វាបាន។
+14|Who gains? Someone with cash savings can buy more. Someone behind on a loan may have to sell land.|តើនរណាបានផល? អ្នកមានប្រាក់សន្សំជាសាច់ប្រាក់អាចទិញបានច្រើនជាងមុន។ អ្នកយឺតបង់សងបំណុលអាចត្រូវលក់ដី។
+14|Machine owners may collect profits, but even an automated factory needs customers.|ម្ចាស់ម៉ាស៊ីនអាចទទួលបានប្រាក់ចំណេញ ប៉ុន្តែសូម្បីតែរោងចក្រស្វ័យប្រវត្តិក៏ត្រូវការអតិថិជនដែរ។
+15|At a town meeting, workers ask for a shorter week without a pay cut. Owners point to falling sales.|នៅកិច្ចប្រជុំសហគមន៍ កម្មករសុំកាត់ម៉ោងការងារដោយរក្សាប្រាក់ឈ្នួល។ ម្ចាស់អាជីវកម្មលើកឡើងថាការលក់កំពុងធ្លាក់ចុះ។
+15|The deal could work if the new machines save enough to cover the difference.|កិច្ចព្រមព្រៀងនេះអាចទៅរួច បើម៉ាស៊ីនថ្មីសន្សំប្រាក់បានគ្រប់ដើម្បីបំពេញចំនួនដែលខ្វះ។
+16|A technician offers to teach robot repair. New skills help, but ten packing lines need just one technician here.|អ្នកបច្ចេកទេសម្នាក់ស្ម័គ្របង្រៀនជួសជុលរ៉ូបូត។ ជំនាញថ្មីមានប្រយោជន៍ តែនៅទីនេះខ្សែវេចខ្ចប់ដប់ត្រូវការអ្នកបច្ចេកទេសតែម្នាក់។
+17|What if residents owned part of the machines together? They could share profits as a dividend.|បើអ្នកស្រុកមានចំណែកជាម្ចាស់ម៉ាស៊ីនរួមគ្នា តើនឹងទៅជាយ៉ាងណា? ពួកគេអាចចែកប្រាក់ចំណេញជាភាគលាភ។
+17|That brings income even when paid work is scarce. But what if profits disappear?|វិធីនេះផ្តល់ចំណូលទោះការងារមានប្រាក់ឈ្នួលកម្រ។ ប៉ុន្តែបើលែងមានប្រាក់ចំណេញវិញ តើធ្វើដូចម្តេច?
+18|The government could fund school meals or temporary cash payments. Who pays the taxes to support them?|រដ្ឋាភិបាលអាចផ្តល់ថវិកាសម្រាប់អាហារនៅសាលា ឬប្រាក់ឧបត្ថម្ភបណ្ដោះអាសន្ន។ តើនរណាបង់ពន្ធដើម្បីគាំទ្រកម្មវិធីទាំងនេះ?
+18|A central bank could lower interest rates where it has room. Cheaper loans won't replace a lost job.|ធនាគារកណ្ដាលអាចបញ្ចុះអត្រាការប្រាក់ បើនៅមានលទ្ធភាព។ កម្ចីដែលការប្រាក់ទាបមិនអាចជំនួសការងារដែលបាត់បង់បានទេ។
+19|Imagine two towns with identical robots. In one, most income goes to a few owners. Shops sit empty.|ស្រមៃពីក្រុងពីរដែលមានរ៉ូបូតដូចគ្នា។ នៅក្រុងមួយ ចំណូលភាគច្រើនទៅម្ចាស់តែប៉ុន្មាននាក់។ ហាងគ្មានភ្ញៀវ។
+19|In the other, families share the gains. They can buy more and work fewer hours.|នៅក្រុងមួយទៀត គ្រួសារនានាទទួលផលរួមគ្នា។ ពួកគេអាចទិញបានច្រើន ហើយធ្វើការតិចម៉ោងជាងមុន។
+20|Which future would you build? Start with Dara. Her weekly pay is 200,000 riel.|តើអ្នកចង់កសាងអនាគតមួយណា? ចាប់ផ្ដើមពីដារា។ ប្រាក់ឈ្នួលរបស់នាងគឺ ២០០ ០០០ រៀលក្នុងមួយសប្ដាហ៍។|Which future would you build? Start with Dara. Her weekly pay is two hundred thousand ree-el.
+20|How much extra does she need for one basket and her loan payment? Try your answer below.|តើនាងត្រូវការប្រាក់បន្ថែមប៉ុន្មានសម្រាប់ទំនិញមួយកញ្ចប់ និងបង់សងកម្ចី? សាកឆ្លើយខាងក្រោម។

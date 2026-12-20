@@ -1,0 +1,322 @@
+[
+ {
+  "scene": 0,
+  "en": "Imagine a future Cambodia where machines do most of the work.",
+  "km": "សូមស្រមៃថា នៅកម្ពុជានាពេលអនាគត ម៉ាស៊ីនធ្វើការងារភាគច្រើន។",
+  "start": 0,
+  "end": 36,
+  "length": 39
+ },
+ {
+  "scene": 0,
+  "en": "Shops are full. Prices keep falling. So why are families cutting back?",
+  "km": "ហាងមានទំនិញពេញ ហើយតម្លៃចេះតែធ្លាក់។ ហេតុអ្វីគ្រួសារជាច្រើនបែរជាកាត់បន្ថយការចំណាយ?",
+  "start": 39,
+  "end": 82,
+  "length": 48
+ },
+ {
+  "scene": 1,
+  "en": "This is a thought experiment. Follow a bag of rice from farm to market.",
+  "km": "នេះជាការសាកល្បងតាមការស្រមៃ។ តោះតាមដានអង្ករមួយបាវពីស្រែទៅផ្សារ។",
+  "start": 87,
+  "end": 126,
+  "length": 42
+ },
+ {
+  "scene": 1,
+  "en": "Drones spot dry patches. Smart pumps send water only where it's needed.",
+  "km": "ដ្រូនរកឃើញកន្លែងដីស្ងួត។ ម៉ាស៊ីនបូមទឹកឆ្លាតវៃបញ្ជូនទឹកតែទៅកន្លែងដែលត្រូវការ។",
+  "start": 129,
+  "end": 174,
+  "length": 48
+ },
+ {
+  "scene": 2,
+  "en": "At the warehouse, cameras guide robot arms. Driverless trucks take the rice to shops.",
+  "km": "នៅឃ្លាំង កាមេរ៉ាជួយបញ្ជាដៃរ៉ូបូត។ ឡានគ្មានអ្នកបើកដឹកអង្ករទៅហាង។",
+  "start": 177,
+  "end": 227,
+  "length": 53
+ },
+ {
+  "scene": 2,
+  "en": "One technician now oversees ten packing lines. Each bag takes fewer hours of paid work.",
+  "km": "ឥឡូវអ្នកបច្ចេកទេសម្នាក់ត្រួតពិនិត្យខ្សែវេចខ្ចប់ដប់។ អង្ករមួយបាវត្រូវការម៉ោងពលកម្មតិចជាងមុន។",
+  "start": 230,
+  "end": 285,
+  "length": 58
+ },
+ {
+  "scene": 3,
+  "en": "Machines still cost money to buy, power and repair. But suppose the savings are bigger.",
+  "km": "ការទិញម៉ាស៊ីន ប្រើភ្លើង និងជួសជុលនៅតែចំណាយប្រាក់។ ឧបមាថាប្រាក់ដែលសន្សំបានមានច្រើនជាងចំណាយទាំងនេះ។",
+  "start": 288,
+  "end": 340,
+  "length": 55
+ },
+ {
+  "scene": 3,
+  "en": "Rival shops lower prices to win customers. A monopoly might keep more of the savings.",
+  "km": "ហាងប្រកួតគ្នាបញ្ចុះតម្លៃដើម្បីទាក់ទាញអតិថិជន។ អ្នកលក់ផ្តាច់មុខអាចរក្សាផលចំណេញច្រើនជាងនេះ។",
+  "start": 343,
+  "end": 394,
+  "length": 56
+ },
+ {
+  "scene": 4,
+  "en": "Cheaper rice alone isn't deflation. Now imagine automation spreading to clothing, transport and services.",
+  "km": "អង្ករចុះថ្លៃមួយមុខមិនមែនជាបរិត្តផរណាទេ។ ស្រមៃថាស្វ័យប្រវត្តិកម្មរាលដាលដល់សម្លៀកបំពាក់ ការដឹកជញ្ជូន និងសេវាកម្ម។",
+  "start": 399,
+  "end": 462,
+  "length": 66
+ },
+ {
+  "scene": 4,
+  "en": "When the overall price level keeps falling, economists call it deflation.",
+  "km": "ពេលកម្រិតថ្លៃទូទៅបន្តធ្លាក់ចុះ អ្នកសេដ្ឋកិច្ចហៅបាតុភូតនេះថា បរិត្តផរណា។",
+  "start": 465,
+  "end": 507,
+  "length": 45
+ },
+ {
+  "scene": 5,
+  "en": "Track the same basket of goods and services each week. A year ago it cost 200,000 riel.",
+  "km": "យើងតាមដានថ្លៃទំនិញ និងសេវាកម្មដដែលមួយកញ្ចប់រាល់សប្ដាហ៍។ មួយឆ្នាំមុន វាថ្លៃ ២០០ ០០០ រៀល។",
+  "start": 510,
+  "end": 567,
+  "length": 60
+ },
+ {
+  "scene": 5,
+  "en": "Today it costs 150,000. That's a huge drop of 25 percent in our fictional economy.",
+  "km": "ថ្ងៃនេះវាថ្លៃ ១៥០ ០០០ រៀល។ ក្នុងសេដ្ឋកិច្ចសន្មតនេះ តម្លៃធ្លាក់ចុះខ្លាំងរហូតដល់ ២៥ ភាគរយ។",
+  "start": 570,
+  "end": 635,
+  "length": 70
+ },
+ {
+  "scene": 6,
+  "en": "With the same income, you'd be better off. But Dara used to pack those bags.",
+  "km": "បើចំណូលនៅដដែល អ្នកនឹងទិញបានច្រើនជាងមុន។ ប៉ុន្តែពីមុនដារាជាអ្នកវេចខ្ចប់អង្ករទាំងនោះ។",
+  "start": 640,
+  "end": 684,
+  "length": 47
+ },
+ {
+  "scene": 6,
+  "en": "She earned 10,000 riel an hour for 40 hours. That's 400,000 a week.",
+  "km": "នាងរកបាន ១០ ០០០ រៀលក្នុងមួយម៉ោង ហើយធ្វើការ ៤០ ម៉ោង។ សរុបបាន ៤០០ ០០០ រៀលក្នុងមួយសប្ដាហ៍។",
+  "start": 687,
+  "end": 736,
+  "length": 52
+ },
+ {
+  "scene": 7,
+  "en": "After the robots arrive, many people compete for the few remaining shifts.",
+  "km": "ក្រោយរ៉ូបូតមកដល់ មនុស្សជាច្រើនប្រជែងគ្នាយកវេនការងារតិចតួចដែលនៅសល់។",
+  "start": 739,
+  "end": 783,
+  "length": 47
+ },
+ {
+  "scene": 7,
+  "en": "Dara finds 25 hours at 8,000 an hour. Her weekly pay falls by half.",
+  "km": "ដារារកការងារបាន ២៥ ម៉ោង ក្នុងតម្លៃ ៨ ០០០ រៀលក្នុងមួយម៉ោង។ ប្រាក់ឈ្នួលប្រចាំសប្ដាហ៍របស់នាងធ្លាក់ចុះពាក់កណ្ដាល។",
+  "start": 786,
+  "end": 837,
+  "length": 56
+ },
+ {
+  "scene": 8,
+  "en": "Before, she could buy two baskets. With 200,000 riel now, how many can she afford?",
+  "km": "ពីមុននាងអាចទិញបានពីរកញ្ចប់។ ឥឡូវមាន ២០០ ០០០ រៀល តើនាងអាចទិញបានប៉ុន្មានកញ្ចប់?",
+  "start": 842,
+  "end": 899,
+  "length": 103
+ },
+ {
+  "scene": 9,
+  "en": "One full basket, with 50,000 left. That's enough for a third of another basket.",
+  "km": "មួយកញ្ចប់ពេញ ហើយសល់ ៥០ ០០០ រៀល។ ប្រាក់នេះទិញបានមួយភាគបីនៃកញ្ចប់មួយទៀត។",
+  "start": 945,
+  "end": 997,
+  "length": 55
+ },
+ {
+  "scene": 9,
+  "en": "Each riel buys more. Yet her weekly pay buys a third less than before.",
+  "km": "ប្រាក់មួយរៀលទិញបានច្រើនជាងមុន។ ប៉ុន្តែប្រាក់ឈ្នួលមួយសប្ដាហ៍របស់នាងទិញបានតិចជាងមុនមួយភាគបី។",
+  "start": 1000,
+  "end": 1043,
+  "length": 48
+ },
+ {
+  "scene": 10,
+  "en": "Now add a loan. Dara owes the same 100,000 riel payment every week.",
+  "km": "ឥឡូវបន្ថែមបំណុល។ ដារាត្រូវបង់សងចំនួន ១០០ ០០០ រៀលដដែលរាល់សប្ដាហ៍។",
+  "start": 1048,
+  "end": 1095,
+  "length": 50
+ },
+ {
+  "scene": 10,
+  "en": "It used to take a quarter of her pay. Now it takes half. What's left won't cover one basket.",
+  "km": "មុននេះនាងបង់អស់មួយភាគបួននៃប្រាក់ឈ្នួល។ ឥឡូវអស់ពាក់កណ្ដាល។ ប្រាក់នៅសល់មិនគ្រប់ទិញមួយកញ្ចប់ទេ។",
+  "start": 1098,
+  "end": 1155,
+  "length": 62
+ },
+ {
+  "scene": 11,
+  "en": "What happens when millions of households face that choice? They still need dinner tonight.",
+  "km": "បើគ្រួសាររាប់លានប្រឈមជម្រើសនេះ តើនឹងមានអ្វីកើតឡើង? ពួកគេនៅតែត្រូវការអាហារពេលល្ងាចនេះ។",
+  "start": 1160,
+  "end": 1210,
+  "length": 53
+ },
+ {
+  "scene": 11,
+  "en": "But a family expecting another price cut might wait to buy a motorbike.",
+  "km": "ប៉ុន្តែគ្រួសារដែលគិតថាតម្លៃនឹងធ្លាក់ថែមទៀត អាចពន្យារពេលទិញម៉ូតូ។",
+  "start": 1213,
+  "end": 1251,
+  "length": 41
+ },
+ {
+  "scene": 12,
+  "en": "The dealer has unsold bikes. He cuts prices and cancels the next factory order.",
+  "km": "អ្នកលក់នៅសល់ម៉ូតូលក់មិនដាច់។ គាត់បញ្ចុះតម្លៃ ហើយលុបចោលការបញ្ជាទិញបន្ទាប់ពីរោងចក្រ។",
+  "start": 1254,
+  "end": 1305,
+  "length": 54
+ },
+ {
+  "scene": 12,
+  "en": "The factory drops a shift. Those workers spend less, so even the café nearby loses customers.",
+  "km": "រោងចក្រកាត់វេនមួយ។ កម្មករចំណាយតិចជាងមុន សូម្បីតែហាងកាហ្វេក្បែរនោះក៏បាត់បង់អតិថិជនដែរ។",
+  "start": 1308,
+  "end": 1369,
+  "length": 64
+ },
+ {
+  "scene": 13,
+  "en": "The first price cuts came from better technology. Now prices fall because too few people can buy.",
+  "km": "ដំបូងតម្លៃធ្លាក់ដោយសារបច្ចេកវិទ្យាកាន់តែប្រសើរ។ ឥឡូវតម្លៃធ្លាក់ដោយសារមនុស្សតិចពេកមានលទ្ធភាពទិញ។",
+  "start": 1372,
+  "end": 1429,
+  "length": 60
+ },
+ {
+  "scene": 13,
+  "en": "If each round of cuts leads to another, that's a deflationary spiral. It can be interrupted.",
+  "km": "បើការធ្លាក់ចុះមួយជុំនាំឱ្យធ្លាក់ចុះមួយជុំទៀត នោះជាវដ្តបរិត្តផរណា។ យើងអាចទប់ស្កាត់វាបាន។",
+  "start": 1432,
+  "end": 1486,
+  "length": 59
+ },
+ {
+  "scene": 14,
+  "en": "Who gains? Someone with cash savings can buy more. Someone behind on a loan may have to sell land.",
+  "km": "តើនរណាបានផល? អ្នកមានប្រាក់សន្សំជាសាច់ប្រាក់អាចទិញបានច្រើនជាងមុន។ អ្នកយឺតបង់សងបំណុលអាចត្រូវលក់ដី។",
+  "start": 1491,
+  "end": 1548,
+  "length": 60
+ },
+ {
+  "scene": 14,
+  "en": "Machine owners may collect profits, but even an automated factory needs customers.",
+  "km": "ម្ចាស់ម៉ាស៊ីនអាចទទួលបានប្រាក់ចំណេញ ប៉ុន្តែសូម្បីតែរោងចក្រស្វ័យប្រវត្តិក៏ត្រូវការអតិថិជនដែរ។",
+  "start": 1551,
+  "end": 1600,
+  "length": 52
+ },
+ {
+  "scene": 15,
+  "en": "At a town meeting, workers ask for a shorter week without a pay cut. Owners point to falling sales.",
+  "km": "នៅកិច្ចប្រជុំសហគមន៍ កម្មករសុំកាត់ម៉ោងការងារដោយរក្សាប្រាក់ឈ្នួល។ ម្ចាស់អាជីវកម្មលើកឡើងថាការលក់កំពុងធ្លាក់ចុះ។",
+  "start": 1603,
+  "end": 1660,
+  "length": 60
+ },
+ {
+  "scene": 15,
+  "en": "The deal could work if the new machines save enough to cover the difference.",
+  "km": "កិច្ចព្រមព្រៀងនេះអាចទៅរួច បើម៉ាស៊ីនថ្មីសន្សំប្រាក់បានគ្រប់ដើម្បីបំពេញចំនួនដែលខ្វះ។",
+  "start": 1663,
+  "end": 1702,
+  "length": 44
+ },
+ {
+  "scene": 16,
+  "en": "A technician offers to teach robot repair. New skills help, but ten packing lines need just one technician here.",
+  "km": "អ្នកបច្ចេកទេសម្នាក់ស្ម័គ្របង្រៀនជួសជុលរ៉ូបូត។ ជំនាញថ្មីមានប្រយោជន៍ តែនៅទីនេះខ្សែវេចខ្ចប់ដប់ត្រូវការអ្នកបច្ចេកទេសតែម្នាក់។",
+  "start": 1707,
+  "end": 1774,
+  "length": 70
+ },
+ {
+  "scene": 17,
+  "en": "What if residents owned part of the machines together? They could share profits as a dividend.",
+  "km": "បើអ្នកស្រុកមានចំណែកជាម្ចាស់ម៉ាស៊ីនរួមគ្នា តើនឹងទៅជាយ៉ាងណា? ពួកគេអាចចែកប្រាក់ចំណេញជាភាគលាភ។",
+  "start": 1777,
+  "end": 1825,
+  "length": 51
+ },
+ {
+  "scene": 17,
+  "en": "That brings income even when paid work is scarce. But what if profits disappear?",
+  "km": "វិធីនេះផ្តល់ចំណូលទោះការងារមានប្រាក់ឈ្នួលកម្រ។ ប៉ុន្តែបើលែងមានប្រាក់ចំណេញវិញ តើធ្វើដូចម្តេច?",
+  "start": 1828,
+  "end": 1879,
+  "length": 54
+ },
+ {
+  "scene": 18,
+  "en": "The government could fund school meals or temporary cash payments. Who pays the taxes to support them?",
+  "km": "រដ្ឋាភិបាលអាចផ្តល់ថវិកាសម្រាប់អាហារនៅសាលា ឬប្រាក់ឧបត្ថម្ភបណ្ដោះអាសន្ន។ តើនរណាបង់ពន្ធដើម្បីគាំទ្រកម្មវិធីទាំងនេះ?",
+  "start": 1882,
+  "end": 1939,
+  "length": 60
+ },
+ {
+  "scene": 18,
+  "en": "A central bank could lower interest rates where it has room. Cheaper loans won't replace a lost job.",
+  "km": "ធនាគារកណ្ដាលអាចបញ្ចុះអត្រាការប្រាក់ បើនៅមានលទ្ធភាព។ កម្ចីដែលការប្រាក់ទាបមិនអាចជំនួសការងារដែលបាត់បង់បានទេ។",
+  "start": 1942,
+  "end": 1998,
+  "length": 61
+ },
+ {
+  "scene": 19,
+  "en": "Imagine two towns with identical robots. In one, most income goes to a few owners. Shops sit empty.",
+  "km": "ស្រមៃពីក្រុងពីរដែលមានរ៉ូបូតដូចគ្នា។ នៅក្រុងមួយ ចំណូលភាគច្រើនទៅម្ចាស់តែប៉ុន្មាននាក់។ ហាងគ្មានភ្ញៀវ។",
+  "start": 2003,
+  "end": 2068,
+  "length": 68
+ },
+ {
+  "scene": 19,
+  "en": "In the other, families share the gains. They can buy more and work fewer hours.",
+  "km": "នៅក្រុងមួយទៀត គ្រួសារនានាទទួលផលរួមគ្នា។ ពួកគេអាចទិញបានច្រើន ហើយធ្វើការតិចម៉ោងជាងមុន។",
+  "start": 2071,
+  "end": 2120,
+  "length": 54
+ },
+ {
+  "scene": 20,
+  "en": "Which future would you build? Start with Dara. Her weekly pay is 200,000 riel.",
+  "km": "តើអ្នកចង់កសាងអនាគតមួយណា? ចាប់ផ្ដើមពីដារា។ ប្រាក់ឈ្នួលរបស់នាងគឺ ២០០ ០០០ រៀលក្នុងមួយសប្ដាហ៍។",
+  "start": 2125,
+  "end": 2178,
+  "length": 56
+ },
+ {
+  "scene": 20,
+  "en": "How much extra does she need for one basket and her loan payment? Try your answer below.",
+  "km": "តើនាងត្រូវការប្រាក់បន្ថែមប៉ុន្មានសម្រាប់ទំនិញមួយកញ្ចប់ និងបង់សងកម្ចី? សាកឆ្លើយខាងក្រោម។",
+  "start": 2181,
+  "end": 2229,
+  "length": 66
+ }
+]
