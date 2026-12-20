@@ -30,9 +30,9 @@
    @media(max-width:1000px){a{grid-template-columns:32% 1fr}img{grid-row:1/3;max-height:none}strong{justify-self:start;margin:0 16px 16px}}
    @media(max-width:620px){a{display:block}img{height:134px;object-position:70% 45%;display:block}strong{display:block;text-align:center}div{padding:11px 16px}span{font-size:14px}}
   </style>
-  <a href="${here}${km?'?lang=km':''}"><img alt="" src="${here}-v2.webp" width="320" height="176"><div><small>${km?'អរិយធម៌ជឿនលឿន · វីដេអូ':'ADVANCED CIVILIZATION · VIDEO'} · 2:38</small>
+  <a href="${here}${km?'?lang=km':''}"><img alt="" src="${here}-v3.webp" width="320" height="176"><div><small>${km?'អរិយធម៌ជឿនលឿន · វីដេអូ':'ADVANCED CIVILIZATION · VIDEO'} · 3:45</small>
   <b>${km?'ស្វ័យប្រវត្តិកម្ម ប្រាក់ឈ្នួល និងអនាគតនៃប្រាក់':'Automation, wages and the future of money'}</b>
-  <span>${km?'បើអាវចុះថ្លៃ ហេតុអ្វីបានជាកម្មករទិញបានតិចជាងមុន?':'If shirts get cheaper, why might a worker afford fewer of them?'}</span></div>
+  <span>${km?'ចុះបើតម្លៃធ្លាក់ ប៉ុន្តែប្រាក់ឈ្នួលធ្លាក់លឿនជាង?':'What if prices fall but wages fall faster?'}</span></div>
   <strong>▶ &nbsp;${km?'មើល និងសាកល្បង':'Watch & experiment'}</strong></a>`
   anchor.before(host)
  }

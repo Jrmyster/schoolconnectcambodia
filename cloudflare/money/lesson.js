@@ -45,7 +45,7 @@
   const lang=select.value==='off'?(km?'km':'en'):select.value
   const link=$('#capFile')
   link.href=video.querySelector('track[srclang="'+lang+'"]').src
-  link.download='Automation-and-Wages.'+lang+'.vtt'
+  link.download='Automation-and-Deflation.'+lang+'.vtt'
  }
  function sync(){
   capLink()
@@ -85,6 +85,29 @@
  const inputs=Array.from(document.querySelectorAll('#try input')),presets=Array.from(document.querySelectorAll('#presets button'))
  const scenes=[[60000,0,10000],[30000,0,7500],[30000,15000,7500],[60000,0,7500]]
  const fmt=n=>n.toLocaleString('en-US')
+ const amounts=Array.from(document.querySelectorAll('#gapChoices button'))
+ const policies=Array.from(document.querySelectorAll('#policies button'))
+ const plans=[
+  [200000,0,100000,t('One basket and the loan together cost 250,000 riel.','ទំនិញមួយកញ្ចប់ និងប្រាក់សងកម្ចីសរុប ២៥០ ០០០ រៀល។')],
+  [200000,50000,100000,t('Residents receive 50,000 riel each from shared machine profits. What happens in a bad year?', 'អ្នកស្រុកម្នាក់ៗទទួលបាន ៥០ ០០០ រៀលពីប្រាក់ចំណេញរួមរបស់ម៉ាស៊ីន។ បើឆ្នាំណាមួយខាតវិញ តើធ្វើដូចម្តេច?')],
+  [400000,0,100000,t('The employer keeps weekly pay unchanged for fewer hours. Can productivity gains cover that promise?', 'និយោជករក្សាប្រាក់ឈ្នួលប្រចាំសប្ដាហ៍ ទោះម៉ោងធ្វើការតិចជាងមុន។ តើផលិតភាពកើនឡើងគ្រប់គ្រាន់ឬទេ?')],
+  [200000,0,50000,t('The lender accepts smaller payments over more weeks. The balance remains due and total interest may rise.', 'អ្នកឱ្យខ្ចីយល់ព្រមឱ្យបង់តិចក្នុងរយៈពេលវែងជាងមុន។ បំណុលនៅសល់ត្រូវសង ហើយការប្រាក់សរុបអាចកើនឡើង។')]
+ ]
+ function comparePolicy(i,show=true){
+  policies.forEach((el,j)=>el.setAttribute('aria-pressed',i===j))
+  const [wage,share,debt,note]=plans[i],left=wage+share-debt-150000
+  const status=left===0?t('Both bills covered exactly','គ្រប់ចំណាយទាំងពីរល្មម'):fmt(Math.abs(left))+t(left>0?' riel left':' riel short',left>0?' រៀលនៅសល់':' រៀលខ្វះ')
+  const eq=fmt(wage)+(share?' + '+fmt(share):'')+' − '+fmt(debt)+' − 150,000'
+  $('#outcome').innerHTML=show?'<span>'+eq+'</span><strong>'+status+'</strong><p>'+note+'</p>':'<p>'+t('Choose a response to see how it changes the family’s budget. Compare who bears the cost.', 'ជ្រើសវិធីមួយដើម្បីមើលការផ្លាស់ប្ដូរថវិកាគ្រួសារ។ តើនរណាជាអ្នកទទួលបន្ទុក?')+'</p>'
+ }
+ comparePolicy(0,false)
+ policies.forEach((btn,i)=>btn.onclick=()=>comparePolicy(i))
+ amounts.forEach(btn=>btn.onclick=()=>{
+  const amount=Number(btn.dataset.gap)
+  amounts.forEach(b=>b.setAttribute('aria-pressed',b===btn))
+  $('#gapResult').textContent=amount===50000?t('Exactly. 150,000 + 100,000 − 200,000 = 50,000 riel. Which response could cover that gap next week too?', 'ត្រឹមត្រូវ។ ១៥០ ០០០ + ១០០ ០០០ − ២០០ ០០០ = ៥០ ០០០ រៀល។ តើវិធីណាអាចបំពេញចំនួនខ្វះនេះនៅសប្ដាហ៍ក្រោយទៀត?'):amount<50000?t('Still 25,000 riel short. Add both bills first.', 'នៅខ្វះ ២៥ ០០០ រៀល។ បូកចំណាយទាំងពីរជាមុនសិន។'):t('That leaves 50,000 riel to spare. Try a smaller amount.', 'បែបនេះនៅសល់ ៥០ ០០០ រៀល។ សាកចំនួនតិចជាងនេះ។')
+  if(amount===50000)comparePolicy(0)
+ })
  const guesses=Array.from(document.querySelectorAll('#priceTask button'))
  const note=$('#priceFeedback')
  guesses.forEach(btn=>btn.onclick=()=>{

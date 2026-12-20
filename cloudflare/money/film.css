@@ -1,3 +1,16 @@
+#budget{margin:22px 0;scroll-margin:12px;background:linear-gradient(114deg,#112546fa,#173453fa 60%,#094144fa);border-color:#bcac85}
+.budgetGrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:16px 0}
+.budgetGrid>div{min-width:0}
+.budgetGrid h3{margin-top:14px;font-size:19px}
+.budgetGrid .row{margin:14px 0;gap:8px}
+.budgetGrid button{font-size:14px;padding:8px 12px}
+.ledger{background:#081a34c9;padding:17px 20px;border-radius:16px;border:1px solid #94e1d480}
+.ledger h3{margin:0}
+#gapResult,#outcome strong{color:#ffdb92;font-weight:750}
+#outcome strong{display:block;font-size:21px;margin-bottom:7px}
+#outcome span{color:#a4f1dc;font-variant-numeric:tabular-nums}
+#budget .meta{margin-bottom:0}
+@media(max-width:850px){.budgetGrid{grid-template-columns:1fr;gap:12px}}
 /* Pull the warm sunset, indigo shadows and mint light from Dara's workshop into the lesson. */
 .sky{background:radial-gradient(ellipse at 85% 88%,#116160,transparent 61%),radial-gradient(ellipse at 0 70%,#473179,transparent 66%),#0b1637}
 nav{background:linear-gradient(110deg,#071e30,#112f42 42%,#30224c)}

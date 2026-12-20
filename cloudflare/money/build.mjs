@@ -12,22 +12,24 @@ const gardenSmall=fs.readFileSync(file('observatory-small.webp')).toString('base
 const captions={en:read('en.vtt'),km:read('km.vtt')}
 const filmCaps={en:read('film/en-v2.vtt'),km:read('film/km-v2.vtt')}
 const filmPoster=fs.readFileSync(file('film/atelier.webp')).toString('base64')
+const deflationCaps={en:read('deflation/en-v3.vtt'),km:read('deflation/km-v3.vtt')}
+const deflationPoster=fs.readFileSync(file('deflation/poster.webp')).toString('base64')
 const client=read('lesson.js')
 new vm.Script(client)
 export const feature=read('feature.js')
 function page(lang){
  const km=lang==='km'
  const t=(e,k)=>km?k:e
- const subs=filmCaps[lang].trim().split(/\n\n+/).slice(1).map(s=>s.split('\n').slice(1).join(' '))
- assert.equal(subs.length,32)
- const starts=Array.from(filmCaps[lang].matchAll(/^00:(\d{2}):(\d{2}\.\d+) -->/gm),m=>60*Number(m[1])+Number(m[2]))
+ const subs=deflationCaps[lang].trim().split(/\n\n+/).slice(1).map(s=>s.split('\n').slice(1).join(' '))
+ assert.equal(subs.length,40)
+ const starts=Array.from(deflationCaps[lang].matchAll(/^00:(\d{2}):(\d{2}\.\d+) -->/gm),m=>60*Number(m[1])+Number(m[2]))
  const chapters=[
-  [0,t('Meet Dara','ស្គាល់ដារា')],
-  [11.8,t('Hours and pay','ម៉ោងធ្វើការ និងប្រាក់ឈ្នួល')],
-  [48.5,t('Predict the answer','សាកទាយចម្លើយ')],
-  [80.5,t('Three possible futures','អនាគតបីយ៉ាង')],
-  [102.1,t('What the data tell us','តើទិន្នន័យប្រាប់អ្វីខ្លះ?')],
-  [147.4,t('Your price challenge','សាកកំណត់តម្លៃ')]
+  [0,t('Machines take over','ម៉ាស៊ីនធ្វើការជំនួសមនុស្ស')],
+  [39.9,t('What is deflation?','តើបរិត្តផរណាជាអ្វី?')],
+  [64,t('What wages can buy','អំណាចទិញនៃប្រាក់ឈ្នួល')],
+  [104.8,t('Debt and falling demand','បំណុល និងការធ្លាក់ចុះនៃតម្រូវការ')],
+  [160.3,t('How society responds','តើសង្គមឆ្លើយតបដូចម្តេច?')],
+  [212.5,t('Close the budget gap','បំពេញប្រាក់ដែលខ្វះ')]
  ]
  assert.equal(starts.length,subs.length)
  assert(chapters.every(([time])=>starts.includes(time)))
@@ -39,30 +41,48 @@ function page(lang){
  <button hidden id="ambience" type="button"><svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="stop" d="M4 3H8V17H4ZM12 3H16V17H12Z"/><path class="play" d="M5 2L18 10L5 18Z"/></svg><span></span></button>
  <a class="pill" lang="${t('km','en')}" href="?lang=${t('km','en')}">${t('ខ្មែរ','English')}</a></nav>
  <main><header><a href="/#learn/future">← ${back}</a>
- <h1>${title.replace(t('the future of money','អនាគតនៃប្រាក់'),'<em>$&</em>')}</h1><p>${t('A machine cuts the cost of making a shirt. Why might the person who made it afford fewer shirts?', 'ម៉ាស៊ីនជួយកាត់បន្ថយថ្លៃផលិតអាវមួយ។ ហេតុអ្វីបានជាអ្នកដេរអាវអាចទិញអាវបានតិចជាងមុន?')}</p><a class="fxStart" href="#future-city">${t('Explore six future labs ↓','ស្វែងយល់ពីពិសោធន៍អនាគតទាំងប្រាំមួយ ↓')}</a></header>
- <div class="grid"><figure><video width="1280" height="720" playsinline controls preload="none" poster="${root}-v2.webp" aria-label="${title}" src="${root}-v2.mp4">
- <track kind="captions" label="English" srclang="en" src="${root}-en-v2.vtt">
- <track kind="captions" label="ខ្មែរ" srclang="km" src="${root}-km-v2.vtt"></video>
+ <h1>${title.replace(t('the future of money','អនាគតនៃប្រាក់'),'<em>$&</em>')}</h1><p>${t('Machines do most of the work. Prices keep falling. What happens to a town when weekly wages fall even faster?', 'ម៉ាស៊ីនធ្វើការងារភាគច្រើន។ តម្លៃបន្តធ្លាក់ចុះ។ តើនឹងមានអ្វីកើតឡើងក្នុងក្រុងមួយ បើប្រាក់ឈ្នួលប្រចាំសប្ដាហ៍ធ្លាក់ចុះលឿនជាងនេះទៀត?')}</p><a class="fxStart" href="#future-city">${t('Explore six future labs ↓','ស្វែងយល់ពីពិសោធន៍អនាគតទាំងប្រាំមួយ ↓')}</a></header>
+ <div class="grid"><figure><video width="1280" height="720" playsinline controls preload="none" poster="${root}-v3.webp" aria-label="${title}" src="${root}-v3.mp4">
+ <track kind="captions" label="English" srclang="en" src="${root}-en-v3.vtt">
+ <track kind="captions" label="ខ្មែរ" srclang="km" src="${root}-km-v3.vtt"></video>
  <div id="capArea" hidden><div id="reading"></div><div id="capSpace" aria-hidden="true"></div></div>
- <figcaption>${t('2 min 38 sec · English narration · Fictional Cambodian workshop','២ នាទី ៣៨ វិនាទី · សំឡេងជាភាសាអង់គ្លេស · រោងចក្រសន្មតនៅកម្ពុជា')}</figcaption>
+ <figcaption>${t('3 min 45 sec · English narration · Fictional scenario in Cambodia','៣ នាទី ៤៥ វិនាទី · សំឡេងជាភាសាអង់គ្លេស · សេណារីយ៉ូសន្មតនៅកម្ពុជា')}</figcaption>
  <div class="meta"><label for="cc">${t('Captions','អក្សររត់')}</label><select id="cc"><option value="en" ${km?'':'selected'}>English</option><option value="km" ${km?'selected':''}>ខ្មែរ</option><option value="off">${t('Off','បិទ')}</option></select>
- <a href="${root}-v2.mp4" download="Automation-and-Wages.mp4">${t('Download video','ទាញយកវីដេអូ')} (6.25 MB)</a>
- <a id="capFile" href="${root}-${lang}-v2.vtt" download="Automation-and-Wages.${lang}.vtt">${t('Captions file','ឯកសារអក្សររត់')}</a></div>
+ <a href="${root}-v3.mp4" download="Automation-and-Deflation.mp4">${t('Download video','ទាញយកវីដេអូ')} (7.95 MB)</a>
+ <a id="capFile" href="${root}-${lang}-v3.vtt" download="Automation-and-Deflation.${lang}.vtt">${t('Captions file','ឯកសារអក្សររត់')}</a></div>
  <details id="text"><summary>${t('Read the transcript','អានអត្ថបទវីដេអូ')}</summary>
  ${chapters.map(([time,name],i)=>'<h3>'+name+'</h3><p>'+subs.filter((s,j)=>starts[j]>=time&&starts[j]<(chapters[i+1]?.[0]??Infinity)).join(' ')+'</p>').join('')}</details></figure>
  <aside class="filmGuide"><span class="tag">${t('Video chapters','ផ្នែកនៃវីដេអូ')}</span>
- <h2>${t('Dara’s shift','វេនការងាររបស់ដារា')}</h2>
- <p>${t('Dara earns 7,500 riel an hour. Her shift shrinks from eight hours to four. How far will her pay go at the market?', 'ដារារកបាន ៧ ៥០០ រៀលក្នុងមួយម៉ោង។ វេនការងាររបស់នាងថយពី ៨ ម៉ោងមកត្រឹម ៤ ម៉ោង។ តើនាងអាចទិញអ្វីខ្លះនៅផ្សារ?')}</p>
+ <h2>${t('Automation and deflation','ស្វ័យប្រវត្តិកម្ម និងបរិត្តផរណា')}</h2>
+ <p>${t('Follow Dara from a robotic warehouse to a town meeting. Who can still afford what the machines produce?', 'តាមដានដារាពីឃ្លាំងប្រើរ៉ូបូតទៅកិច្ចប្រជុំសហគមន៍។ តើនរណានៅតែអាចទិញទំនិញដែលម៉ាស៊ីនផលិត?')}</p>
  <div class="cuts">${chapters.map(([time,name])=>'<button type="button" data-chapter="'+time+'"><span>'+Math.floor(time/60)+':'+String(Math.floor(time%60)).padStart(2,'0')+'</span>'+name+'</button>').join('')}</div>
- <a class="pill cta" href="#try">${t('Try the experiment ↓','សាកល្បង ↓')}</a></aside></div>
- <section id="try"><div class="grid"><div><span class="tag">${t('Experiment · Cambodian riel','សាកល្បង · ប្រាក់រៀល')}</span>
+ <a class="pill cta" href="#budget">${t('Try Dara’s budget ↓','សាកគណនាថវិការបស់ដារា ↓')}</a></aside></div>
+ <section id="budget">
+ <span class="tag">${t('Film challenge · One week in riel','លំហាត់ពីវីដេអូ · ប្រាក់រៀលក្នុងមួយសប្ដាហ៍')}</span>
+ <h2>${t('Can Dara cover both bills?','តើដារាអាចបង់ចំណាយទាំងពីរបានទេ?')}</h2>
+ <div class="budgetGrid">
+ <div><p>${t('A basket of goods and services fell from 200,000 to 150,000 riel. Dara’s weekly pay fell from 400,000 to 200,000. Her loan payment stayed at 100,000.', 'ទំនិញ និងសេវាមួយកញ្ចប់ចុះពី ២០០ ០០០ មក ១៥០ ០០០ រៀល។ ប្រាក់ឈ្នួលប្រចាំសប្ដាហ៍របស់ដារាថយពី ៤០០ ០០០ មក ២០០ ០០០ រៀល។ នាងនៅតែត្រូវសងកម្ចី ១០០ ០០០ រៀល។')}</p>
+ <h3>${t('How much extra does she need?', 'តើនាងខ្វះប្រាក់ប៉ុន្មាន?')}</h3>
+ <div class="row" id="gapChoices">${[25000,50000,100000].map(n=>'<button type="button" aria-pressed="false" data-gap="'+n+'">'+n.toLocaleString('en-US')+' ៛</button>').join('')}</div>
+ <p role="status" id="gapResult"></p></div>
+ <div class="ledger">
+ <h3>${t('Try a community response','សាកវិធីដោះស្រាយរបស់សហគមន៍')}</h3>
+ <div class="row" id="policies">${[t('No change','នៅដដែល'),t('Dividend','ភាគលាភ'),t('Protect pay','រក្សាប្រាក់ឈ្នួល'),t('Extend loan','ពន្យារកម្ចី')].map((title,i)=>'<button type="button" aria-pressed="'+(i===0)+'">'+title+'</button>').join('')}</div>
+ <div id="outcome" role="status" aria-atomic="true"></div></div></div>
+ <details><summary>${t('How did pay fall by half?', 'ហេតុអ្វីប្រាក់ឈ្នួលធ្លាក់ពាក់កណ្ដាល?')}</summary>
+ <p>${t('Dara’s hourly rate falls 20%, from 10,000 to 8,000 riel. Her hours also fall, from 40 to 25. Multiply the two. The old week paid 400,000 riel and the new week pays 200,000. Before the loan payment, she can buy 1⅓ baskets instead of 2. Her buying power falls by a third.', 'ប្រាក់ឈ្នួលក្នុងមួយម៉ោងធ្លាក់ ២០% ពី ១០ ០០០ មក ៨ ០០០ រៀល។ ម៉ោងធ្វើការថយពី ៤០ មក ២៥។ គុណម៉ោងនឹងប្រាក់ឈ្នួលក្នុងមួយម៉ោង។ ប្រាក់ឈ្នួលប្រចាំសប្ដាហ៍ថយពី ៤០០ ០០០ មក ២០០ ០០០ រៀល។ មុនបង់សងកម្ចី នាងទិញបានមួយកញ្ចប់និងមួយភាគបី ជំនួសពីរកញ្ចប់។ អំណាចទិញធ្លាក់មួយភាគបី។')}</p></details>
+ <p class="meta">${t('Illustrative amounts. A price drop in one industry alone does not establish economy-wide deflation.', 'តួលេខសន្មត។ ការចុះថ្លៃក្នុងវិស័យតែមួយមិនគ្រប់គ្រាន់ដើម្បីបញ្ជាក់ថាមានបរិត្តផរណាទូទាំងសេដ្ឋកិច្ចទេ។')}
+ <a href="https://www.bankofengland.co.uk/explainers/what-is-deflation">${t('Bank of England · Deflation','ធនាគារអង់គ្លេស · បរិត្តផរណា')} ↗</a>
+ <a href="https://www.imf.org/en/Blogs/Articles/2021/11/18/sharing-the-gains-of-automation-the-role-of-fiscal-policy">${t('IMF · Sharing the gains','IMF · ការចែករំលែកផលប្រយោជន៍')} ↗</a></p>
+ </section>
+ <section id="try"><div class="grid"><div><span class="tag">${t('Another example · Clothing','ឧទាហរណ៍ផ្សេងទៀត · សម្លៀកបំពាក់')}</span>
  <h2>${t('How many shirts can one day’s pay buy?','តើប្រាក់ឈ្នួលមួយថ្ងៃទិញអាវបានប៉ុន្មាន?')}</h2>
  <p>${t('Start with 60,000 riel a day and a 10,000 riel shirt. Pick a scenario or enter your own amounts.', 'ចាប់ផ្ដើមជាមួយប្រាក់ឈ្នួល ៦០ ០០០ រៀលក្នុងមួយថ្ងៃ និងអាវតម្លៃ ១០ ០០០ រៀល។ ជ្រើសរើសស្ថានភាព ឬបញ្ចូលចំនួនទឹកប្រាក់ដោយខ្លួនឯង។')}</p>
  <div class="row" id="presets">${[t('Before','ពីមុន'),t('Cut shifts','កាត់វេន'),t('Share savings','ចែកផលសន្សំ'),t('Keep pay','រក្សាប្រាក់ឈ្នួល')].map((s,i)=>'<button aria-pressed="'+(i===1)+'">'+s+'</button>').join('')}</div>
  <div class="fields">${[t('Daily pay','ប្រាក់ឈ្នួល'),t('Extra income','ចំណូលបន្ថែម'),t('Shirt price','តម្លៃអាវ')].map((s,i)=>'<label>'+s+'<input inputmode="numeric" type="number" min="'+(i===2?1:0)+'" step="1" max="999999999" required value="'+[30000,0,7500][i]+'"></label>').join('')}</div>
  </div><output aria-live="polite" aria-atomic="true"><b id="answer"></b><div id="shirts" aria-hidden="true"></div><div id="math"></div><p id="compare"></p></output></div>
  <p class="meta">${t('We spend all available income on shirts to compare buying power. A real household also needs food, housing and transport. These figures are invented, not a wage survey.', 'យើងប្រើចំណូលទាំងអស់ទិញអាវដើម្បីប្រៀបធៀបអំណាចទិញ។ គ្រួសារពិតក៏ត្រូវការអាហារ ផ្ទះ និងការធ្វើដំណើរ។ តួលេខទាំងនេះគឺសន្មតឡើងសម្រាប់មេរៀន។')}</p>
- <div id="priceTask"><span class="tag">${t('From the film','ពីវីដេអូ')}</span>
+ <div id="priceTask"><span class="tag">${t('Shirt price challenge','លំហាត់តម្លៃអាវ')}</span>
  <h3>${t('Dara has 30,000 riel. What’s the highest price she can pay per shirt and still buy six?', 'ដារាមាន ៣០ ០០០ រៀល។ តើអាវមួយអាចមានតម្លៃខ្ពស់បំផុតប៉ុន្មាន បើនាងចង់ទិញអាវ ៦?')}</h3>
  <div class="row">${[4500,5000,6000].map(n=>'<button type="button" data-price="'+n+'" aria-pressed="false">'+n.toLocaleString('en-US')+t(' riel',' រៀល')+'</button>').join('')}</div>
  <p id="priceFeedback" role="status"></p></div></section>
@@ -87,5 +107,5 @@ function page(lang){
  </main><footer><a href="/#learn/future">← ${back}</a><a href="/#learn/future/post-scarcity-economics">${t('Post-Scarcity Economics','សេដ្ឋកិច្ចក្រោយភាពខ្វះខាត')} →</a><a class="pill" href="#top">↑ ${t('Top','ខាងលើ')}</a></footer>
  <script>${client}</script><script src="${root}-next-v1.js"></script></body></html>`
 }
-export const moneyData={labScript,filmCaps,filmPoster,poster,garden,gardenSmall,captions,en:page('en'),km:page('km')}
+export const moneyData={deflationCaps,deflationPoster,labScript,filmCaps,filmPoster,poster,garden,gardenSmall,captions,en:page('en'),km:page('km')}
 export const moneyWorker=read('serve.js')
