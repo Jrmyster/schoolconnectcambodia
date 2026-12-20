@@ -1,0 +1,32 @@
+0|The shirts in this shop just got cheaper. So why can Dara afford fewer of them?|អាវនៅហាងនេះទើបតែចុះថ្លៃ។ ហេតុអ្វីបានជាដារាអាចទិញអាវបានតិចជាងមុន?
+1|Meet Dara. She cuts fabric in a Cambodian workshop.|នេះគឺដារា។ នាងកាត់ក្រណាត់នៅរោងជាងមួយក្នុងប្រទេសកម្ពុជា។
+1|Her story and the prices in this example are made up.|រឿងរបស់នាង និងតម្លៃក្នុងឧទាហរណ៍នេះត្រូវបានប្រឌិតឡើង។
+2|Dara works eight hours at 7,500 riel an hour.|ដារាធ្វើការ ៨ ម៉ោង ដោយទទួលបាន ៧ ៥០០ រៀលក្នុងមួយម៉ោង។|Dara works eight hours at seven thousand five hundred ree-el an hour.
+2|That gives her 60,000 riel for the day.|ដូច្នេះ នាងរកបាន ៦០ ០០០ រៀលក្នុងមួយថ្ងៃ។|That gives her sixty thousand ree-el for the day.
+3|A shirt costs 10,000 riel. Divide her daily pay by the price of one shirt.|អាវមួយថ្លៃ ១០ ០០០ រៀល។ ចែកប្រាក់ឈ្នួលប្រចាំថ្ងៃនឹងតម្លៃអាវមួយ។|A shirt costs ten thousand ree-el. Divide her daily pay by the price of one shirt.
+3|That's six shirts. We're measuring buying power, so let's set other expenses aside.|នាងទិញបានអាវ ៦។ ដើម្បីវាស់អំណាចទិញ យើងទុកចំណាយផ្សេងៗមួយឡែកសិន។
+4|Now a machine cuts the same amount of fabric in half the time.|ឥឡូវ ម៉ាស៊ីនកាត់ក្រណាត់បានបរិមាណដដែល ដោយចំណាយពេលត្រឹមពាក់កណ្ដាល។
+4|The workshop still pays for cloth, electricity and repairs.|រោងជាងនៅតែត្រូវចំណាយលើក្រណាត់ អគ្គិសនី និងការជួសជុល។
+5|The owner gives Dara four hours of work at the same hourly rate.|ម្ចាស់រោងជាងឱ្យដារាធ្វើការ ៤ ម៉ោង ដោយរក្សាប្រាក់ឈ្នួលក្នុងមួយម៉ោងដដែល។
+5|Her daily pay falls to 30,000. The shop cuts the price to 7,500.|ប្រាក់ឈ្នួលប្រចាំថ្ងៃធ្លាក់មក ៣០ ០០០ រៀល។ ហាងបញ្ចុះថ្លៃអាវមក ៧ ៥០០ រៀល។|Her daily pay falls to thirty thousand. The shop cuts the price to seven thousand five hundred.
+6|Your turn. How many shirts can she buy now?|ដល់វេនអ្នកហើយ។ ឥឡូវនាងអាចទិញអាវបានប៉ុន្មាន?
+7|Four. Four shirts at 7,500 each use up all 30,000 riel.|អាវ ៤។ អាវ ៤ តម្លៃ ៧ ៥០០ រៀលក្នុងមួយអាវ សរុបអស់ ៣០ ០០០ រៀល។|Four. Four shirts at seven thousand five hundred each use up all thirty thousand ree-el.
+8|The price fell by a quarter. Her pay fell by half.|តម្លៃអាវធ្លាក់ចុះមួយភាគបួន។ ប្រាក់ឈ្នួលរបស់នាងធ្លាក់ចុះពាក់កណ្ដាល។
+8|That's two fewer shirts out of six. She lost a third of her buying power for shirts.|នាងទិញបានតិចជាងមុន ២ អាវក្នុងចំណោម ៦។ អំណាចទិញអាវរបស់នាងថយចុះមួយភាគបី។
+9|What if many families lose hours? Shops might sell fewer shirts and order fewer from the workshop.|បើគ្រួសារជាច្រើនបាត់បង់ម៉ោងធ្វើការ តើនឹងទៅជាយ៉ាងណា? ហាងអាចលក់អាវបានតិច ហើយបញ្ជាទិញអាវពីរោងជាងតិចជាងមុន។
+9|The workshop might cut hours again. Can you find a way to break that cycle?|រោងជាងអាចកាត់បន្ថយម៉ោងធ្វើការម្ដងទៀត។ តើអ្នកអាចរកវិធីបំបែកវដ្តនេះបានទេ?
+10|At the new price, six shirts cost 45,000 riel.|តាមតម្លៃថ្មី អាវ ៦ ថ្លៃ ៤៥ ០០០ រៀល។|At the new price, six shirts cost forty-five thousand ree-el.
+10|Subtract her pay. Sharing 15,000 riel a day would close the gap.|ដកប្រាក់ឈ្នួលរបស់នាងចេញ។ បើនាងទទួលបានចំណែកបន្ថែម ១៥ ០០០ រៀលក្នុងមួយថ្ងៃ នោះនាងទិញបានគ្រប់ ៦ អាវ។|Subtract her pay. Sharing fifteen thousand ree-el a day would close the gap.
+11|Or Dara could learn to program the cutter and keep her full shift.|ឬដារាអាចរៀនសរសេរកម្មវិធីបញ្ជាម៉ាស៊ីនកាត់ ហើយរក្សាវេនការងារពេញដដែល។
+11|With her original pay and the lower price, she could buy eight shirts.|ជាមួយប្រាក់ឈ្នួលដើម និងតម្លៃអាវទាបជាងមុន នាងអាចទិញអាវបាន ៨។
+12|Same machine. Three outcomes. Who decides how the savings are shared?|ម៉ាស៊ីនដូចគ្នា លទ្ធផលបីយ៉ាង។ តើនរណាសម្រេចថាត្រូវបែងចែកប្រាក់សន្សំបានយ៉ាងដូចម្ដេច?
+13|Now let's look at real evidence. The World Bank studied industrial robots in five Southeast Asian countries.|ឥឡូវមកមើលភស្តុតាងជាក់ស្ដែង។ ធនាគារពិភពលោកបានសិក្សារ៉ូបូតឧស្សាហកម្មនៅប្រទេសអាស៊ីអាគ្នេយ៍ចំនួន ៥។
+13|Cambodia wasn't in this group. The estimates cover 2018 to 2022.|កម្ពុជាមិនស្ថិតក្នុងក្រុមនេះទេ។ ការប៉ាន់ប្រមាណនេះគ្របដណ្ដប់ពីឆ្នាំ ២០១៨ ដល់ ២០២២។|Cambodia wasn't in this group. The estimates cover twenty eighteen to twenty twenty-two.
+14|The bank estimates that robots displaced 1.4 million lower-skilled workers in formal jobs.|ធនាគារប៉ាន់ប្រមាណថា រ៉ូបូតធ្វើឱ្យកម្មករជំនាញទាប ១,៤ លាននាក់បាត់បង់ការងារក្នុងវិស័យផ្លូវការ។|The bank estimates that robots displaced one point four million lower skilled workers in formal jobs.
+14|They also helped create about 2 million skilled jobs in the formal economy.|រ៉ូបូតក៏ជួយបង្កើតការងារដែលត្រូវការជំនាញប្រមាណ ២ លានកន្លែងក្នុងវិស័យផ្លូវការដែរ។|They also helped create about two million skilled jobs in the formal economy.
+15|Would the people who lost work get those jobs? Ask who can afford training, or travel to a new workplace.|តើអ្នកដែលបាត់បង់ការងារអាចទទួលបានការងារថ្មីទាំងនោះទេ? តើនរណាអាចបង់ថ្លៃបណ្ដុះបណ្ដាល ឬធ្វើដំណើរទៅកន្លែងថ្មីបាន?
+16|Does losing buying power mean money itself is collapsing? Think about Dara at the market.|តើការថយចុះនៃអំណាចទិញមានន័យថាប្រព័ន្ធប្រាក់កំពុងដួលរលំឬ? សូមគិតពីដារានៅផ្សារ។
+16|She can still compare prices, pay the seller, and save money for later.|នាងនៅតែអាចប្រៀបធៀបតម្លៃ បង់ប្រាក់ឱ្យអ្នកលក់ និងសន្សំប្រាក់ទុកប្រើពេលក្រោយ។
+16|Her problem is a smaller paycheck. These job numbers alone can't show a worldwide collapse of money.|បញ្ហារបស់នាងគឺប្រាក់ឈ្នួលថយចុះ។ តួលេខការងារនេះតែមួយមុខមិនអាចបញ្ជាក់ថាប្រព័ន្ធប្រាក់ដួលរលំទូទាំងពិភពលោកទេ។
+17|Try one more change. Keep her daily pay at 30,000 riel.|សាកប្ដូរមួយចំណុចទៀត។ រក្សាប្រាក់ឈ្នួលប្រចាំថ្ងៃ ៣០ ០០០ រៀលដដែល។|Try one more change. Keep her daily pay at thirty thousand ree-el.
+17|How low would the price have to fall for her to buy six shirts again? Test your answer below.|ដើម្បីឱ្យនាងទិញអាវបាន ៦ វិញ តើតម្លៃអាវមួយត្រូវចុះដល់ប៉ុន្មាន? សាកចម្លើយរបស់អ្នកនៅខាងក្រោម។

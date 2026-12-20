@@ -1,0 +1,258 @@
+[
+ {
+  "scene": 0,
+  "en": "The shirts in this shop just got cheaper. So why can Dara afford fewer of them?",
+  "km": "អាវនៅហាងនេះទើបតែចុះថ្លៃ។ ហេតុអ្វីបានជាដារាអាចទិញអាវបានតិចជាងមុន?",
+  "start": 0,
+  "end": 43,
+  "length": 48
+ },
+ {
+  "scene": 1,
+  "en": "Meet Dara. She cuts fabric in a Cambodian workshop.",
+  "km": "នេះគឺដារា។ នាងកាត់ក្រណាត់នៅរោងជាងមួយក្នុងប្រទេសកម្ពុជា។",
+  "start": 48,
+  "end": 84,
+  "length": 39
+ },
+ {
+  "scene": 1,
+  "en": "Her story and the prices in this example are made up.",
+  "km": "រឿងរបស់នាង និងតម្លៃក្នុងឧទាហរណ៍នេះត្រូវបានប្រឌិតឡើង។",
+  "start": 87,
+  "end": 115,
+  "length": 31
+ },
+ {
+  "scene": 2,
+  "en": "Dara works eight hours at 7,500 riel an hour.",
+  "km": "ដារាធ្វើការ ៨ ម៉ោង ដោយទទួលបាន ៧ ៥០០ រៀលក្នុងមួយម៉ោង។",
+  "start": 118,
+  "end": 157,
+  "length": 42
+ },
+ {
+  "scene": 2,
+  "en": "That gives her 60,000 riel for the day.",
+  "km": "ដូច្នេះ នាងរកបាន ៦០ ០០០ រៀលក្នុងមួយថ្ងៃ។",
+  "start": 160,
+  "end": 188,
+  "length": 31
+ },
+ {
+  "scene": 3,
+  "en": "A shirt costs 10,000 riel. Divide her daily pay by the price of one shirt.",
+  "km": "អាវមួយថ្លៃ ១០ ០០០ រៀល។ ចែកប្រាក់ឈ្នួលប្រចាំថ្ងៃនឹងតម្លៃអាវមួយ។",
+  "start": 191,
+  "end": 241,
+  "length": 53
+ },
+ {
+  "scene": 3,
+  "en": "That's six shirts. We're measuring buying power, so let's set other expenses aside.",
+  "km": "នាងទិញបានអាវ ៦។ ដើម្បីវាស់អំណាចទិញ យើងទុកចំណាយផ្សេងៗមួយឡែកសិន។",
+  "start": 244,
+  "end": 298,
+  "length": 59
+ },
+ {
+  "scene": 4,
+  "en": "Now a machine cuts the same amount of fabric in half the time.",
+  "km": "ឥឡូវ ម៉ាស៊ីនកាត់ក្រណាត់បានបរិមាណដដែល ដោយចំណាយពេលត្រឹមពាក់កណ្ដាល។",
+  "start": 303,
+  "end": 340,
+  "length": 40
+ },
+ {
+  "scene": 4,
+  "en": "The workshop still pays for cloth, electricity and repairs.",
+  "km": "រោងជាងនៅតែត្រូវចំណាយលើក្រណាត់ អគ្គិសនី និងការជួសជុល។",
+  "start": 343,
+  "end": 385,
+  "length": 45
+ },
+ {
+  "scene": 5,
+  "en": "The owner gives Dara four hours of work at the same hourly rate.",
+  "km": "ម្ចាស់រោងជាងឱ្យដារាធ្វើការ ៤ ម៉ោង ដោយរក្សាប្រាក់ឈ្នួលក្នុងមួយម៉ោងដដែល។",
+  "start": 388,
+  "end": 426,
+  "length": 41
+ },
+ {
+  "scene": 5,
+  "en": "Her daily pay falls to 30,000. The shop cuts the price to 7,500.",
+  "km": "ប្រាក់ឈ្នួលប្រចាំថ្ងៃធ្លាក់មក ៣០ ០០០ រៀល។ ហាងបញ្ចុះថ្លៃអាវមក ៧ ៥០០ រៀល។",
+  "start": 429,
+  "end": 482,
+  "length": 56
+ },
+ {
+  "scene": 6,
+  "en": "Your turn. How many shirts can she buy now?",
+  "km": "ដល់វេនអ្នកហើយ។ ឥឡូវនាងអាចទិញអាវបានប៉ុន្មាន?",
+  "start": 485,
+  "end": 515,
+  "length": 76
+ },
+ {
+  "scene": 7,
+  "en": "Four. Four shirts at 7,500 each use up all 30,000 riel.",
+  "km": "អាវ ៤។ អាវ ៤ តម្លៃ ៧ ៥០០ រៀលក្នុងមួយអាវ សរុបអស់ ៣០ ០០០ រៀល។",
+  "start": 561,
+  "end": 612,
+  "length": 54
+ },
+ {
+  "scene": 8,
+  "en": "The price fell by a quarter. Her pay fell by half.",
+  "km": "តម្លៃអាវធ្លាក់ចុះមួយភាគបួន។ ប្រាក់ឈ្នួលរបស់នាងធ្លាក់ចុះពាក់កណ្ដាល។",
+  "start": 615,
+  "end": 645,
+  "length": 33
+ },
+ {
+  "scene": 8,
+  "en": "That's two fewer shirts out of six. She lost a third of her buying power for shirts.",
+  "km": "នាងទិញបានតិចជាងមុន ២ អាវក្នុងចំណោម ៦។ អំណាចទិញអាវរបស់នាងថយចុះមួយភាគបី។",
+  "start": 648,
+  "end": 696,
+  "length": 53
+ },
+ {
+  "scene": 9,
+  "en": "What if many families lose hours? Shops might sell fewer shirts and order fewer from the workshop.",
+  "km": "បើគ្រួសារជាច្រើនបាត់បង់ម៉ោងធ្វើការ តើនឹងទៅជាយ៉ាងណា? ហាងអាចលក់អាវបានតិច ហើយបញ្ជាទិញអាវពីរោងជាងតិចជាងមុន។",
+  "start": 701,
+  "end": 754,
+  "length": 56
+ },
+ {
+  "scene": 9,
+  "en": "The workshop might cut hours again. Can you find a way to break that cycle?",
+  "km": "រោងជាងអាចកាត់បន្ថយម៉ោងធ្វើការម្ដងទៀត។ តើអ្នកអាចរកវិធីបំបែកវដ្តនេះបានទេ?",
+  "start": 757,
+  "end": 800,
+  "length": 48
+ },
+ {
+  "scene": 10,
+  "en": "At the new price, six shirts cost 45,000 riel.",
+  "km": "តាមតម្លៃថ្មី អាវ ៦ ថ្លៃ ៤៥ ០០០ រៀល។",
+  "start": 805,
+  "end": 842,
+  "length": 40
+ },
+ {
+  "scene": 10,
+  "en": "Subtract her pay. Sharing 15,000 riel a day would close the gap.",
+  "km": "ដកប្រាក់ឈ្នួលរបស់នាងចេញ។ បើនាងទទួលបានចំណែកបន្ថែម ១៥ ០០០ រៀលក្នុងមួយថ្ងៃ នោះនាងទិញបានគ្រប់ ៦ អាវ។",
+  "start": 845,
+  "end": 890,
+  "length": 48
+ },
+ {
+  "scene": 11,
+  "en": "Or Dara could learn to program the cutter and keep her full shift.",
+  "km": "ឬដារាអាចរៀនសរសេរកម្មវិធីបញ្ជាម៉ាស៊ីនកាត់ ហើយរក្សាវេនការងារពេញដដែល។",
+  "start": 893,
+  "end": 928,
+  "length": 38
+ },
+ {
+  "scene": 11,
+  "en": "With her original pay and the lower price, she could buy eight shirts.",
+  "km": "ជាមួយប្រាក់ឈ្នួលដើម និងតម្លៃអាវទាបជាងមុន នាងអាចទិញអាវបាន ៨។",
+  "start": 931,
+  "end": 971,
+  "length": 43
+ },
+ {
+  "scene": 12,
+  "en": "Same machine. Three outcomes. Who decides how the savings are shared?",
+  "km": "ម៉ាស៊ីនដូចគ្នា លទ្ធផលបីយ៉ាង។ តើនរណាសម្រេចថាត្រូវបែងចែកប្រាក់សន្សំបានយ៉ាងដូចម្ដេច?",
+  "start": 974,
+  "end": 1016,
+  "length": 47
+ },
+ {
+  "scene": 13,
+  "en": "Now let's look at real evidence. The World Bank studied industrial robots in five Southeast Asian countries.",
+  "km": "ឥឡូវមកមើលភស្តុតាងជាក់ស្ដែង។ ធនាគារពិភពលោកបានសិក្សារ៉ូបូតឧស្សាហកម្មនៅប្រទេសអាស៊ីអាគ្នេយ៍ចំនួន ៥។",
+  "start": 1021,
+  "end": 1085,
+  "length": 67
+ },
+ {
+  "scene": 13,
+  "en": "Cambodia wasn't in this group. The estimates cover 2018 to 2022.",
+  "km": "កម្ពុជាមិនស្ថិតក្នុងក្រុមនេះទេ។ ការប៉ាន់ប្រមាណនេះគ្របដណ្ដប់ពីឆ្នាំ ២០១៨ ដល់ ២០២២។",
+  "start": 1088,
+  "end": 1137,
+  "length": 52
+ },
+ {
+  "scene": 14,
+  "en": "The bank estimates that robots displaced 1.4 million lower-skilled workers in formal jobs.",
+  "km": "ធនាគារប៉ាន់ប្រមាណថា រ៉ូបូតធ្វើឱ្យកម្មករជំនាញទាប ១,៤ លាននាក់បាត់បង់ការងារក្នុងវិស័យផ្លូវការ។",
+  "start": 1140,
+  "end": 1199,
+  "length": 62
+ },
+ {
+  "scene": 14,
+  "en": "They also helped create about 2 million skilled jobs in the formal economy.",
+  "km": "រ៉ូបូតក៏ជួយបង្កើតការងារដែលត្រូវការជំនាញប្រមាណ ២ លានកន្លែងក្នុងវិស័យផ្លូវការដែរ។",
+  "start": 1202,
+  "end": 1244,
+  "length": 45
+ },
+ {
+  "scene": 15,
+  "en": "Would the people who lost work get those jobs? Ask who can afford training, or travel to a new workplace.",
+  "km": "តើអ្នកដែលបាត់បង់ការងារអាចទទួលបានការងារថ្មីទាំងនោះទេ? តើនរណាអាចបង់ថ្លៃបណ្ដុះបណ្ដាល ឬធ្វើដំណើរទៅកន្លែងថ្មីបាន?",
+  "start": 1247,
+  "end": 1307,
+  "length": 65
+ },
+ {
+  "scene": 16,
+  "en": "Does losing buying power mean money itself is collapsing? Think about Dara at the market.",
+  "km": "តើការថយចុះនៃអំណាចទិញមានន័យថាប្រព័ន្ធប្រាក់កំពុងដួលរលំឬ? សូមគិតពីដារានៅផ្សារ។",
+  "start": 1312,
+  "end": 1362,
+  "length": 53
+ },
+ {
+  "scene": 16,
+  "en": "She can still compare prices, pay the seller, and save money for later.",
+  "km": "នាងនៅតែអាចប្រៀបធៀបតម្លៃ បង់ប្រាក់ឱ្យអ្នកលក់ និងសន្សំប្រាក់ទុកប្រើពេលក្រោយ។",
+  "start": 1365,
+  "end": 1409,
+  "length": 47
+ },
+ {
+  "scene": 16,
+  "en": "Her problem is a smaller paycheck. These job numbers alone can't show a worldwide collapse of money.",
+  "km": "បញ្ហារបស់នាងគឺប្រាក់ឈ្នួលថយចុះ។ តួលេខការងារនេះតែមួយមុខមិនអាចបញ្ជាក់ថាប្រព័ន្ធប្រាក់ដួលរលំទូទាំងពិភពលោកទេ។",
+  "start": 1412,
+  "end": 1469,
+  "length": 62
+ },
+ {
+  "scene": 17,
+  "en": "Try one more change. Keep her daily pay at 30,000 riel.",
+  "km": "សាកប្ដូរមួយចំណុចទៀត។ រក្សាប្រាក់ឈ្នួលប្រចាំថ្ងៃ ៣០ ០០០ រៀលដដែល។",
+  "start": 1474,
+  "end": 1513,
+  "length": 42
+ },
+ {
+  "scene": 17,
+  "en": "How low would the price have to fall for her to buy six shirts again? Test your answer below.",
+  "km": "ដើម្បីឱ្យនាងទិញអាវបាន ៦ វិញ តើតម្លៃអាវមួយត្រូវចុះដល់ប៉ុន្មាន? សាកចម្លើយរបស់អ្នកនៅខាងក្រោម។",
+  "start": 1516,
+  "end": 1564,
+  "length": 66
+ }
+]
