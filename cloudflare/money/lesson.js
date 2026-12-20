@@ -40,7 +40,7 @@
  }
  for(const track of Array.from(video.textTracks))track.addEventListener("cuechange",readCue)
  video.textTracks.addEventListener("change",readCue)
- const inputs=Array.from(document.querySelectorAll('input')),presets=Array.from(document.querySelectorAll('#presets button'))
+ const inputs=Array.from(document.querySelectorAll('#try input')),presets=Array.from(document.querySelectorAll('#presets button'))
  const scenes=[[60000,0,10000],[30000,0,7500],[30000,15000,7500],[60000,0,7500]]
  const fmt=n=>n.toLocaleString('en-US')
  function update(){

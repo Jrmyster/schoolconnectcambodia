@@ -2,6 +2,12 @@ const moneyRoot=path+'-automation'
 const moneyData=/*MONEY_DATA*/
 async function serveMoney(request,u,head){
  const key=u.pathname.slice(moneyRoot.length)
+ if(key==='-next-v1.js')return send(moneyData.labScript,'application/javascript; charset=utf-8',head,'no-cache')
+ if(key==='-next-earth-v1.webp'){
+  // Reuse the existing geology atlas rather than embedding a second copy.
+  const raw=earth.split("const atlas='data:image/webp;base64,")[1].split("const img=new Image()")[0].split("'").filter((_,i)=>i%2===0).join('')
+  return send(head?null:Uint8Array.from(atob(raw),c=>c.charCodeAt(0)),'image/webp',head,'public, max-age=604800')
+ }
  if(!key)return send(moneyData[u.searchParams.get('lang')==='km'?'km':'en'],'text/html; charset=utf-8',head,'no-cache')
  if(key==='-en.vtt'||key==='-km.vtt')return send(moneyData.captions[key.slice(1,3)],'text/vtt; charset=utf-8',head)
  const immutable='public, max-age=31536000, immutable'

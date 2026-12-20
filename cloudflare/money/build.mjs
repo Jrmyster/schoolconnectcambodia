@@ -1,3 +1,4 @@
+import {labs,js as labScript,css as labStyle} from './futures/build.mjs'
 import fs from 'node:fs'
 import vm from 'node:vm'
 import assert from 'node:assert/strict'
@@ -20,12 +21,12 @@ function page(lang){
  const title=t('Automation, wages and the future of money','ស្វ័យប្រវត្តិកម្ម ប្រាក់ឈ្នួល និងអនាគតនៃប្រាក់')
  const back=t('Future Technologies & Civilization','បច្ចេកវិទ្យាអនាគត និងអរិយធម៌')
  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
- <title>${title} · School Connect Cambodia</title><meta name="theme-color" content="#06242c"><style>${read('lesson.css')}${read('observatory.css')}</style></head>
+ <title>${title} · School Connect Cambodia</title><meta name="theme-color" content="#06242c"><style>${read('lesson.css')}${read('observatory.css')}${labStyle}</style></head>
  <body id="top">${scene(root)}<nav><a href="/#home"><img alt="" width="57" height="55" src="/scc-study/computing-logo-b75614ea.webp">School Connect Cambodia</a>
  <button hidden id="ambience" type="button"><svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="stop" d="M4 3H8V17H4ZM12 3H16V17H12Z"/><path class="play" d="M5 2L18 10L5 18Z"/></svg><span></span></button>
  <a class="pill" lang="${t('km','en')}" href="?lang=${t('km','en')}">${t('ខ្មែរ','English')}</a></nav>
  <main><header><a href="/#learn/future">← ${back}</a>
- <h1>${title.replace(t('the future of money','អនាគតនៃប្រាក់'),'<em>$&</em>')}</h1><p>${t('A machine cuts the cost of making a shirt. Why might the person who made it afford fewer shirts?', 'ម៉ាស៊ីនជួយកាត់បន្ថយថ្លៃផលិតអាវមួយ។ ហេតុអ្វីបានជាអ្នកដេរអាវអាចទិញអាវបានតិចជាងមុន?')}</p></header>
+ <h1>${title.replace(t('the future of money','អនាគតនៃប្រាក់'),'<em>$&</em>')}</h1><p>${t('A machine cuts the cost of making a shirt. Why might the person who made it afford fewer shirts?', 'ម៉ាស៊ីនជួយកាត់បន្ថយថ្លៃផលិតអាវមួយ។ ហេតុអ្វីបានជាអ្នកដេរអាវអាចទិញអាវបានតិចជាងមុន?')}</p><a class="fxStart" href="#future-city">${t('Explore six future labs ↓','ស្វែងយល់ពីពិសោធន៍អនាគតទាំងប្រាំមួយ ↓')}</a></header>
  <div class="grid"><figure><video width="960" height="540" playsinline controls preload="none" poster="${root}-v1.webp" aria-label="${title}" src="${root}-v1.mp4">
  <track kind="captions" label="English" srclang="en" src="${root}-en.vtt">
  <track kind="captions" label="ខ្មែរ" srclang="km" src="${root}-km.vtt"></video>
@@ -63,9 +64,10 @@ function page(lang){
  <p>${t('With pay of 30,000 riel and shirts at 7,500 each, how much extra income buys exactly six shirts?', 'បើប្រាក់ឈ្នួល ៣០ ០០០ រៀល ហើយអាវមួយតម្លៃ ៧ ៥០០ រៀល តើត្រូវការចំណូលបន្ថែមប៉ុន្មានដើម្បីទិញអាវបាន ៦ ល្មម?')}</p>
  <div class="row">${['7,500','15,000','30,000'].map(s=>'<button aria-pressed="false">'+s+' ៛</button>').join('')}</div><p role="status" id="feedback"></p>
  <p>${t('Discuss in class. If the workers owned the machines together, how might they divide the savings between lower prices, shorter hours and higher pay?', 'ពិភាក្សាក្នុងថ្នាក់។ បើកម្មករជាម្ចាស់ម៉ាស៊ីនរួមគ្នា តើពួកគេអាចចែកផលសន្សំរវាងការបញ្ចុះតម្លៃ ការកាត់បន្ថយម៉ោងការងារ និងការដំឡើងប្រាក់ឈ្នួលយ៉ាងដូចម្តេច?')}</p></section>
+ ${labs(t)}
  <p class="row"><a class="pill" href="https://bfiworldgame.com/" target="_blank" rel="noopener noreferrer">${t('Explore BFI World Game','ស្វែងយល់ពី BFI World Game')} <span aria-hidden="true">↗</span></a><span class="meta">bfiworldgame.com · ${t('Opens in a new tab','បើកក្នុងផ្ទាំងថ្មី')}</span></p>
  </main><footer><a href="/#learn/future">← ${back}</a><a href="/#learn/future/post-scarcity-economics">${t('Post-Scarcity Economics','សេដ្ឋកិច្ចក្រោយភាពខ្វះខាត')} →</a><a class="pill" href="#top">↑ ${t('Top','ខាងលើ')}</a></footer>
- <script>${client}</script></body></html>`
+ <script>${client}</script><script src="${root}-next-v1.js"></script></body></html>`
 }
-export const moneyData={poster,garden,gardenSmall,captions,en:page('en'),km:page('km')}
+export const moneyData={labScript,poster,garden,gardenSmall,captions,en:page('en'),km:page('km')}
 export const moneyWorker=read('serve.js')

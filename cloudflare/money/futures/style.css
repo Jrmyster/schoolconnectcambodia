@@ -1,0 +1,74 @@
+#futures{margin:24px 0;scroll-margin:12px;background:linear-gradient(150deg,#0a3441fa,#081d30fc 44%,#082d2cfa);border:1px solid #c9af76b3;font-size:16px}
+#futures [hidden]{display:none!important}
+.fxStart{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:10px 17px;font-size:15px;line-height:1.65;text-decoration:none;color:#082728;border-radius:12px;background:linear-gradient(105deg,#ffd586,#a0efd4);text-shadow:none;font-weight:800;box-shadow:0 3px 14px #081e3366}
+.fxStart:hover{color:#061a26;background:#ffdb82}
+.fxHead,.fxRow,.fxTools,#fxCheck form{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fxHead{justify-content:space-between;gap:12px}
+#fxHeading{margin:4px 0}
+.fxHead label{display:flex;align-items:center;gap:10px;max-width:100%}
+.fxHead select{min-width:0}
+#fxTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:22px 0}
+#fxTabs a{position:relative;isolation:isolate;display:flex;align-items:center;gap:12px;padding:15px 13px;text-decoration:none;overflow:hidden;min-height:69px;color:#f4fff8;border-radius:14px;border:1px solid #62939699;--accent:#88efd2;background:radial-gradient(ellipse at 0% 110%,#2b757188,transparent 80%),#102d40}
+#fxTabs a:nth-child(2){--accent:#c0abff;background:linear-gradient(100deg,#403565,#202846)}
+#fxTabs a:nth-child(3){--accent:#ffc775;background:linear-gradient(100deg,#674131,#2d2c38)}
+#fxTabs a:nth-child(4){--accent:#ffa898;background:linear-gradient(100deg,#623448,#29243b)}
+#fxTabs a:nth-child(5){--accent:#8fcaff;background:linear-gradient(100deg,#204676,#172946)}
+#fxTabs a:nth-child(6){--accent:#ffdf78;background:linear-gradient(100deg,#4a5133,#133a37)}
+#fxTabs a::after{content:"";position:absolute;z-index:-1;width:92px;height:48px;right:-25px;top:-10px;border:1px solid var(--accent);border-radius:50%;opacity:.22;box-shadow:0 0 0 6px #133344,0 0 0 7px var(--accent),0 0 0 13px #163047,0 0 0 14px var(--accent);transform:rotate(-39deg)}
+@media(hover:hover){#fxTabs a:hover{border-color:var(--accent)}}
+#fxTabs a[aria-current]{border-color:var(--accent);box-shadow:inset 0 -4px var(--accent)}
+#fxTabs i{color:var(--accent);font-weight:850;font-style:normal;font-size:18px}
+#fxSub{margin:14px 0 18px}
+#fxPanel{display:grid;grid-template-columns:1.19fr 1fr;gap:18px;align-items:start}
+.fxStage,.fxBench,#fxCheck,#fxGate,#fxLabBook{border:1px solid #719d9988;border-radius:17px;background:#082732;padding:19px;min-width:0}
+.fxVision{min-width:0}
+.fxStage{padding:0;overflow:hidden;background:#061b2c}
+#futures canvas{width:100%;height:clamp(310px,30vw,411px);display:block;touch-action:pan-y;cursor:grab;outline-offset:-4px}
+#futures canvas:active{cursor:grabbing}
+.fxTools{justify-content:center;padding:12px 5px 4px;gap:6px}
+#futures button,#futures select{font-size:15px;padding:9px 12px;min-height:44px;max-width:100%;border-radius:10px}
+#futures button:disabled{cursor:default;opacity:.5}
+#futures .fxTools button,#futures .fxStep button{font-size:19px;line-height:1.25;min-width:44px;padding:7px}
+#futures .fxTools button:last-child{font-size:14px}
+#futures p{margin:10px 0 15px}
+#futures #fxHint{text-align:center;color:#c4dbdf;margin:6px 12px 13px;font-size:14px}
+#fxTitle{font-size:24px;margin:6px 0;color:var(--gold)}
+#fxTip{color:#bddbdf;font-size:14px}
+.fxPick{display:block;margin:12px 0}
+.fxPick select{width:100%;margin-top:5px}
+.fxStep{display:flex;flex-wrap:wrap;align-items:center;gap:5px;justify-content:space-between;border-top:1px solid #87cdb922;padding:8px 0;font-weight:650;font-size:15px}
+.fxStep>div{display:flex;align-items:center;gap:5px;margin-left:auto}
+#futures input{width:104px;min-height:44px;margin:0;padding:7px 4px;text-align:center;font-size:16px;appearance:textfield}
+#futures input::-webkit-inner-spin-button{appearance:none}
+.fxStep b{min-width:66px;text-align:center;color:var(--aqua)}
+.fxStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(141px,100%),1fr));gap:7px;margin:14px 0}
+.fxStats>div{font-size:14px;color:#bddbdf;background:#11384a;border:1px solid #57909d55;border-radius:11px;padding:10px}
+.fxStats strong{display:block;color:var(--aqua);font-size:20px;line-height:1.45}
+.fxNote{border-left:3px solid var(--gold);background:#ffe3920d;color:#fee9b5;margin:14px 0;padding:10px 14px;border-radius:0 10px 10px 0}
+.fxLink{display:inline-block;margin:5px 12px 8px 0}
+.fxBadge{color:#70f6a9}.fxBadge.b1{color:#fff283}.fxBadge.b2{color:#ffb877}.fxBadge.b3{color:#d1abff}
+.fxBars{margin-top:13px}
+.fxBars>div{display:grid;grid-template-columns:1fr auto;gap:5px;margin:9px 0;font-size:14px}
+.fxBars i{grid-column:1/-1;background:linear-gradient(90deg,#26b0ad,#94f4de);height:6px;border-radius:10px}
+.fxBars i+i{background:#ffda7e}
+.fxBars b{color:var(--gold)}
+.fxTrend{font-size:14px;color:#e2f5fb}.fxTrend svg{width:100%;fill:#e5fffa;font-size:13px}
+#fxInputs>button{display:block;width:100%;text-align:left;margin-bottom:9px}
+#fxInputs small{display:block;font-weight:500;font-size:13px;color:#bee2df;margin-top:4px}
+#fxCheck,#fxLabBook{margin:18px 0;background:#112e3e}
+#fxCheck strong,#fxCheck [role=status]{color:var(--gold)}
+#fxCheck [role=status]:not(:empty){margin-top:12px}
+#fxTrials{margin-top:12px}
+@media(max-width:950px){#fxPanel{grid-template-columns:1fr 1fr;gap:12px}#fxTabs{grid-template-columns:repeat(2,1fr)}.fxBench{padding:14px}}
+.fxJump{display:none}
+#fxObservation,#fxTabs{scroll-margin-top:16px}
+@media(max-width:790px){
+ .fxJump{display:block;margin:14px 0 0;width:100%}
+ #fxPanel{display:flex;flex-direction:column} .fxVision{display:contents}.fxBench,.fxStage,#fxObservation{width:100%}.fxStage{order:0}.fxBench{order:1}#fxObservation{order:2}#futures canvas{height:clamp(223px,68vw,390px)}
+}
+@media(max-width:525px){
+ #futures{padding:12px;font-size:15px}#fxTabs{gap:6px;margin:16px 0}#fxTabs a{font-size:14px;line-height:1.5;display:block;padding:10px;min-height:76px}#fxTabs i{font-size:13px;display:block}
+ #futures .fxTools{gap:3px}#futures .fxTools button{min-width:40px}#futures .fxTools button:last-child{min-width:78px}
+ #fxCheck,#fxLabBook{padding:13px}.fxStep>span{font-size:14px}
+ #fxTabs a:lang(km){line-height:1.9}.fxHead label{display:block;width:100%}.fxHead select{display:block;margin-top:5px;width:100%}
+}

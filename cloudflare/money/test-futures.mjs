@@ -1,0 +1,56 @@
+// Run with node cloudflare/money/test-futures.mjs, no browser or network needed.
+import assert from 'node:assert/strict'
+import vm from 'node:vm'
+import fs from 'node:fs'
+import {moneyData} from './build.mjs'
+const modules=['base','catalog','city','policies','meaning','challenges']
+const src=modules.map(n=>fs.readFileSync(new URL('./futures/'+n+'.js',import.meta.url),'utf8')).join('\n')
+for (const lang of ['en','km']){
+ const html=moneyData[lang]
+ assert(html.indexOf('id="futures"')>html.indexOf('id="quiz"'))
+ assert(html.indexOf('bfiworldgame.com')>html.indexOf('id="futures"'))
+ assert(html.includes('computing-automation-next-v1.js'))
+ const root={dataset:{},querySelector:()=>({})}
+ const document={documentElement:{lang},getElementById:()=>root,querySelector:()=>({})}
+ vm.runInNewContext(src+`
+  let scene,output
+  view=(...args)=>output=args.join(' ')
+  assert.equal(stages.length,6)
+  assert.equal(tech.length,15)
+  assert.equal(industry.length,10)
+  assert.equal(worlds.length,6)
+  assert.equal(models.length,10)
+  assert.equal(ideas.length,16)
+  assert.equal(events.length,10)
+  assert.equal(indicators.length,11)
+  assert.equal(hazards.length,9)
+  assert.equal(safeguards.length,10)
+  for(const x of [tasks,checks])assert(x.length===6&&x.every(r=>r.length===4))
+  const display=fn=>{
+   handlers=[];output=''
+   fn()
+   assert(output.length>50&&!/undefined|NaN|Infinity/.test(output))
+  }
+  for(L=0;L<4;L++){
+   for(tab=0;tab<6;tab++)for(sub=0;sub<tabs[tab].length;sub++)
+    display([cityLab,worldsLab,shareLab,riskLab,spaceLab,gameLab][tab])
+   tab=5;sub=0
+   for(const [target,moves] of ['0201110010','2001201121','1222221100'].entries()){
+    games[L]={target,moves:moves.split('').map(Number),previous:[]}
+    display(gameLab)
+    assert(output.includes(t('Goal reached','សម្រេចគោលដៅ')))
+    const results=playState(games[L].moves)
+    assert.equal(results.rows.length,10)
+    assert.equal(results.rows[9][0],2100)
+    assert(results.score.every(x=>x>=30&&x<=100))
+   }
+  }
+  for(const row of presets){
+   const e=economy(row,100,12)
+   assert(e.values.every(Number.isFinite))
+   assert.equal(e.trend.length,11)
+   assert(row[0]+row[1]<=100)
+  }
+ })()`,{document,assert})
+ console.log(lang,'passed all 4 levels, 10 economies and 3 winning game strategies')
+}
