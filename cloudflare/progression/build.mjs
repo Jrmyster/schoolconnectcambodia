@@ -13,7 +13,7 @@ const backdrop="const story=(()=>{\n"+read('../studio/models.js').split(' const 
 const pack={maps,catalog,steps,subjects:table('subjects'),clusters,css:read('style.css')}
 const common=read('laws.js')+'\n'+read('rules.js')+'\n'
 const engine=read('engine.js').replace('/*PAINT*/',()=>read('paint.js').replace('/*GEOMETRY*/',()=>read('geometry.js'))).replace('/*PLOT*/',()=>read('plot.js'))
-export const progression=";(()=>{'use strict';\nconst {maps,catalog,steps,subjects,clusters,css}="+JSON.stringify(pack)+'\n'+common+backdrop+engine+'\n'+read('mount.js')+'\n})()'
+export const progression=";(()=>{'use strict';\nconst {maps,catalog,steps,subjects,clusters,css}="+JSON.stringify(pack)+'\n'+common+backdrop+engine+'\n'+read('river.js')+'\n'+read('access.js').replace('/*LAKECSS*/',()=>JSON.stringify(read('access.css')))+'\n'+read('mount.js')+'\n})()'
 new vm.Script(progression)
 const keys=vm.runInNewContext(common+'Object.keys(custom).map(Number)')
 assert.equal(catalog.length,406)

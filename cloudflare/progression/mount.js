@@ -19,6 +19,7 @@ function sync(){
   if(root)shadowWatch.observe(root,{childList:true,subtree:true})
  }
  let anchor,buttons=[],km=document.documentElement.lang==='km'||(!cs&&/[ក-៿]/.test(q('.sixBar a, aside nav a')?.textContent||''))
+ lakeside(km)
  if(first<285){
   if(!q('.cxPlay'))anchor=q('.courses .cxNav')||q('.courses .cxLevels')
   buttons=document.querySelectorAll('.cxLevels button')
@@ -57,7 +58,8 @@ function sync(){
   schedule()
  }
  try{
-  start(el,index,level,km,choose,ids,!!opened)
+  if(index===281)classroom(el,level,km,choose,!!opened)
+  else start(el,index,level,km,choose,ids,!!opened)
   // Leave a single visible picker. Reflect completed challenge levels in the accessible status.
   if(selected>=0&&buttons.length===4&&Array.from(buttons).some(b=>b.getClientRects().length)||selected>=0&&q('.shortLevel')?.getClientRects().length){
    const levels=el.shadowRoot.getElementById('levels')
