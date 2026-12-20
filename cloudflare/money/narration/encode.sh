@@ -1,0 +1,4 @@
+set -eo pipefail
+keys=$(python -c "import json; x=json.load(open('timing.json'));print(','.join(str(r['start']/10) for i,r in enumerate(x) if i and r['scene']!=x[i-1]['scene']))")
+node ../cloudflare/money/deflation/render.cjs | ffmpeg -loglevel warning -y -f rawvideo -pix_fmt rgba -video_size 1280x720 -framerate 20 -i - -i mix.wav -vf "scale=out_color_matrix=bt709,format=yuv420p" -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:v libx264 -preset slow -crf 24 -threads 6 -g 360 -force_key_frames "$keys" -x264-params scenecut=0 -c:a aac -b:a 100k -ar 48000 -movflags +faststart -metadata title="Automation and deflation | When wages fall faster than prices" -metadata artist="School Connect Cambodia" -progress encode.log Automation-and-Deflation-v4.mp4
+wc -c Automation-and-Deflation-v4.mp4

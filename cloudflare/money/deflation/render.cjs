@@ -188,7 +188,7 @@ function draw(sec,i){
   break
  case 4:
   h('One falling price?')
-  for(let j=0;j<4;j++)enter(t,[.1,3.6,4.1,4.6][j],()=>{
+  for(let j=0;j<4;j++)enter(t,[.1,5.1,5.9,6.7][j],()=>{
    const x=69+j%2*285,y=256+Math.floor(j/2)*78
    box(x,y,267,65,15,'#213963')
    txt(['Rice','Clothing','Transport','Services'][j],x+14,y+45,32,paper,800,194)
@@ -203,7 +203,7 @@ function draw(sec,i){
   after(()=>{
    msg('Now  ·  riel',389,pale,31)
    bar(68,407,369,1-.25*ease(b*.69),gold,'150,000')
-   enter(b,1.43,()=>big('25% cheaper',520,gold,47))
+   enter(b,4.3,()=>big('25% cheaper',520,gold,47))
   })
   break
  case 6:
@@ -213,8 +213,8 @@ function draw(sec,i){
   msg(now?'Many applicants. Fewer jobs.':'Her old weekly pay',293,pale,37)
   after(()=>{
    msg(now?'25 hours × 8,000 riel':'40 hours × 10,000 riel',369,paper,43)
-   enter(b,1.76,()=>big(now?'= 200,000 riel':'= 400,000 riel',449,c,57))
-   enter(b,2.6,()=>msg(now?'Weekly wages down 50%':'Two baskets at 200,000 each',514,pale,35))
+   enter(b,4.32,()=>big(now?'= 200,000 riel':'= 400,000 riel',449,c,57))
+   enter(b,5.25,()=>msg(now?'Weekly wages down 50%':'Two baskets at 200,000 each',514,pale,35))
   })
   break
  }
@@ -229,11 +229,11 @@ function draw(sec,i){
   msg('Before',293,mint,40);msg('Now',446,gold,40)
   for(let j=0;j<2;j++){
    basket(423+196*j,274,.84,mint)
-   basket(423+196*j,429,.84,gold,ease(t*.75)*(j?1/3:1))
+   basket(423+196*j,429,.84,gold,ease((t-(j?3.9:0))*.9)*(j?1/3:1))
   }
   mid('2',919,307,90,mint)
   mid('Prices -25%   /   Pay -50%',921,191,33,pale,516)
-  enter(t,1.4,()=>{mid('1',886,463,90,gold);mid('1',950,415,39,gold);line(927,429,973,429,4,gold);mid('3',950,471,39,gold)})
+  enter(t,4.2,()=>{mid('1',886,463,90,gold);mid('1',950,415,39,gold);line(927,429,973,429,4,gold);mid('3',950,471,39,gold)})
   after(()=>big('A third less buying power',535,rose,43))
   break
  case 10:
@@ -242,8 +242,8 @@ function draw(sec,i){
   after(()=>{
    msg('Before',365,pale,31);msg('Now',438,pale,31)
    bar(215,335,299,.25*ease(b),mint,'25%')
-   bar(215,408,299,.5*ease(b-.65),rose,'50%')
-   enter(b,2,()=>msg('Only 100,000 riel left.',516,rose,40))
+   bar(215,408,299,.5*ease(b-2.55),rose,'50%')
+   enter(b,3.9,()=>msg('Only 100,000 riel left.',516,rose,40))
   })
   break
  case 11:
@@ -264,7 +264,7 @@ function draw(sec,i){
  case 13:
   pair('Two reasons','prices fall',gold,228)
   msg('First, lower costs.',386,mint,40)
-  enter(t,2.8,()=>msg('Then, fewer buyers.',447,rose,40))
+  enter(t,5.1,()=>msg('Then, fewer buyers.',447,rose,40))
   after(()=>big('A deflationary spiral?',522,gold,45))
   for(let j=0;j<4;j++){
    const a=j*T/4-T/4
