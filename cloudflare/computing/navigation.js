@@ -43,7 +43,8 @@ const {subjects,topics,games}=db
 const labs=labList.concat(topics.map(a=>a[0]),games.slice(-3))
 const studyRows=courseData.cases.map((v,i)=>['#inquiry/'+v[0],courseData.paths[i][0],v[1],v[0].replaceAll('-',' ')])
 const studyIndex=['#inquiry','Knowledge library','បណ្ណាល័យចំណេះដឹង','Cambodia cases research library studies knowledge inquiry 48 lessons']
-const rows=[...labs,...cs,...subjects,...topics.flat(),...other,...games,studyIndex,...studyRows]
+const seriesRow=['#learn/math/sequences-and-series','Sequences and Series','ស្វ៊ីត និងស៊េរី','ស៊េរី ស្វីត ផលបូក លំដាប់ លីមីត ស៊េរីអនន្ត calculus mathematics arithmetic geometric sequence series sums sigma convergence divergence harmonic Taylor power']
+const rows=[seriesRow,...labs,...cs,...subjects,...topics.flat(),...other,...games,studyIndex,...studyRows]
 const byId=new Map(rows.map(r=>[r[0],r]))
 const route=()=>isCS?'@'+(location.hash.slice(1)||'pc'):location.hash||'#home'
 const url=id=>id==='/scc-study/computing-automation'?id+t('','?lang=km'):id.startsWith('@')?(isCS?'':comp+'?lang='+t('en','km'))+'#'+id.slice(1):id.startsWith('#')?(isCS?home:'')+id:id
@@ -171,7 +172,7 @@ document.addEventListener('submit',e=>{if(!popup.hidden&&e.target.closest('.look
 document.addEventListener('pointerdown',e=>{if(!popup.contains(e.target)&&!e.target.closest('.lookup'))hidePopup()},true)
 window.addEventListener('scroll',position,{passive:true})
 window.addEventListener('resize',position)
-const plan=i=>i===4?['@pc','#learn/computing/lab','@mos','@lesson-3','#learn/computing/computer-programming','@lesson-1','@lesson-2',...cs.slice(3).map(r=>r[0])]:topics[i].slice(1).map(r=>r[0])
+const plan=i=>i===4?['@pc','#learn/computing/lab','@mos','@lesson-3','#learn/computing/computer-programming','@lesson-1','@lesson-2',...cs.slice(3).map(r=>r[0])]:topics[i].slice(1).flatMap(r=>r[0]==='#learn/math/calculus-ii'?[r[0],seriesRow[0]]:[r[0]])
 const subjectIndex=id=>id.startsWith('@')?4:subjects.findIndex(r=>id===r[0]||id.startsWith(r[0]+'/'))
 const subjectOfDay=id=>id.startsWith('@')?4:subjects.findIndex(([uri])=>id.startsWith(uri+'/'))
 const finished=()=>record('nav.finished')
@@ -201,6 +202,7 @@ function setLevel(n){
  if(b&&b.getAttribute('aria-pressed')!=='true')b.click()
 }
 function easy(){
+ if(route()===seriesRow[0]&&$('#sqLevels button')){modal.close();$('#sqLevels button').click();return}
  const idx=subjectIndex(route())
  if(idx<0||!levelButtons().length)return choosePath()
  setLevel(0)
@@ -212,6 +214,7 @@ function toast(txt){
  const box=make('div','sc scToast');box.setAttribute('role','status');box.textContent=txt;($('dialog[open]:not(.scDialog)')||document.body).append(box);setTimeout(()=>box.remove(),2200)
 }
 function goQuiz(){
+ if(route()===seriesRow[0]&&$('#sqQuiz'))return $('#sqQuiz').scrollIntoView({block:'start'})
  const b=$('.cxNav button:nth-child(2)'),q=$('#lesson[open] #quiz')
  if(q){q.scrollIntoView({block:'start'});return}
  if(b){b.click();b.scrollIntoView({block:'center'});return}
@@ -362,6 +365,7 @@ function mountSchoolMark(){
  </g></svg>`
 }
 /*INQUIRY*/
+/*SERIES*/
 function sync(){
  if(!isCS)mountSchoolMark()
  const main=$('main')
@@ -409,7 +413,7 @@ function sync(){
  slot('Guide',$('.courses .shortLevel')||$('.courses .cxLevels'),guide(i),'before',key+finished().length)
  }else $('#scGuide')?.remove()
  if(i>=0&&id!==subjects[i][0]&&byId.has(id)){
- const container=$('.courses')
+ const container=id===seriesRow[0]?null:$('.courses')
  if(container)slot('Lesson',container,actions(id,i),'append',key)
  }else $('#scLesson')?.remove()
  if(['#progress','#recent','#saved'].includes(id)){
@@ -420,6 +424,7 @@ function sync(){
  slot('Continue',$('.hero'),'<div class="scStrip">'+(last?a(last,t('Resume · ','បន្ត · ')+name(byId.get(last))):a('#subjects',t('Browse subjects','មើលមុខវិជ្ជា')))+btn('paths',t('Choose a path','ជ្រើសផ្លូវសិក្សា'))+'</div>','after',key+last)
  }else $('#scContinue')?.remove()
  syncKnowledge(id,i,main)
+ syncSeries(id,main)
  applyFilter()
  }
  try{
@@ -429,6 +434,7 @@ function sync(){
 }
 let scheduled=false
 function refresh(){if(!scheduled){scheduled=true;requestAnimationFrame(()=>{scheduled=false;sync()})}}
+new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
 new MutationObserver(refresh).observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['open','lang','aria-pressed']})
 addEventListener('hashchange',refresh);addEventListener('pageshow',()=>{prevLevelNode=null;refresh()})
 addEventListener('storage',e=>{if(e.key==='scc.nav.level'){prevLevelNode=null;refresh()}})

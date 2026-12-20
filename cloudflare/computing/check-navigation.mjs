@@ -24,6 +24,9 @@ assert.match(res.headers.get('content-type'),/javascript/)
 const cut=(a,b)=>{assert.ok(code.indexOf(a)>=0&&code.indexOf(b)>code.indexOf(a),a);return code.slice(code.indexOf(a),code.indexOf(b))}
 const script=[cut('const db=','const $='),'let trial=false,isCS=false,biologyOn=true;const home="/",comp="/scc-study/computing";',cut('let km=false','const titles='),cut('const plan=i=>','const finished='),';({db,cs,byId,labs,rank,plan,subjectIndex,category,canonical})'].join('\n')
 const {db,cs,byId,labs,rank,plan,subjectIndex,category,canonical}=vm.runInNewContext(script,{location:{origin:root}})
+const seriesId='#learn/math/sequences-and-series'
+assert.equal(plan(0)[plan(0).indexOf('#learn/math/calculus-ii')+1],seriesId)
+for(const query of ['Sequences and Series','ស្វ៊ីត និងស៊េរី','geometric series'])assert.equal(rank(query)[0]?.[0],seriesId)
 assert.equal(cs.length,22)
 assert.equal(db.subjects.length,16)
 assert.equal(db.games.length,39)

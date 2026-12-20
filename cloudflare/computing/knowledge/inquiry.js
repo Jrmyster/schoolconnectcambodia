@@ -48,7 +48,7 @@ const syncKnowledge=(()=>{
   if(!q&&!kind){hits.replaceChildren();return}
   if(reset){
    page=0
-   const pools=[studyRows,flat,directory.legacy,directory.studio.map((n,i)=>['#lab3-'+(i+1),n,directory.legacy[i]?.[2]||'',directory.legacy[i]?.[1]||'']),cs,games,directory.videos.map(([id,n])=>['https://www.youtube.com/watch?v='+id,n,n])]
+   const pools=[studyRows,flat.concat([seriesRow]),directory.legacy,directory.studio.map((n,i)=>['#lab3-'+(i+1),n,directory.legacy[i]?.[2]||'',directory.legacy[i]?.[1]||'']),cs,games,directory.videos.map(([id,n])=>['https://www.youtube.com/watch?v='+id,n,n])]
    found=pools.flatMap((pool,i)=>kind&&kind!==i+1?[]:pool.filter(r=>q.split(' ').every(w=>normalized(r.join(' ')).includes(w))).map(r=>[r,i+1]))
   }
   hits.innerHTML='<p aria-live="polite">'+found.length+' '+t('results','លទ្ធផល')+(found.length?' · '+(page*pageSize+1)+'–'+Math.min(found.length,(page+1)*pageSize):'')+'</p><div class="kGrid">'+found.slice(page*pageSize,(page+1)*pageSize).map(([r,k])=>'<a class="kCard" href="'+esc(url(r[0]))+'" '+(k===7?'target="_blank" rel="noopener noreferrer"':'')+'><span>'+esc($('#kType').options[k].text)+'</span><b>'+esc(k===4?r[1]:name(r))+'</b>'+(r[2]&&(!km||k===4)&&r[1]!==r[2]?'<em>'+esc(r[2])+'</em>':'')+'</a>').join('')+'</div><div class="kRow">'+(page?button('previous',t('Previous','មុន')):'')+((page+1)*pageSize<found.length?button('next',t('Next','បន្ទាប់')):'')+button('clear',t('Clear','សម្អាត'))+'</div>'
