@@ -3,7 +3,7 @@
 'use strict'
 const biologyOn=document.currentScript.hasAttribute('data-biology')
 const trial=document.currentScript.hasAttribute('data-trial')
-const db=/*INDEX*/,cs=/*CS*/,css=/*CSS*/
+const db=/*INDEX*/,courseData=/*CURRICULUM*/,cs=/*CS*/,css=/*CSS*/
 const $=(s,p=document)=>p?.querySelector(s), all=(s,p=document)=>[...(p?.querySelectorAll(s)||[])]
 const isCS=!!$('#world')&&!!$('#tierPicker')
 const root=isCS?document.body:$('#root')
@@ -40,7 +40,9 @@ const other=[
 ]
 const {subjects,topics,games}=db
 const labs=labList.concat(topics.map(a=>a[0]),games.slice(-3))
-const rows=[...labs,...cs,...subjects,...topics.flat(),...other,...games]
+const studyRows=courseData.cases.map((v,i)=>['#inquiry/'+v[0],courseData.paths[i][0],v[1],v[0].replaceAll('-',' ')])
+const studyIndex=['#inquiry','Knowledge library','បណ្ណាល័យចំណេះដឹង','Cambodia cases research library studies knowledge inquiry 48 lessons']
+const rows=[...labs,...cs,...subjects,...topics.flat(),...other,...games,studyIndex,...studyRows]
 const byId=new Map(rows.map(r=>[r[0],r]))
 const route=()=>isCS?'@'+(location.hash.slice(1)||'pc'):location.hash||'#home'
 const url=id=>id.startsWith('@')?(isCS?'':comp+'?lang='+t('en','km'))+'#'+id.slice(1):id.startsWith('#')?(isCS?home:'')+id:id
@@ -186,8 +188,8 @@ function menuView(k){
  if(k==='find')return find()
  if(k==='help')return khmey()
  if(k==='schools')return show(title,'<div class="scGrid">'+links(['#map','#feed','/needs','/login','/school-inbox'].slice(0,4))+a('/school-inbox',t('School inbox','ប្រអប់សារ'))+a('#donations',t('Support schools','គាំទ្រសាលា'))+'</div>',k)
- if(k==='explore')return show(title,'<div class="scGrid">'+(!isCS?btn('launch',t('Open 3D viewer','បើកគំរូ 3D')):'')+links(['#projects','#films'])+btn('paths',t('Guided paths','ផ្លូវសិក្សា'))+'</div>'+section(t('Interactive labs','មន្ទីរពិសោធន៍'),labs.map(r=>a(r[0],name(r))).join('')),k)
- show(title,'<div class="scGrid">'+links(['#saved','#recent','#pages','#teacher','#projects','#films','/login'])+btn('paths',t('Guided paths','ផ្លូវសិក្សា'))+(isCS?'':btn('prefs',t('Display settings','ការកំណត់ការបង្ហាញ'))+btn('sidebar',t('Toggle sidebar','បិទឬបើករបារចំហៀង')))+a('#report',t('Report a problem','រាយការណ៍បញ្ហា'))+'</div>'+section(t('Saved here','បានរក្សាទុកនៅទីនេះ'),links(pinned().slice(0,10)))+section(t('Recently opened','បានបើកថ្មីៗ'),links(recent().slice(0,4))),k)
+ if(k==='explore')return show(title,'<div class="scGrid">'+(!isCS?btn('launch',t('Open 3D viewer','បើកគំរូ 3D')):'')+links(['#inquiry','#projects','#films'])+btn('paths',t('Guided paths','ផ្លូវសិក្សា'))+'</div>'+section(t('Interactive labs','មន្ទីរពិសោធន៍'),labs.map(r=>a(r[0],name(r))).join('')),k)
+ show(title,'<div class="scGrid">'+links(['#inquiry','#saved','#recent','#pages','#teacher','#projects','#films','/login'])+btn('paths',t('Guided paths','ផ្លូវសិក្សា'))+(isCS?'':btn('prefs',t('Display settings','ការកំណត់ការបង្ហាញ'))+btn('sidebar',t('Toggle sidebar','បិទឬបើករបារចំហៀង')))+a('#report',t('Report a problem','រាយការណ៍បញ្ហា'))+'</div>'+section(t('Saved here','បានរក្សាទុកនៅទីនេះ'),links(pinned().slice(0,10)))+section(t('Recently opened','បានបើកថ្មីៗ'),links(recent().slice(0,4))),k)
 }
 function levelButtons(){return all(isCS?'#tierPicker button':'.cxLevels button')}
 function setLevel(n){
@@ -355,6 +357,7 @@ function mountSchoolMark(){
  </g>`).join('')}
  </g></svg>`
 }
+/*INQUIRY*/
 function sync(){
  if(!isCS)mountSchoolMark()
  const main=$('main')
@@ -412,6 +415,7 @@ function sync(){
  const last=recent()[0]
  slot('Continue',$('.hero'),'<div class="scStrip">'+(last?a(last,t('Resume · ','បន្ត · ')+name(byId.get(last))):a('#subjects',t('Browse subjects','មើលមុខវិជ្ជា')))+btn('paths',t('Choose a path','ជ្រើសផ្លូវសិក្សា'))+'</div>','after',key+last)
  }else $('#scContinue')?.remove()
+ syncKnowledge(id,i,main)
  applyFilter()
  }
  try{
@@ -421,7 +425,7 @@ function sync(){
 }
 let scheduled=false
 function refresh(){if(!scheduled){scheduled=true;requestAnimationFrame(()=>{scheduled=false;sync()})}}
-new MutationObserver(refresh).observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['open','lang']})
+new MutationObserver(refresh).observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['open','lang','aria-pressed']})
 addEventListener('hashchange',refresh);addEventListener('pageshow',()=>{prevLevelNode=null;refresh()})
 addEventListener('storage',e=>{if(e.key==='scc.nav.level'){prevLevelNode=null;refresh()}})
 sync()

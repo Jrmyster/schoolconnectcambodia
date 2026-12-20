@@ -9,7 +9,7 @@ const catalog=/*LINK*/
 const navigation=/*NAV*/
 const earth=/*EARTH*/
 const live=/*LIVE*/
-const asset=path+'-nav-r17.js'
+const asset=path+'-nav-r19.js'
 const studio=/*STUDIO*/
 const biology=/*BIO*/
 const showBiology=/*BIOACTIVE*/
@@ -200,7 +200,7 @@ export default {
   if(p===path+'-earth-v1.js')return send(earth,'application/javascript; charset=utf-8',head,'no-cache')
   if(p===path+'-studio-v3.js'||p===path+'-studio-v2.js'||p===path+'-studio-v1.js')return send(studio,'application/javascript; charset=utf-8',head,'no-cache')
   if(p==='/assets/gamebar-2b96d1926330.js'||p==='/scc-study/assets/gamebar-2b96d1926330.js'||p===path+'-bar-check.js')return send(sharedBar,'application/javascript; charset=utf-8',head,'no-cache')
-  if(p===asset||p===path+'-nav-r16.js'||p===path+'-nav-r15.js'||p===path+'-nav-r14.js'||p===path+'-nav-r13.js'||p===path+'-nav-r12.js'||p===path+'-nav-r11.js'||p===path+'-nav-r10.js'||p===path+'-nav-r9.js'||p===path+'-nav-r8.js'||p===path+'-nav-r7.js'||p===path+'-nav-r6.js'||p===path+'-nav-r5.js'||p===path+'-nav-r4.js'||p===path+'-nav-r3.js'||p===path+'-nav-r2.js')return send(navigation,'application/javascript; charset=utf-8',head,'no-cache')
+  if(p===asset||p===path+'-nav-r17.js'||p===path+'-nav-r16.js'||p===path+'-nav-r15.js'||p===path+'-nav-r14.js'||p===path+'-nav-r13.js'||p===path+'-nav-r12.js'||p===path+'-nav-r11.js'||p===path+'-nav-r10.js'||p===path+'-nav-r9.js'||p===path+'-nav-r8.js'||p===path+'-nav-r7.js'||p===path+'-nav-r6.js'||p===path+'-nav-r5.js'||p===path+'-nav-r4.js'||p===path+'-nav-r3.js'||p===path+'-nav-r2.js')return send(navigation,'application/javascript; charset=utf-8',head,'no-cache')
   if(p===path+'-pilot')return send(enhance(lab,true),'text/html; charset=utf-8',head,'no-store')
   if(p===path||p===path+'/'||p===path+'.html'||(p==='/'&&u.hostname.endsWith('.workers.dev')))return send(live?enhance(lab):lab,'text/html; charset=utf-8',head,'no-cache')
   if(p===path+'-logo-b75614ea.webp')return send(Uint8Array.from(atob(schoolMark),c=>c.charCodeAt(0)),'image/webp',head,'public, max-age=31536000, immutable')

@@ -1,0 +1,68 @@
+{
+ "/technology/water-filtration": {
+  "Three engineered stages — physical, chemical, and molecular — turn cloudy river water into safe drinking water. Read how each stage works, then build your own filter stack in the simulator below.": "Explore how sand, carbon and reverse osmosis (RO) separate different substances. This model cannot establish that water is safe to drink.",
+  "ដំណាក់​កាល​វិស្វកម្ម​បី — រូបវន្ត គីមី និង​ម៉ូលេគុល — បំ​ប្លែង​ទឹក​ទន្លេ​ដែល​មាន​ល្បាប់​ឱ្យ​ទៅ​ជា​ទឹក​ផឹក​សុវត្ថិភាព។ អាន​អំពី​ដំណាក់​កាល​នី​មួយៗ​ដំណើរការ​យ៉ាង​ដូច​ម្ដេច រួច​សាង​សង់​ជួរ​តម្រង​ផ្ទាល់​ខ្លួន​នៅ​ក្នុង​ឧបករណ៍​សាក​ល្បង​ខាង​ក្រោម។": "ស្វែងយល់ពីតួនាទីខ្សាច់ កាបូន និងភ្នាស RO ក្នុងការបំបែកសារធាតុផ្សេងៗ។ គំរូនេះមិនអាចបញ្ជាក់ថាទឹកមានសុវត្ថិភាពសម្រាប់ផឹកបានទេ។",
+  "Water that comes out of an RO system is approximately 99.9% pure H₂O — clean enough for hospitals, laboratories, and the bottled water you buy at the store. The trapped impurities — bacteria, viruses, salts, lead, arsenic — are flushed away as a separate waste stream.": "A reverse osmosis membrane can reduce many dissolved substances. Results depend on the specific contaminant, pressure, equipment and maintenance. Check the system’s specifications and appropriate water tests. Clear water can still contain harmful germs or chemicals.",
+  "ទឹក​ដែល​ចេញ​ពី​ប្រព័ន្ធ RO គឺ​ប្រហែល ៩៩.៩% ជា H₂O បរិសុទ្ធ — ស្អាត​ល្មម​សម្រាប់​មន្ទីរ​ពេទ្យ មន្ទីរ​ពិសោធន៍ និង​ទឹក​ដប​ដែល​អ្នក​ទិញ​នៅ​ហាង។ សារ​ធាតុ​បំពុល​ដែល​ត្រូវ​បាន​ចាប់ — បាក់តេរី មេរោគ អំបិល សំណ អាសេនិច — ត្រូវ​បាន​បញ្ចេញ​ជា​ខ្សែ​សំណល់​ដាច់​ដោយ​ឡែក។": "ភ្នាស RO អាចកាត់បន្ថយសារធាតុរលាយជាច្រើន។ លទ្ធផលអាស្រ័យលើសារធាតុបំពុល សម្ពាធ ឧបករណ៍ និងការថែទាំ។ ត្រូវពិនិត្យលក្ខណៈឧបករណ៍ និងលទ្ធផលតេស្តទឹកសមស្រប។ ទឹកថ្លាក៏អាចមានមេរោគ ឬសារធាតុគីមីបង្កគ្រោះថ្នាក់ដែរ។",
+  "Complete Filtration: Pure H₂O achieved.": "Model complete. This shows the order of the filters only. Drinking safety is unknown. Which contaminants would you need to test for?",
+  "ការ​ចម្រោះ​ពេញ​លេញ៖ ទឹក H₂O បរិសុទ្ធ​សម្រេច​បាន។": "គំរូរួចរាល់។ នេះបង្ហាញតែលំដាប់តម្រងប៉ុណ្ណោះ។ មិនទាន់ដឹងថាទឹកនេះអាចផឹកបានទេ។ តើត្រូវធ្វើតេស្តរកសារធាតុបំពុលអ្វីខ្លះ?",
+  "Perfect! · ល្អ​ឥត​ខ្ចោះ!": "Correct sequence · លំដាប់ត្រឹមត្រូវ",
+  "ល្អ​ឥត​ខ្ចោះ! · Perfect!": "លំដាប់ត្រឹមត្រូវ · Correct sequence"
+ },
+ "/well-being/survival-skills": {
+  "Always boil stream water for at least one full minute before drinking.": "Use a verified safe supply. Boiling can kill germs but cannot make water containing toxic chemicals safe. Follow local public health guidance.",
+  "ត្ម្រូវឱ្យដាំទឹកស្ទឹងឱ្យពុះយ៉ាងតិច 1 នាទីពេញ មុននឹងផឹក។": "ប្រើប្រភពទឹកដែលបានបញ្ជាក់ថាមានសុវត្ថិភាព។ ការដាំទឹកឱ្យពុះអាចសម្លាប់មេរោគ ប៉ុន្តែមិនអាចធ្វើឱ្យទឹកដែលមានសារធាតុគីមីពុលមានសុវត្ថិភាពបានទេ។ អនុវត្តតាមការណែនាំរបស់អាជ្ញាធរសុខាភិបាល។",
+  "shake a green stalk; if you hear sloshing, cut it carefully — water trapped inside fresh, healthy bamboo is usually much cleaner than stream water. Drink only if it is clear and odourless, and boil it first whenever you can.": "Do not assume water collected from bamboo is safe. Appearance and smell cannot establish safety.",
+  "អង្រួនឫស្សីបៃតង បើអ្នកលឺសំឡេងទឹក សូមកាត់ដោយប្រុងប្រយ័ត្ន — ទឹកនៅខាងក្នុងឫស្សីស្រស់ៗមានសុខភាពល្អ ជាធម្មតាស្អាតជាងទឹកស្ទឹងច្រើន។ ផឹកបានតែបើទឹកថ្លា និងគ្មានក្លិន ហើយដាំវាជាមុនរាល់ពេលដែលអ្នកអាច។": "កុំសន្មតថាទឹកក្នុងឫស្សីអាចផឹកបាន។ ពណ៌ និងក្លិនមិនអាចបញ្ជាក់សុវត្ថិភាពទឹកបានទេ។",
+  "cut a banana stem near the base; the bowl-shaped stump fills with watery sap from the roots within an hour. The first bowl is bitter — scoop it out; the second and third refills are mild and usually safe. Boil if you have a way to.": "Sap collected from a stem is not a verified drinking-water supply. Refilling a stem does not establish safety.",
+  "កាត់ដើមចេកនៅជិតគល់ ស្រមោលទ្រូងដែលនៅសល់នឹងពេញដោយជាតិទឹកពីឫសក្នុងរយៈពេលប្រមាណ 1 ម៉ោង។ ចានដំបូងជូរ — ស្រង់ចោល។ ការពេញឡើងវិញលើកទីពីរ និងទីបី ស្រាល និងជាធម្មតាសុវត្ថិភាព។ ដាំបើអ្នកមានវិធី។": "ទឹករុក្ខជាតិពីដើមចេកមិនមែនជាប្រភពទឹកផឹកដែលបានបញ្ជាក់សុវត្ថិភាពទេ ទោះបីជាមានទឹកហូរចេញម្តងទៀតក៏ដោយ។",
+  "Never drink from still puddles or muddy ponds without boiling — they can carry leptospirosis and worse.": "Avoid untreated surface water. Neither clarity nor boiling alone rules out chemical contamination.",
+  "កុំផឹកពីទឹកភក់ឈរ ឬបឹងភក់ដោយមិនដាំ — វាអាចមានជំងឺឡិបតូស្ពីរ៉ូស និងអាក្រក់ជាងនេះ។": "ជៀសវាងទឹកផ្ទៃដីដែលមិនបានសម្អាត។ ទឹកថ្លា ឬទឹកដែលបានដាំពុះតែប៉ុណ្ណោះ ក៏អាចមានសារធាតុគីមីបំពុលដែរ។",
+  "FREE & USUALLY SAFE": "UNVERIFIED WATER SOURCES",
+  "ឥតតម្លៃ និងជាធម្មតាសុវត្ថិភាព": "ប្រភពទឹកមិនទាន់ផ្ទៀងផ្ទាត់"
+ },
+ "/physics/waves": {
+  "Sound travels faster through denser materials, where particles can pass the vibration along quickly.": "Sound speed depends on stiffness and density. In a fluid v = √(B/ρ), with bulk modulus B and density ρ. At fixed B, quadrupling density halves speed. The materials above differ in both properties.",
+  "សំឡេងធ្វើដំណើរលឿនជាងតាមរយៈសម្ភារៈដែលក្រាស់ ដែលភាគល្អិតអាចបញ្ជូនការញ័របានយ៉ាងលឿន។": "ល្បឿនសំឡេងអាស្រ័យលើភាពរឹង និងដង់ស៊ីតេ។ ក្នុងអង្គធាតុរាវ ឬឧស្ម័ន v = √(B/ρ) ដែល B ជាម៉ូឌុលមាឌ និង ρ ជាដង់ស៊ីតេ។ បើ B ថេរ ហើយដង់ស៊ីតេកើនបួនដង ល្បឿនថយមកពាក់កណ្ដាល។"
+ },
+ "/space": {
+  " — the boiling point of water. Step into the shadow, and it crashes to ": " on some sunlit surfaces. Water boils near 100°C at one standard atmosphere. Its boiling point depends on pressure. Some shaded surfaces can cool to ",
+  " — ចំណុចពុះនៃទឹក។ ដើរចូលទៅក្នុងម្លប់វិញ វានឹងធ្លាក់ចុះមកត្រឹម ": " លើផ្ទៃខ្លះដែលត្រូវពន្លឺថ្ងៃ។ ទឹកពុះនៅប្រហែល 100°C ក្រោមសម្ពាធមួយបរិយាកាសស្តង់ដារ។ ចំណុចពុះអាស្រ័យលើសម្ពាធ។ ផ្ទៃខ្លះនៅក្នុងម្លប់អាចត្រជាក់ដល់ ",
+  "Astronauts wear a body-hugging suit woven with miles of tiny plastic pipes — about ": "A cooling garment carries water through small tubes. One design uses about ",
+  "អវកាសយានិកពាក់សម្លៀកបំពាក់រឹតរាងកាយដែលត្បាញដោយបំពង់ប្លាស្ទិកតូចៗរាប់ម៉ាយ — ប្រហែល ": "សម្លៀកបំពាក់បញ្ចុះកម្ដៅនាំទឹកតាមបំពង់តូចៗ។ គំរូមួយប្រើប្រវែងប្រហែល ",
+  "Space is a vacuum — there is no air at all. Without atmospheric pressure pushing against our bodies, the water inside our blood and tissues would instantly turn to gas and boil, even at normal body temperature.": "Space outside a spacecraft has extremely low pressure. At low pressure exposed moisture can boil at body temperature. A suit maintains pressure and supplies oxygen.",
+  "លំហអាកាសគឺជាសុញ្ញកាស — គ្មានខ្យល់សោះឡើយ។ បើគ្មានសម្ពាធបរិយាកាសរុញច្រានរាងកាយយើងទេ ទឹកនៅក្នុងឈាម និងជាលិកានឹងប្រែជាឧស្ម័នភ្លាមៗ ហើយពុះ បើទោះបីជានៅសីតុណ្ហភាពធម្មតារបស់រាងកាយក៏ដោយ។": "នៅខាងក្រៅយានអវកាស សម្ពាធទាបខ្លាំង។ នៅសម្ពាធទាប ទឹកដែលប៉ះផ្ទាល់នឹងបរិយាកាសនេះអាចពុះនៅសីតុណ្ហភាពរាងកាយ។ ឈុតអវកាសរក្សាសម្ពាធ និងផ្គត់ផ្គង់អុកស៊ីសែន។"
+ },
+ "/fossil-fuels": {
+  "Petrol is a hydrocarbon — carbon and hydrogen atoms locked together by chemical bonds. Those bonds store a lot of energy. When you mix it with oxygen and add a tiny spark, a fast chain-reaction releases all of that energy at once — making heat and a sudden burst of expanding gas.": "Petrol contains a mixture of hydrocarbons. A spark helps start combustion. Breaking bonds requires energy. Forming new bonds in carbon dioxide and water releases more energy than the bond changes in the reactants require. The net release heats the gases.",
+  "ប្រេងសាំងគឺជាខ្សែកាបូនអ៊ីដ្រូកាបោន — អាតូមកាបោន និងហ៊ីដ្រូសែនដែលជាប់នឹងគ្នាដោយចំណង។ ចំណងទាំងនេះផ្ទុកថាមពលច្រើន។ នៅពេលអ្នកលាយវាជាមួយអុកស៊ីសែន ហើយផ្ដល់ស្ប៉ាក់តូចមួយ ប្រតិកម្មស៊ីសេនថ្នាក់ខ្ពស់បាញ់ចេញឲ្យទាំងអស់គ្នា — ដោយបញ្ចេញកំដៅ និងបង្កើតហ្គាសដែលរំពុះ។": "សាំងជាល្បាយអ៊ីដ្រូកាបួ។ ផ្កាភ្លើងជួយចាប់ផ្ដើមចំហេះ។ ការផ្ដាច់សម្ព័ន្ធត្រូវការថាមពល។ ការបង្កើតសម្ព័ន្ធថ្មីក្នុងកាបូនឌីអុកស៊ីត និងទឹកបញ្ចេញថាមពលច្រើនជាងថាមពលដែលត្រូវប្រើដើម្បីផ្ដាច់សម្ព័ន្ធក្នុងអង្គធាតុប្រតិករ។ ថាមពលសុទ្ធដែលបញ្ចេញធ្វើឱ្យឧស្ម័នឡើងកម្ដៅ។"
+ },
+ "/biology": {
+  "A gene is a short stretch of DNA that codes for one trait, like eye color or flower color. You inherit two copies of every gene — one from each parent. Some are dominant (always show), some are recessive (only show when both copies match).": "A gene contains instructions for a functional product, such as RNA or a protein. Many traits involve several genes and the environment. This flower model assumes two copies at one locus and complete dominance.",
+  "ហ្សែនគឺជាផ្នែកខ្លីនៃ DNA ដែលកំណត់លក្ខណៈមួយ ដូចជាពណ៌ភ្នែក ឬពណ៌ផ្កា។ អ្នកទទួលហ្សែននីមួយៗជាគូ — មួយពីឪ និងមួយពីម្តាយ។ ខ្លះមានឥទ្ធិពលលើស (បង្ហាញរហូត) ខ្លះទន់ខ្សោយ (បង្ហាញតែពេលគូដូចគ្នា)។": "ហ្សែនផ្ទុកព័ត៌មានសម្រាប់បង្កើតផលិតផលដែលមានមុខងារ ដូចជា RNA ឬប្រូតេអ៊ីន។ លក្ខណៈជាច្រើនអាស្រ័យលើហ្សែនច្រើន និងបរិស្ថាន។ គំរូផ្កានេះសន្មតថាមានច្បាប់ចម្លងពីរនៅទីតាំងហ្សែនតែមួយ និងមានភាពលុបពេញលេញ។",
+  "Pick the traits for your father, mother and yourself — then watch how the genes flow down to you.": "Use fictional characters. This simplified illustration cannot predict human traits or establish family relationships.",
+  "ជ្រើសរើសលក្ខណៈរបស់ឪពុក ម្តាយ និងខ្លួនអ្នក — រួចមើលថាតើហ្សែនធ្លាក់ចុះមកអ្នកយ៉ាងណា។": "ប្រើតួអង្គប្រឌិត។ គំរូសាមញ្ញនេះមិនអាចទាយលក្ខណៈមនុស្ស ឬបញ្ជាក់ទំនាក់ទំនងគ្រួសារបានទេ។"
+ },
+ "/science/biology/genetics-explorer": {
+  "Punnett Square Predictor": "Fictional beetles · one gene, complete dominance. Human eye color involves many genes.",
+  "ឧបករណ៍ទាយការ៉េ Punnett": "សត្វល្អិតប្រឌិត · ហ្សែនមួយ និងភាពលុបពេញលេញ។ ពណ៌ភ្នែកមនុស្សអាស្រ័យលើហ្សែនជាច្រើន។",
+  "Brown Eyes (B_)": "Brown shell (B_)",
+  "ភ្នែកពណ៌ត្នោត (B_)": "សំបកពណ៌ត្នោត (B_)",
+  "Blue Eyes (bb)": "Blue shell (bb)",
+  "ភ្នែកពណ៌ខៀវ (bb)": "សំបកពណ៌ខៀវ (bb)",
+  "Father's Genes": "Parent 1",
+  "ហ្សែនរបស់ឪពុក": "មេទី១",
+  "Mother's Genes": "Parent 2",
+  "ហ្សែនរបស់ម្តាយ": "មេទី២"
+ },
+ "/science/architecture": {
+  "every roof truss, every bridge, every Angkor temple lintel — they all use the same three tricks: triangulate, arch, dome. Strong buildings are not made of strong materials; they are made of strong shapes.": "a lintel spans an opening as a beam. An arch carries loads differently. Shape, material, span, supports and connections all matter. For a simple elastic beam, bending stiffness EI combines material stiffness E and section geometry I.",
+  "រាល់របងដំបូល រាល់ស្ពាន រាល់ធ្នឹមប្រាសាទនៅអង្គរ — សុទ្ធតែប្រើល្បិចបីដូចគ្នា ៖ ត្រីកោណកម្ម កោង និងដូម។ អគាររឹងមាំ មិនមែនបង្កើតពីសម្ភារៈរឹងមាំទេ — វាបង្កើតពីរូបរាងរឹងមាំ។": "ធ្នឹមលើទ្វារទ្របន្ទុកខុសពីក្លោងទ្វាររាងកោង។ រូបរាង សម្ភារៈ ប្រវែងចន្លោះទម្រ ទម្រ និងតំណភ្ជាប់សុទ្ធតែសំខាន់។ ភាពរឹងទប់ការពត់ EI រួមបញ្ចូលលក្ខណៈសម្ភារៈ E និងធរណីមាត្រមុខកាត់ I។"
+ },
+ "/study-center/philosophy": {
+  "Long before modern psychology existed, the Buddha was already mapping the human mind. Think of him not only as a religious figure, but as an ancient psychologist and philosopher who carefully studied how our thoughts, cravings, and habits create suffering — and how the same mind can be trained to find peace.": "The Four Noble Truths offer a philosophical and religious account of suffering. The chart below is an analogy, not a clinical diagnosis. Which ideas call for textual interpretation, which express values and which could be investigated by observation?",
+  "មុនពេលចិត្តវិទ្យាសម័យទំនើបកើតមាន ព្រះពុទ្ធបានធ្វើផែនទីនៃចិត្តមនុស្សរួចហើយ។ សូមគិតពីព្រះអង្គមិនត្រឹមតែជាបុគ្គលសាសនាប៉ុណ្ណោះទេ ប៉ុន្តែជាអ្នកចិត្តវិទ្យា និងទស្សនវិទូបុរាណ ដែលបានសិក្សាយ៉ាងម៉ត់ចត់ពីរបៀបដែលគំនិត តណ្ហា និងទម្លាប់របស់យើងបង្កើតការឈឺចាប់ — ហើយរបៀបដែលចិត្តដដែលនោះអាចបណ្តុះបណ្តាលឲ្យរកឃើញសន្តិភាព។": "អរិយសច្ចទាំងបួនបង្ហាញទស្សនៈព្រះពុទ្ធសាសនាអំពីទុក្ខ។ តារាងខាងក្រោមជាការប្រៀបធៀប មិនមែនជារោគវិនិច្ឆ័យទេ។ តើគំនិតណាខ្លះត្រូវការការបកស្រាយអត្ថបទ បង្ហាញតម្លៃ ឬអាចសិក្សាតាមការសង្កេត?",
+  "The Science of the Mind": "Buddhist perspectives on the mind",
+  "(Buddhist Philosophy: The Science of the Mind)": "(Buddhist perspectives on the mind)"
+ }
+}
