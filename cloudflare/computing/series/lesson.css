@@ -1,55 +1,168 @@
 main.sqOpen>.courses,.courses .cxTopics:has(>#sqLink)+button{display:none!important}
 main .courses a#sqLink{display:flex;gap:16px;align-items:center;justify-content:flex-start;border:1px solid #72d7cd;padding:15px 18px;border-radius:16px;margin:12px 0;background:linear-gradient(115deg,#0b574f,#193766 80%);color:#ffedbe;font-size:18px;line-height:1.5;text-decoration:none;overflow-wrap:anywhere}
 main .courses .cxTopics a#sqLink{flex-direction:column;align-items:flex-start;margin:0}
-#sqLink svg{width:80px;flex-shrink:0}
+#sqLink svg{width:80px;flex-shrink:0;height:auto!important}
 .cxTopics #sqLink svg{width:140px;max-width:90%;margin:8px auto}
 #sqLink small{display:block;color:#dcfffa;font-size:15px}
-main #sqPage{container-type:inline-size;background:radial-gradient(ellipse 70% 550px at 99% -8%,#524580,transparent),linear-gradient(147deg,#0b4445,#0d233b 43%,#171f38);color:#eefafa;font:500 17px/1.62 system-ui,sans-serif;width:100%;min-width:0;max-width:1160px;margin:12px auto 112px;padding:clamp(14px,2.6vw,36px);border:1px solid #547384;border-radius:21px;overflow-wrap:anywhere;text-align:left}
-main #sqPage:lang(km){font-family:"Noto Sans Khmer","Khmer UI",sans-serif;line-height:1.95}
+main #sqPage{
+ --space:clamp(16px,2.5vw,34px);--aqua:#72f3d8;--gold:#ffdb83;--ink:#09182d;
+ --hero:url('/scc-study/computing-day/series-sunset.webp');
+ container-type:inline-size;isolation:isolate;position:relative;overflow:clip;
+ background:radial-gradient(ellipse 84% 500px at 0 24%,#0f414b,transparent),radial-gradient(ellipse 70% 600px at 100% 10%,#4d285d,transparent),linear-gradient(160deg,#131936,#0d1e39 48%,#191b39 80%,#102b40);
+ color:#f2f6ff;font:500 16px/1.65 Inter,system-ui,sans-serif;
+ width:100%;min-width:0;max-width:1160px;margin:12px auto 112px;padding:0 var(--space) var(--space);border:1px solid #9eb2f549;border-radius:24px;overflow-wrap:anywhere;text-align:left;box-shadow:0 20px 45px #040c2138
+}
+main #sqPage:lang(km){font-family:"Kantumruy Pro","Noto Sans Khmer","Khmer UI",sans-serif;line-height:1.95}
 #sqPage,#sqPage *{box-sizing:border-box;min-width:0}
-main #sqPage header{display:flex;align-items:center;justify-content:space-between;position:static;background:none;color:inherit;gap:12px;padding:0;margin:0 0 12px}
-#sqPage header svg{width:20%;flex:none;filter:drop-shadow(0 8px 10px #07193150)}
-main #sqPage :is(h1,h2,h3){background:none;border:0;margin:12px 0;padding:0;color:#fff1c9;line-height:1.5;text-align:left;font-size:clamp(22px,3.2cqw,29px);letter-spacing:normal;text-transform:none}
-main #sqPage h1{font-size:clamp(27px,5.5cqw,50px)}
-main #sqPage h3{font-size:20px}
-main #sqPage p{font:inherit;color:inherit;margin:10px 0 16px}
-main #sqPage :is(a,summary){color:#8ef1df;cursor:pointer}
-main #sqPage summary{font-weight:bold;padding:10px 0}
-#sqPage .sqRow,#sqPage .sc{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
-main #sqPage :is(button,input){min-height:44px;min-width:43px;border-radius:11px;background:#193d52;border:1px solid #568392;color:white;padding:8px 14px;font-family:inherit;font-size:15px;line-height:1.65;font-weight:650;cursor:pointer;white-space:normal}
-main #sqPage button[aria-pressed=true],main #sqPage [data-sq=play]{background:#ffde90;color:#142838;border-color:#ffde90}
-main #sqPage :is(button,a,summary,input):focus-visible{outline:3px solid #ffaf74;outline-offset:2px}
-#sqPage button:disabled:not([aria-pressed]){opacity:.62}
-#sqPage .sqDef,#sqLab{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin:22px 0}
-#sqPage .sqDef>div,#sqPage article,#sqQuiz,#sqLab{padding:clamp(13px,2.3cqw,24px);border-radius:16px;background:#0d303f;border:1px solid #51848788}
-#sqPage .sqDef>div{border-left:4px solid #70ead8}
-#sqPage .sqDef>div+div{background:#313354;border-left-color:#ffd37b}
-#sqPage .sqDef :is(b,strong),#sqPage .sqNumbers b{display:block}
-#sqPage .sqDef b,#sqPage .sqNumbers{color:#7ff7de}
-#sqPage .sqDef>div+div b,#sqPage .sqNumbers div+div{color:#ffda85}
-#sqLab{grid-template-columns:1.85fr 1fr;background:linear-gradient(115deg,#0b2038,#142944);margin:12px 0;align-items:center;gap:22px}
-#sqPage .sqNumbers{display:grid;grid-template-columns:1fr 1fr;gap:5px;font-size:15px}
-#sqPage .sqNumbers b{font-size:clamp(19px,3.5cqw,31px);line-height:1.25}
-#sqChart svg{display:block;width:100%;margin-top:12px}
-#sqPage .sqKnobs label,#sqRule{display:block;margin:10px 0;color:#9fe5f4}
-main #sqPage #sqN{width:64px;padding:5px;text-align:center}
-main #sqPage #sqExpr,main #sqPage #sqExplain{color:#e3eeff;margin:8px 0;font-size:15px}
-#sqPage .sqFormula,#sqRule{font-size:clamp(17px,2.4cqw,22px);color:#ffdd94;font-weight:700}
+main #sqPage :is(h1,h2,h3){background:none;border:0;margin:0;padding:0;color:#fff9eb;line-height:1.35;text-align:left;font-family:"Plus Jakarta Sans","Kantumruy Pro",system-ui,sans-serif;font-weight:800;font-size:clamp(23px,3cqw,31px);letter-spacing:-.026em;text-transform:none}
+main #sqPage :is(h1,h2,h3):lang(km){line-height:1.7;letter-spacing:0}
+main #sqPage h3{font-size:20px;margin:15px 0}
+main #sqPage p{font:inherit;color:inherit;margin:9px 0 16px}
+main #sqPage :is(a,summary){color:var(--aqua);cursor:pointer}
+main #sqPage header{display:flex;align-items:center;position:relative;isolation:isolate;min-height:clamp(228px,26.5cqw,294px);background:#112845;color:inherit;padding:24px var(--space) 43px;margin:0 calc(-1 * var(--space));border:0;overflow:hidden}
+#sqPage header:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#101f39 0%,transparent 20%),linear-gradient(90deg,#071634cc 0%,#0615308c 28%,transparent 61%),var(--hero) 50% 52%/cover no-repeat}
+main #sqPage .sqTrail{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-weight:680;font-size:14px;text-shadow:0 1px 5px #080c25;margin-bottom:16px}
+main #sqPage .sqTrail a{color:#b3ffed;text-decoration:none}
+main #sqPage .sqTrail a:hover{text-decoration:underline}
+#sqPage .sqTrail i{font-style:normal;color:var(--gold)}
+main #sqPage h1{color:#fffdf0;text-shadow:0 3px 22px #0915369e;font-size:clamp(44px,6.2cqw,70px);letter-spacing:-.042em;line-height:1.06}
+main #sqPage h1:lang(km){font-size:clamp(34px,5.1cqw,55px);line-height:1.44}
+#sqPage h1 span{display:block;color:var(--gold)}
+#sqPage .sqRow,#sqPage .sc{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+main #sqPage :is(button,input){display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:42px;border-radius:12px;background:#213550;border:1px solid #526584;color:white;padding:8px 14px;font:inherit;font-size:15px;line-height:1.6;font-weight:650;cursor:pointer;white-space:normal;text-align:center;transition:background .16s,border-color .16s,box-shadow .16s}
+main #sqPage button[aria-pressed=true],main #sqPage [data-sq=play]{background:linear-gradient(110deg,#ffcc72,#ffe7a0);border-color:#ffde8b;color:#201b36}
+#sqPage button svg{height:auto!important;width:20px;flex:none;max-height:none;pointer-events:none}
+main #sqPage :is(button,a,summary,input):focus-visible{outline:3px solid #ffa571;outline-offset:3px}
+#sqPage button:disabled:not([aria-pressed]){opacity:.65}
+#sqPage button:not(:disabled):hover{border-color:#ddfff9;box-shadow:0 0 0 2px #bef8ff57}
+#sqPage #sqLevels,#sqPage #sqModes{display:grid;grid-template-columns:repeat(4,1fr)}
+#sqPage #sqLevels{position:relative;margin-top:-29px;gap:5px;border:1px solid #b6c9f352;padding:6px;border-radius:18px;background:#101d35f7;box-shadow:0 9px 22px #09102645}
+main #sqPage #sqLevels button{background:transparent;color:#e5edfc;border:1px solid transparent;padding:10px 6px;height:100%}
+#sqPage #sqLevels button svg{color:var(--aqua)}
+#sqPage #sqLevels button:nth-child(2) svg{color:#ffc56f}
+#sqPage #sqLevels button:nth-child(3) svg{color:#beabff}
+#sqPage #sqLevels button:nth-child(4) svg{color:#ff95c1}
+main #sqPage #sqLevels button:hover{background:#243556}
+main #sqPage #sqLevels button[aria-pressed=true]{background:linear-gradient(110deg,#ffd170,#ffe59a);color:#211c32;box-shadow:0 2px 10px #080f2d55}
+main #sqPage #sqLevels button[aria-pressed=true] svg{color:inherit}
+#sqPage .sqDef,#sqLab{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin:22px 0}
+#sqPage .sqDef>div{--accent:var(--aqua);display:flex;gap:18px;align-items:center;padding:clamp(16px,2.1cqw,25px);border:1px solid #58debf66;border-radius:18px;background:radial-gradient(ellipse at 0 100%,#13837270,transparent 85%),linear-gradient(135deg,#0e454a,#102b42)}
+#sqPage .sqDef>div+div{--accent:var(--gold);border-color:#ffbc6d66;background:radial-gradient(ellipse at 0 100%,#9e4b4b80,transparent 85%),linear-gradient(135deg,#63314d,#302344)}
+#sqPage .sqDef i{flex:none;display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;width:clamp(52px,6.2cqw,70px);aspect-ratio:1;border-radius:50%;font:italic 700 35px Georgia,serif;color:var(--accent);box-shadow:0 0 0 1px currentColor,inset 0 0 18px #ffffff15;background:#110e2d36}
+#sqPage .sqDef i sub{font-size:.56em;position:relative;top:8px}
+#sqPage .sqDef b,#sqPage .sqDef strong,#sqPage .sqNumbers b{display:block}
+#sqPage .sqDef b{font-size:20px;font-weight:780;line-height:1.6;color:var(--accent)}
+#sqPage .sqDef strong{margin-top:4px;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+#sqPage .sqIntro{margin:30px 0 20px}
+#sqPage .sqIntro p{max-width:80ch;color:#d6e6f7;font-size:17px}
+main #sqPage #sqModes button{--tint:#6cf3d8;display:flex;color:var(--tint);background:#08192c8a;border-color:color-mix(in srgb,var(--tint) 45%,transparent);min-height:48px;height:100%}
+main #sqPage #sqModes [data-sq=m1]{--tint:#ffd986}
+main #sqPage #sqModes [data-sq=m2]{--tint:#c5abff}
+main #sqPage #sqModes [data-sq=m3]{--tint:#ff9bbb}
+main #sqPage #sqModes button[aria-pressed=true]{color:#0f2137;background:var(--tint)}
+#sqPage #sqModes svg{stroke-width:2.5}
+#sqLab{grid-template-columns:minmax(0,1.85fr) minmax(310px,1fr);background:#0a172d;border:1px solid #667ba777;border-radius:20px;margin:14px 0;align-items:center;overflow:hidden;gap:0}
+#sqPage .sqPlot{padding:clamp(14px,2.4cqw,28px)}
+#sqPage .sqNumbers{display:grid;grid-template-columns:1fr 1fr;color:var(--aqua);font-size:15px;gap:10px;line-height:1.45}
+#sqPage .sqNumbers>div+div{color:var(--gold);border-left:1px solid #718dba50;padding-left:16px}
+#sqPage .sqNumbers em{display:inline-block;background:currentColor;border-radius:2px;width:8px;height:13px;vertical-align:middle;margin-right:7px}
+#sqPage .sqNumbers>div+div em{border-radius:50%;width:11px;height:11px}
+#sqPage .sqNumbers b{font-size:clamp(20px,3.2cqw,33px);line-height:1.25;font-weight:730;font-variant-numeric:tabular-nums}
+#sqChart svg{display:block;width:100%;height:auto!important;max-height:none;margin-top:12px}
+#sqPage .sqKnobs{background:linear-gradient(140deg,#28345b,#122a47);padding:clamp(16px,2.1cqw,23px);align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+#sqPage .sqKnobs label,#sqRule{display:block;margin:11px 0 6px;color:#bfeafa;font-weight:650}
+#sqPage #sqN{width:60px;cursor:text;padding:5px;font-size:16px;background:#0a1c35}
+main #sqPage .sqKnobs button{padding:7px 10px}
+main #sqPage :is([data-sq=less],[data-sq=more]){font-size:20px;line-height:1}
+main #sqPage #sqParams button[aria-pressed=true]{background:#75f1da;border-color:#75f1da;color:#0d2035}
+main #sqPage #sqExpr,main #sqPage #sqExplain{color:#e5ecff;margin:12px 0;font-size:15px;font-variant-numeric:tabular-nums}
+main #sqPage #sqExpr{background:#152744;padding:10px 14px;border-radius:12px;margin-bottom:0;text-align:center}
+#sqPage .sqFormula,#sqPage #sqRule{font-size:clamp(18px,2.4cqw,23px);color:#ffe4a0;font-weight:700;line-height:1.6;margin:0}
+main #sqPage [data-sq=reset]{background:none;border:none;padding:6px 4px;color:#b6f7e7}
 #sqPage table{width:100%;text-align:center;font-size:15px;font-variant-numeric:tabular-nums}
 #sqPage table :is(td,th){color:#f2fefe;background:#123346;padding:4px}
+#sqPage table th{color:var(--aqua)}
 #sqPage #sqValues>div{max-height:310px;overflow:auto}
-#sqPage article,#sqQuiz{margin:18px 0;background:#182f49}
-#sqPage #sqQuiz{background:#103944;scroll-margin-top:100px}
-#sqPage .scStrip{flex:auto}
-@container(max-width:760px){
- #sqLab,#sqPage .sqDef{grid-template-columns:1fr;gap:9px}
- #sqPage header svg{display:none}
- #sqPage #sqLevels,#sqPage #sqModes{display:grid;grid-template-columns:1fr 1fr}
- main #sqPage :is(button,input){font-size:14px;padding:6px 8px}
+#sqPage article,#sqPage #sqQuiz{margin:22px 0;padding:clamp(17px,2.8cqw,30px);border-radius:19px;background:linear-gradient(110deg,#283458,#212642);border:1px solid #8379c185}
+#sqPage article>h2{color:#dcd0ff}
+main #sqPage .sqFormula{padding:14px 18px;border-radius:10px;border-left:4px solid #ffd57b;background:#0d1c35;margin:14px 0}
+#sqPage article>b{display:block;padding-top:16px;border-top:1px solid #94abe647;color:#ffb198;font-size:19px}
+#sqPage details{border-bottom:1px solid #879cba42}
+#sqPage details p{padding-inline:4px}
+main #sqPage summary{list-style:none;display:flex;align-items:center;justify-content:space-between;font-weight:bold;padding:14px 4px;gap:10px}
+#sqPage summary::-webkit-details-marker{display:none}
+#sqPage summary:after{content:'+';font-size:23px;color:var(--gold);line-height:1;margin-right:5px}
+#sqPage details[open]>summary:after{content:'−'}
+main #sqPage summary:hover{color:white}
+#sqPage #sqQuiz{background:linear-gradient(115deg,#12484c,#10374b 51%,#30295a);border-color:#73e5d67a;scroll-margin-top:100px}
+#sqPage #sqQuiz>strong{color:var(--aqua);font-size:18px}
+#sqPage .sqTicks{display:flex;gap:5px;margin:15px 0}
+#sqPage .sqTicks i{height:5px;flex:1;border-radius:10px;background:#536986}
+#sqPage .sqTicks .sqCurrent{background:var(--gold)}
+#sqPage .sqTicks .sqPast{background:var(--aqua)}
+main #sqPage #sqQuiz .sqRow button{flex:1 1 76px;font-size:17px;background:#112541;border-color:#8399c3}
+main #sqPage #sqQuiz button.sqMiss{background:#7f334c;border-color:#ffb39e;opacity:1}
+main #sqPage #sqQuiz .sqRow button[aria-pressed=true]{background:#75efd3;color:#062d2c;border-color:#a5ffed}
+main #sqPage #sqQuiz output button{background:var(--gold);color:#152435}
+#sqPage .scStrip{flex:auto;gap:8px}
+main #sqPage .scStrip a{color:#143c3b;background:#def8ee}
+main #sqPage .scStrip a.scPrimary{background:#ffe49b}
+@media(prefers-reduced-motion:no-preference){
+ #sqPage header:before{animation:sqSun 1.15s ease-out both}
+ @keyframes sqSun{from{opacity:.75}to{opacity:1}}
+}
+@container(max-width:840px){
+ #sqLab{grid-template-columns:1fr}
+ #sqPage .sqDef>div{align-items:flex-start;gap:11px}
+ #sqPage .sqDef i{width:43px;font-size:26px}
+ #sqPage .sqKnobs{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;align-items:center}
+ #sqPage #sqRule{grid-column:span 2}
+ #sqPage #sqParams{grid-row:2/4}
+ #sqPage #sqLevels button{font-size:14px}
+}
+@container(max-width:680px){
+ #sqPage .sqDef{grid-template-columns:1fr;gap:10px;margin:16px 0}
+ #sqPage .sqDef>div{align-items:center;padding:12px 14px;gap:15px;font-size:15px}
+ #sqPage .sqDef b{font-size:18px}
+ #sqPage .sqDef strong{font-size:16px}
+ main #sqPage header{min-height:242px;padding-bottom:44px}
+ main #sqPage header:before{background-position:50% 50%,50% 50%,68% 50%}
+ #sqPage #sqLevels,#sqPage #sqModes{grid-template-columns:1fr 1fr}
+ main #sqPage .sqKnobs{display:flex;align-items:stretch;gap:0}
+ #sqPage .sqKnobs [data-sq=reset]{align-self:flex-start}
+ main #sqPage :is(button,input){font-size:14px;padding:6px 8px;gap:6px}
+ main #sqPage #sqLevels button{font-size:14px;padding:7px 2px}
+ #sqPage .sqIntro{margin:23px 0 16px}
+ #sqPage .sqIntro p{font-size:16px}
  #sqPage .sqNumbers{font-size:13px}
  #sqPage table{font-size:13px}
 }
-main #sqPage svg,main #sqLink svg{height:auto!important;max-height:none;max-width:100%}
-main #sqPage .scStrip a{color:#143c3b;background:#def8ee}
-main #sqPage .scStrip a.scPrimary{background:#ffe49b}
-main #sqPage [data-sq=less],main #sqPage [data-sq=more]{font-size:20px;line-height:1}
+@container(max-width:520px){
+ main #sqPage header{align-items:flex-start;min-height:clamp(240px,66cqw,290px);padding-top:16px}
+ main #sqPage header:before{background:linear-gradient(0deg,#121f39,transparent 22%),linear-gradient(135deg,#0a1336 1%,#0a133692 34%,transparent 62%),var(--hero) 74% 48%/cover no-repeat}
+ main #sqPage .sqTrail{font-size:13px;gap:8px;margin-bottom:12px}
+ main #sqPage h1{font-size:clamp(30px,9.5cqw,42px);line-height:1.08}
+ main #sqPage h1:lang(km){font-size:30px}
+ main #sqPage #sqLevels button{font-size:13px;gap:5px}
+ #sqPage .sqPlot{padding:12px}
+ #sqPage .sqNumbers>div+div{padding-left:9px}
+ #sqPage .sqNumbers b{font-size:clamp(17px,5.2cqw,23px)}
+ #sqPage .sqKnobs{padding:13px}
+ #sqPage .sqKnobs .sqRow{gap:5px}
+ main #sqPage .sqKnobs button{padding:6px 7px;min-width:38px}
+ #sqPage .sqKnobs #sqN{width:50px}
+}
+@container(max-width:330px){
+ #sqPage #sqLevels svg{display:none}
+ #sqPage .sqDef>div{padding:12px;gap:10px}
+ main #sqPage #sqModes button{font-size:13px;padding:5px 1px}
+ #sqPage .sqNumbers b{font-size:16px}
+}
+main #sqPage button svg,main #sqPage button svg path{color:inherit;stroke:currentColor}
+main #sqPage #sqLevels button svg{stroke:none}
+#sqPage .sqKnobs [data-sq=play]{margin-inline-end:4px}
+@container(max-width:375px){
+ main #sqPage .sqKnobs [data-sq=play]{flex:1;margin:0}
+ #sqPage .sqNumbers b{font-size:clamp(15px,4.85cqw,18px)}
+ #sqPage .sqKnobs .sqRow{gap:4px}
+}

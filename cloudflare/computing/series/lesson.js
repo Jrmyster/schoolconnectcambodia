@@ -4,6 +4,14 @@ const syncSeries=(()=>{
  const tile='<svg viewBox="0 0 160 80" aria-hidden="true">'+['#64efd0','#ffd36a','#ff8767','#a895ff','#71cbff','#ff97c8','#66e6a5'].map((c,i)=>{const size=80/2**Math.floor(i/2),x=i%2?160-size:160-2*size,y=80-size;return '<rect x="'+(x+1)+'" y="'+(y+1)+'" width="'+(size-2)+'" height="'+(size/(i%2?2:1)-2)+'" rx="4" fill="'+c+'"/>'}).join('')+'</svg>'
  const L=(en,kh)=>t(en,kh)
  const fmt=x=>x!==0&&Math.abs(x)<1e-5?x.toExponential(2):String(+x.toFixed(6))
+ const glyph=(path)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" aria-hidden="true"><path d="'+path+'"/></svg>'
+ const sparks=[
+  'M3 18V16M9 18V12M15 18V8M21 18V4',
+  'M3 20V6M9 20V11M15 20V15M21 20V17',
+  'M2 5Q5 17 11 17T22 19M2 21H22',
+  'M3 20V4M3 20H21M6 6Q8 16 20 16M6 6Q10 8 20 9'
+ ]
+ const rankIcon=i=>'<svg viewBox="0 0 22 18" fill="currentColor" aria-hidden="true">'+[0,1,2,3].map(j=>'<rect x="'+(j*5+1)+'" y="'+(12-3*j)+'" rx="1.3" width="3.6" height="'+(5+j*3)+'" opacity="'+(j>i?.27:1)+'"/>').join('')+'</svg>'
  const card=()=>'<a class="sqLink" id="sqLink" href="'+id+'">'+tile+'<span><strong>'+name(seriesRow)+' ↗</strong><small>'+L('Patterns, partial sums and limits','លំនាំ ផលបូកផ្នែក និងលីមីត')+'</small></span></a>'
  function link(route){
   const math=route==='#learn/math',anchor=math?$('.courses.mx .cxTopics'):/^#learn\/math\/(precalculus|calculus-i{1,3})$/.test(route)&&$('.courses.mx .cxLevels')
@@ -78,13 +86,14 @@ const syncSeries=(()=>{
   let mode=level,n=[4,4,8,16][level],d=3,r=.5,p=1.1,alt=false,timer
   const names=[L('Arithmetic','នព្វន្ត'),L('Geometric','ធរណីមាត្រ'),L('Harmonic','អាម៉ូនិក'),L('p-series','ស៊េរី p')]
   const button=(key,txt)=>'<button type="button" data-sq="'+key+'">'+txt+'</button>'
-  const list=(arr,prefix,sel)=>arr.map((s,i)=>'<button type="button" data-sq="'+prefix+i+'" aria-pressed="'+(sel===i)+'">'+s+'</button>').join('')
-  root.innerHTML='<header><div><a href="#learn/math">← '+name(subjects[0])+'</a>　·　'+a('#learn/math/calculus-ii')+'<h1>'+name(seriesRow)+'</h1></div>'+tile+'</header>'+
+  const list=(arr,prefix,sel)=>arr.map((s,i)=>'<button type="button" data-sq="'+prefix+i+'" aria-pressed="'+(sel===i)+'">'+(prefix==='l'?rankIcon(i):prefix==='m'?glyph(sparks[i]):'')+s+'</button>').join('')
+  const title=km?name(seriesRow).replace('និងស៊េរី','<span>និងស៊េរី</span>'):name(seriesRow).replace('and Series','<span>and Series</span>')
+  root.innerHTML='<header><div><div class="sqTrail"><a href="#learn/math">← '+name(subjects[0])+'</a> <i>›</i> '+a('#learn/math/calculus-ii')+'</div><h1>'+title+'</h1></div></header>'+
    '<div class="sqRow" id="sqLevels">'+list(levels.map(v=>L(...v)),'l',level)+'</div>'+
-   '<div class="sqDef"><div><b>aₙ　'+L('Sequence','ស្វ៊ីត')+'</b>'+L('An ordered list. Read one term at position n.','បញ្ជីមានលំដាប់។ អានតួមួយនៅទីតាំង n។')+'<strong>2, 5, 8, 11, …</strong></div><div><b>Sₙ　'+L('Series','ស៊េរី')+'</b>'+L('Add the terms. Stop at n for a partial sum.','បូកតួទាំងឡាយ។ ឈប់ត្រឹមតួទី n ដើម្បីបានផលបូកផ្នែក។')+'<strong>S₄ = 2 + 5 + 8 + 11 = 26</strong></div></div>'+
-   '<h2>'+heading+'</h2><p>'+question+'</p><div class="sqRow" id="sqModes">'+list(names,'m',mode)+'</div>'+
+   '<div class="sqDef"><div><i>a<sub>n</sub></i><div><b>'+L('Sequence','ស្វ៊ីត')+'</b>'+L('An ordered list. Read one term at position n.','បញ្ជីមានលំដាប់។ អានតួមួយនៅទីតាំង n។')+'<strong>2, 5, 8, 11, …</strong></div></div><div><i>S<sub>n</sub></i><div><b>'+L('Series','ស៊េរី')+'</b>'+L('Add the terms. Stop at n for a partial sum.','បូកតួទាំងឡាយ។ ឈប់ត្រឹមតួទី n ដើម្បីបានផលបូកផ្នែក។')+'<strong>S₄ = 2 + 5 + 8 + 11 = 26</strong></div></div></div>'+
+   '<div class="sqIntro"><h2>'+heading+'</h2><p>'+question+'</p></div><div class="sqRow" id="sqModes">'+list(names,'m',mode)+'</div>'+
    '<section id="sqLab"><div class="sqPlot"><div class="sqNumbers" aria-live="off"></div><div id="sqChart"></div><p id="sqExpr"></p></div>'+
-   '<div class="sqKnobs"><b id="sqRule"></b><div id="sqParams"></div><label for="sqN">'+L('Number of terms','ចំនួនតួ')+' · n (1–32)</label><div class="sqRow">'+button('less','−')+'<input id="sqN" type="number" inputmode="numeric" value="'+n+'" min="1" max="32">'+button('more','+')+button('play',L('▶ Play','▶ លេង'))+'</div><p id="sqExplain"></p>'+button('reset',L('Reset example','ចាប់ផ្ដើមឧទាហរណ៍ឡើងវិញ'))+'</div></section>'+
+   '<div class="sqKnobs"><b id="sqRule"></b><div id="sqParams"></div><label for="sqN">'+L('Number of terms','ចំនួនតួ')+' · n (1–32)</label><div class="sqRow">'+button('less','−')+'<input id="sqN" type="number" inputmode="numeric" value="'+n+'" min="1" max="32">'+button('more','+')+button('play',L('▶ Play','▶ លេង'))+'</div><p id="sqExplain"></p>'+button('reset',glyph('M3 11A9 9 0 1 1 6 19M3 4V11H10')+L('Reset example','ចាប់ផ្ដើមឧទាហរណ៍ឡើងវិញ'))+'</div></section>'+
    '<details id="sqValues"><summary>'+L('See the numbers · rounded to 6 decimals','មើលតម្លៃ · បង្គត់ដល់ ៦ ខ្ទង់ក្រោយក្បៀស')+'</summary><div></div></details>'+
    '<article><h2>'+names[level]+' · '+L('Why it works','ហេតុផល')+'</h2><p>'+how+'</p><div class="sqFormula">'+formula+'</div><p>'+worked+'</p><b>'+L('Try it','សាកល្បង')+'</b><p>'+challenge+'</p><details><summary>'+L('Check your reasoning','ផ្ទៀងផ្ទាត់ការគិតរបស់អ្នក')+'</summary><p>'+solution+'</p></details></article>'+
    '<details><summary>'+L('How to read Σ and an infinite sum','របៀបអាន Σ និងផលបូកអនន្ត')+'</summary><p>'+L('Σ means add. In Σ from k = 1 to n, replace k by 1, 2, …, n in the rule. For example, Σ k from 1 to 4 gives 1 + 2 + 3 + 4 = 10.','Σ មានន័យថាបូក។ ក្នុង Σ ពី k = 1 ដល់ n ជំនួស k ដោយ 1, 2, …, n ក្នុងរូបមន្ត។ ឧទាហរណ៍ Σ k ពី 1 ដល់ 4 បាន 1 + 2 + 3 + 4 = 10។')+'</p><p>'+L('An infinite series converges to S if its partial sums get and stay as close to S as you wish. If no finite S works, it diverges. The chart stops at 32 terms. Use a proof to decide what happens beyond it.','ស៊េរីអនន្តរួមទៅ S បើផលបូកផ្នែកខិតទៅ ហើយនៅជិត S តាមកម្រិតដែលយើងចង់បាន។ បើគ្មាន S កំណត់បែបនេះទេ ស៊េរីមិនរួម។ ក្រាហ្វឈប់ត្រឹម 32 តួ។ ប្រើសម្រាយបញ្ជាក់ដើម្បីដឹងអ្វីកើតឡើងបន្ទាប់។')+'</p></details>'+
@@ -97,7 +106,7 @@ const syncSeries=(()=>{
   }
   function draw(){
    let data=[],sum=0
-   const count=Math.max(n,8)
+   const count=Math.max(n,4)
    for(let k=1;k<=count;k++){
     const x=[2+(k-1)*d,.5*r**(k-1),(alt&&k%2===0?-1:1)/k,1/k**p][mode]
     sum+=x;data.push([k,x,sum])
@@ -108,17 +117,20 @@ const syncSeries=(()=>{
    const dx=(width-61)/count,X=k=>45+dx*(k-.5),Y=v=>199-(v-lo)*174/(hi-lo),zero=Y(0)
    const text=(x,y,s,c='#c8d9ee',anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="12" fill="'+c+'">'+s+'</text>'
    const line=(v,c,dash)=>'<path stroke="'+c+'" stroke-dasharray="'+dash+'" d="M42 '+Y(v)+'H'+(width-10)+'"/>'
-   let svg=line(0,'#91adbd','none')+text(37,zero+4,0,undefined,'end')
+   let svg='<defs><linearGradient id="sqMint" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#75ffe4"/><stop offset="1" stop-color="#00aaa9"/></linearGradient></defs>'
+   for(let j=1;j<4;j++)svg+=line(lo+(hi-lo)*j/4,'#294360','3 5')
+   svg+=line(0,'#91adbd','none')+text(37,zero+4,0,undefined,'end')
    for(const v of [hi,lo])if(Math.abs(Y(v)-zero)>16)svg+=line(v,'#345369','3 4')+text(37,Y(v)+4,+v.toPrecision(3),undefined,'end')
    if(limit!==null)svg+=line(limit,'#ff947d','6 4')+text(width-12,14,'S∞ ≈ '+fmt(limit),'#ffb19f','end')
-   const w=dx*.56,shown=data.slice(0,n)
+   const w=Math.min(54,dx*.54),shown=data.slice(0,n)
    for(const [k,x] of shown){
-    svg+='<rect x="'+(X(k)-w/2)+'" y="'+Math.min(zero,Y(x))+'" width="'+w+'" height="'+Math.abs(Y(x)-zero)+'" rx="1.8" fill="#50e9cf" opacity="'+(k===n?1:.72)+'"/>'
+    svg+='<rect x="'+(X(k)-w/2)+'" y="'+Math.min(zero,Y(x))+'" width="'+w+'" height="'+Math.abs(Y(x)-zero)+'" rx="2.5" fill="url(#sqMint)" opacity="'+(k===n?1:.72)+'"/>'
     if(k===n||((count<=8||k===1||k%Math.ceil(count/6)===0)&&(n-k)*dx>20))svg+=text(X(k),220,k)
    }
-   svg+='<polyline fill="none" stroke="#ffd478" stroke-width="2.3" points="'+shown.map(([k,x,y])=>X(k)+','+Y(y)).join(' ')+'"/>'
-   for(const [k,x,y] of shown)svg+='<circle cx="'+X(k)+'" cy="'+Y(y)+'" r="'+(k===n?5:3.6)+'" fill="#ffdc86" stroke="#51341b"/>'
-   $s('.sqNumbers').innerHTML='<div>▥ '+L('Term','តួ')+' · a<sub>'+n+'</sub><b>'+fmt(term)+'</b></div><div>● '+L('Partial sum','ផលបូកផ្នែក')+' · S<sub>'+n+'</sub><b>'+fmt(total)+'</b></div>'
+   svg+='<polyline fill="none" stroke="#ffd478" stroke-linejoin="round" stroke-width="2.7" points="'+shown.map(([k,x,y])=>X(k)+','+Y(y)).join(' ')+'"/>'
+   svg+='<circle cx="'+X(n)+'" cy="'+Y(total)+'" r="10" fill="#ffba46" fill-opacity=".24"/>'
+   for(const [k,x,y] of shown)svg+='<circle cx="'+X(k)+'" cy="'+Y(y)+'" r="'+(k===n?5:3.6)+'" fill="#ffe28b" stroke="#6d411a" stroke-width="1.2"/>'
+   $s('.sqNumbers').innerHTML='<div><em aria-hidden="true"></em>'+L('Term','តួ')+' · a<sub>'+n+'</sub><b>'+fmt(term)+'</b></div><div><em aria-hidden="true"></em>'+L('Partial sum','ផលបូកផ្នែក')+' · S<sub>'+n+'</sub><b>'+fmt(total)+'</b></div>'
    $s('#sqChart').innerHTML='<svg aria-hidden="true" viewBox="0 0 '+width+' 230">'+svg+text(25,220,'n')+'</svg>'
    $s('#sqExpr').textContent=(n<=4?shown:[...shown.slice(0,2),null,shown[n-1]]).map(a=>!a?'…':a[1]<0?'('+fmt(a[1])+')':fmt(a[1])).join(' + ')+' ≈ '+fmt(total)
    $s('#sqExplain').textContent=[
@@ -213,12 +225,14 @@ const syncSeries=(()=>{
    }
    const [prompt,ok,b,c,why]=q[i],opts=[ok,b,c]
    for(let k=2;k>0;k--){let j=Math.floor(Math.random()*(k+1));[opts[j],opts[k]]=[opts[k],opts[j]]}
-   pad.innerHTML='<h3>'+(i+1)+'/10　'+prompt+'</h3><div class="sqRow">'+opts.map(s=>'<button>'+s+'</button>').join('')+'</div><output></output>'
+   pad.innerHTML='<div class="sqTicks" aria-hidden="true">'+Array.from({length:10},(_,j)=>'<i class="'+(j<i?'sqPast':j===i?'sqCurrent':'')+'"></i>').join('')+'</div><h3>'+(i+1)+'/10　'+prompt+'</h3><div class="sqRow">'+opts.map(s=>'<button>'+s+'</button>').join('')+'</div><output></output>'
    all('button',pad).forEach((el,j)=>el.onclick=()=>{
     const good=opts[j]===ok
     if(good)score++
+    else el.classList.add('sqMiss')
     all('button',pad).forEach((b,k)=>{b.disabled=true;if(opts[k]===ok)b.setAttribute('aria-pressed','true')})
     const out=$('output',pad)
+    $('.sqCurrent',pad)?.classList.add('sqPast')
     out.innerHTML='<p><b>'+(good?L('Correct','ត្រឹមត្រូវ'):L('Answer','ចម្លើយ')+' · '+ok)+'</b>　'+why+'</p><button>'+(i===9?L('Show score','មើលពិន្ទុ'):L('Next','បន្ទាប់'))+' →</button>'
     if(i===9)save(key,Math.max(best,score))
     const next=$('button',out);next.focus({preventScroll:true});next.onclick=()=>{i++;render();$('button',box)?.focus({preventScroll:true})}

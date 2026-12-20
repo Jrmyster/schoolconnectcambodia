@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 const read=f=>fs.readFileSync(new URL(f,import.meta.url),'utf8')
 const json=f=>JSON.parse(read(f+'.json'))
 const names=['inter','plus-jakarta-sans','kantumruy-pro','noto-sans-khmer']
-export const resources=Object.fromEntries([...names.map(n=>n+'.woff2'),'angkor.webp','riverside.webp'].map(f=>[f,read(f+'.b64').trim()]))
+export const resources=Object.fromEntries([...names.map(n=>n+'.woff2'),'angkor.webp','riverside.webp','series-sunset.webp'].map(f=>[f,read(f+'.b64').trim()]))
 resources['licenses.txt']=names.map(n=>read(n+'.LICENSE')).join('\n\n')
 const cards=json('scenes'),subjects=json('../computing/subjects').subjects.map(([id,name,kh])=>[id.slice(7),name,kh])
 const days=read('days.txt').trim().split('\n').map(s=>s.split('|'))
