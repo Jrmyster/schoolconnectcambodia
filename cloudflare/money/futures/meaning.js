@@ -73,32 +73,3 @@ function playState(moves,stress=0){
  }
  return {score,budget,rows}
 }
-function gameLab(){
- let G=games[L],turn=G.moves.length,result=playState(G.moves),V=result.score,B=result.budget,done=turn===10
- const goals=names('Community|សហគមន៍|Discovery|របកគំហើញ|Sustainability|ចីរភាព')
- const averages=[[0,2,3,4,5],[1,6,8],[7,9,10]]
- const score=(values)=>Math.round(averages[G.target].reduce((sum,k)=>sum+values[k],0)/averages[G.target].length)
- const target=60+L*2
- scene={amount:turn/10,world:V[9]<42?4:V[5]<42?2:V[6]>V[7]?1:0}
- function persist(){save('game'+L,G)}
- const log=result.rows.map((r,i)=>p(yearsGame[i]+' · '+r[1]+' · '+t('Budget ','ថវិកា ')+r[2])).join('')
- const yes=()=>{if(done)G.previous=G.moves.slice();G.moves=[];confirmRestart=false;persist();sub=0}
- const actions=row(btn(t('Undo','ថយមួយវេន'),()=>{G.moves.pop();persist();confirmRestart=false},null,!turn),btn(t('Restart','ចាប់ថ្មី'),()=>confirmRestart=!confirmRestart,null,!turn),confirmRestart?btn(t('Confirm restart','យល់ព្រមចាប់ថ្មី'),yes):'')
- const status=note(t('Budget ','ថវិកា ')+B+' · '+t('Year ','ឆ្នាំ ')+yearsGame[turn]+' · '+turn+'/10')
- const intro=turn?note(goals[G.target]+' · '+score(V)+' / '+target):pick(t('Your goal','គោលដៅ'),goals,G.target,n=>{G.target=n;persist()})
- const goal=p(t('Average these scores to reach ','មធ្យមពិន្ទុទាំងនេះឱ្យដល់ ')+target+' · '+averages[G.target].map(i=>indicators[i]).join(' / ')+t('. Keep all scores at least 30 and avoid debt.','។ រក្សាគ្រប់ពិន្ទុយ៉ាងតិច 30 និងចៀសបំណុល។'))
- let choices=done?note((score(V)>=target&&Math.min(...V)>=30&&B>=0?t('Goal reached','សម្រេចគោលដៅ'):t('Goal missed. Replay with different priorities.','ខកគោលដៅ។ លេងម្ដងទៀតដោយប្ដូរអាទិភាព។'))+' · '+score(V)+'/100')+row(btn(t('Compare a new run','ប្រៀបធៀបការលេងថ្មី'),yes)):
- p(events[turn][0])+p(t('Pressure on ','សម្ពាធលើ ')+indicators[impacts[turn][0]])+
- events[turn].slice(1).map((name,i)=>{
- const [cost,a,b,c]=impacts[turn][i+1]
- return btn(name+' · '+cost+' ◆<small>+'+indicators[a]+' · +'+indicators[b]+' · −'+indicators[c]+'</small>',()=>{G.moves.push(i);confirmRestart=false;persist()})
- }).join('')
- const comparison=G.previous.length===10?playState(G.previous).score:null
- view('Civilization 2100 · '+yearsGame[turn],status+(sub?(log||p(t('Choose your first policy.','ជ្រើសគោលនយោបាយដំបូង។'))):intro+goal+choices)+actions+
- p(stored?t('Saved on this device for this level.','រក្សាទុកក្នុងឧបករណ៍នេះតាមកម្រិត។'):t('Storage unavailable. Progress lasts for this visit.','មិនអាចរក្សាទុក។ ដំណើរការសម្រាប់ការចូលនេះ។')),
- bars(indicators,V,comparison)+
- (comparison?p(t('Gold bars show the previous 2100 result.','របារមាសបង្ហាញលទ្ធផលឆ្នាំ 2100 មុន។')):'')+
- (turn?note(t('Latest choice · ','ជម្រើសចុងក្រោយ · ')+result.rows.at(-1)[1]+'<br>'+V.map((n,i)=>{const diff=n-playState(G.moves.slice(0,-1)).score[i];return diff?indicators[i]+' '+(diff>0?'+':'')+diff:''}).filter(Boolean).join(' · ')):'')+
- (L===3?step(t('Recalculate shock ± points','គណនាការប៉ះទង្គិចឡើងវិញ ±'),uncertainty,-3,3,1,v=>uncertainty=v)+p(t('Alternative goal score ','ពិន្ទុគោលដៅជំនួស ')+score(playState(G.moves,uncertainty).score)):'')+
- p(t('Fictional choices. Each turn adds 10 and 7 to the two gains, subtracts 4 from the trade-off and costs the ◆ shown. Each event costs 5 + level (0–3) points in its pressure area. Resilience of 65 reduces this by 3. Debt costs 5 resilience per turn. Low nature or peace hurts food or well-being. Strong education helps science.','ជម្រើសសន្មត។ វេននីមួយបន្ថែម 10 និង 7 ដល់ចំណេញពីរ ដក 4 លើចំណុចបាត់ និងចំណាយ ◆។ ព្រឹត្តិការណ៍ដក 5 + កម្រិត (0–3)។ ភាពធន់ 65 បន្ថយ 3។ បំណុលដកភាពធន់ 5 រាល់វេន។ ធម្មជាតិឬសន្តិភាពទាបប៉ះពាល់អាហារ ឬសុខុមាលភាព។ ការអប់រំខ្ពស់ជួយវិទ្យាសាស្ត្រ។')))
-}

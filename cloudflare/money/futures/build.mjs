@@ -1,9 +1,9 @@
 import fs from 'node:fs'
 import vm from 'node:vm'
 const read=f=>fs.readFileSync(new URL(f,import.meta.url),'utf8')
-export const js=['base','catalog','render','city','policies','meaning','challenges','app'].map(f=>read(f+'.js')).join('\n')
+export const js=['base','catalog','render','city','policies','meaning','civ-map','civ-model','civ-render','civ-game','challenges','app'].map(f=>read(f+'.js')).join('\n')
 new vm.Script(js)
-export const css=read('style.css')
+export const css=read('style.css')+read('civ.css')
 export function labs(t){
  return `<section id="futures" aria-labelledby="fxHeading"><div class="fxHead"><div>
  <span class="tag">SCC · 2026 — 2100</span><h2 id="fxHeading">${t('Design a future for Cambodia','រចនាអនាគតសម្រាប់កម្ពុជា')}</h2></div>
@@ -13,19 +13,19 @@ export function labs(t){
  <div id="fxGate" hidden></div>
  <div id="fxPanel">
   <div class="fxVision">
-   <div class="fxStage"><canvas tabindex="0" width="560" height="385"></canvas>
-    <div class="fxTools">
+   <div class="fxStage"><div id="civNav"></div><canvas tabindex="0" width="560" height="385"></canvas>
+    <div id="civQuick"></div><div class="fxTools">
     <button data-camera="left" aria-label="${t('Rotate left','បង្វិលឆ្វេង')}">↶</button>
     <button data-camera="right" aria-label="${t('Rotate right','បង្វិលស្ដាំ')}">↷</button>
     <button data-camera="out" aria-label="${t('Zoom out','បង្រួម')}">−</button>
     <button data-camera="in" aria-label="${t('Zoom in','ពង្រីក')}">+</button>
     <button data-camera="center" aria-label="${t('Reset view','កំណត់ទិដ្ឋភាពឡើងវិញ')}">⌂</button>
     <button data-camera="pause"></button></div>
-    <p id="fxHint"></p>
+    <p id="fxHint"></p><div id="civTime"></div>
    </div>
    <div id="fxObservation" tabindex="-1"></div>
   </div>
-  <div class="fxBench"><strong class="tag">${t('Classroom model · illustrative values','គំរូសិក្សា · តម្លៃសន្មត')}</strong><h3 id="fxTitle"></h3><p id="fxTip"></p><div id="fxInputs"></div><button type="button" class="fxJump" data-jump="fxObservation">${t('See results ↓','មើលលទ្ធផល ↓')}</button></div>
+  <div class="fxBench"><strong class="tag">${t('Classroom model · illustrative values','គំរូសិក្សា · តម្លៃសន្មត')}</strong><h3 id="fxTitle" tabindex="-1"></h3><p id="fxTip"></p><div id="fxInputs"></div><button type="button" class="fxJump" data-jump="fxObservation">${t('See results ↓','មើលលទ្ធផល ↓')}</button></div>
  </div>
  <div id="fxLabBook" hidden><h3>${t('Research notebook','សៀវភៅស្រាវជ្រាវ')}</h3>
  <p>${t('Keep snapshots during this visit. Download before leaving or changing language.','កត់ត្រាពេលនៅទីនេះ។ ទាញយកមុនចាកចេញ ឬប្ដូរភាសា។')}</p>

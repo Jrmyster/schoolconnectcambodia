@@ -62,7 +62,9 @@ function paint(){
  const s=scene,sky=g.createLinearGradient(0,0,0,h),H=Math.min(h,w*.81),x0=w/2,y0=h*.52
  const tone=['#207871','#38508b','#a85a32','#633887','#783537','#354259'][s.world]||'#125465'
  sky.addColorStop(0,'#071429');sky.addColorStop(.68,tone);sky.addColorStop(1,'#071927')
- g.setTransform(d,0,0,d,0,0);g.fillStyle=sky;g.fillRect(0,0,w,h)
+ g.setTransform(d,0,0,d,0,0)
+ if(s.civ){paintCambodia(g,w,h,s.civ);return}
+ g.fillStyle=sky;g.fillRect(0,0,w,h)
  for(let i=0;i<90;i++){g.fillStyle='rgba(239,255,246,'+(.5+.34*sin(i+clock))+')';g.fillRect((i*187.53)%w,(i*71.4)%h,1.6,1.6)}
  points=[]
  if(s.globe){world(g,x0,h*.5,H*.408*zoom,s);return}
@@ -191,6 +193,10 @@ cv.onpointermove=e=>{if(drag){yaw=drag[1]+(e.clientX-drag[0])*.012;paint()}}
 cv.onpointercancel=()=>drag=null
 cv.onpointerup=e=>{
  if(!drag)return
+ if(tab===5&&Math.hypot(e.clientY-drag[2],e.clientX-drag[0])<9){
+  const r=cv.getBoundingClientRect()
+  civHit(e.clientX-r.left,e.clientY-r.top)
+ }
  if(tab===0&&!sub&&points.length&&Math.hypot(e.clientY-drag[2],e.clientX-drag[0])<9){
  const rect=cv.getBoundingClientRect(),d=p=>Math.hypot(p[0]+rect.left-e.clientX,p[1]+rect.top-e.clientY)
  const best=points.slice().sort((a,b)=>d(a)-d(b))[0]
@@ -202,7 +208,10 @@ cv.onkeydown=e=>{if(['ArrowLeft','ArrowRight','+','-'].includes(e.key)){e.preven
 function camera(action){
  if(action==='left'||action==='right')yaw+=(action==='right'?1:-1)*.32
  if(action==='in'||action==='out')zoom=clip(zoom+(action==='in'?1:-1)*.12,.67,1.44)
- if(action==='center'){zoom=1;yaw=scene.globe?.5:.51}
- if(action==='pause'){paused=!paused;pauseLabel()}
+ if(action==='center'){if(tab===5)civCamera(civPlace);else{zoom=1;yaw=scene.globe?.5:.51}}
+ if(action==='pause'){
+  paused=!paused;pauseLabel()
+  if(paused&&tab===5&&civTimer){clearInterval(civTimer);civTimer=0;show()}
+ }
  wake()
 }

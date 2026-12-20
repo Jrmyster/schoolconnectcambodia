@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import vm from 'node:vm'
 import fs from 'node:fs'
 import {moneyData} from './build.mjs'
-const modules=['base','catalog','city','policies','meaning','challenges']
+const modules=['base','catalog','city','policies','meaning','civ-model','civ-render','civ-game','challenges']
 const src=modules.map(n=>fs.readFileSync(new URL('./futures/'+n+'.js',import.meta.url),'utf8')).join('\n')
 for (const lang of ['en','km']){
  const html=moneyData[lang]
@@ -13,7 +13,7 @@ for (const lang of ['en','km']){
  const root={dataset:{},querySelector:()=>({})}
  const document={documentElement:{lang},getElementById:()=>root,querySelector:()=>({})}
  vm.runInNewContext(src+`
-  let scene,output
+  let scene,output,yaw,zoom,clock=1,paused=false
   view=(...args)=>output=args.join(' ')
   assert.equal(stages.length,6)
   assert.equal(tech.length,15)
@@ -22,6 +22,21 @@ for (const lang of ['en','km']){
   assert.equal(models.length,10)
   assert.equal(ideas.length,16)
   assert.equal(events.length,10)
+  assert.equal(projects.length,30)
+  assert.equal(civEffects.length,30)
+  assert.equal(places.length,6)
+  for(let j=0;j<10;j++){
+   const outcomes=new Set()
+   for(let k=0;k<3;k++){
+    let moves=[...Array(j).fill(1),k],d=civState(moves)
+    assert.equal(d.builds.at(-1),j*3+k)
+    assert.equal(d.year,yearsGame[j+1])
+    assert(d.local.every(n=>n>=0&&n<=100))
+    assert(d.econ.every(Number.isFinite))
+    outcomes.add(d.econ.join('/'))
+   }
+   assert.equal(outcomes.size,3)
+  }
   assert.equal(indicators.length,11)
   assert.equal(hazards.length,9)
   assert.equal(safeguards.length,10)
@@ -51,6 +66,6 @@ for (const lang of ['en','km']){
    assert.equal(e.trend.length,11)
    assert(row[0]+row[1]<=100)
   }
- })()`,{document,assert})
+ })()`,{document,assert,clearInterval})
  console.log(lang,'passed all 4 levels, 10 economies and 3 winning game strategies')
 }

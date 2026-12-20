@@ -8,9 +8,11 @@ function refreshNav(){
 function pauseLabel(){$('[data-camera=pause]').textContent=paused?t('▶ Play','▶ លេង'):t('Ⅱ Pause','Ⅱ ផ្អាក')}
 function show(){
  handlers=[]
+ root.classList.toggle('civActive',tab===5)
+ if(tab!==5){civReset();$('#civNav').innerHTML='';$('#civQuick').innerHTML='';$('#civTime').innerHTML=''}
  if(!once){paused=matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.sky==='still';once=true}
  refreshNav()
- $('#fxSub').innerHTML=tabs[tab].map((s,i)=>btn(s,()=>{sub=i;zoom=1;confirmRestart=false},i===sub)).join('')
+ $('#fxSub').innerHTML=tabs[tab].map((s,i)=>btn(s,()=>{if(tab===5&&i===0)civReset();sub=i;zoom=1;confirmRestart=false},i===sub)).join('')
  $('#fxQuestion').textContent=stages[tab][1]
  $('#fxTip').textContent=[t('Pick a preset, then predict one change.','ជ្រើសគំរូ ហើយទាយការប្រែប្រួលមួយ។'),t('Enter whole numbers. Compare a before and after.','បញ្ចូលចំនួនគត់។ ប្រៀបធៀបមុននិងក្រោយ។'),t('Meet a constraint and explain the trade-off.','សាកបំពេញលក្ខខណ្ឌ និងពន្យល់ការដោះដូរ។'),t('Change one assumption, capture two trials and explain uncertainty.','ប្ដូរសម្មតិកម្មមួយ កត់ពីរដង និងពន្យល់ភាពមិនប្រាកដ។')][L]
  $('#fxNext').textContent=stages[(tab+1)%6][0]+' →'
@@ -25,6 +27,7 @@ function show(){
  if((scene.globe||scene.object==='stars'&&!scene.kind)&&!globeImage.getAttribute('src'))globeImage.src=assets+'earth-v1.webp'
  cv.setAttribute('aria-label',$('#fxTitle').textContent+' · '+t('3D model, use arrow keys to rotate','គំរូ 3D ប្រើព្រួញដើម្បីបង្វិល'))
  $('#fxHint').textContent=t('Drag to rotate. Use + and − to zoom.','អូសដើម្បីបង្វិល។ ប្រើ + និង − ដើម្បីពង្រីក ឬបង្រួម។')+(tab===0&&!sub?' '+t('Tap a district.','ចុចតំបន់មួយ។'):'')
+ if(tab===5)$('#fxHint').textContent=t('Drag to rotate · Tap a label · Choose a year to revisit','អូសដើម្បីបង្វិល · ចុចស្លាក · ជ្រើសឆ្នាំដើម្បីមើលឡើងវិញ')
  pauseLabel();challenge();wake()
 }
 function navigate(i){
@@ -33,18 +36,24 @@ function navigate(i){
 }
 function route(scroll){
  const i=pathsIds.indexOf(location.hash)
- if(i>=0){tab=i;sub=0;zoom=1;yaw=.51;confirmRestart=false;show();if(scroll)root.scrollIntoView({block:'start'})}
+ if(i>=0){civReset();civGo(-1);tab=i;sub=0;zoom=1;yaw=i===5?0:.51;confirmRestart=false;show();if(scroll)(i===5?$('#fxQuestion'):root).scrollIntoView({block:'start',behavior:'instant'})}
  else if(!once)show()
  document.querySelector('nav a.pill').hash=i>=0?pathsIds[i]:location.hash
 }
 function act(el,attr,v){
  const n=el.getAttribute(attr),fn=handlers[Number(n)]
  if(!fn)return
- const was=tab+':'+sub
+ const was=tab+':'+sub,wasChoice=futureChoice,wasTurn=games[L].moves.length,place=civPlace
+ const wasInput=el.closest('#fxInputs,#civQuick')
+ const desc=el.textContent
  fn(v)
  show()
  const next=root.querySelector('['+attr+'="'+n+'"]')
- if(next&&was===tab+':'+sub)next.focus({preventScroll:true})
+ if(next&&was===tab+':'+sub&&(tab!==5||next.textContent===desc))next.focus({preventScroll:true})
+ if(tab===5&&wasInput&&(place!==civPlace||wasChoice!==futureChoice||wasTurn!==games[L].moves.length)){
+  $('.fxStage').scrollIntoView({block:'start',behavior:'instant'})
+  if(window.matchMedia('(min-width:791px)').matches)$('#civNav select').focus({preventScroll:true})
+ }
 }
 root.addEventListener('click',e=>{
  const b=e.target.closest('button')
@@ -72,7 +81,7 @@ $('#fxLevel').innerHTML=levels.map((a,i)=>'<option value="'+i+'">'+a+'</option>'
 const trials=[]
 $('#fxSave').onclick=()=>{
  const inputs=Array.from($('#fxInputs').querySelectorAll('select,input'),el=>el.tagName==='INPUT'?el.getAttribute('aria-label')+'='+el.value:el.selectedOptions[0].textContent)
- const data=[stages[tab][0],tabs[tab][sub],levels[L],inputs.join(' / '),$('#fxTitle').textContent,$('#fxObservation').innerText.trim(),JSON.stringify({cityIndex,era,exhibit,owner,model,wage,hazard,historyIndex,think,peer,power,autos,share,pass,shock,quantity,variable,fixed,waste,mix,weather,pathA,pathB,prevent,stress,rules,years,growth,resource,open,backup,shade,buffer,protect,century,scale,hours,game:games[L],uncertainty})]
+ const data=[stages[tab][0],tabs[tab][sub],levels[L],inputs.join(' / '),$('#fxTitle').textContent,$('#fxObservation').innerText.trim(),JSON.stringify({cityIndex,era,exhibit,owner,model,wage,hazard,historyIndex,think,peer,power,autos,share,pass,shock,quantity,variable,fixed,waste,mix,weather,pathA,pathB,prevent,stress,rules,years,growth,resource,open,backup,shade,buffer,protect,century,scale,hours,game:games[L],displayedYear:scene.civ?.year,preview:futureChoice,place:civPlace,uncertainty})]
  trials.push(data)
  const opt=document.createElement('details'),head=document.createElement('summary'),txt=document.createElement('p')
  head.textContent=trials.length+' · '+data[4];txt.textContent=data[3]+' · '+data[5];opt.append(head,txt);$('#fxTrials').prepend(opt)
@@ -81,8 +90,7 @@ $('#fxSave').onclick=()=>{
 $('#fxExport').onclick=()=>{
  let rows=[['module','activity','level','controls','model','observations','parameters'],...trials]
  if(tab===5){
-  const start=playState([])
-  rows.push([],['year','decision','budget',...indicators],[yearsGame[0],t('Baseline','ស្ថានភាពដំបូង'),start.budget,...start.score],...playState(games[L].moves).rows)
+  rows.push([],['year','decision','budget',...indicators,...civMetrics,...places.map(a=>a[0])],...civChronicle(games[L].moves))
  }
  const csv=rows.map(r=>r.map(s=>'"'+String(s).replaceAll('"','""')+'"').join(',')).join('\r\n')
  const url=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a')

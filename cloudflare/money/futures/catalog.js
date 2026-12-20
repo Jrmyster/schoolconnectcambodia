@@ -17,7 +17,7 @@ const tabs=[
  names('100-year experiment|សាកល្បង ១០០ ឆ្នាំ|Design the rules|រៀបចំច្បាប់'),
  names('Trade globe|ពាណិជ្ជកម្មពិភពលោក|History|ប្រវត្តិសាស្ត្រ|Nuclear winter|រដូវរងានុយក្លេអ៊ែរ|Protect Earth|ការពារផែនដី'),
  names('Energy scale|កម្រិតថាមពល|Life in 2075|ជីវិតឆ្នាំ ២០៧៥|Thinkers|អ្នកគិត'),
- names('Play|លេង|Record|កំណត់ត្រា')]
+ names('Play|លេង|History|ប្រវត្តិ|Residents|អ្នកស្រុក|Economy|សេដ្ឋកិច្ច')]
 const industry=table(`
 Rice farm|ស្រែ|A moisture sensor can guide irrigation. Who repairs the pump when it fails?|ឧបករណ៍វាស់សំណើមអាចជួយគ្រប់គ្រងទឹក។ ពេលម៉ាស៊ីនបូមទឹកខូច តើនរណាជួសជុល?
 Garments|កាត់ដេរ|A cutter can save cloth while reducing paid hours. Do workers share the savings?|ម៉ាស៊ីនកាត់អាចសន្សំក្រណាត់ តែកាត់ម៉ោងធ្វើការ។ កម្មករទទួលចំណែកដែរឬទេ?

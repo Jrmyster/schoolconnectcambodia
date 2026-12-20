@@ -1,0 +1,87 @@
+#civNav,#civTime,#civQuick{display:none}
+body:has(.civActive) main{width:min(1260px,94%)}
+#futures.civActive{background:linear-gradient(155deg,#09273afc,#093e42fa 48%,#091f38fc);border-color:#cca965}
+.civActive #fxQuestion{scroll-margin:14px;font-size:23px}
+.civActive #fxPanel{grid-template-columns:minmax(0,1.62fr) minmax(345px,1fr);gap:16px}
+.civActive .fxStage{border:1px solid #528d95}
+.civActive #civNav{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:12px 14px;background:#0d3442;flex-wrap:wrap}
+#civNav strong{color:var(--gold);font-size:18px}
+#civNav label{font-size:0;max-width:100%;margin:0;flex:1;min-width:120px}
+#futures #civNav select{margin:0;font-size:15px;background:#0e2a3e}
+#futures.civActive canvas{height:clamp(385px,37vw,510px);touch-action:pan-y}
+#futures.civActive #fxHint{margin:4px auto;padding:0 9px}
+.civActive #civTime{display:block;padding:10px 13px;color:#ccede2;font-size:14px}
+.civTrail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-bottom:10px}
+#futures .civTrail button{border-radius:8px;padding:4px;font-size:14px}
+#futures .civTrail button:disabled{background:#152c38;border-color:#496072}
+#civTime .fxRow{justify-content:center}
+.civCaption{padding:10px;border-radius:10px;background:#0a3541;margin-top:12px}
+.civCaption b,.civCitizen strong{color:var(--gold);display:block}
+.civActive #fxTip{display:none}
+.civStatus{display:flex;gap:6px;flex-wrap:wrap;justify-content:space-between;font-weight:750;color:var(--aqua);padding:7px 0;border-bottom:1px solid #447277;font-size:14px}
+.civStatus span:first-child{color:var(--gold)}
+.civDecision{font-size:18px;font-weight:700;margin-top:16px}
+.civDecision b{color:#87e9d4;font-size:15px}
+.civList button,.civAdopt button{width:100%;margin:5px 0;text-align:left}
+#futures.civActive #fxInputs>button{margin:9px 0;padding:14px;background:linear-gradient(130deg,#154957,#093937);border-color:#509380}
+#futures.civActive #fxInputs>button:is(:hover,[aria-pressed=true]){border-color:#ffdd77;background:#25585a;color:#fff7df;box-shadow:inset 4px 0 #ffdd77}
+#futures .civAdopt button{background:linear-gradient(90deg,#ffcf6a,#ffea99);text-align:center;color:#202f2b;margin-top:12px}
+.civProposal,.civCitizen,.civPlot{margin:13px 0;padding:14px;border:1px solid #62969687;border-radius:14px;background:#103c49}
+.civProposal{background:#123d3c;border-color:#ecc976}
+.civProposal>b{color:var(--gold);font-size:18px}
+.civProposal .fxRow{margin-top:12px}
+.civNumbers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+.civNumbers div{font-size:13px;padding:10px;background:#113b49;border:1px solid #4c797b;border-radius:12px}
+.civNumbers b{display:block;color:#fff6cd;font-size:20px}
+.civActive em{color:#70fbd0;font-size:14px;font-style:normal;font-weight:750}
+.civActive em.civDown{color:#ffab97}
+.civCitizen{border-left:4px solid #6acab7}
+.civCitizen>div{color:#92e4df;font-size:14px}
+.civPlot svg{width:100%;display:block;margin:6px auto}
+.civPlot{font-size:13px}.civPlot b{font-size:16px}
+.civActive .fxBench>.tag{font-size:11px}
+.civActive #fxInputs small{margin-top:4px;line-height:1.6}
+.civActive #fxObservation{font-size:15px}
+.civActive #fxObservation>p:first-of-type{font-size:13px;color:#b4cfcf}
+@media(min-width:1170px){.civTrail{grid-template-columns:repeat(11,minmax(0,1fr))}#futures .civTrail button{font-size:13px}}
+@media(max-width:1000px){.civNumbers{grid-template-columns:1fr 1fr}.civActive #fxPanel{grid-template-columns:minmax(0,1.4fr) minmax(305px,1fr)}}
+@media(max-width:790px){
+ #futures.civActive canvas{height:clamp(258px,79vw,430px)}
+ #futures.civActive .fxTools{gap:4px;padding:7px 2px}
+ #futures.civActive .fxTools button{min-width:35px;padding:6px}
+ #futures.civActive .fxStage{scroll-margin:4px}
+ .civActive #civNav{gap:5px;padding:8px}
+ .civActive #civNav strong{font-size:15px}
+ #futures.civActive #civNav button{font-size:13px;padding:6px}
+ .civActive #civTime{padding:7px}
+ #futures.civActive #fxHint{font-size:12px}
+ #civTime .fxRow{gap:4px}
+ #futures #civTime button{font-size:13px;padding:5px;min-height:39px}
+ .civActive .fxBench{scroll-margin-top:10px}
+ #futures.civActive #fxSub button{font-size:14px;padding:7px 10px}
+}
+@media(max-width:510px){
+ #futures.civActive{padding:9px}
+ #civNav label{order:3;flex:0 0 100%}
+ #fxSub{gap:6px}
+ #futures.civActive #fxSub{display:grid;grid-template-columns:1fr 1fr}
+ .civActive #fxQuestion{font-size:20px}
+ #futures.civActive #fxInputs>button{padding:11px}
+ #futures.civActive .fxBench{padding:12px}
+}
+
+#futures .civTrail button:disabled[aria-pressed=true]{color:#ffdb87;border:1px dashed #ffdb87;opacity:1}
+#fxTitle{scroll-margin-top:12px}
+@media(max-width:790px){
+ .civActive #civQuick{display:block;padding:8px 8px 2px;text-align:center}
+ .civSimple{font-size:14px;margin-bottom:7px;color:#fff2c3}
+ #civQuick .fxRow{justify-content:center;gap:5px}
+ #futures #civQuick button{background:#ffdf84;color:#173337;padding:7px 9px;font-size:14px;min-height:41px}
+ #futures #civQuick .fxRow button:not(:nth-child(2)){background:#15434d;color:white}
+}
+@media(max-width:360px){
+ #futures .civTrail{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #futures #civTime .civTrail button{white-space:nowrap;padding-inline:0}
+ #futures #civQuick button{font-size:13px;padding:7px}
+}
+
