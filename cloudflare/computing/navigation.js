@@ -172,6 +172,7 @@ window.addEventListener('scroll',position,{passive:true})
 window.addEventListener('resize',position)
 const plan=i=>i===4?['@pc','#learn/computing/lab','@mos','@lesson-3','#learn/computing/computer-programming','@lesson-1','@lesson-2',...cs.slice(3).map(r=>r[0])]:topics[i].slice(1).map(r=>r[0])
 const subjectIndex=id=>id.startsWith('@')?4:subjects.findIndex(r=>id===r[0]||id.startsWith(r[0]+'/'))
+const subjectOfDay=id=>id.startsWith('@')?4:subjects.findIndex(([uri])=>id.startsWith(uri+'/'))
 const finished=()=>record('nav.finished')
 const cleared=id=>finished().includes(id)||(id.startsWith('@lesson-')&&get('cs.earned',[]).includes((Number(id.slice(8))-1)+'-'+get('nav.level',0)))
 function pathView(i){
@@ -235,7 +236,9 @@ function runAction(k,target){
  if(k==='pin'||k==='done'){
  const key=k==='pin'?'nav.saved':'nav.finished',id=route(),old=record(key)
  if(!byId.has(id))return
- if(old.includes(id))save(key,old.filter(i=>i!==id));else remember(key,id)
+ if(old.includes(id))save(key,old.filter(i=>i!==id));else {remember(key,id)
+ if(k==='done'&&!trial&&finished().includes(id)){const i=subjectOfDay(id);if(i>=0)window.dispatchEvent(new CustomEvent('scc-achievement',{detail:['lesson',i]}))}}
+
  target.textContent=k==='pin'?(pinned().includes(id)?t('★ Saved','★ បានរក្សាទុក'):t('☆ Save','☆ រក្សាទុក')):doneLabel(id)
  return
  }

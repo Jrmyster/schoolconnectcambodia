@@ -24,7 +24,14 @@ function render(canvas,row,turn=-.28,tilt=.32,t=.72,state){
  function point(x,y,z){return project([O[0]+size*(x*cos(ry)+z*sin(ry)),O[1]+size*y,O[2]+size*(z*cos(ry)-x*sin(ry))])}
  function poly(a,h,off=0){
   const a2=a.map(e=>point(...e))
-  parts.push([a2.reduce((b,j)=>b+j[2],0)/a2.length+off,()=>{ctx.beginPath();a2.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=h;ctx.fill();ctx.lineWidth=.012*Z;ctx.strokeStyle='#10274748';ctx.stroke()}])
+  parts.push([a2.reduce((b,j)=>b+j[2],0)/a2.length+off,()=>{ctx.beginPath();a2.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath()
+  if(a2.length>2&&Z>0){
+   const [x,y]=a2[0], [u,v]=a2[2]
+   const light=ctx.createLinearGradient(x,y,u+.01,v+.01)
+   light.addColorStop(0,tint(h,1.12+.1*cos(turn)));light.addColorStop(.32,h);light.addColorStop(1,tint(h,.8))
+   ctx.fillStyle=light
+  }else ctx.fillStyle=h
+  ctx.globalAlpha=state.glass?.40:1;ctx.fill();ctx.globalAlpha=1;ctx.lineWidth=.012*Z;ctx.strokeStyle='#10274748';ctx.stroke()}])
  }
  function b(x,y,z,a,d,e,h=A){
   const X=a/2,L=d/2,D=e/2,face=(m,j,r)=>[x+X*m,y+L*j,z+D*r],a0=turn+ry
@@ -40,7 +47,8 @@ function render(canvas,row,turn=-.28,tilt=.32,t=.72,state){
    ctx.beginPath();ctx.arc(a,m,R,0,TAU)
    const glow=ctx.createRadialGradient(a-R*.32,m-R*.45,0,a,m,R*1.06)
    glow.addColorStop(0,tint(h,1.35));glow.addColorStop(.45,h);glow.addColorStop(1,tint(h,.51))
-   ctx.fillStyle=glow;ctx.fill()
+   ctx.fillStyle=glow;ctx.globalAlpha=state.glass?.5:1;ctx.fill();ctx.globalAlpha=1
+   if(R>5){ctx.fillStyle='#ffffff72';ctx.beginPath();ctx.ellipse(a-.32*R,m-.43*R,.16*R,.107*R,-.48,0,TAU);ctx.fill()}
   }])
  }
  function edge(a,e,h=g,r=.05,light=true){
@@ -69,7 +77,12 @@ function render(canvas,row,turn=-.28,tilt=.32,t=.72,state){
  function flush(){parts.sort((a,b)=>a[0]-b[0]).forEach(m=>m[1]());parts=[]}
  function floor(x,z,r,h,dy=0,scale=1){
   const [a,m]=project([x,dy,z])
-  ctx.beginPath();ctx.ellipse(a,m,r*Z*scale,r*Z*st,0,0,TAU);ctx.fillStyle=h;ctx.fill()
+  ctx.beginPath();ctx.ellipse(a,m,r*Z*scale,r*Z*st,0,0,TAU)
+  if(h==='#050a1a70'||h==='#00000050'){
+   const pool=ctx.createRadialGradient(a,m,0,a,m,r*Z*scale+.01)
+   pool.addColorStop(0,'#020517b0');pool.addColorStop(.8,h);pool.addColorStop(1,'#02051700');ctx.fillStyle=pool
+  }else ctx.fillStyle=h
+  ctx.fill()
  }
  const outdoor='GH'.includes(row.cat)||[3,5,6,10,11,44,47,63,88,101,136,177,210,252,253,254,255,280,281,282,296,306,317].includes(n)
  const words='AL'.includes(row.cat)&&!outdoor
@@ -191,8 +204,8 @@ function render(canvas,row,turn=-.28,tilt=.32,t=.72,state){
   spin(12,(a,i)=>b((i-5.5)*.165,.44+.58*abs(cos(a)),0,.125,.28+1.2*abs(cos(a)),.31,i%2?c:u));break
  case 'earthcut':
   for(let j=0;j<4;j++){
-   let r=1.19-j*.26;for(let i=0;i<=23;i++){
-    let a=i*TAU/30;edge([r*cos(a),1.32+r*sin(a),j*.018],[r*cos(a+.21),1.32+r*sin(a+.21),j*.018],[mint,wood,p,g][j],.137)
+   let r=1.19-j*.26;for(let i=0;i<=(state.section?15:23);i++){
+    let a=i*TAU/30;edge([r*cos(a),1.32+r*sin(a),j*(state.section?.29:.018)],[r*cos(a+.21),1.32+r*sin(a+.21),j*(state.section?.29:.018)],[mint,wood,p,g][j],.137)
    }
   }s(0,1.32,0,.29,w);break
  case 'volley':
@@ -324,7 +337,7 @@ function render(canvas,row,turn=-.28,tilt=.32,t=.72,state){
   for(let d of key==='dna'?[-1,1]:[1]){let points=[];for(let i=0;i<=38;i++){let a=i*.33+t,y=.15+i*.056,x=d*.51*cos(a),z=d*.51*sin(a);points.push([x,y,z]);if(key==='dna'&&d===1&&i%3===0)edge([x,y,z],[-x,y,-z],i%2?g:w,.044)}line(points,d===1?h:p,.084)}break
  case 'cube':case 'box':case 'brick':case 'block':b(0,.78,0,1.53,1.53,1.53,h);break
  case 'stack':case 'layers':case 'rocks':case 'chip':case 'books':case 'filter':
-  for(let i=0;i<5;i++)pivot(0,.26+i*.36,0,1,()=>b(0,0,0,1.81,.263,1.23,colors[(i+n)%8]),key==='stack'?ss*i*.13:0);break
+  for(let i=0;i<5;i++)pivot(0,.26+i*(state.section?.54:.36),state.section?.17*i:0,1,()=>b(0,0,0,1.81,.263,1.23,colors[(i+n)%8]),key==='stack'?ss*i*.13:0);break
  case 'grid':case 'bits':case 'pixels':case 'array':
   for(let i=0;i<16;i++){let ht=key==='grid'?.15:((n+i*3)%7+2)*.21;b(i%4*.54-.81,ht/2,Math.floor(i/4)*.54-.81,.47,ht,.47,(i*7+n)%5<2?B:h)}break
  case 'pyramid':for(let i=0;i<5;i++)b(0,.22+.4*i,0,2.48-.44*i,.39,2.48-.44*i,i%2?wood:g);break
@@ -367,6 +380,13 @@ function render(canvas,row,turn=-.28,tilt=.32,t=.72,state){
  case 'scale':case 'ruler':b(0,1.05,0,.52,2.09,.17,g);for(let j=0;j<10;j++)b(.13,.15+j*.2,.099,.18+.07*(j%2),.039,.023,k);break
  case 'cell':case 'germ':case 'virus':case 'brain':case 'heart':
   if(key==='heart'){s(-.33,1.3,0,.58,p);s(.33,1.3,0,.58,p);edge([0,.87,0],[0,.57,.08],p,.45);break}
+  if(key==='cell'&&state.section){
+   for(let i=0;i<10;i++)ring(0,1.1-.83*cos(i*.178),0,.82*sin(i*.178),h,0,0,.046)
+   ring(0,1.22,0,.82,mint,0,0,.047)
+   s(-.15,1.24,.06,.40,v);s(-.14,1.47,.29,.15,f)
+   for(let j=0;j<4;j++){const a=j*1.51;s(.59*cos(a),1.28,.59*sin(a),.13,g)}
+   break
+  }
   s(0,1.1,0,.8,h);spin(key==='brain'?26:12,(a,i)=>{let X=.8*cos(a),m=1.1+.78*sin(a);if(key==='virus')edge([X,m,0],[X*1.38,1.1+(m-1.1)*1.38,0],p,.066);s(X,m,.36*sin(i),key==='brain'?.244:.118,key==='brain'?f:h)})
   if(key==='cell'){s(0,1.1,.64,.32,v);s(.49,.88,.46,.16,g)}
   break
@@ -627,6 +647,10 @@ function render(canvas,row,turn=-.28,tilt=.32,t=.72,state){
     if(n===313&&i===2&&on>=0){if(on===2)return;x=on===0?-1.1:1.87}
   }
 
+  if(state.spread){
+   const dest=(i-(len-1)/2)*Math.min(2.75,6.6/Math.max(1,len-1))
+   x=dest;y=.08+(i%2)*.47;z=0;q=Math.min(q,2.8/len)
+  }
   if(state.offset[i]){const [dx,dy,dz]=state.offset[i];x+=dx;y+=dy;z+=dz}
   if(q<=0)return
   if(!state.numeric&&state.tier===2&&state.active===i)tag('?',x,2.75,z,g,.4)

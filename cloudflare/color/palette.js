@@ -43,7 +43,7 @@ function area(path,cat){
 function paint(el,path,cat){
  const type=area(path,cat)
  if(!type){
-  el.removeAttribute('data-scc-art')
+  el.removeAttribute('data-scc-art');el.removeAttribute('data-sd-kind')
   for(const key of Array.from(el.style))if(key.startsWith('--sc-'))el.style.removeProperty(key)
   return
  }
@@ -60,7 +60,7 @@ function paint(el,path,cat){
   art:artwork(kind,seed,h,b,c),texture:thread(seed,h,b,c)
  }
  for(const [name,value] of Object.entries(vars))f.setProperty('--sc-'+name,value)
- el.dataset.sccArt=String(seed)
+ el.dataset.sccArt=String(seed);el.dataset.sdKind=type
  return el.sccHues=[h,b,c]
 }
 function install(){

@@ -9,14 +9,25 @@ function render(){
  if(board){
   ctx.resetTransform();hits=[]
   const cat=['M','C','G','T','T','P','G','E','L','L','H','L','A','G','H','T'][id]
-  story(canvas,{id:500+N,cat},yaw,tilt,clock,{x:2,y:3,value:3,fraction:.6,fmt,pick:-1,zoom:.99,cards,slots,rows,mark,pixel:r,anchors:hits});return
+  story(canvas,{id:500+N,cat},yaw,tilt,clock,{x:2,y:3,value:3,fraction:.6,fmt,pick:-1,hues:document.documentElement.sccHues,zoom:.99,cards,slots,rows,mark,pixel:r,anchors:hits});return
  }
  const c=ctx,cos=Math.cos,sin=Math.sin,pi=Math.PI,scale=Math.min(W/9.1,H/6.6)
  c.setTransform(r,0,0,r,0,0);c.clearRect(0,0,W,H)
+ const cx=W*(.5+.18*sin(yaw)),cy=H*.65
+ const pool=ctx.createRadialGradient(cx,cy,0,cx,cy,W*.45)
+ pool.addColorStop(0,'#49dada33');pool.addColorStop(1,'#1b60a000')
+ c.fillStyle=pool;c.fillRect(0,0,W,H)
+ c.save();c.translate(W/2,H*.74);c.scale(1,.12+.2*sin(tilt))
+ const contact=c.createRadialGradient(0,0,0,0,0,scale*3.8)
+ contact.addColorStop(0,'#030b23b0');contact.addColorStop(1,'#00082000')
+ c.fillStyle=contact;c.fillRect(-scale*4,-scale*4,scale*8,scale*8);c.restore()
  const project=([X,Y,Z])=>{let u=X*cos(yaw)+Z*sin(yaw),d=Z*cos(yaw)-X*sin(yaw);return [W/2+scale*u,H*.51+scale*(d*sin(tilt)-Y*cos(tilt)),d*cos(tilt)+Y*sin(tilt)]}
  let layer=[],tags=[],offset=0
  const stroke=(p,k,w=1,fill='',extra=0)=>{const v=p.map(project)
- layer.push([v.reduce((s,k)=>s+k[2],0)/v.length+extra+offset,()=>{c.beginPath();for(let i=0;i<v.length;i++)c[i?'lineTo':'moveTo'](v[i][0],v[i][1]);if(fill){c.closePath();c.fillStyle=fill;c.fill()}if(k){c.strokeStyle=k;c.lineWidth=w;c.stroke()}}])}
+ layer.push([v.reduce((s,k)=>s+k[2],0)/v.length+extra+offset,()=>{c.beginPath();for(let i=0;i<v.length;i++)c[i?'lineTo':'moveTo'](v[i][0],v[i][1]);if(fill){c.closePath();c.fillStyle=fill;c.fill()
+  if(v.length===4){const shine=c.createLinearGradient(v[0][0],v[0][1],v[2][0]+.01,v[2][1]+.01)
+   shine.addColorStop(0,'#ddffff57');shine.addColorStop(.4,'#fff1');shine.addColorStop(1,'#020e372e');c.fillStyle=shine;c.fill()}
+  }if(k){c.strokeStyle=k;c.lineWidth=w;c.stroke()}}])}
  const line=(p,q,k,w=2)=>stroke([p,q],k,w)
  const diag=(p,q,t)=>p.map((e,i)=>e+(q[i]-e)*t)
  const ball=(p,size,hue)=>{const [u,v,z]=project(p),s=size*scale
@@ -29,7 +40,7 @@ function render(){
  const ring=(p,r,k)=>{for(let i=0;i<60;i++){const f=j=>[p[0]+r*cos(pi*j/30),p[1],p[2]+r*sin(pi*j/30)];line(f(i),f(i+1),k,1.5)}}
  const note=(p,s,k=milk)=>tags.push([project(p),String(s),k])
  function cable(p,q,k=aqua){
-  line(p,q,k,2.4);ball(diag(p,q,(clock*.32)%1),.073,sun)
+  line(p,q,k,2.4);for(let i=3;i>=0;i--)ball(diag(p,q,((clock*.32)+1-i*.04)%1),.078-i*.017,i?k:sun)
  }
  for(let j=-4;j<=4;j++){
   stroke([[j,-1.48,-4],[j,-1.48,4]],'#579aa43b',.8,'',-15)

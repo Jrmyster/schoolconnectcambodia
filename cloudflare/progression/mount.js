@@ -58,6 +58,19 @@ function sync(){
  }
  try{
   start(el,index,level,km,choose,ids,!!opened)
+  // Leave a single visible picker. Reflect completed challenge levels in the accessible status.
+  if(selected>=0&&buttons.length===4&&Array.from(buttons).some(b=>b.getClientRects().length)||selected>=0&&q('.shortLevel')?.getClientRects().length){
+   const levels=el.shadowRoot.getElementById('levels')
+   levels.hidden=true
+   const progress=document.createElement('span')
+   progress.className='sdPassed'
+   el.shadowRoot.querySelector('summary span').append(progress)
+   const reflect=()=>{const count=levels.querySelectorAll('button').length
+    const passed=Array.from(levels.children).filter(b=>b.textContent.includes('✓')).length
+    progress.textContent=passed?' · ✓ '+passed+' / '+count:''
+   }
+   reflect();new MutationObserver(reflect).observe(levels,{childList:true})
+  }
   el.shadowRoot.querySelector('details').ontoggle=e=>{if(active===el)openByPath.set(path,e.currentTarget.open)}
  }catch(e){el.remove();console.error('3D activity',index,e)}
 }

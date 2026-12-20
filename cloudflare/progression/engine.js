@@ -31,7 +31,10 @@ function start(host,N,L,km,choose,indices,open){
  $('check').onclick=()=>{
   if(L>=2&&!$('note').value.trim()){report(false,t('First add your reasoning.','សូមសរសេរហេតុផលជាមុនសិន។'));return}
   const [ok,feedback]=check()
-  if(ok&&save(progress(L),true))menu()
+  if(ok){
+   const prior=get(progress(L),false)
+   if(save(progress(L),true)){menu();if(!prior)window.dispatchEvent(new CustomEvent('scc-achievement',{detail:['path',N]}))}
+  }
   report(ok,(ok?t('✓ Model check passed. ','✓ ត្រឹមត្រូវ! '):t('Try again. ','សាកល្បងម្ដងទៀត។ '))+feedback)
   render()
  }

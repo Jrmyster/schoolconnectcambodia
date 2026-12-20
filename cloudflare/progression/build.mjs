@@ -38,7 +38,7 @@ export const boot=`;(()=>{
   }
   if(busy||!(/^#(learn[/]|inquiry[/]|arcade[/]|race|light|fractions|pendulum|flight|waves|titration|matter[/]|reactions|instruments|periodic)/.test(location.hash)||games.includes(path)||path==='/scc-study/computing'))return
   busy=true
-  const script=document.createElement('script');script.src='/scc-study/computing-levels-v1.js'
+  const script=document.createElement('script');script.src='/scc-study/computing-levels-v2.js'
   script.onerror=()=>{busy=false;script.remove()}
   document.head.append(script)
  }

@@ -163,10 +163,15 @@ function animate(){
   const a=Math.cos(rot),b=Math.sin(rot),e=Math.cos(tilt),f=Math.sin(tilt)
   function proj([x,y,z]){const X=x*a+z*b,Z=z*a-x*b,Y=y*e-Z*f;return [420+181*size*X,309+181*size*Y,Z*e+y*f]}
   c.clearRect(0,0,840,618)
+  const heat=(T-150)/750,halo=c.createRadialGradient(420,309,22,420,309,402)
+  halo.addColorStop(0,'rgba(92,199,255,'+(.27*(1-heat))+')')
+  halo.addColorStop(.56,'rgba(255,103,22,'+(.38*heat)+')')
+  halo.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=halo;c.fillRect(0,0,840,618)
+  c.fillStyle='#fff4d9';c.font='bold 20px system-ui';c.fillText(T+' K',22,35)
   const cube=Array.from({length:8},(_,i)=>proj([1,2,4].map(j=>i&j?1:-1)))
-  c.strokeStyle='#49829a';c.lineWidth=2
+  c.strokeStyle='rgb('+Math.round(116+139*heat)+','+Math.round(211-57*heat)+','+Math.round(254-169*heat)+')';c.lineWidth=2
   cube.forEach(([x,y],i)=>{for(let j of [1,2,4])if(!(i&j)){c.beginPath();c.moveTo(x,y);c.lineTo(...cube[i|j].slice(0,2));c.stroke()}})
-  c.strokeStyle='#ffcd77a1';c.lineWidth=4;c.beginPath();trail.forEach(p=>c.lineTo(...proj(p).slice(0,2)));c.stroke()
+  c.strokeStyle='#ffcd77c9';c.lineWidth=3+5*heat;c.beginPath();trail.forEach(p=>c.lineTo(...proj(p).slice(0,2)));c.stroke()
   dots.map((d,i)=>[...proj(d.p),i]).sort((a,b)=>a[2]-b[2]).forEach(([x,y,z,i])=>{
    const radius=(i?8:14)*(1+.22*z),g=c.createRadialGradient(x-radius*.28,y-radius*.33,0,x,y,radius)
    g.addColorStop(0,'#fff');g.addColorStop(.4,i?'#60f6de':'#ffdb81');g.addColorStop(1,i?'#087d95':'#ec8227');c.globalAlpha=i?.74+z*.14:1;c.fillStyle=g;c.beginPath();c.arc(x,y,radius,0,Math.PI*2);c.fill()
@@ -178,7 +183,7 @@ function animate(){
  canvas.onpointerup=canvas.onpointercancel=()=>drag=null
  canvas.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();rot+=e.key==='ArrowRight'?.22:-.22;paint(performance.now())}}
  $('#gas').onchange=e=>{gas=+e.target.value;gasValues()}
- $('#temp').oninput=e=>{T=+e.target.value;gasValues()}
+ $('#temp').oninput=e=>{T=+e.target.value;gasValues();if(paused)paint(performance.now())}
  $('#vol').oninput=e=>{vol=+e.target.value;gasValues();if(paused)paint(performance.now())}
  canvas.redraw=()=>{cancelAnimationFrame(frame);update(performance.now())};canvas.redraw()
 }

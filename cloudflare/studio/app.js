@@ -57,7 +57,7 @@ function shuffle(){
  for(let j=order.length-1;j>0;j--){const i=Math.floor(Math.random()*(j+1));[order[i],order[j]]=[order[j],order[i]]}
  if(r.order&&order.every((x,i)=>x===i))order.push(order.shift())
 }
-function resetPose(){st.focus=-1;st.offset=[];st.moving=false;if($('parts'))$('parts').setAttribute('aria-pressed','false');turn=is(98)?-.63:-.26;tilt=.33;st.zoom=1;clock=is(329)?0:.72;angle=0;drag=null}
+function resetPose(){for(let k of ['spread','glass','section']){st[k]=false;$(k)?.setAttribute('aria-pressed','false')}st.focus=-1;st.offset=[];st.moving=false;if($('parts'))$('parts').setAttribute('aria-pressed','false');turn=is(98)?-.63:-.26;tilt=.33;st.zoom=1;clock=is(329)?0:.72;angle=0;drag=null}
 function show(keep){
  st.hues=window.sccIllustrate?.(dlg,r.path,r.cat)
  cancelAnimationFrame(anim);populate()
@@ -92,6 +92,16 @@ function show(keep){
  $('move').onclick=()=>step(1)
  $('reset').onclick=()=>choose(r.id)
  $('parts').setAttribute('aria-pressed',String(st.moving))
+ const tools=$('cameraPanel')
+ const mode=(type,text)=>{
+  const btn=document.createElement('button')
+  btn.type='button';btn.textContent=text;btn.setAttribute('aria-pressed','false')
+  btn.id='l'+type;tools.append(btn)
+  btn.onclick=()=>{st[type]=!st[type];btn.setAttribute('aria-pressed',String(!!st[type]));paint()}
+ }
+ mode('glass',t('Transparent','ថ្លា'))
+ if(/\b(cell|earthcut|layers|chip|rocks|filter|stack)\b/.test(r.scene))mode('section',t('Cutaway','មើលផ្នែកខាងក្នុង'))
+ if(r.scene.includes(' ')&&![98,309,329,328].includes(r.id))mode('spread',t('Separate parts','បំបែកផ្នែក'))
  $('parts').onclick=()=>{st.moving=!st.moving;$('parts').setAttribute('aria-pressed',String(st.moving));hint();paint()}
  $('home').onclick=()=>{resetPose();hint();paint()}
  $('check').onclick=verify
@@ -170,7 +180,7 @@ function verify(){
  $('feedback').hidden=false;$('feedback').className='sstnote'+(ok?' yes':'')
  $('feedback').textContent=(ok?t('✓ Solved! ','✓ ត្រឹមត្រូវ! '):t('Try again. ','សាកល្បងម្ដងទៀត។ '))+why
  if(ok&&r.choices&&!r.order&&!match)$('feedback').textContent+=' '+t('Tap another choice to compare.','ចុចចម្លើយផ្សេងដើម្បីប្រៀបធៀប។')
- if(ok){solved.add(r.id);put('done',Array.from(solved));populate();if(r.choices)$('remix').hidden=false}
+ if(ok){const first=!solved.has(r.id);solved.add(r.id);if(put('done',Array.from(solved))&&first)window.dispatchEvent(new CustomEvent('scc-achievement',{detail:['studio',r.id]}));populate();if(r.choices)$('remix').hidden=false}
  paint()
 }
 function numeric(){

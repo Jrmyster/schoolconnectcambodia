@@ -10,3 +10,11 @@ button[aria-pressed=true],button:hover,#check{background:var(--sc-focus);color:#
 small{color:#e6e7fa}label,#trials{color:#e5edff}b,strong{color:#ffdfa1}
 .result:not(:empty){background:var(--sc-base)}
 }
+details{font-family:var(--sd-face,system-ui,sans-serif);border-radius:22px;border-color:#ddd3;box-shadow:0 12px 34px #0310291a}
+summary{padding:14px 19px;font-family:var(--sd-title,system-ui,sans-serif);font-size:18px}
+summary .sdPassed{font-size:13px}
+.grid{grid-template-columns:minmax(0,1.28fr) minmax(0,1fr)}
+canvas{height:clamp(250px,34cqw,430px)}
+.art{padding-inline:8px}
+.work{padding:20px}
+@container(max-width:760px){.grid{grid-template-columns:1fr}.work{padding:15px}.art{padding:6px}summary{font-size:16px}}

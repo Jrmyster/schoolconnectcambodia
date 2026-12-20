@@ -145,7 +145,7 @@ function levels353(){
   if(r.controls&&(!commitNumbers(true)||st.limit))return
   if(L>=2&&!panel.querySelector('textarea').value.trim()){at('result').textContent=t('Add your explanation first.','សូមសរសេរមូលហេតុជាមុន។');return}
   let ok=test(),msg=reveal()||''
-  if(ok){put(key(L),true);status();if(st.fixed){st.fixed=false;$('field1').hidden=false}}
+  if(ok){const passed=get(key(L),false);if(put(key(L),true)&&!passed)window.dispatchEvent(new CustomEvent('scc-achievement',{detail:['studio',r.id]}));status();if(st.fixed){st.fixed=false;$('field1').hidden=false}}
   at('result').textContent=(ok?t('✓ Model check passed. ','✓ ត្រឹមត្រូវ! ')+explain:t('Try again. ','សាកល្បងម្ដងទៀត។ ')+hints)+msg
  }
  const restore=document.createElement('button')
