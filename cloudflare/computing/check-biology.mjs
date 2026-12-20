@@ -36,3 +36,18 @@ for(const route of ['/disaster-prep','/charities']){
  assert.equal(html.includes(asset),false)
 }
 new vm.Script(await (await req('/scc-study/computing-resources-v1.js')).text())
+
+// Verify the two selective environments and a neutral comparison for every starting mix.
+const fragment=code.slice(code.indexOf('const N=12\nfunction probability'),code.indexOf('function lesson(root,km,level,full,state)'))
+const mothLab=vm.runInNewContext(fragment+';({probability,offspring,scene})')
+for(let i=0;i<=12;i++)for(let m=0;m<3;m++){
+ const p=mothLab.probability(i,m)
+ assert.equal(p,[2*i/(12+i),i/(24-i),i/12][m])
+ assert.equal(mothLab.offspring(i,m,()=>0),i?12:0)
+ assert.equal(mothLab.offspring(i,m,()=>.99999),i===12?12:0)
+ const drawing=mothLab.scene(m,i,35)
+ assert.equal((drawing.match(/href="#moth0"/g)||[]).length,i)
+ assert.equal((drawing.match(/href="#moth1"/g)||[]).length,12-i)
+ assert.doesNotMatch(drawing,/NaN|undefined|Infinity/)
+}
+console.log('Passed 39 moth populations, expected shares, sampling boundaries and illustration counts.')

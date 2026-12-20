@@ -13,7 +13,7 @@ const pic=fs.readFileSync('../../artifacts/chuy-sala/public/computing.webp').toS
 const addon=read("computing-link.js").replace("document.querySelector('main a[href=\"#learn/computing\"]')?.parentElement","document.querySelector('main .cxGrid a[href=\"#learn/computing\"]')?.parentElement")
 const js=page.split('<script>')[1].split('</script>')[0]
 const cs=vm.runInNewContext(js.slice(0,js.indexOf('// Orthographic'))+';courses.map((r,i)=>["@lesson-"+(i+1),...r[0].split("|"),r[1]])')
-const bio=read('biology.js').replace('/*BIOSTYLE*/',()=>JSON.stringify(read('biology.css')))
+const bio=read('biology.js').replace('/*BIOSTYLE*/',()=>JSON.stringify(read('biology.css')))+ '\n;' + read('evolution.js').replace('/*EVOSTYLE*/',()=>JSON.stringify(read('evolution.css')))
 new vm.Script(bio)
 const chem=read('../chemistry/chemistry.js')
 const listings=JSON.parse(chem.match(/^const directory=(.*)$/m)[1])
