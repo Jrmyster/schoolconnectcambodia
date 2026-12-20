@@ -99,3 +99,17 @@ body.scSuggest .lookup>div{visibility:hidden!important}
 #root.scOn main:has(.scCrumbs a[href="#subjects"]) > .courses > a.cxBack:first-of-type:not(:last-of-type),#root.scOn main:has(.scCrumbs a[href="#subjects"]) > .pageHead > a[href="#home"],#root.scOn main:has(.scCrumbs a[href="#subjects"]) > .courses.exCatalog > a.cxBack[href="#subjects"]{display:none}
 .sc .scNav [aria-current=page] svg,.sc .scNav [aria-current=page] path{stroke:#183a30!important}
 @media(min-width:801px){.scToolsbar .scTools{justify-content:flex-start}}
+
+/* The home link keeps its accessible name, including when the full wordmark is visible. */
+aside a.brand[href="#home"] i{
+ background:#002919 url(/scc-study/computing-logo-6224de9d.webp) center top / 100% auto no-repeat!important;
+ mix-blend-mode:normal!important;border-radius:10px;aspect-ratio:1!important;flex:none
+}
+@media(min-width:761px){
+ aside a.brand[href="#home"]{position:relative;gap:0;padding:0}
+ aside a.brand[href="#home"] i{width:min(100%,clamp(148px,21vh,184px))!important}
+ aside a.brand[href="#home"] span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+@media(max-width:760px){
+ aside a.brand[href="#home"] i{width:clamp(54px,16vw,72px)!important;aspect-ratio:1.4!important;border-radius:6px}
+}

@@ -17,7 +17,7 @@ new vm.Script(earth)
 const nav=read('navigation.js').replace('/*INDEX*/',()=>read('subjects.json').trim()).replace('/*CS*/',()=>JSON.stringify(cs)).replace('/*CSS*/',()=>JSON.stringify(read('navigation.css')))
 .replace('const labList=[',()=> 'const labList=[...'+JSON.stringify(listings)+',')+'\n'+chem+'\n'+read('../waterfall/waterfall.js')+'\n'+read('../footer/footer.js')+'\n'+earthLoader+'\n'+opener
 new vm.Script(nav)
-const code=read('worker.template').replace('/*STUDIO*/',()=>JSON.stringify(studio)).replace('/*EARTH*/',()=>JSON.stringify(earth)).replace('/*BIO*/',()=>JSON.stringify(bio)).replace('/*BIOACTIVE*/',()=>String(process.argv.includes('--biology')||process.argv.includes('--live'))).replace('/*PAGE*/',()=>JSON.stringify(page)).replace('/*PIC*/',()=>JSON.stringify(pic)).replace('/*LINK*/',()=>JSON.stringify(addon)).replace('/*NAV*/',()=>JSON.stringify(nav)).replace('/*LIVE*/',()=>String(process.argv.includes('--live')))
+const code=read('worker.template').replace('/*HOMELOGO*/',()=>JSON.stringify(read('home-logo.webp.b64').trim())).replace('/*STUDIO*/',()=>JSON.stringify(studio)).replace('/*EARTH*/',()=>JSON.stringify(earth)).replace('/*BIO*/',()=>JSON.stringify(bio)).replace('/*BIOACTIVE*/',()=>String(process.argv.includes('--biology')||process.argv.includes('--live'))).replace('/*PAGE*/',()=>JSON.stringify(page)).replace('/*PIC*/',()=>JSON.stringify(pic)).replace('/*LINK*/',()=>JSON.stringify(addon)).replace('/*NAV*/',()=>JSON.stringify(nav)).replace('/*LIVE*/',()=>String(process.argv.includes('--live')))
 
 // Keep an invalid candidate out of the deployable output, even when a subprocess fails.
 import {execFileSync} from 'node:child_process'
