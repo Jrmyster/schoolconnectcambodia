@@ -58,7 +58,8 @@ function sync(){
   schedule()
  }
  try{
-  if(index===281)classroom(el,level,km,choose,!!opened)
+  if(index===41&&level===3)darwinSeminar(el,km,choose,!!opened)
+  else if(index===281)classroom(el,level,km,choose,!!opened)
   else start(el,index,level,km,choose,ids,!!opened)
   // Leave a single visible picker. Reflect completed challenge levels in the accessible status.
   if(selected>=0&&buttons.length===4&&Array.from(buttons).some(b=>b.getClientRects().length)||selected>=0&&q('.shortLevel')?.getClientRects().length){
