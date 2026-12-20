@@ -14,22 +14,23 @@ const filmCaps={en:read('film/en-v2.vtt'),km:read('film/km-v2.vtt')}
 const filmPoster=fs.readFileSync(file('film/atelier.webp')).toString('base64')
 const deflationCaps={en:read('deflation/en-v3.vtt'),km:read('deflation/km-v3.vtt')}
 const deflationPoster=fs.readFileSync(file('deflation/poster.webp')).toString('base64')
+const spokenCaps={en:read('narration/en-v4.vtt'),km:read('narration/km-v4.vtt')}
 const client=read('lesson.js')
 new vm.Script(client)
 export const feature=read('feature.js')
 function page(lang){
  const km=lang==='km'
  const t=(e,k)=>km?k:e
- const subs=deflationCaps[lang].trim().split(/\n\n+/).slice(1).map(s=>s.split('\n').slice(1).join(' '))
- assert.equal(subs.length,40)
- const starts=Array.from(deflationCaps[lang].matchAll(/^00:(\d{2}):(\d{2}\.\d+) -->/gm),m=>60*Number(m[1])+Number(m[2]))
+ const subs=spokenCaps[lang].trim().split(/\n\n+/).slice(1).map(s=>s.split('\n').slice(1).join(' '))
+ assert.equal(subs.length,km?40:75)
+ const starts=Array.from(spokenCaps[lang].matchAll(/^00:(\d{2}):(\d{2}\.\d+) -->/gm),m=>60*Number(m[1])+Number(m[2]))
  const chapters=[
   [0,t('Machines take over','ម៉ាស៊ីនធ្វើការជំនួសមនុស្ស')],
-  [39.9,t('What is deflation?','តើបរិត្តផរណាជាអ្វី?')],
-  [64,t('What wages can buy','អំណាចទិញនៃប្រាក់ឈ្នួល')],
-  [104.8,t('Debt and falling demand','បំណុល និងការធ្លាក់ចុះនៃតម្រូវការ')],
-  [160.3,t('How society responds','តើសង្គមឆ្លើយតបដូចម្តេច?')],
-  [212.5,t('Close the budget gap','បំពេញប្រាក់ដែលខ្វះ')]
+  [49.3,t('What is deflation?','តើបរិត្តផរណាជាអ្វី?')],
+  [79,t('What wages can buy','អំណាចទិញនៃប្រាក់ឈ្នួល')],
+  [130.2,t('Debt and falling demand','បំណុល និងការធ្លាក់ចុះនៃតម្រូវការ')],
+  [197.4,t('How society responds','តើសង្គមឆ្លើយតបដូចម្តេច?')],
+  [262.6,t('Close the budget gap','បំពេញប្រាក់ដែលខ្វះ')]
  ]
  assert.equal(starts.length,subs.length)
  assert(chapters.every(([time])=>starts.includes(time)))
@@ -42,14 +43,14 @@ function page(lang){
  <a class="pill" lang="${t('km','en')}" href="?lang=${t('km','en')}">${t('ខ្មែរ','English')}</a></nav>
  <main><header><a href="/#learn/future">← ${back}</a>
  <h1>${title.replace(t('the future of money','អនាគតនៃប្រាក់'),'<em>$&</em>')}</h1><p>${t('Machines do most of the work. Prices keep falling. What happens to a town when weekly wages fall even faster?', 'ម៉ាស៊ីនធ្វើការងារភាគច្រើន។ តម្លៃបន្តធ្លាក់ចុះ។ តើនឹងមានអ្វីកើតឡើងក្នុងក្រុងមួយ បើប្រាក់ឈ្នួលប្រចាំសប្ដាហ៍ធ្លាក់ចុះលឿនជាងនេះទៀត?')}</p><a class="fxStart" href="#future-city">${t('Explore six future labs ↓','ស្វែងយល់ពីពិសោធន៍អនាគតទាំងប្រាំមួយ ↓')}</a></header>
- <div class="grid"><figure><video width="1280" height="720" playsinline controls preload="none" poster="${root}-v3.webp" aria-label="${title}" src="${root}-v3.mp4">
- <track kind="captions" label="English" srclang="en" src="${root}-en-v3.vtt">
- <track kind="captions" label="ខ្មែរ" srclang="km" src="${root}-km-v3.vtt"></video>
+ <div class="grid"><figure><video width="1280" height="720" playsinline controls preload="none" poster="${root}-v3.webp" aria-label="${title}" src="${root}-v4.mp4">
+ <track kind="captions" label="English" srclang="en" src="${root}-en-v4.vtt">
+ <track kind="captions" label="ខ្មែរ" srclang="km" src="${root}-km-v4.vtt"></video>
  <div id="capArea" hidden><div id="reading"></div><div id="capSpace" aria-hidden="true"></div></div>
- <figcaption>${t('3 min 45 sec · English narration · Fictional scenario in Cambodia','៣ នាទី ៤៥ វិនាទី · សំឡេងជាភាសាអង់គ្លេស · សេណារីយ៉ូសន្មតនៅកម្ពុជា')}</figcaption>
+ <figcaption>${t('4 min 36 sec · AI narration in English · Fictional scenario in Cambodia','៤ នាទី ៣៦ វិនាទី · សំឡេង AI ជាភាសាអង់គ្លេស · សេណារីយ៉ូសន្មតនៅកម្ពុជា')}</figcaption>
  <div class="meta"><label for="cc">${t('Captions','អក្សររត់')}</label><select id="cc"><option value="en" ${km?'':'selected'}>English</option><option value="km" ${km?'selected':''}>ខ្មែរ</option><option value="off">${t('Off','បិទ')}</option></select>
- <a href="${root}-v3.mp4" download="Automation-and-Deflation.mp4">${t('Download video','ទាញយកវីដេអូ')} (7.95 MB)</a>
- <a id="capFile" href="${root}-${lang}-v3.vtt" download="Automation-and-Deflation.${lang}.vtt">${t('Captions file','ឯកសារអក្សររត់')}</a></div>
+ <a href="${root}-v4.mp4" download="Automation-and-Deflation.mp4">${t('Download video','ទាញយកវីដេអូ')} (9.92 MB)</a>
+ <a id="capFile" href="${root}-${lang}-v4.vtt" download="Automation-and-Deflation.${lang}.vtt">${t('Captions file','ឯកសារអក្សររត់')}</a></div>
  <details id="text"><summary>${t('Read the transcript','អានអត្ថបទវីដេអូ')}</summary>
  ${chapters.map(([time,name],i)=>'<h3>'+name+'</h3><p>'+subs.filter((s,j)=>starts[j]>=time&&starts[j]<(chapters[i+1]?.[0]??Infinity)).join(' ')+'</p>').join('')}</details></figure>
  <aside class="filmGuide"><span class="tag">${t('Video chapters','ផ្នែកនៃវីដេអូ')}</span>
@@ -107,5 +108,5 @@ function page(lang){
  </main><footer><a href="/#learn/future">← ${back}</a><a href="/#learn/future/post-scarcity-economics">${t('Post-Scarcity Economics','សេដ្ឋកិច្ចក្រោយភាពខ្វះខាត')} →</a><a class="pill" href="#top">↑ ${t('Top','ខាងលើ')}</a></footer>
  <script>${client}</script><script src="${root}-next-v1.js"></script></body></html>`
 }
-export const moneyData={deflationCaps,deflationPoster,labScript,filmCaps,filmPoster,poster,garden,gardenSmall,captions,en:page('en'),km:page('km')}
+export const moneyData={spokenCaps,deflationCaps,deflationPoster,labScript,filmCaps,filmPoster,poster,garden,gardenSmall,captions,en:page('en'),km:page('km')}
 export const moneyWorker=read('serve.js')
