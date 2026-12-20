@@ -38,16 +38,21 @@ for(const route of ['/disaster-prep','/charities']){
 new vm.Script(await (await req('/scc-study/computing-resources-v1.js')).text())
 
 // Verify the two selective environments and a neutral comparison for every starting mix.
-const fragment=code.slice(code.indexOf('const N=12\nfunction probability'),code.indexOf('function lesson(root,km,level,full,state)'))
-const mothLab=vm.runInNewContext(fragment+';({probability,offspring,scene})')
+const fragment=code.slice(code.indexOf('const N=12\nfunction probability'),code.indexOf('const chapters=',code.indexOf('function lightWing(')))
+const mothLab=vm.runInNewContext(fragment+';({probability,offspring,lightWing})')
 for(let i=0;i<=12;i++)for(let m=0;m<3;m++){
  const p=mothLab.probability(i,m)
  assert.equal(p,[2*i/(12+i),i/(24-i),i/12][m])
  assert.equal(mothLab.offspring(i,m,()=>0),i?12:0)
  assert.equal(mothLab.offspring(i,m,()=>.99999),i===12?12:0)
- const drawing=mothLab.scene(m,i,35)
- assert.equal((drawing.match(/href="#moth0"/g)||[]).length,i)
- assert.equal((drawing.match(/href="#moth1"/g)||[]).length,12-i)
- assert.doesNotMatch(drawing,/NaN|undefined|Infinity/)
+ for(let j=0;j<12;j++){
+  assert.equal(Array.from({length:12},(_,k)=>mothLab.lightWing(k,i,j)).filter(Boolean).length,i)
+ }
 }
-console.log('Passed 39 moth populations, expected shares, sampling boundaries and illustration counts.')
+const {chapters,plates}=await import('./time/assemble.mjs')
+assert.equal(chapters.length,22)
+assert.deepEqual(chapters.map(r=>r[6]).filter(Boolean),['1','2','3','4','5'])
+assert.ok(chapters.every(row=>row[1]&&row[2]&&row[3]&&/[ក-៿]/.test(row[4])))
+assert.equal(plates.length,3)
+assert.ok(plates.every(p=>code.includes(p)))
+console.log('Verified 39 moth starting states, inheritance, 22 scenes, 5 extinction markers and 3 source illustrations.')

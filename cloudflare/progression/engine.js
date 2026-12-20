@@ -8,9 +8,9 @@ const mix=a=>{for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1)
 function start(host,N,L,km,choose,indices,open){
  const root=host.shadowRoot,t=(a,b)=>km?b:a,$=id=>root.getElementById(id)
  const titles=km?['មធ្យមសិក្សាបឋមភូមិ','មធ្យមសិក្សាទុតិយភូមិ','បរិញ្ញាបត្រ','ស្រាវជ្រាវ']:['Lower Secondary','Upper Secondary','Undergraduate','Research']
- const row=catalog[N],id=N<285?starts.findLastIndex(n=>n<=N):N<307?4:N<355?Math.floor((N-307)/3):clusters[N-355]
+ const row=N===41?catalog[N].map((s,i)=>i===3?t('Count the gene copies','រាប់ចំនួនច្បាប់ចម្លងហ្សែន'):s):catalog[N],id=N<285?starts.findLastIndex(n=>n<=N):N<307?4:N<355?Math.floor((N-307)/3):clusters[N-355]
  const board=!starts.includes(N)&&!custom[N],shape=custom[N]?.shape,law=custom[N]?.law||laws[id]
- const [lx,ly,unit]=custom[N]?.labels||subjects[id].slice(5,8),progress=i=>'path.v1.'+N+'.'+i
+ const [lx,ly,unit]=N===41&&km?['ច្បាប់ចម្លងអាឡែលលុប','ច្បាប់ចម្លងផ្សេងទៀត','ប្រេកង់អាឡែល']:custom[N]?.labels||subjects[id].slice(5,8),progress=i=>'path.v1.'+N+'.'+i
  const secret=Math.random()<.5?0:1,challenge=()=>({fn:law[L===0?2:L===3?2+secret:3]})
  let x=1,y=3,yaw=-.49,tilt=.55,show=false,freeze=matchMedia('(prefers-reduced-motion: reduce)').matches||!!navigator.connection?.saveData
  let cards,hits=[],slots=[],rows=1,mark=()=>'',check,reset,live=true,raf=0,visible=false
@@ -91,7 +91,7 @@ function start(host,N,L,km,choose,indices,open){
   const control=(i,name,n)=>'<div class="control"><label for="'+i+'">'+i+' · '+esc(name)+'</label><button aria-label="− '+esc(name)+'" data-var="'+i+'" data-d="-1">−</button><input type="text" inputmode="numeric" id="'+i+'" value="'+n+'"><button aria-label="+ '+esc(name)+'" data-var="'+i+'" data-d="1">+</button></div>'
   const target=[t('Adjust x to reach ','កែ x ដើម្បីទទួលបាន ')+easy+' '+unit+' · y = 3',t('Set x = 4 and y = 2. Predict B before checking.','កំណត់ x = 4 និង y = 2។ ទាយលទ្ធផល B។'),t('Reach ','សម្រេចគោលដៅ ')+goal+' '+unit+t(' using B. Minimize the cost x + y.',' តាម B។ រក x + y តូចបំផុត។'),t('Record three different trials. Identify the hidden rule and predict (5, 4) without sampling it.','កត់ត្រាការសាកល្បង ៣ ផ្សេងគ្នា។ រកច្បាប់ និងទាយលទ្ធផល (5, 4)។')][L]
   const rice=N===228&&L===2
-  $('task').innerHTML='<div class="target">'+esc(target)+'</div><div>A = '+esc(a)+(L?' · B = '+esc(b):'')+'</div><small>'+esc(why)+'</small>'+control('x',lx,1)+(L?control('y',ly,3):'<small>y · '+esc(ly)+' = 3</small>')+
+  $('task').innerHTML='<div class="target">'+esc(target)+'</div><div>A = '+esc(a)+(L?' · B = '+esc(b):'')+'</div><small>'+esc(N===41?t('Each helix counts as one gene copy. In B, add one gold copy to the sample.','រូបខ្សែរមួលមួយតាងឱ្យច្បាប់ចម្លងហ្សែនមួយ។ ក្នុង B បន្ថែមមួយពណ៌មាស។'):why)+'</small>'+control('x',lx,1)+(L?control('y',ly,3):'<small>y · '+esc(ly)+' = 3</small>')+
    '<div id="reading"></div>'+(L===3?btn('record',t('Record trial','កត់ត្រា'))+'<div id="trials"></div><label>'+t('Which rule?','ច្បាប់មួយណា?')+'<select id="rule"><option>—</option><option>A</option><option>B</option></select></label>':'')+
    (L%2?'<label>'+t('Prediction · round to two decimals','ការទស្សន៍ទាយ · បង្គត់ពីរខ្ទង់')+' ('+esc(unit)+')<input type="text" inputmode="decimal" id="guess"></label>':'')+
    (rice?'<div class="target">Separate tank · 60 L. A retains 100%, B 90%, C 80%. Can all three get 18 L?</div>'+control('bed1','A · L',20)+control('bed2','B · L',20)+'<small id="net"></small><label>Feasible?<select id="feasible"><option>—</option><option>Yes</option><option>No</option></select></label>':'')

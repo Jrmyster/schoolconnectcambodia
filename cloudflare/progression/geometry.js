@@ -1,7 +1,23 @@
 if(shape){
  let altColor=B?coral:aqua,theta=clock*.88
  const xy=(i,n)=>pos(i,n,Math.min(1.14,4.85/n))
- if(shape==='beads'||shape==='bits'||shape==='gas'){
+ if(N===41){
+  // Each double helix represents one sampled copy, not one individual.
+  for(let k=0;k<2;k++){
+   let n=k?y:x,hue=k?blue:sun
+   for(let q=0;q<n;q++){
+    const base=[pos(q,n,1.18),k?-.81:.92,.17*cos(theta+q)]
+    let prev
+    for(let j=0;j<=11;j++){
+     const a=theta+j*.55+q,points=[1,-1].map(h=>[base[0]+.24*h*cos(a),base[1]+(j-5.5)*.116,base[2]+.24*h*sin(a)])
+     line(...points,j===5?hue:'#d7f5ff',j===5?5:1.6)
+     points.forEach((p,h)=>{if(prev)line(prev[h],p,hue,3);ball(p,j===5?.104:.053,hue)})
+     prev=points
+    }
+   }
+   note([0,k?-1.86:1.97,0],(k?'y = ':'x = ')+n,hue)
+  }
+ }else if(shape==='beads'||shape==='bits'||shape==='gas'){
   for(let j=0;j<2;j++){
    const n=j?y:x,k=j?blue:sun
    let u=j?1.5:-1.5

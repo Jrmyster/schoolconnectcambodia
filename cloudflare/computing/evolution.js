@@ -17,24 +17,10 @@ function moth(n){
  const wing='<path d="M1 1 Q42 -8 32 15 C23 33 12 32 4 13Z" fill="url(#wing'+n+')" stroke="'+edge+'"/><path d="M1 -6 C12 -20 33 -25 47 -22 Q54 -19 42 -7 L21 10 Q12 12 1 4Z" fill="url(#wing'+n+')" stroke="'+edge+'" stroke-width="1.3"/><path d="M10 -10 Q13 -1 22 8 M26 -19 Q27 -6 35 -3 M34 -21 Q35 -12 42 -8 M14 11 Q22 18 29 16" fill="none" stroke="'+detail+'" opacity=".84" stroke-width="2"/><path d="M2 0 L40 -16 M3 0 L30 0 M7 7 L22 25" fill="none" stroke="'+edge+'" opacity=".58"/><circle cx="22" cy="-8" r="4.3" fill="'+edge+'" stroke="'+detail+'"/><circle cx="22" cy="-8" r="1.9" fill="'+light+'"/><path d="M1 -9 Q4 -24 12 -23" fill="none" stroke="'+edge+'" stroke-width="1.5"/>'
  return '<linearGradient id="wing'+n+'" x1="0" x2=".75" y2="1"><stop stop-color="'+light+'"/><stop offset=".55" stop-color="'+mid+'"/><stop offset="1" stop-color="'+shade+'"/></linearGradient><g id="moth'+n+'">'+wing+'<g transform="scale(-1 1)">'+wing+'</g><ellipse rx="4.5" ry="17" cy="4" fill="'+edge+'"/><ellipse rx="3" ry="9" fill="'+shade+'"/><circle cy="-10" r="5" fill="'+edge+'"/></g>'
 }
-function scene(mode,pale,gen){
- const colors=[['#ebcc90','#bf8758','#ffe9b0'],['#465871','#1a2536','#95a1a4'],['#50867e','#214f50','#78ad9a']][mode]
- let bark='',leaves='',moths=''
- for(let i=0;i<36;i++){
-  const x=i*18-25,y=i*71%378-50
-  bark+='<path d="M'+x+' -6 q-21 64 -1 124 t-3 148 t8 140 l10 0 q-24 -84 -4 -123 t5 -153 t-4 -136Z" fill="'+colors[i%3]+'" opacity=".26"/><path d="M'+x+' '+y+'q-14 36 -2 73t-5 72" fill="none" stroke="'+colors[1]+'" stroke-width="'+(2+i%5)+'" opacity=".48"/>'
- }
- for(let i=0;i<30;i++){
-  const x=i%2?606:-6,y=(i*103)%390
-  leaves+='<g transform="translate('+x+' '+y+') rotate('+((i%2?180:0)+i*37%118-59)+') scale('+(0.55+(i%6)*.12)+')"><path d="M0 0Q29 -38 81 -2Q40 25 0 0" fill="'+['#1f6450','#64923e','#134b49','#499767','#33896d'][i%5]+'"/><path d="M0 0L72 -3M21 0l15 -13M32 -1l19 9" stroke="#bae68c" opacity=".62" fill="none" stroke-width="2"/></g>'
- }
- for(let i=0;i<N;i++){
-  const x=108+i%4*128+((i*17)%29)-14,y=70+Math.floor(i/4)*108+((i*9+5)%24)-12
-  const tone=((i*5+gen*7)%N)<pale?0:1
-  moths+='<g transform="translate('+x+' '+y+') rotate('+((i*49+gen*3)%68-33)+')"><g class="born"><ellipse cy="7" rx="39" ry="17" fill="#101529" opacity=".19"/><use href="#moth'+tone+'"/></g></g>'
- }
- return '<svg viewBox="0 0 600 360" aria-hidden="true"><defs>'+moth(0)+moth(1)+'<linearGradient id="bark" x2=".95" y2=".25"><stop stop-color="'+colors[1]+'"/><stop offset=".33" stop-color="'+colors[0]+'"/><stop offset=".78" stop-color="'+colors[0]+'"/><stop offset="1" stop-color="'+colors[1]+'"/></linearGradient><radialGradient id="sun" cx=".25" cy="0" r=".92"><stop stop-color="#ffea9e" stop-opacity=".3"/><stop offset=".55" stop-color="#153542" stop-opacity="0"/><stop offset="1" stop-color="#031c25" stop-opacity=".33"/></radialGradient></defs><rect width="600" height="360" fill="url(#bark)"/>'+bark+leaves+'<rect width="600" height="360" fill="url(#sun)"/>'+moths+'</svg>'
-}
+function lightWing(index,pale,gen){return ((index*5+gen*7)%N)<pale}
+/*STORY*/
+let displays=[]
+function clearViews(){for(const view of displays)view.remove();displays=[]}
 function lesson(root,km,level,full,state){
  const t=(en,kh)=>km?kh:en,$=id=>root.getElementById(id)
  const heading=t('Evolution and natural selection','ការវិវត្តន៍ និងជម្រើសធម្មជាតិ')
@@ -49,11 +35,11 @@ function lesson(root,km,level,full,state){
  t('Start with six of each color on pale bark. The expected pale share is (6 × 2) ÷ (6 × 2 + 6) = ⅔. Compare the expected eight with your count. Why might they differ?','ចាប់ផ្ដើមពីពណ៌នីមួយៗ ៦ ក្បាលលើសំបកឈើពណ៌ស្រាល។ សមាមាត្រពណ៌ស្រាលរំពឹងទុកគឺ (៦ × ២) ÷ (៦ × ២ + ៦) = ⅔។ ហេតុអ្វីចំនួនដែលអ្នករាប់អាចខុសពី ៨?'),
  t('Reset between trials. Record the first generation in ten runs on pale bark and ten with equal odds. Compare the mean and range of pale counts. What evidence would weaken the camouflage explanation?','ចាប់ផ្ដើមឡើងវិញរាល់លើក។ កត់ចំនួនពណ៌ស្រាលនៅជំនាន់ទីមួយ ១០ លើកលើសំបកឈើពណ៌ស្រាល និង ១០ លើកពេលឱកាសស្មើគ្នា។ ប្រៀបធៀបមធ្យម និងចន្លោះពីតម្លៃតូចបំផុតដល់ធំបំផុត។ តើភស្តុតាងអ្វីធ្វើឱ្យការពន្យល់អំពីការបន្លំខ្លួនចុះខ្សោយ?')]
  const modes=[t('Pale bark','សំបកស្រាល'),t('Dark bark','សំបកងងឹត'),t('Equal odds','ឱកាសស្មើគ្នា')]
- root.innerHTML=style+`<article aria-labelledby="question">
+ root.innerHTML=style+`<style>${localStyle}</style><article class="epoch" id="film"></article><article aria-labelledby="question">
  <header class="intro"><div class="kicker">${heading}</div>
  <h2 id="question">${t('Which moths leave more young?','តើមេអំបៅរាត្រីណាខ្លះបន្សល់កូនច្រើនជាង?')}</h2>
  <p>${t('Some moths die before they reproduce. Others leave young that inherit their wing color. As the mix of inherited traits changes over generations, the population evolves. Chance can shift the mix. Natural selection happens when an inherited trait gives some moths better odds of leaving surviving young.','មេអំបៅរាត្រីខ្លះងាប់មុនពេលបន្តពូជ។ ខ្លះទៀតមានកូនដែលទទួលពណ៌ស្លាបតាមតំណពូជ។ ពេលសមាមាត្រនៃលក្ខណៈតំណពូជប្រែប្រួលពីមួយជំនាន់ទៅមួយជំនាន់ ក្រុមមេអំបៅនេះមានការវិវត្តន៍។ ភាពចៃដន្យអាចប្ដូរសមាមាត្រនេះ។ ជម្រើសធម្មជាតិកើតឡើងនៅពេលលក្ខណៈតំណពូជមួយជួយឱ្យមេអំបៅខ្លះមានឱកាសបន្សល់កូនរស់រានច្រើនជាង។')}</p></header>
- <div class="grid"><figure><div id="tree"></div><figcaption><span id="gen"></span><span><i></i>${t('Pale','ស្រាល')} <output id="pale"></output></span><span><i class="night"></i>${t('Dark','ងងឹត')} <output id="dark"></output></span></figcaption></figure>
+ <div class="grid"><figure><div id="tree"><canvas tabindex="0" aria-label="${t('Moths · drag to rotate','មេអំបៅ · អូសដើម្បីបង្វិល')}"></canvas>${controls(t,true)}</div><figcaption><span id="gen"></span><span><i></i>${t('Pale','ស្រាល')} <output id="pale"></output></span><span><i class="night"></i>${t('Dark','ងងឹត')} <output id="dark"></output></span></figcaption></figure>
  <div class="lab"><h3>${t('Try a generation','សាកល្បងមួយជំនាន់')}</h3>
  <div class="row" id="mode" role="group" aria-label="${t('Conditions','លក្ខខណ្ឌ')}">${modes.map(m=>'<button>'+m+'</button>').join('')}</div>
  <p id="rule"></p>
@@ -73,9 +59,11 @@ function lesson(root,km,level,full,state){
  <p>${t('Each of 12 young independently inherits the color of one randomly sampled parent. A matching parent has twice the chance of being sampled as a nonmatching parent. Equal odds removes that advantage. The same parent can be picked more than once.','កូននីមួយៗក្នុងចំណោម ១២ ក្បាលទទួលពណ៌ពីមេឬបាមួយដែលជ្រើសដោយចៃដន្យ និងឯករាជ្យពីគ្នា។ មេបាដែលមានពណ៌ដូចសំបកឈើមានឱកាសត្រូវបានជ្រើសពីរដងធៀបនឹងមេបាដែលមានពណ៌ខុស។ ពេលឱកាសស្មើគ្នា គ្មានពណ៌ណាមានប្រៀបទេ។ មេបាមួយអាចត្រូវបានជ្រើសច្រើនដង។')}</p>
  <p>${t('These are invented teaching numbers. Real moths inherit genes from two parents. This model leaves out new mutations and migration and keeps population size fixed, so it cannot simulate species extinction.','តួលេខទាំងនេះជាឧទាហរណ៍សម្រាប់សិក្សា។ មេអំបៅពិតទទួលហ្សែនពីមេនិងបា។ គំរូនេះមិនរាប់បញ្ចូលមុយតាស្យុងថ្មី ឬការផ្លាស់ទីចូលចេញទេ ហើយរក្សាចំនួនមេអំបៅឱ្យថេរ ដូច្នេះវាមិនអាចបង្ហាញការផុតពូជនៃប្រភេទទាំងមូលបានទេ។')}</p></details>
  </article>`
+ const movie=gallery($('film'),km,t,state),wings=wingView($('tree'),km,()=>state)
+ displays=[movie,wings]
  function update(){
   const {mode,pale,gen,previous}=state
-  $('tree').innerHTML=scene(mode,pale,gen)
+  wings.paint()
   $('gen').textContent=t('Generation ','ជំនាន់ទី ')+gen
   $('pale').textContent=pale;$('dark').textContent=N-pale
   Array.from($('mode').children).forEach((el,i)=>el.setAttribute('aria-pressed',i===mode))
@@ -98,9 +86,10 @@ function sync(){
  const hash=location.hash,legacy=location.pathname==='/biology',full=!legacy&&hash===route
  const host=legacy?document.querySelector('main h1'):document.querySelector('.courses .cxNav')
  if(!host||(!legacy&&!full&&!['#learn/life/general-biology','#learn/life/genetics'].includes(hash))||document.querySelector('.courses .cxPlay')){
-  panel?.remove();panel=null;return
+  diagrams(false,false);clearViews();panel?.remove();panel=null;return
  }
  const km=document.documentElement.lang==='km'||/[ក-៿]/.test(document.querySelector(legacy?'main h1':'.courses h1')?.textContent||'')
+ diagrams(full,km)
  const selected=Array.from(document.querySelectorAll('.cxLevels button')).findIndex(b=>b.matches('.active,[aria-pressed=true],[aria-selected=true]'))
  const level=selected>=0&&selected<4?selected:1
  const key=[hash,km,level,legacy].join('|')
@@ -112,7 +101,7 @@ function sync(){
   if(legacy)panel.style.cssText='width:96%;max-width:1040px;margin:16px auto'
   host.after(panel)
  }
- signature=key;panel.lang=km?'km':'en'
+ clearViews();signature=key;panel.lang=km?'km':'en'
  lesson(panel.shadowRoot,km,level,full,state)
 }
 function queue(){if(!frame)frame=requestAnimationFrame(sync)}
