@@ -26,6 +26,7 @@ const labList=[
  ['#learn/math/trigonometry','Unit circle','រង្វង់ឯកតា','trigonometry angle tangent sine cosine ត្រីកោណមាត្រ']
 ]
 const other=[
+ ['/scc-study/computing-automation','Automation, wages and the future of money','ស្វ័យប្រវត្តិកម្ម ប្រាក់ឈ្នួល និងអនាគតនៃប្រាក់','advanced civilization video cheap labor jobs money collapse post scarcity economics robots'], 
  ['@courses','Computing course library','បណ្ណាល័យមេរៀនកុំព្យូទ័រ','programming computer science technology coding 22 lessons'],
  ['#map','School map','ផែនទីសាលារៀន','cambodia schools provinces resources សាលារៀន'],
  ['#feed','School feed','ព័ត៌មានសាលារៀន','requests community'],
@@ -45,7 +46,7 @@ const studyIndex=['#inquiry','Knowledge library','បណ្ណាល័យចំ
 const rows=[...labs,...cs,...subjects,...topics.flat(),...other,...games,studyIndex,...studyRows]
 const byId=new Map(rows.map(r=>[r[0],r]))
 const route=()=>isCS?'@'+(location.hash.slice(1)||'pc'):location.hash||'#home'
-const url=id=>id.startsWith('@')?(isCS?'':comp+'?lang='+t('en','km'))+'#'+id.slice(1):id.startsWith('#')?(isCS?home:'')+id:id
+const url=id=>id==='/scc-study/computing-automation'?id+t('','?lang=km'):id.startsWith('@')?(isCS?'':comp+'?lang='+t('en','km'))+'#'+id.slice(1):id.startsWith('#')?(isCS?home:'')+id:id
 const canonical=id=>location.origin+(id.startsWith('@')?'/scc-study/computing?lang='+t('en','km')+'#'+id.slice(1):'/'+id)
 const a=(id,label,cl='')=>'<a class="'+cl+'" href="'+esc(url(id))+'">'+esc(label||name(byId.get(id)))+'</a>'
 const btn=(act,label,cl='')=>'<button type="button" class="'+cl+'" data-sc="'+esc(act)+'">'+esc(label)+'</button>'
