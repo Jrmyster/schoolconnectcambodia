@@ -1,0 +1,48 @@
+/* Pull the warm sunset, indigo shadows and mint light from Dara's workshop into the lesson. */
+.sky{background:radial-gradient(ellipse at 85% 88%,#116160,transparent 61%),radial-gradient(ellipse at 0 70%,#473179,transparent 66%),#0b1637}
+nav{background:linear-gradient(110deg,#071e30,#112f42 42%,#30224c)}
+@media(min-width:741px){
+ .horizon{top:0}
+ .veil{background:linear-gradient(94deg,#0a1733bb,#0b1738cb 23%,#19193890 44%,transparent 66%),linear-gradient(0deg,#110c3057,transparent 38%)}
+}
+h1 em{color:#ffe093}
+figure{border-color:#f4ca8fb8;background:linear-gradient(133deg,#372747f9,#102847fa 52%,#092d38fd);box-shadow:0 12px 40px #04091975,inset 0 1px 1px #fff1c955}
+figure video{background:#080e24;outline:1px solid #ffe3aa66}
+video::cue{background:#070c20e6;color:white}
+#reading{background:#090f28}
+#text h3{color:#a0f4db;font-size:17px;margin:18px 0 5px}
+#text p{margin-bottom:12px}
+#cc{padding-block:8px}
+.filmGuide{background:radial-gradient(ellipse at top right,#53345abd,transparent 70%),linear-gradient(139deg,#181c42fc,#0b2840fc);padding:clamp(18px,1.8vw,25px);border-color:#f1c787ad}
+.filmGuide .tag,#priceTask .tag{display:flex;align-items:center;gap:10px;font-size:12px}
+.filmGuide .tag:after,#priceTask .tag:after{content:'';height:1px;flex:1;background:linear-gradient(90deg,#a5ffde88,transparent)}
+.filmGuide h2{margin:5px 0 7px}
+.filmGuide p{font-size:16px;margin:0 0 15px;line-height:1.56}
+.filmGuide p:lang(km){line-height:1.95}
+.cuts{display:grid;gap:5px;margin:0 0 16px}
+.cuts button{display:flex;text-align:left;align-items:center;gap:10px;min-height:44px;background:#050e243f;border:1px solid #9aaac639;padding:6px 12px;color:#f3f6ff;line-height:1.52;font-size:15px}
+.cuts button:lang(km){line-height:1.95}
+.cuts button span{font-variant-numeric:tabular-nums;min-width:58px;display:flex;align-items:center;gap:9px;font-size:14px;color:#99eddc}
+.cuts button span:before{content:'';border-width:5px 0 5px 8px;border-style:solid;border-color:transparent transparent transparent currentColor}
+.cuts button:hover,.cuts button:focus-visible{background:#4b3762;border-color:#fdd38e}
+.cuts button[aria-current]{background:linear-gradient(103deg,#8c5b475c,#45283d55);color:#ffe4a1;border-color:#ffdb88c9}
+.cuts button[aria-current] span{color:inherit}
+.filmGuide .cta{background:linear-gradient(100deg,#ffda88,#ffbd80);color:#1b1734}
+.filmGuide .cta:hover{background:#fff1ce}
+#priceTask{margin-top:20px;padding:18px clamp(14px,2vw,24px);background:linear-gradient(120deg,#2b244a,#0a223d);border:1px solid #f9d68b73;border-radius:16px}
+#priceTask h3{margin-top:8px;text-wrap:pretty;max-width:40em}
+#priceTask .row{margin:14px 0 0}
+#priceFeedback:not(:empty){margin-top:14px;color:#ffdf96;font-weight:700}
+@media(max-width:525px){#priceTask button{padding:7px 10px;font-size:14px}#priceTask h3{font-size:18px}figure>.meta{gap:10px 14px}.filmGuide p{font-size:15px}}
+#capArea{display:none}
+@media(max-width:620px){
+ figure.showBelow video:not(:fullscreen)::cue{background:transparent;color:transparent;text-shadow:none}
+ #capArea:not([hidden]){display:grid;padding:10px 14px;margin-top:8px;font-size:16px;line-height:1.65;border-radius:12px;background:#090f28}
+ #reading,#capSpace span{grid-area:1/1;line-height:inherit;letter-spacing:normal;font-weight:500}
+ #reading{padding:0;margin:0;align-self:center;text-align:center;color:#fff}
+ #capSpace{display:contents;visibility:hidden;user-select:none}
+}
+@media(max-width:740px){
+ header::before{display:block;inset:calc(42vw - 21px) -5% 0;background:linear-gradient(transparent 0%,#081831dc 17%,#081831df 74%,transparent)}
+}
+

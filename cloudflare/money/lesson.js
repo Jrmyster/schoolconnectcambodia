@@ -25,25 +25,80 @@
  for(const event of ['play','pause','ended','error'])video.addEventListener(event,atmosphere)
  atmosphere()
  control.hidden=false
+ const cuts=Array.from(document.querySelectorAll('button[data-chapter]'))
+ function showChapter(){
+  const time=video.currentTime
+  cuts.forEach((btn,i)=>{
+   const current=time>=+btn.dataset.chapter&&(!cuts[i+1]||time<+cuts[i+1].dataset.chapter)
+   if(current)btn.setAttribute('aria-current','step')
+   else btn.removeAttribute('aria-current')
+  })
+ }
+ cuts.forEach(btn=>btn.onclick=()=>{
+  video.currentTime=+btn.dataset.chapter
+  video.play().catch(()=>video.focus({preventScroll:true}))
+  video.scrollIntoView({block:'center',behavior:'instant'})
+ })
+ video.addEventListener('timeupdate',showChapter)
+ showChapter()
+ function capLink(){
+  const lang=select.value==='off'?(km?'km':'en'):select.value
+  const link=$('#capFile')
+  link.href=video.querySelector('track[srclang="'+lang+'"]').src
+  link.download='Automation-and-Wages.'+lang+'.vtt'
+ }
  function sync(){
+  capLink()
   for(const track of Array.from(video.textTracks))track.mode=track.language===select.value?'showing':'disabled'
  }
- select.addEventListener('change',sync)
- video.textTracks.addEventListener('change',()=>{select.value=Array.from(video.textTracks).find(track=>track.mode==='showing')?.language||'off'})
+ let userSelected=false
+ select.addEventListener('change',()=>{userSelected=true;sync()})
+ video.textTracks.addEventListener('change',()=>{select.value=Array.from(video.textTracks).find(track=>track.mode==='showing')?.language||'off';capLink()})
  sync()
- window.addEventListener("load",()=>{select.value=km?"km":"en";sync()},{once:true})
- const reading=$("#reading")
+
+ window.addEventListener('load',()=>{if(!userSelected){select.value=km?'km':'en';sync()}},{once:true})
+ const reading=$("#reading"),capArea=$("#capArea"),space=$("#capSpace")
+ const narrow=matchMedia('(max-width:620px)')
+ let reserved
+ narrow.addEventListener?.('change',readCue)
+ for(const event of ['play','playing','ended','error','seeked'])video.addEventListener(event,readCue)
+ for(const el of video.querySelectorAll('track'))el.addEventListener('load',readCue)
  function readCue(){
   const track=Array.from(video.textTracks).find(t=>t.mode==="showing")
   reading.textContent=track?.activeCues?.[0]?.text||""
-  reading.hidden=!reading.textContent
+  const show=narrow.matches&&track?.cues?.length&&!video.error&&!video.ended&&(!video.paused||video.currentTime>0)
+  capArea.hidden=!show
+  video.parentElement.classList.toggle('showBelow',Boolean(show))
+  if(show&&reserved!==track){
+   // Reserve exactly the height of the longest caption even during silent gaps.
+   capArea.lang=track.language
+   space.replaceChildren(...Array.from(track.cues,cue=>{
+    const line=document.createElement('span')
+    line.textContent=cue.text
+    return line
+   }))
+   reserved=track
+  }
  }
  for(const track of Array.from(video.textTracks))track.addEventListener("cuechange",readCue)
  video.textTracks.addEventListener("change",readCue)
  const inputs=Array.from(document.querySelectorAll('#try input')),presets=Array.from(document.querySelectorAll('#presets button'))
  const scenes=[[60000,0,10000],[30000,0,7500],[30000,15000,7500],[60000,0,7500]]
  const fmt=n=>n.toLocaleString('en-US')
+ const guesses=Array.from(document.querySelectorAll('#priceTask button'))
+ const note=$('#priceFeedback')
+ guesses.forEach(btn=>btn.onclick=()=>{
+  const price=Number(btn.dataset.price)
+  inputs.forEach((el,i)=>el.value=[30000,0,price][i])
+  update()
+  btn.setAttribute('aria-pressed','true')
+  note.textContent=price===5000?t('Exactly. 30,000 ÷ 6 = 5,000 riel. Even one more riel per shirt would put six out of reach.','ត្រឹមត្រូវ។ ៣០ ០០០ ÷ ៦ = ៥ ០០០ រៀល។ បើអាវមួយថ្លៃជាងនេះតែមួយរៀល នាងមិនអាចទិញបាន ៦ ទេ។'):
+   price<5000?t('Six cost 27,000 riel. She has 3,000 left. How much more could she pay for each shirt?', 'អាវ ៦ ថ្លៃ ២៧ ០០០ រៀល។ នាងនៅសល់ ៣ ០០០ រៀល។ តើនាងអាចបង់បន្ថែមប៉ុន្មានសម្រាប់អាវមួយ?'):
+   t('Six would cost 36,000 riel. She can afford only five. Try a lower price.', 'អាវ ៦ ថ្លៃ ៣៦ ០០០ រៀល។ នាងទិញបានតែ ៥ ទេ។ សាកតម្លៃទាបជាងនេះ។')
+ })
  function update(){
+  guesses.forEach(b=>b.setAttribute('aria-pressed','false'))
+  note.textContent=''
   const vals=inputs.map(el=>el.valueAsNumber)
   presets.forEach((b,i)=>b.setAttribute('aria-pressed',scenes[i].every((v,j)=>v===vals[j])))
   const answer=$('#answer'),shirts=$('#shirts'),math=$('#math'),compare=$('#compare')
