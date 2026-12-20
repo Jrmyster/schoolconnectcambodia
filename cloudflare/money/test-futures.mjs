@@ -10,6 +10,10 @@ for (const lang of ['en','km']){
  assert(html.indexOf('id="futures"')>html.indexOf('id="quiz"'))
  assert(html.indexOf('bfiworldgame.com')>html.indexOf('id="futures"'))
  assert(html.includes('computing-automation-next-v1.js'))
+ assert(html.includes('id="cgLink" href="#future-game"'))
+ assert(html.includes(lang==='km'?'របៀបលេង':'How to play'))
+ assert(html.indexOf('id="civGuide"')>html.indexOf('id="fxQuestion"'))
+ assert(html.indexOf('id="civGuide"')<html.indexOf('id="fxPanel"'))
  const root={dataset:{},querySelector:()=>({})}
  const document={documentElement:{lang},getElementById:()=>root,querySelector:()=>({})}
  vm.runInNewContext(src+`

@@ -1,15 +1,17 @@
 import fs from 'node:fs'
+import {gameGuide} from './guide.mjs'
 import vm from 'node:vm'
 const read=f=>fs.readFileSync(new URL(f,import.meta.url),'utf8')
 export const js=['base','catalog','render','city','policies','meaning','civ-map','civ-model','atlas-relief','atlas-engine','atlas-city','atlas-view','atlas-activities','civ-render','civ-game','challenges','app'].map(f=>read(f+'.js')).join('\n')
 new vm.Script(js)
-export const css=read('style.css')+read('civ.css')+read('atlas.css')
+export const css=read('style.css')+read('civ.css')+read('atlas.css')+read('guide.css')
 export function labs(t){
  return `<section id="futures" aria-labelledby="fxHeading"><div class="fxHead"><div>
- <span class="tag">SCC · 2026 — 2100</span><h2 id="fxHeading">${t('Design a future for Cambodia','រចនាអនាគតសម្រាប់កម្ពុជា')}</h2></div>
+ <span class="tag">SCC · 2026 — 2100</span><h2 id="fxHeading">${t('Design a future for Cambodia','រចនាអនាគតសម្រាប់កម្ពុជា')}</h2>
+ <a id="cgLink" href="#future-game">${t('How to play Civilization 2100 →','របៀបលេងអរិយធម៌ ២១០០ →')}</a></div>
  <label>${t('Level','កម្រិត')}<select id="fxLevel"></select></label></div>
  <div id="fxTabs" role="navigation"></div>
- <h3 id="fxQuestion"></h3><div id="fxSub" class="fxRow"></div>
+ <h3 id="fxQuestion"></h3>${gameGuide(t)}<div id="fxSub" class="fxRow"></div>
  <div id="fxGate" hidden></div>
  <div id="fxPanel">
   <div class="fxVision">

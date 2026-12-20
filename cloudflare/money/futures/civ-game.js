@@ -74,6 +74,32 @@ function gameLab(){
  const toYear=(i,old=false)=>{civReset();civTick(i,old);civDetail=-1}
  const record=civRun?G.previous:G.moves
  const tt=btn(t('↵ Current year','↵ ឆ្នាំបច្ចុប្បន្ន'),top)
+ const guide=$('#civGuide')
+ if(guide){
+  const first=turn===0&&sub===0&&!past&&!preview
+  const sample=impacts[0][1][0]
+  const title=t('Your 2100 goal','គោលដៅឆ្នាំ ២១០០')
+  $('#cgScore').textContent=title+' · '+goals[G.target]+' ≥ '+target+'/100'
+  $('#cgRule').textContent=t('Reach that average across these scores','សម្រេចមធ្យមភាគនេះលើពិន្ទុទាំងនេះ')+' — '+averages[G.target].map(i=>indicators[i]).join(' · ')+t('. Finish with all 11 national scores at 30 or higher and no debt.','។ ពេលបញ្ចប់ ពិន្ទុជាតិទាំង ១១ ត្រូវមានយ៉ាងតិច ៣០ រៀងៗខ្លួន ហើយថវិកានៅសល់មិនតិចជាង ០ ◆។')
+  $('#civHint').textContent=sub===4?t('Build at a marked site, then test both seasons.','សង់នៅទីតាំងដែលមានស្លាក រួចសាកល្បងទាំងពីររដូវ។'):
+   past||sub!==0?t('Explore the results. Choose Play to return to your game.','មើលលទ្ធផល រួចចុច «លេង» ដើម្បីត្រឡប់ទៅហ្គេម។'):
+   done?t('You reached 2100. Review the results or compare a new run.','អ្នកបានដល់ឆ្នាំ ២១០០។ ពិនិត្យលទ្ធផល ឬប្រៀបធៀបការលេងថ្មី។'):
+   preview?t('Compare Before and After. Adopt to confirm or try another choice.','ប្រៀបធៀប «មុន» និង «ក្រោយ»។ ចុច «អនុវត្ត» ដើម្បីបញ្ជាក់ ឬសាកជម្រើសផ្សេង។'):
+   t('Preview a response, compare the changes, then adopt one policy per turn.','មើលលទ្ធផលជាមុន ប្រៀបធៀបការផ្លាស់ប្ដូរ រួចអនុវត្តជម្រើសមួយក្នុងមួយវេន។')
+  $('#cgExample').textContent=first?t('Try the first turn. A factory saves money by automating jobs. Preview sharing profits with workers. Does equality rise? What happens to the science score? Adopting this choice would cost ','សាកវេនដំបូង។ រោងចក្រសន្សំប្រាក់ដោយប្រើម៉ាស៊ីនស្វ័យប្រវត្តិ។ មើលលទ្ធផលនៃការចែកចំណេញដល់កម្មករ។ តើសមភាពកើនឡើងទេ? តើពិន្ទុវិទ្យាសាស្ត្រប្រែប្រួលយ៉ាងណា? ការអនុវត្តជម្រើសនេះនឹងចំណាយ ')+sample+' ◆ '+t('of your ','ក្នុងចំណោម ')+initial.budget+' ◆.':''
+  const launch=$('#cgTry')
+  launch.textContent=first?t('Preview profit sharing →','មើលការចែកចំណេញជាមុន →'):sub===4?t('Go to city projects →','ទៅគម្រោងក្រុង →'):done?t('View results →','មើលលទ្ធផល →'):t('Continue playing →','បន្តលេង →')
+  $('#cgClose').onclick=()=>{guide.open=false;guide.querySelector('summary').focus();guide.scrollIntoView({block:'nearest'})}
+  launch.onclick=()=>{
+   guide.open=false
+   if(first)pickPolicy(0)
+   else if(sub!==4&&(sub!==0||past))top()
+   show()
+   const dest=first||sub===4&&civPlace>=0?cv:$('#fxTitle')
+   ;(dest===cv?$('.fxStage'):dest).scrollIntoView({block:'start',behavior:'instant'})
+   dest.focus({preventScroll:true})
+  }
+ }
  const location=pick(t('Explore','ស្វែងយល់'),[civHome,...places.map(v=>v[0])],civPlace+1,i=>civGo(i-1))
  $('#civNav').innerHTML=`<strong>${caption} · ${s.year}</strong>${location}`+btn(civNight?t('☀ Day','☀ ថ្ងៃ'):t('☾ Night','☾ យប់'),()=>civNight=!civNight,civNight)
  const timeline=yearsGame.map((y,j)=>btn(y,()=>{if(sub===4)sub=1;if(j===turn&&!civRun)top();else toYear(j,civRun)},j===N,j>record.length)).join('')

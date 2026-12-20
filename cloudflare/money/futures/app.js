@@ -9,7 +9,7 @@ function pauseLabel(){$('[data-camera=pause]').textContent=paused?t('▶ Play','
 function show(){
  handlers=[]
  root.classList.toggle('civActive',tab===5)
- if(tab!==5){atlasCache=atlasRelief=atlasInset=null;if(atlasWide)atlasExpand(false);civReset();$('#atlasBar').innerHTML='';$('#civNav').innerHTML='';$('#civQuick').innerHTML='';$('#civTime').innerHTML=''}
+ if(tab!==5){if($('#civGuide'))$('#civGuide').open=false;atlasCache=atlasRelief=atlasInset=null;if(atlasWide)atlasExpand(false);civReset();$('#atlasBar').innerHTML='';$('#civNav').innerHTML='';$('#civQuick').innerHTML='';$('#civTime').innerHTML=''}
  if(!once){paused=matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.sky==='still';once=true}
  refreshNav()
  $('#fxSub').innerHTML=tabs[tab].map((s,i)=>btn(s,()=>{if(tab===5&&(i===0||i===4))civReset();if(tab===5&&i===4)civGo(civPlace<0?(civDest[games[L].moves.length]??0):civPlace);sub=i;zoom=1;confirmRestart=false},i===sub)).join('')
@@ -40,6 +40,7 @@ function route(scroll){
  const i=pathsIds.indexOf(location.hash)
  if(i>=0){if(atlasWide)atlasExpand(false);civReset();civGo(-1);tab=i;sub=0;zoom=1;yaw=i===5?0:.51;confirmRestart=false;show();if(scroll)(i===5?$('#fxQuestion'):root).scrollIntoView({block:'start',behavior:'instant'})}
  else if(!once)show()
+ if(i===5&&$('#civGuide')?.open)$('#civGuide summary').focus({preventScroll:true})
  document.querySelector('nav a.pill').hash=i>=0?pathsIds[i]:location.hash
 }
 function act(el,attr,v){
@@ -100,7 +101,8 @@ $('#fxExport').onclick=()=>{
 }
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change',e=>{if(e.matches){paused=true;pauseLabel();wake()}})
 document.addEventListener('click',e=>{
- const a=e.target.closest('.fxStart,#fxTabs a')
+ if(e.target.closest('#cgLink')&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey)$('#civGuide').open=true
+ const a=e.target.closest('.fxStart,#fxTabs a,#cgLink')
  if(a&&a.hash===location.hash&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();route(true)}
 })
 window.addEventListener('hashchange',()=>route(true))

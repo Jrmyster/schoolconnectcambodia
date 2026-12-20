@@ -1,0 +1,31 @@
+#cgLink{display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:var(--gold)}
+.civActive #cgLink,#civGuide{display:none}
+.civActive #civGuide{display:block;scroll-margin:12px;margin:10px 0 12px;border:1px solid #538887;border-radius:13px;padding:0;background:linear-gradient(115deg,#104745,#0a2a40)}
+#civGuide summary{display:flex;align-items:center;gap:8px 15px;padding:11px 15px;line-height:1.55;min-height:48px;list-style:none}
+#civGuide summary::-webkit-details-marker{display:none}
+#civGuide summary span{display:inline-flex;align-items:center;gap:8px}
+#civGuide summary span:before{content:"";width:8px;height:8px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:4px}
+#civGuide[open]>summary span:before,#civGuide .cgMore[open]>summary span:before{transform:rotate(135deg) translate(-2px,2px)}
+#civGuide summary small{font-weight:550;color:#e1f7ef;font-size:15px}
+#civGuide summary:focus-visible,#cgLink:focus-visible{outline:3px solid #ffdf86;outline-offset:2px;border-radius:10px}
+.cgBody{padding:0 16px 16px;line-height:1.65;font-size:15px}
+.cgBody:lang(km){line-height:1.92;font-size:16px}
+.cgBody p{margin:0}
+.cgBody ol,.cgExplore{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;padding:0;margin:15px 0;list-style:none}
+.cgBody li{padding:13px 15px;background:#071e2e99;border-radius:11px}
+.cgBody b,.cgGoal strong{display:block;color:var(--gold);font-size:16px;margin-bottom:4px}
+.cgBody i{display:inline-grid;place-items:center;background:var(--aqua);font:800 14px system-ui;width:24px;height:24px;border-radius:50%;margin-right:7px;color:#073433}
+.cgGoal{border-left:3px solid var(--aqua);padding:3px 12px;margin-bottom:15px}
+#civGuide #cgExample:not(:empty){padding-top:12px;border-top:1px solid #669b9377;margin-bottom:12px;color:#d7fdf0}
+#futures #cgTry{background:var(--gold);color:#14312e}
+@media(max-width:790px){
+ #civGuide summary{align-items:flex-start;flex-direction:column;padding:10px 12px;gap:3px}
+ #civGuide summary small{font-size:14px}
+ .cgBody{padding:0 12px 12px}
+ .cgBody ol,.cgExplore{grid-template-columns:1fr;gap:10px}
+ .cgBody li{padding:10px}
+}
+
+
+#civGuide .cgMore{margin:15px 0 -6px;padding:5px 0 0}
+#civGuide .cgMore summary{padding:6px 3px;min-height:44px;justify-content:center}
