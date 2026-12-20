@@ -1,0 +1,106 @@
+#sdCommunity.sdFull{background:#0b2435;container-type:inline-size;border:1px solid #4a7578}
+#fcHub{color:#fbfaf2;font-size:16px;--fcColor:#fadd86}
+#fcHub:lang(km){line-height:1.85}
+#fcHub .fcHero{min-height:clamp(290px,30cqw,460px);padding:clamp(22px,3.5cqw,58px);display:flex;align-items:center;background:linear-gradient(90deg,#031d29ed 0%,#062432bd 27%,#051e2b44 52%,transparent 72%),url('/scc-study/computing-day/riverside.webp') center 53%/cover}
+#fcHub .fcLite{background:radial-gradient(ellipse at top right,#965541,transparent 60%),linear-gradient(120deg,#082639,#126354)}
+#fcHub .fcStory{max-width:min(53%,660px);text-shadow:0 2px 7px #021728}
+#fcHub .fcOver{font-size:14px;font-weight:750;color:var(--fcColor);letter-spacing:.095em;text-transform:uppercase}
+#fcHub .fcOver:lang(km){letter-spacing:normal}
+#fcHub .fcStory h2{font-size:clamp(34px,4.15cqw,68px);line-height:1.1;letter-spacing:-.047em;margin:12px 0 18px;text-wrap:balance}
+#fcHub .fcStory h2:lang(km),#fcHub #fcTitle:lang(km){line-height:1.6;letter-spacing:normal}
+#sdCommunity #fcHub p{font-size:16px;max-width:70ch}
+#sdCommunity #fcHub .fcStory p{font-size:clamp(16px,1.45cqw,21px);max-width:41ch}
+#fcHub button{cursor:pointer;min-height:46px;border:1px solid #69999e;border-radius:12px;font:inherit;font-weight:700;color:#f3fbff;background:#133d4c;padding:9px 16px;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-transform:none;letter-spacing:normal;box-shadow:none;white-space:normal;line-height:1.45}
+#fcHub button:hover{border-color:#ffdf8a}
+#fcHub .fcTools,#fcHub .fcRow,#fcHub .fcInput,#fcHub .fcEnd{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#fcHub .fcTools{margin-top:24px}
+#fcHub #fcStart,#fcHub #fcNext{color:#102f32;background:#ffdc84;border-color:#ffeeb5}
+#fcHub #fcVisit{background:#06232ada}
+#fcHub .fcPad{padding:clamp(16px,2.4cqw,38px);background:radial-gradient(ellipse at top left,#164749 0%,transparent 65%),#0c2134}
+#fcHub .fcRow,#fcHub .fcEnd,#fcHub .fcInput{justify-content:space-between}
+#sdCommunity #fcHub h3{font-size:clamp(19px,2cqw,28px);text-transform:none;margin:0}
+#fcHub #fcGoal,#fcHub #fcDone{color:#97f3cd;font-weight:700;font-size:15px}
+#fcHub .fcPaths{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1cqw,17px);margin:17px 0 24px}
+#fcHub .fcPaths button{display:flex;position:relative;justify-content:flex-start;flex-direction:column;overflow:hidden;padding:0 0 4px;border-radius:15px;background:#0a2132;border:2px solid #437169;font-size:clamp(14px,1.25cqw,18px);color:var(--tint)}
+#fcHub .fcPaths span{padding:10px 4px;flex:1;display:grid;place-items:center}
+#fcHub .fcPaths svg{display:block;width:100%;aspect-ratio:2;height:auto}
+#fcHub .fcPaths i{height:4px;position:absolute;left:0;bottom:0;background:var(--tint)}
+#fcHub .fcPaths button:is(:hover,[aria-pressed=true]){border-color:var(--tint);box-shadow:0 0 0 2px #0b2635,0 0 0 4px var(--tint)}
+#fcHub .fcPaths button[aria-pressed=true]:after{content:'✓';position:absolute;top:5px;right:5px;display:grid;place-items:center;border-radius:50%;background:#042a36;color:white;width:24px;height:24px;font-size:15px}
+#fcSwitcher{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+#fcHub :is(#fcSwitcher,.fcInput) button[aria-pressed=true]{background:var(--fcColor);border-color:var(--fcColor);color:#04292c}
+#fcSwitcher,#fcTitle,#fcCity{scroll-margin-top:90px}
+#fcHub .fcLayout{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:18px}
+#fcHub section{min-width:0;padding:clamp(16px,2.1cqw,32px);border-radius:20px;border:1px solid #406372;background:#102c40}
+#fcHub section.fcTasks{background:linear-gradient(140deg,#13463f,#0b3338);border-color:#437773}
+#sdCommunity #fcHub #fcTitle{font-size:clamp(23px,2.5cqw,36px);margin:10px 0 15px;max-width:26ch}
+#fcHub .fcFlow{display:flex;align-items:stretch;gap:7px;margin:22px 0}
+#fcHub .fcFlow span{min-width:0;flex:1;display:grid;place-items:center;border-radius:12px;background:#1a4055;border:1px solid #407084;color:#e5fcff;text-align:center;padding:12px 5px;font-weight:700;font-size:15px;overflow-wrap:anywhere}
+#fcHub .fcFlow b{align-self:center;font-size:21px;color:var(--fcColor)}
+#fcHub .fcInput{margin:15px 0 8px}
+#fcHub .fcInput>div{display:flex;gap:6px}
+#fcHub .fcInput button{padding:7px 12px;min-width:48px}
+#fcData{background:#071d2f;padding:16px 19px 19px;border-radius:16px;font-variant-numeric:tabular-nums}
+#fcHub .fcBar+.fcBar{margin-top:16px;--fcColor:#79e9d3}
+#fcHub .fcBar strong{color:var(--fcColor)}
+#fcHub .fcBar>div+div{border-radius:8px;background:#294456;margin-top:5px}
+#fcHub .fcBar i{display:block;height:14px;border-radius:8px;background:linear-gradient(95deg,color-mix(in srgb,var(--fcColor) 68%,#3985ab),var(--fcColor));background-color:var(--fcColor)}
+@media(prefers-reduced-motion:no-preference){:root:not([data-sd-quiet]) #fcHub .fcBar i{transition:width .42s ease}}
+#sdCommunity #fcHub .fcRule{margin:18px 0 10px}
+#fcHub small{color:#c9e4e5;font-size:14px}
+#sdCommunity #fcHub a{color:#90f3db;font-size:15px;margin:0;min-height:0;text-decoration:underline;text-underline-offset:4px}
+#fcHub .fcTask{display:flex;align-items:center;gap:12px;min-height:54px;cursor:pointer;border-bottom:1px solid #43746d;padding:12px 0}
+#fcHub .fcTask input{width:22px;height:22px;flex:0 0 22px;accent-color:#85f0d4;cursor:pointer;margin:0}
+#fcHub .fcTask:has(:checked){color:#9ff4d9}
+#fcHub label[for=fcText]{display:block;margin-top:20px;font-weight:700}
+#fcHub textarea{width:100%;display:block;margin:6px 0 5px;padding:12px 15px;font:inherit;font-size:16px;color:white;background:#072b33;border:1px solid #679b93;border-radius:12px;resize:vertical}
+#fcHub textarea::placeholder{color:#b2ccce}
+#sdCommunity #fcHub .fcTasks>h3{margin:20px 0 6px;font-size:18px}
+#sdCommunity #fcHub .fcLinks a{display:block;padding:8px 0;text-decoration:none;min-height:44px}
+#sdCommunity #fcHub a:hover{text-decoration:underline}
+#fcNext{margin-top:12px}
+#fcHub .fcEnd{padding-top:22px;font-weight:700}
+#fcCity{border-top:1px solid #437571;background:#072f33}
+#sdCommunity .fcMapHead{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 26px;flex-wrap:wrap}
+#sdCommunity .fcMapHead>div{min-width:min(100%,240px)}
+#sdCommunity .fcMapHead h2{margin:4px 0 0}
+#sdCommunity .fcMapHead p{max-width:55ch;font-size:16px}
+#sdCommunity #fcHub button:focus-visible{outline:3px solid white;outline-offset:3px}
+@container(max-width:930px){
+ #fcHub .fcPaths{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ #fcHub .fcLayout{grid-template-columns:1fr}
+ #fcHub .fcStory{max-width:65%}
+ #fcHub .fcPaths button{font-size:16px}
+}
+@container(max-width:640px){
+ #fcHub .fcHero{padding:0;display:block;background-position:68% top;background-size:cover,auto 210px;background-repeat:no-repeat;background-color:#092331;background-image:linear-gradient(0deg,#092331 0 calc(100% - 205px),transparent calc(100% - 115px)),url('/scc-study/computing-day/riverside.webp')}
+ #fcHub .fcStory{max-width:none;padding:169px 17px 22px}
+ #fcHub .fcLite{background:#0b3c41}
+ #fcHub .fcLite .fcStory{padding-top:30px}
+ #fcHub .fcTools{margin-top:16px}
+ #fcHub .fcTools button,#fcSwitcher button{flex:1 1 108px;font-size:14px;padding:10px 8px}
+ #fcHub .fcPaths button{font-size:14px;border-radius:10px}
+ #fcHub .fcPaths span{padding:7px 2px}
+ #fcHub .fcPaths{gap:9px}
+ #fcHub .fcPad{padding:15px 12px}
+ #fcHub .fcFlow{gap:4px}
+ #fcHub .fcFlow span{font-size:13px;padding:9px 2px}
+ #fcHub .fcFlow b{font-size:15px}
+ #fcData{padding:13px}
+ #fcHub .fcBar .fcRow{gap:3px;font-size:14px}
+ #fcHub section{padding:15px 12px}
+ #fcHub .fcInput>div{width:100%}
+ #fcHub .fcInput button{flex:1}
+ #fcHub .fcStory h2{font-size:32px;margin:8px 0 12px}
+}
+@container(max-width:355px){#fcHub .fcPaths{grid-template-columns:repeat(2,minmax(0,1fr))}#fcHub .fcFlow{flex-direction:column}#fcHub .fcFlow b{transform:rotate(90deg);line-height:1}}
+:root.sccContrast #fcHub :is(.fcHero,.fcPad,section,textarea,.fcFlow span){background:#000;color:white}
+:root.sccContrast #fcHub .fcStory{padding:22px}
+#fcHub #fcOutlook{margin-top:18px;background:linear-gradient(125deg,#302750,#132f47);border-color:#60517e}
+#sdCommunity #fcOutlook h3{margin:8px 0 15px}
+#fcHub .fcChoices{display:flex;gap:8px;flex-wrap:wrap}
+#fcHub .fcChoices button{flex:0 1 auto;background:#1c2241}
+#fcHub .fcChoices button[aria-pressed=true]{background:var(--fcColor);color:#071d2f}
+#sdCommunity #fcOutlook p{max-width:80ch;margin:14px 0 0}
+#fcOutlook b{color:var(--fcColor)}
+:root.sccContrast #fcHub #fcOutlook{background:black;border-color:white}
