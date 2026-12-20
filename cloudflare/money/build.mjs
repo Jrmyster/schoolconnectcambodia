@@ -59,6 +59,7 @@ function page(lang){
  <p>${t('With pay of 30,000 riel and shirts at 7,500 each, how much extra income buys exactly six shirts?', 'បើប្រាក់ឈ្នួល ៣០ ០០០ រៀល ហើយអាវមួយតម្លៃ ៧ ៥០០ រៀល តើត្រូវការចំណូលបន្ថែមប៉ុន្មានដើម្បីទិញអាវបាន ៦ ល្មម?')}</p>
  <div class="row">${['7,500','15,000','30,000'].map(s=>'<button aria-pressed="false">'+s+' ៛</button>').join('')}</div><p role="status" id="feedback"></p>
  <p>${t('Discuss in class. If the workers owned the machines together, how might they divide the savings between lower prices, shorter hours and higher pay?', 'ពិភាក្សាក្នុងថ្នាក់។ បើកម្មករជាម្ចាស់ម៉ាស៊ីនរួមគ្នា តើពួកគេអាចចែកផលសន្សំរវាងការបញ្ចុះតម្លៃ ការកាត់បន្ថយម៉ោងការងារ និងការដំឡើងប្រាក់ឈ្នួលយ៉ាងដូចម្តេច?')}</p></section>
+ <p class="row"><a class="pill" href="https://bfiworldgame.com/" target="_blank" rel="noopener noreferrer">${t('Explore BFI World Game','ស្វែងយល់ពី BFI World Game')} <span aria-hidden="true">↗</span></a><span class="meta">bfiworldgame.com · ${t('Opens in a new tab','បើកក្នុងផ្ទាំងថ្មី')}</span></p>
  </main><footer><a href="/#learn/future">← ${back}</a><a href="/#learn/future/post-scarcity-economics">${t('Post-Scarcity Economics','សេដ្ឋកិច្ចក្រោយភាពខ្វះខាត')} →</a><a class="pill" href="#top">↑ ${t('Top','ខាងលើ')}</a></footer>
  <script>${client}</script></body></html>`
 }
