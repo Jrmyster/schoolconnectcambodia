@@ -102,14 +102,24 @@ body.scSuggest .lookup>div{visibility:hidden!important}
 
 /* The home link keeps its accessible name, including when the full wordmark is visible. */
 aside a.brand[href="#home"] i{
- background:#002919 url(/scc-study/computing-logo-6224de9d.webp) center top / 100% auto no-repeat!important;
- mix-blend-mode:normal!important;border-radius:10px;aspect-ratio:1!important;flex:none
+ background:none!important;mix-blend-mode:normal!important;flex:none;
+ display:block;overflow:hidden;aspect-ratio:1124/1060!important
 }
+aside a.brand i svg.sccMark{width:100%;height:auto;display:block;pointer-events:none}
+.sccFlow path{animation:sccCurrent 5.4s linear var(--delay) infinite both}
+.sccFlow path:last-child{--start:6;--end:-124}
+@keyframes sccCurrent{
+ 0%{stroke-dashoffset:var(--start,27);opacity:0}
+ 6%{opacity:.78}
+ 26%{opacity:.78}
+ 34%,100%{stroke-dashoffset:var(--end,-103);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){.sccFlow{display:none}.sccFlow path{animation:none}}
 @media(min-width:761px){
  aside a.brand[href="#home"]{position:relative;gap:0;padding:0}
- aside a.brand[href="#home"] i{width:min(100%,clamp(148px,21vh,184px))!important}
+ aside a.brand[href="#home"] i{width:min(100%,clamp(148px,22vh,194px))!important}
  aside a.brand[href="#home"] span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 }
 @media(max-width:760px){
- aside a.brand[href="#home"] i{width:clamp(54px,16vw,72px)!important;aspect-ratio:1.4!important;border-radius:6px}
+ aside a.brand[href="#home"] i{width:clamp(54px,16vw,70px)!important;aspect-ratio:1124/862!important}
 }

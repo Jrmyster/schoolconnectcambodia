@@ -328,7 +328,34 @@ function learningView(id){
  (id!=='#saved'?section(t('Resume a lesson','បន្តរៀន'),links(id==='#progress'?r.slice(0,4):r)):'')
 }
 let prevKey='',prevLevelNode=null
+// The SVG uses the original 1254px art coordinates. Key out the green field
+// using the red channel, preserving the gold highlights and their soft edges.
+function mountSchoolMark(){
+ const host=$('aside a.brand[href="#home"] i')
+ if(!host||host.querySelector('.sccMark'))return
+ const arcs=[
+  'M807 384 C917 410 1001 525 1008 631',
+  'M887 796 C762 897 475 904 314 800',
+  'M228 645 C235 518 345 409 451 383'
+ ]
+ host.innerHTML=`<svg class="sccMark" viewBox="65 55 1124 1060" aria-hidden="true" focusable="false">
+ <defs>
+ <filter id="sccGoldKey" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+ <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  4 0 0 0 -.12"/>
+ </filter>
+ <filter id="sccHalo" x="-40%" y="-50%" width="180%" height="200%"><feGaussianBlur stdDeviation="15"/></filter>
+ </defs>
+ <image href="/scc-study/computing-logo-b75614ea.webp" width="1254" height="1254" filter="url(#sccGoldKey)"/>
+ <g class="sccFlow" fill="none" stroke-linecap="round">
+ ${arcs.map((d,i)=>`<g style="--delay:-${(3-i)*1.8}s">
+ <path d="${d}" pathLength="100" stroke="#ffb414" stroke-width="44" stroke-dasharray="26 150" filter="url(#sccHalo)" opacity=".72"/>
+ <path d="${d}" pathLength="100" stroke="#fff7b8" stroke-width="12" stroke-dasharray="22 150"/>
+ <path d="${d}" pathLength="100" stroke="#fff" stroke-width="20" stroke-dasharray="3 150"/>
+ </g>`).join('')}
+ </g></svg>`
+}
 function sync(){
+ if(!isCS)mountSchoolMark()
  const main=$('main')
  if(!main)return
  km=readLang()
