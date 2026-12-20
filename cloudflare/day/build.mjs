@@ -49,7 +49,7 @@ const plans=Array.from({length:6},(_,i)=>{
   return [...pack,links]
  })]
 })
-const payload=JSON.stringify({outlook,plans,cards,subjects,days,studio,pathIds,specials,css:read('look.css')+'\n'+read('future.css')})
-export const day=";(()=>{'use strict';\nif(window.sccCampus)return;window.sccCampus=true;\nconst {outlook,plans,cards,subjects,days,studio,pathIds,specials,css}="+payload+"\n"+['city.js','future.js','guide.js','experience.js'].map(read).join('\n')+"\n})()"
+const payload=JSON.stringify({outlook,plans,cards,subjects,days,studio,pathIds,specials,css:read('look.css')+'\n'+read('future.css')+'\n'+read('town.css')})
+export const day=";(()=>{'use strict';\nif(window.sccCampus)return;window.sccCampus=true;\nconst {outlook,plans,cards,subjects,days,studio,pathIds,specials,css}="+payload+"\n"+['city.js','town-render.js','town-model.js','town.js','future.js','guide.js','experience.js'].map(read).join('\n')+"\n})()"
 new vm.Script(day)
 export const loadDay=";(()=>{if(document.getElementById('sccDayScript'))return;const s=document.createElement('script');s.id='sccDayScript';s.src='/scc-study/computing-day-v1.js';s.defer=true;document.head.append(s)})()"

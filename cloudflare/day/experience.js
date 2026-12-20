@@ -99,15 +99,8 @@ function city(el,scores,full){
   el.innerHTML='<a href="#progress" aria-label="'+cityName+'"><div>'+intro+'</div>'+landscape(scores,period)+'<div><p>'+note+'</p><strong>'+t('Visit my city','មើលទីក្រុងខ្ញុំ')+' →</strong></div></a>'
   return
  }
- const i=place,n=scores[i],goal=n<1?1:n<3?3:6
  if(!q('#fcHub',el)||el.dataset.lang!==String(km)||el.dataset.lite!==String(lite)||el.dataset.total!==String(count))mountFuture(el,scores,cityName,local)
- q('#fcCity',el).innerHTML='<div class="fcMapHead"><div>'+intro.replace(cityName,t('My city map','ផែនទីទីក្រុងខ្ញុំ'))+'</div><p>'+note+'</p></div><div class="sdTown">'+landscape(scores,period,i)+
- '<div class="sdPlans"><label for="sdPlot">'+t('Choose a project','ជ្រើសគម្រោង')+'</label><select id="sdPlot">'+subjects.map((s,j)=>'<option value="'+j+'" '+(i===j?'selected':'')+'>'+(scores[j]?'✓ ':'')+label(parcels[j],0)+'</option>').join('')+'</select>'+
- '<div role="status"><h3>'+label(subjects[i],1)+'</h3><p>'+t('Achievements','សមិទ្ធផល')+' · '+n+'</p><progress value="'+Math.min(n,6)+'" max="6" aria-label="'+label(parcels[i],0)+'"></progress>'+
- '<div class="sdSteps">'+[t('1 · Build','១ · សាងសង់'),t('3 · Plant','៣ · ដាំដើមឈើ'),t('6 · Light','៦ · បំភ្លឺ')].map((s,j)=>'<span class="'+(n>=[1,3,6][j]?'lit':'')+'">'+(n>=[1,3,6][j]?'✓ ':'')+s+'</span>').join('')+'</div>'+
- '<p>'+t('City total','សរុបក្នុងទីក្រុង')+' · '+total+' · '+(n>=6?t('Project complete','គម្រោងបានបញ្ចប់'):t('Next upgrade in ','នៅសល់ ')+(goal-n))+'</p></div>'+
- '<a href="#learn/'+subjects[i][0]+'/'+parcels[i][2]+'">'+t('Start a lesson','ចាប់ផ្ដើមមេរៀន')+' →</a> <a href="#learn/'+subjects[i][0]+'">'+t('All topics','គ្រប់ប្រធានបទ')+' →</a></div></div>'
- q('#sdPlot').onchange=e=>{place=+e.target.value;write('day.plot',place);city(el,scores,true);q('#sdPlot').focus({preventScroll:true})}
+ mountTown(q('#fcCity',el),scores)
 }
 function celebrate(i){
  if(!Number.isInteger(i)||i<0||i>15)return
@@ -165,6 +158,7 @@ function sync(){
  const dock=q('#sdDock')
  if(dock&&!home)dock.remove()
  if(!progress)q('#sdCommunity')?.remove()
+ if(activeTown&&(!progress||!activeTown.host.isConnected)){activeTown.dispose();activeTown=null}
  if(home||progress){
   const target=home?q('.hero'):q('#scResume')||q('#scBar')
   if(target){

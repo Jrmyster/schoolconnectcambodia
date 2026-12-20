@@ -49,14 +49,24 @@ function mountFuture(el,scores,title,local){
  <h2>${title}</h2><p>${t('What would you change in your community? Test two ideas, compare the results and make a plan.','តើអ្នកចង់ផ្លាស់ប្ដូរអ្វីក្នុងសហគមន៍? សាកល្បងគំនិតពីរ ប្រៀបធៀបលទ្ធផល និងរៀបផែនការ។')}</p>
  <div class="fcTools"><button id="fcStart"></button><button id="fcVisit">${t('My city map','ផែនទីទីក្រុងខ្ញុំ')} ↓</button></div>
  </div></div>
+ <div id="fcCity" tabindex="-1"></div>
  <div class="fcPad">
  <div class="fcRow"><h3>${t('Choose a path','ជ្រើសរើសផ្លូវមួយ')}</h3><span id="fcGoal" role="status"></span></div>
  <div class="fcPaths">${plans.map(([path],j)=>`<button data-path="${j}" style="--tint:${path[2]}">${fcArt(j)}<span>${label(path,0)}</span><i></i></button>`).join('')}</div>
  <div id="fcProject"></div>
  <div class="fcEnd"><span>${t('Ready to plan a whole city?','ត្រៀមរៀបផែនការទីក្រុងទាំងមូលហើយឬនៅ?')}</span><a href="/scc-study/computing-automation${km?'?lang=km':''}#future-game">${t('Play Civilization 2100','លេងអរិយធម៌ ២១០០')} →</a></div>
- </div></div><div id="fcCity" tabindex="-1"></div>`
+ </div></div>`
  const jump=node=>{node.focus({preventScroll:true});node.scrollIntoView({block:'start'})}
- $('fcVisit').onclick=()=>jump($('fcCity'))
+ const city=$('fcCity')
+ const visit=id=>{city.visitSite?.(id);jump(city)}
+ $('fcVisit').onclick=()=>visit()
+ city.openProject=id=>{render(id);jump($('fcSwitcher'))}
+ city.setPolicy=(g,n)=>{
+  if(!write(key+'priority.'+g,n))progress()
+  if(g===(active>>1))updateChoice(n)
+  city.cityAction?.(28+g)
+ }
+ let updateChoice=()=>{}
  $('fcStart').onclick=()=>jump($('fcTitle'))
  const paths=[...el.querySelectorAll('[data-path]')]
  paths.forEach((b,j)=>b.onclick=()=>{render((active>>1)===j?active:2*j);jump($('fcSwitcher'))})
@@ -99,20 +109,25 @@ function mountFuture(el,scores,title,local){
    <small><span id="fcLocal"></span> ${t('Others using it can see your notes.','អ្នកប្រើប្រាស់ផ្សេងទៀតអាចមើលកំណត់ត្រានេះ។')}</small>
    <h3>${t('Learn the science and skills','រៀនវិទ្យាសាស្ត្រ និងជំនាញ')}</h3>
    <div class="fcLinks">${links.map(r=>'<a href="'+r[0]+'">'+label(r,1)+' →</a>').join('')}</div>
-   <button id="fcNext">${t('Next project','គម្រោងបន្ទាប់')} →</button>
+   <button id="fcFind"></button> <button id="fcNext">${t('Next project','គម្រោងបន្ទាប់')} →</button>
    </section>
   </div>`
   const choices=outlook.slice(group*3,group*3+3)
   project.insertAdjacentHTML('beforeend',`<section id="fcOutlook"><div class="fcOver">${t('Cambodia 2035 → 2050 · Possible futures','កម្ពុជា ២០៣៥ → ២០៥០ · អនាគតដែលអាចកើតឡើង')}</div><h3>${t('Which would you fund first in 2035?','តើអ្នកនឹងផ្ដល់ថវិកាអ្វីមុននៅឆ្នាំ ២០៣៥?')}</h3>
   <div class="fcChoices">${choices.slice(0,2).map(row=>'<button>'+label(row,0)+'</button>').join('')}</div>
   <p id="fcEffect" role="status"></p>
-  <p><b>${t('Check in 2050','ពិនិត្យនៅឆ្នាំ ២០៥០')}</b> · ${label(choices[2],0)}</p></section>`)
-  const buttons=[...$('fcOutlook').querySelectorAll('button')]
+  <p><b>${t('Check in 2050','ពិនិត្យនៅឆ្នាំ ២០៥០')}</b> · ${label(choices[2],0)}</p><button id="fcSee">${t('View decision in 3D','មើលការសម្រេចចិត្តជា 3D')} ↑</button></section>`)
+  const mapButton=()=>{$('fcFind').textContent=t('See in 3D','មើលជា 3D')+' · '+countGoals(active*3,3)+'/3 ↑'}
+  mapButton()
+  $('fcFind').onclick=()=>visit(active)
+  $('fcSee').onclick=()=>visit(28+group)
+  const buttons=[...$('fcOutlook').querySelectorAll('.fcChoices button')]
   const select=n=>{
    buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(n===j)))
    $('fcEffect').textContent=n===0||n===1?label(choices[n],2):t('Choose a priority to explore a possible benefit and a cost. Try both before deciding.','ជ្រើសអាទិភាពដើម្បីមើលអត្ថប្រយោជន៍ និងផលវិបាកដែលអាចកើតមាន។ សាកទាំងពីរមុនសម្រេច។')
   }
-  buttons.forEach((b,j)=>b.onclick=()=>{select(j);if(!write(key+'priority.'+group,j))progress()})
+  updateChoice=select
+  buttons.forEach((b,j)=>b.onclick=()=>city.setPolicy(group,j))
   select(read(key+'priority.'+group,-1))
   Array.from($('fcSwitcher').children).forEach((b,j)=>b.onclick=()=>{render(group*2+j);$('fcSwitcher').children[j].focus({preventScroll:true})})
   const inputs=[...project.querySelectorAll('.fcInput button')]
@@ -127,7 +142,7 @@ function mountFuture(el,scores,title,local){
   inputs.forEach((b,j)=>b.onclick=()=>{change(j);write(key+'input.'+active,j)})
   const prev=read(key+'input.'+active,1)
   change([0,1,2].includes(prev)?prev:1)
-  project.querySelectorAll('.fcTask input').forEach((b,k)=>b.onchange=()=>{write(key+'goal.'+(active*3+k),b.checked);progress()})
+  project.querySelectorAll('.fcTask input').forEach((b,k)=>b.onchange=()=>{write(key+'goal.'+(active*3+k),b.checked);progress();city.cityAction?.(active);mapButton()})
   const draft=read(key+'note.'+active,'')
   $('fcText').value=typeof draft==='string'?draft:''
   $('fcText').oninput=e=>{if(!write(key+'note.'+active,e.target.value))progress()}

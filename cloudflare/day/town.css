@@ -1,0 +1,56 @@
+#sdCommunity #fcCity{background:#0b2537;color:#fffcf5;padding:clamp(12px,2cqw,32px);border-top:1px solid #5d908b;scroll-margin-top:68px}
+#fcCity .ctHead,#ctStats,#fcCity .ctTools,#fcCity .ctActions,#fcCity .ctPhases{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#fcCity .ctHead{justify-content:space-between;gap:8px;margin-bottom:16px}
+#sdCommunity #fcCity h2{font-size:clamp(23px,2.4cqw,34px);margin:0}
+#ctStats{font-size:14px;color:#a1efd8;font-weight:700;white-space:pre-wrap}
+#fcCity .ctBody{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(295px,1fr);gap:14px;align-items:stretch}
+#fcCity .ctMain,#fcCity .ctPanel{min-width:0;border:1px solid #44717c;border-radius:18px;background:#0c3344;overflow:hidden}
+#fcCity .ctMain{display:flex;flex-direction:column}
+#fcCity #ctStage{position:relative;isolation:isolate;overflow:hidden;flex:1;min-height:clamp(378px,42cqw,750px);background:radial-gradient(ellipse at 52% 67%,#1ea4aa,#176485 56%,#102749 98%)}
+#fcCity #ctStage:before{content:"";position:absolute;inset:0;opacity:.18;background-image:radial-gradient(#ddfffa 1px,transparent 1px);background-size:21px 21px;pointer-events:none}
+#fcCity #ctStage.ctNight{background:radial-gradient(ellipse at 50% 50%,#225982,#251d52 65%,#080e28)}
+#ctView{position:absolute;inset:0;display:block;cursor:grab;width:100%;height:100%;touch-action:none;outline-offset:-4px}
+#ctView:active{cursor:grabbing}
+#fcCity .ctCompare{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:max-content;max-width:95%;padding:3px;background:#061d30dc;border-radius:14px;display:flex}
+#ctTip{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);color:#d4fffc;font-size:13px;font-weight:630;text-align:center;background:#041d30b8;padding:4px 13px;border-radius:20px;width:max-content;max-width:95%;pointer-events:none}
+#ctPin{position:absolute;transform:translate(-50%,-100%);text-align:center;pointer-events:none}
+#ctPin span{background:#061d30f5;color:#ffe9ad;border:1px solid #ffdb78;border-radius:9px;display:block;max-width:132px;padding:4px 8px;font-size:13px;line-height:1.45;font-weight:bold;box-shadow:0 3px 9px #002c}
+#ctPin:after{content:"";display:block;margin:auto;width:0;height:0;border-top:10px solid #ffda73;border-inline:6px solid transparent}
+#fcCity .ctTools{justify-content:center;padding:10px}
+#fcCity .ctPanel{background:linear-gradient(135deg,#113f43,#092e38);padding:clamp(12px,1.45cqw,25px);border-color:#407775}
+#sdCommunity #fcCity button{font-size:14px;padding:8px 11px;min-height:44px;min-width:44px;background:#153f50;border:1px solid #608797;border-radius:10px}
+#sdCommunity #fcCity .ctCompare button,#sdCommunity #fcCity .ctTabs button{border:none;background:transparent}
+#sdCommunity #fcCity .ctTools button:nth-child(-n+4){font-size:22px;line-height:1}
+#sdCommunity #fcCity button[aria-pressed=true],#sdCommunity #fcCity #ctDo{background:#ffde8c;color:#122e34}
+#sdCommunity #fcCity button:hover{box-shadow:0 0 0 2px #90edc9}
+#fcCity .ctTabs{display:flex;background:#072333;padding:4px;border-radius:14px;gap:3px;margin-bottom:18px}
+#sdCommunity #fcCity .ctTabs button{font-size:13px;flex:1;padding:6px 4px}
+#fcCity label{font-size:14px;color:#a1efd8;font-weight:700}
+#fcCity #ctDetails select{margin-bottom:15px;background:#09283a;padding:8px}
+#sdCommunity #fcCity #ctDetails h3{font-size:19px;line-height:1.55;margin-bottom:10px}
+#fcCity .ctPhases{align-items:stretch}
+#fcCity .ctPhases span{font-size:13px;background:#102d38;flex:auto;text-align:center;padding:6px;border-radius:8px;color:#c6dbdf;border-top:3px solid #557787}
+#fcCity .ctPhases .ctLit{color:#a2ffe2;border-color:#72eccb}
+#sdCommunity #fcCity #ctDetails p{margin:14px 0 16px;font-size:15px}
+#fcCity .ctPolicies{display:grid;gap:7px}
+#ctMessage{font-size:14px;color:#ffe3a5;margin-top:12px}
+#fcHub #fcSee{margin-top:17px}
+#fcHub #fcFind{background:#0b4046;margin-top:12px}
+@container(max-width:970px){
+ #fcCity .ctBody{grid-template-columns:1fr}
+ #fcCity #ctStage{min-height:clamp(330px,67cqw,575px)}
+ #fcCity .ctPolicies{grid-template-columns:1fr 1fr}
+}
+@container(max-width:550px){
+ #sdCommunity #fcCity{padding:14px 7px}
+ #fcCity .ctHead{padding-inline:6px}
+ #ctStats{font-size:13px;white-space:normal}
+ #fcCity .ctTools{display:grid;grid-template-columns:repeat(4,1fr);padding:8px}
+ #sdCommunity #fcCity .ctTools button{padding:6px 4px}
+ #fcCity #ctHome{grid-column:span 2}
+ #fcCity .ctPanel{padding:10px}
+ #sdCommunity #fcCity .ctTabs button{font-size:12px}
+ #ctPin span{font-size:12px}
+ #ctTip{font-size:12px}
+}
+:root.sccContrast #fcCity :is(.ctPanel,.ctMain){background:black;border-color:white}
