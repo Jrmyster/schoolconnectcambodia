@@ -27,6 +27,7 @@ const collections=()=>{
   }
  }catch{}
  for(let i of archive())add(kind('#learn/'+days[i][0]),'day'+i)
+ for(const k of array('campus.badges')){const m=String(k).match(/^(\d+)\.(\d+)$/);if(m)add(+m[2],'badge'+k)}
  return rows.map(a=>a.size)
 }
 function timeInCambodia(now=Date.now()){
@@ -50,7 +51,7 @@ function themeNumber(route){
 }
 const create=(id,tag='section')=>{const n=document.createElement(tag);n.id=id;return n}
 const feature=(k)=>k==='angkor'?'/scc-study/computing-day/angkor.webp':'/scc-study/art/'+k+'.webp'
-let km=false,period=0,keyDay,current,cardIndex,place=0,stage='',scoreKey='',queued=false,dirty=true,showBook=false
+let km=false,period=0,keyDay,current,cardIndex,place=0,stage='',queued=false,dirty=true,showBook=false
 const t=(a,b)=>km?b:a
 const rootUrl=isPreview?'/scc-study/computing-preview':'/'
 const timeLabel=()=>t(...times[period])+' · '+t('Cambodia','កម្ពុជា')
@@ -89,15 +90,11 @@ function book(slug){
  if(slug)q('.sdAnswers button[aria-pressed=true],.sdAnswers button')?.focus({preventScroll:true})
 }
 function city(el,scores,full){
- const count=scores.filter(x=>x>0).length,total=scores.reduce((a,b)=>a+b,0)
+ const count=scores.filter(x=>x>0).length
  el.className='sdCity'+(full?' sdFull':'')
  const cityName=t('My Future Cambodia','កម្ពុជាអនាគតរបស់ខ្ញុំ')
- const intro='<div class="sdLine"><b>'+timeLabel()+'</b><strong>'+count+' / 16</strong></div><h2>'+cityName+'</h2>'
- const note=t('Solve a daily question or lab, or mark a lesson complete to build here.','ឆ្លើយសំណួរប្រចាំថ្ងៃ ដោះស្រាយលំហាត់ ឬសម្គាល់ថាមេរៀនបានបញ្ចប់ ដើម្បីសាងសង់នៅទីនេះ។')
  const local=temporary?t('Progress lasts for this visit only.','រក្សាទុកសម្រាប់តែលើកនេះ។'):t('Progress stays in this browser.','លទ្ធផលរក្សាទុកក្នុងកម្មវិធីរុករកនេះ។')
- if(!full){
-  el.innerHTML='<a href="#progress" aria-label="'+cityName+'"><div>'+intro+'</div>'+landscape(scores,period)+'<div><p>'+note+'</p><strong>'+t('Visit my city','មើលទីក្រុងខ្ញុំ')+' →</strong></div></a>'
-  return
+ if(!full){return showPreview(el,scores,cityName,count)
  }
  if(!q('#fcHub',el)||el.dataset.lang!==String(km)||el.dataset.lite!==String(lite)||el.dataset.total!==String(count))mountFuture(el,scores,cityName,local)
  mountTown(q('#fcCity',el),scores)
@@ -108,7 +105,7 @@ function celebrate(i){
  const parent=q('dialog[open]')||document.body
  q('#sdAward')?.remove()
  const reward=create('sdAward','div');reward.setAttribute('role','status')
- reward.innerHTML=companion(i)+'<span>'+t('Great work!','ធ្វើបានល្អ!')+' <b>'+label(parcels[i],0)+'</b></span>'
+ reward.innerHTML=(preference('hideKhmey')?'':companion(i))+'<span>'+t('Great work!','ធ្វើបានល្អ!')+' <b>'+label(parcels[i],0)+'</b></span>'
  parent.append(reward)
  setTimeout(()=>reward.remove(),2600)
 }
@@ -126,9 +123,7 @@ function backdrop(month){
  if(!sky){sky=create('sdSkyVeil','div');sky.setAttribute('aria-hidden','true');q('.scene',hero)?.append(sky)}
  if(sky.dataset.stamp===stamp)return
  sky.dataset.stamp=stamp
- const evening=period===0||period===5,wet=month>=5&&month<=10
- const ornaments=month===4?'✿':month===11?'◈':month===12||month===1?'❧':wet?'╱':'•'
- sky.innerHTML=repeat(evening?24:9,i=>'<i style="left:'+(i*43%92+4)+'%;top:'+(i*37%83+2)+'%;animation-delay:-'+(i%9)+'s">'+(evening?(i%5?'•':'✦'):ornaments)+'</i>')
+ horizon(sky)
 }
 function sync(){
  queued=false
@@ -138,7 +133,7 @@ function sync(){
  const language=html.lang==='km'||q('main .language')?.textContent.trim().startsWith('ខ្មែរ')
  const saves=prefLite(),still=preference('still'),hidden=preference('hideRasmey')
  const idx=themeNumber(route)
- const key=[route,language,p,day,saves,still,hidden,idx].join('/')
+ const key=[route,language,p,day,saves,still,hidden,idx,preference('hideKhmey'),preference('standard'),preference('modelQuality')].join('/')
  if(stage!==key){
   if(current!==route||keyDay!==day){cardIndex=day%days.length;showBook=false;place=Number(read('day.plot',0));if(!Number.isInteger(place)||!parcels[place])place=0}
   stage=key;km=!!language;current=route;period=p;keyDay=day;dirty=true
@@ -156,7 +151,8 @@ function sync(){
  }
  const home=route==='#home',progress=route==='#progress',area=kind(route)
  const dock=q('#sdDock')
- if(dock&&!home)dock.remove()
+ if(!home||!dock){cpObserver?.disconnect();cpObserver=null;cleanPreview();html.removeAttribute('data-campus')}
+ if(!home){dock?.remove();for(const id of ["cpTomorrow","cpActivities","cpPlay"])q("#"+id)?.remove()}
  if(!progress)q('#sdCommunity')?.remove()
  if(activeTown&&(!progress||!activeTown.host.isConnected)){activeTown.dispose();activeTown=null}
  if(home||progress){
@@ -164,6 +160,8 @@ function sync(){
   if(target){
    if(home){
     backdrop(month)
+    html.setAttribute('data-campus','')
+    scenery(target)
     if(!dock){
      const group=create('sdDock','div')
      group.append(create('sdDiscover'),create('sdPreview'));target.after(group);dirty=true
@@ -174,13 +172,16 @@ function sync(){
    }else if(!q('#sdCommunity')){target.after(create('sdCommunity'));dirty=true}
    if(dirty){
     const el=q(home?'#sdPreview':'#sdCommunity')
-    city(el,collections(),progress);dirty=false
+    const scores=collections()
+    city(el,scores,progress);dirty=false
+    if(home)welcome(q('#sdDock'),scores,key)
    }
   }
  }
+ if(home&&q('#sdDock'))homeContinue()
  const lesson=q('main .courses h1, main #kPage h1')
  let buddy=q('#sdGuide')
- if(!lesson||area<0||hiddenGuide){buddy?.remove();return}
+ if(!lesson||area<0||hiddenGuide||preference('hideKhmey')){buddy?.remove();return}
  if(buddy&&buddy.dataset.key===key&&buddy.previousElementSibling===lesson)return
  buddy?.remove()
  buddy=create('sdGuide','details');buddy.dataset.key=key
@@ -193,8 +194,11 @@ function init(){
  new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true})
  new MutationObserver(schedule).observe(html,{attributes:true,attributeFilter:['lang','data-sd-kind','class']})
  document.addEventListener('change',schedule);document.addEventListener('click',schedule)
- for(const name of ['pageshow','popstate','hashchange','visibilitychange','storage'])addEventListener(name,()=>{
-  if(name==='storage'&&q('#sdDiscover'))q('#sdDiscover').dataset.key=''
+ for(const name of ['pageshow','popstate','hashchange','visibilitychange','storage'])addEventListener(name,event=>{
+  if(name==='storage'&&q('#sdDiscover')){
+   q('#sdDiscover').dataset.key=''
+   if(!event.key||event.key===prefix+'campus.badges')q('#sdDock').dataset.welcome=''
+  }
   dirty=true;schedule()
  })
  setInterval(()=>{if(!document.hidden)schedule()},30000)

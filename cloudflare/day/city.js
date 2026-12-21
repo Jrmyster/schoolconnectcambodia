@@ -1,9 +1,9 @@
 // The river, campus and orchard are always present. Each subject adds a landmark.
 const parcels=[
- ['River bridge','ស្ពានឆ្លងទន្លេ','geometry'],['Water lab','មន្ទីរពិសោធន៍ទឹក','general-chemistry'],['Forest reserve','ព្រៃអភិរក្ស','ecology'],['Solar garden','សួនថាមពលសូឡា','electrical-engineering'],
+ ['River bridge','ស្ពានឆ្លងទន្លេ','geometry'],['Water & materials lab','មន្ទីរពិសោធន៍ទឹក និងសម្ភារៈ','general-chemistry'],['Forest reserve','ព្រៃអភិរក្ស','ecology'],['Solar factory','រោងចក្រថាមពលសូឡា','electrical-engineering'],
  ['Robotics lab','មន្ទីរពិសោធន៍រ៉ូបូត','computer-architecture'],['Hospital','មន្ទីរពេទ្យ','human-anatomy'],['Wetlands','ដីសើម','hydrology'],['Observatory','កន្លែងសង្កេតផ្កាយ','the-solar-system'],
- ['Reading room','បន្ទប់អាន','khmer'],['Library','បណ្ណាល័យ','formal-logic'],['Heritage centre','មជ្ឈមណ្ឌលបេតិកភណ្ឌ','the-khmer-empire'],['Community hall','សាលាសហគមន៍','psychology'],
- ['Theatre','សាលល្ខោន','drawing'],['Rice farm','ស្រែស្រូវ','rice-cultivation'],['Workshop','រោងជាង','carpentry'],['Sky garden','សួនលើអាកាស','smart-cities']
+ ['World library','បណ្ណាល័យពិភពលោក','khmer'],['Library','បណ្ណាល័យ','formal-logic'],['Heritage centre','មជ្ឈមណ្ឌលបេតិកភណ្ឌ','the-khmer-empire'],['Community hall','សាលាសហគមន៍','psychology'],
+ ['Theatre','សាលល្ខោន','drawing'],['Smart rice farm','កសិដ្ឋានស្រូវឆ្លាតវៃ','rice-cultivation'],['Workshop','រោងជាង','carpentry'],['Sky garden','សួនលើអាកាស','smart-cities']
 ]
 const lots=[[492,294],[236,306],[86,204],[864,228],[698,226],[164,233],[755,369],[320,170],[330,249],[586,220],[192,167],[480,161],[660,160],[865,316],[80,282],[797,154]]
 const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')

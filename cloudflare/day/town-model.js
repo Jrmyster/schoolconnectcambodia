@@ -263,19 +263,19 @@ function townModel(state,simple){
   else{
    field(x,z)
    switch(i){
-    case 1:pools(x,z);block(x,.12,z-.83,1.91,.79,.47,white);break
+    case 1:pools(x,z);block(x,.12,z-.83,1.91,.79,.47,white);panel(x,z-.83,.95,1.4);for(let j=0;j<3;j++)tube(x+.64*j-.64,.94,z-.72,.15,.59,[mint,red,gold][j],.09);break
     case 2:for(let j=0;j<8;j++)tree(x+(j%3-1)*.77,z+(Math.floor(j/3)-1)*.8,1.13+j%3*.44,.11);break
-    case 3:solar(x,z,.13);break
+    case 3:workshop(x,z,teal);solar(x,z,1.24);arm(x+.77,z+.67,1.3);break
     case 4:workshop(x,z,'#4683c9');arm(x,z,1.23);break
     case 5:highrise(x,z,1.74,5);block(x,2.11,z,1,.89,.46,white);block(x,2.43,z+.25,.64,.19,.05,red);block(x,2.21,z+.25,.21,.63,.05,red);break
     case 6:tube(x,.11,z,1.18,.06,lake,1.18,12,2);for(let j=0;j<7;j++){const u=x+cos(j)*.73,v=z+sin(j)*.73;tube(u,.17,v,.25,.04,leaf);tube(u,.21,v,.06,.16,'#ff83a6',.14)}break
     case 7:dish(x,z,1.4,.15);break
-    case 8:hall3(x,z,1.59,2);break
+    case 8:hall3(x,z,1.59,2);for(let j=0;j<8;j++)block(x-.8+j*.22,.16,z+1,.17,.49+(j%3)*.09,.27,[teal,red,gold][j%3]);break
     case 9:highrise(x,z,1.62,3);roof(x,1.35,z,1.95);break
     case 10:for(const j of [-1,0,1])spire(x+j*.83,z,j?1:1.55,.11);break
     case 11:hall3(x,z,2.05,1);break
     case 12:hall3(x,z,1.93,3);spire(x,z,.59,1.78);break
-    case 13:rice(x,z);break
+    case 13:rice(x,z);block(x,.16,z+.86,2.28,.06,.18,lake,2);dish(x+.65,z-.51,.56,.18);break
     case 14:workshop(x,z,'#ac5d32');break
     case 15:tower(x,z,1.14);break
    }
@@ -323,7 +323,7 @@ function townModel(state,simple){
   block(0,.46,0,1.26,.12,.51,[red,gold,teal][j],0,1.04,.24)
   for(const a of [-1,1])beam([-1*(j%2?-1:1),.016,a*.18],[-1.6*(j%2?-1:1),.016,a*.36],.025,'#acede6')
  }
- if(state.goals[7]===3||state.goals[11]===3||state.policy[3]===1){
+ if(state.scores[13]||state.goals[7]===3||state.goals[11]===3||state.policy[3]===1){
   batch(-1,t=>[8*sin(t*.36),3.85+.23*sin(t),3*cos(t*.36)])
   block(0,0,0,.48,.18,.35,white);block(0,-.08,0,.22,.09,.2,navy)
   for(const a of [-1,1])for(const b of [-1,1]){
