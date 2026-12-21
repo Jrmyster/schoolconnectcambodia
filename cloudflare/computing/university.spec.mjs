@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 const read=f=>readFileSync(new URL(f,import.meta.url),'utf8')
-const u=runInNewContext(read('university.js')+';uni',{make:()=>({}),document:{head:{append(){}}}})
+const u=runInNewContext(read('university.js').replace('/*STUDIO3D*/',()=>read('university-3d.js'))+';uni',{t:(a,b)=>a,make:()=>({}),document:{head:{append(){}}}})
 assert.equal(u.lookup.size,90)
 assert.equal(new Set(u.order).size,90)
 assert.equal(u.order.length,90)
@@ -28,3 +28,26 @@ for(const [slug,input,value] of [
  ['combinatorics',5,15],['networks',5,15],['computation',8,2]
 ])assert.ok(Math.abs(u.lookup.get('#learn/math/'+slug).fn(input)-value)<1e-10,slug)
 console.log('90 bilingual lesson records, inputs 1–12 and 30 reference results passed')
+let samples=0
+for(const [id,v] of u.lookup){
+ const slug=id.split('/').pop()
+ assert.equal(u.studio.tips[slug].length,2)
+ assert.match(u.studio.tips[slug][1],/[\u1780-\u17ff]/)
+ const frames=[.07,.35,.87].map(p=>JSON.stringify(u.studio.model(slug,3,p).parts))
+ assert.ok(new Set(frames).size>=2,slug+' should move')
+ for(const n of [1,3,12])for(const p of [0,.37,1]){
+  const m=u.studio.model(slug,n,p)
+  assert.ok(m.parts.length&&m.result,slug)
+  for(const x of m.parts){
+   assert.ok(x.pts.every(a=>a.length===3&&a.every(Number.isFinite)),slug)
+   assert.match(x.c,/^#[0-9a-f]{6}$/i)
+  }
+  samples++
+ }
+}
+console.log(samples+' geometry checks passed')
+
+const tangent=p=>u.studio.model('implicit-differentiation',3,p).result
+assert.match(tangent(0),/Vertical tangent/)
+assert.match(tangent(.25),/≈ 0$/)
+assert.match(tangent(u.studio.initial('implicit-differentiation')),/−0.75/)
