@@ -3,11 +3,13 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 const read=f=>readFileSync(new URL(f,import.meta.url),'utf8')
-const u=runInNewContext(read('university.js').replace('/*STUDIO3D*/',()=>read('university-3d.js'))+';uni',{t:(a,b)=>a,make:()=>({}),document:{head:{append(){}}}})
-assert.equal(u.lookup.size,90)
+const u=runInNewContext(read('university.js').replace('/*SCIENCE_DATA*/',()=>read('science-data.js')).replace('/*STUDIO3D*/',()=>read('university-3d.js').replace('/*SCIENCE_HELPERS*/',()=>read('science-helpers.js')).replace('/*SCIENCE_CASES*/',()=>read('science-scenes.js')))+';uni',{t:(a,b)=>a,make:()=>({}),document:{head:{append(){}}}})
+assert.equal(u.lookup.size,193)
+assert.equal(u.scienceOrder.length,103)
 assert.equal(new Set(u.order).size,90)
 assert.equal(u.order.length,90)
 for (const [id,v] of u.lookup){
+ if(v.science)continue
  assert.match(id,/^#learn\/math\/[a-z-]+$/)
  assert.match(v.kex,/[\u1780-\u17ff]/)
  assert.ok(v.row[2]&&v.ex&&v.work&&v.q&&v.rule&&v.refs&&u.order.includes(id))
@@ -31,8 +33,8 @@ console.log('90 bilingual lesson records, inputs 1–12 and 30 reference results
 let samples=0
 for(const [id,v] of u.lookup){
  const slug=id.split('/').pop()
- assert.equal(u.studio.tips[slug].length,2)
- assert.match(u.studio.tips[slug][1],/[\u1780-\u17ff]/)
+ assert.equal((v.tip||u.studio.tips[slug]).length,2)
+ assert.match((v.tip||u.studio.tips[slug])[1],/[\u1780-\u17ff]/)
  const frames=[.07,.35,.87].map(p=>JSON.stringify(u.studio.model(slug,3,p).parts))
  assert.ok(new Set(frames).size>=2,slug+' should move')
  for(const n of [1,3,12])for(const p of [0,.37,1]){

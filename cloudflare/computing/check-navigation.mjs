@@ -27,11 +27,11 @@ const {db,cs,byId,labs,rank,plan,subjectIndex,category,canonical,uni}=vm.runInNe
 const seriesId='#learn/math/sequences-and-series'
 assert.equal(plan(0)[plan(0).indexOf('#learn/math/calculus-ii')+1],seriesId)
 for(const query of ['Sequences and Series','ស្វ៊ីត និងស៊េរី','geometric series'])assert.equal(rank(query)[0]?.[0],seriesId)
-assert.equal(uni.lookup.size,90)
+assert.equal(uni.lookup.size,193)
 for(const [id,u] of uni.lookup){
  assert.ok(byId.has(id),id)
- assert.ok(plan(0).includes(id),id)
- assert.equal(subjectIndex(id),0,id)
+ assert.ok(plan(u.science?1:0).includes(id),id)
+ assert.equal(subjectIndex(id),u.science?1:0,id)
  assert.ok(rank(u.row[1]).some(r=>r[0]===id),id)
  assert.ok(rank(u.row[2]).some(r=>r[0]===id),id)
 }

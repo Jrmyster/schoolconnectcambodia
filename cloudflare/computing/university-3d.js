@@ -58,6 +58,7 @@ const studio=(()=>{
   const flag=(v,c=gold)=>{edge([v[0],v[1],z0],v,c,1.6,.85);ball(v,.136,c)}
   let result='',yaw=-.53,pitch=.46
   const say=(s)=>{result=s}
+  /*SCIENCE_HELPERS*/
   switch(slug){
   case 'implicit-differentiation':{
    const a=p*T,x=5*cos(a),y=5*sin(a),P=rim(1.92,a),d=[-sin(a),cos(a),0]
@@ -672,7 +673,8 @@ const studio=(()=>{
    edge(rim(2.42,phase),rim(2.42,phase+PI),gold,3.5)
    pitch=1; say('PC₁ = '+fix((n+1)/(n+2)*100)+'%');break
   }
-  default: throw Error('Unknown mathematics model '+slug)
+  /*SCIENCE_CASES*/
+  default: throw Error('Unknown model '+slug)
   }
   return {parts,notes,result,yaw,pitch}
  }
@@ -751,7 +753,7 @@ const studio=(()=>{
   paint(el,model(slug,3,initial(slug)),{},true)
  }
  function setup(panel,u,input){
-  const el=$('.umStudio',panel),slug=u.id.split('/').pop(),tip=t(...tips[slug]),isCircle=slug==='implicit-differentiation'
+  const el=$('.umStudio',panel),slug=u.id.split('/').pop(),tip=t(...(u.tip||tips[slug])),isCircle=slug==='implicit-differentiation'
   const q=s=>$(s,el)
   el.innerHTML='<div class="usHead"><span>◈　3D</span><span>'+t('Drag to rotate','អូសដើម្បីបង្វិល')+' ↔</span></div><canvas width="840" height="560" role="img" tabindex="0" aria-label="'+esc(name(u.row)+' · '+tip)+'"></canvas><div class="usFoot"><output></output><p>'+esc(tip)+'</p><div class="usRow"><button class="usPlay" type="button"></button><label><span>'+t('Motion','ចលនា')+'</span><input aria-label="'+t('Animation position','ទីតាំងចលនា')+'" type="range" min="0" max="1000" step="1"></label><button class="usReset" type="button">'+t('Reset','កំណត់ឡើងវិញ')+'</button></div><div class="usRow usCamera"><button aria-label="'+t('Rotate left','បង្វិលឆ្វេង')+'">↶</button><button aria-label="'+t('Rotate right','បង្វិលស្ដាំ')+'">↷</button><button>'+t('Top','ពីលើ')+'</button><button>'+t('Front','ពីមុខ')+'</button><button class="usZoom">'+t('Enlarge','ពង្រីក')+'</button></div><div class="usInputs"></div></div>'
   const canvas=q('canvas'),play=q('.usPlay'),scrub=q('.usRow input'),out=q('output'),value=q('.usInputs')
@@ -765,7 +767,7 @@ const studio=(()=>{
    if(out.textContent!==data.result)out.textContent=data.result
    scrub.value=Math.round(p*1000)
    if(!isCircle){
-    const a='n = '+n,b=t('Example answer','ចម្លើយឧទាហរណ៍')+' ≈ '+fmt(u.fn(n))
+    const a=(u.science?(km?u.paramKh:u.paramEn)+' · ':'')+'n = '+n,b=t('Example answer','ចម្លើយឧទាហរណ៍')+' ≈ '+fmt(u.fn(n))
     if(q('.usInputs b').textContent!==a)q('.usInputs b').textContent=a
     if(q('.usInputs small').textContent!==b)q('.usInputs small').textContent=b
     q('.usInputs input').value=n

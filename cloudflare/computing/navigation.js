@@ -175,7 +175,7 @@ document.addEventListener('pointerdown',e=>{if(!popup.contains(e.target)&&!e.tar
 window.addEventListener('scroll',position,{passive:true})
 window.addEventListener('resize',position)
 const corePlan=i=>i===4?['@pc','#learn/computing/lab','@mos','@lesson-3','#learn/computing/computer-programming','@lesson-1','@lesson-2',...cs.slice(3).map(r=>r[0])]:topics[i].slice(1).flatMap(r=>r[0]==='#learn/math/calculus-ii'?[r[0],seriesRow[0]]:r[0]==="#learn/history/world-history"?[r[0],frRow[0]]:[r[0]])
-const plan=i=>i===0?corePlan(i).concat(uni.order):corePlan(i)
+const plan=i=>i===0?corePlan(i).concat(uni.order):i===1?corePlan(i).concat(uni.scienceOrder):corePlan(i)
 const subjectIndex=id=>id.startsWith('@')?4:subjects.findIndex(r=>id===r[0]||id.startsWith(r[0]+'/'))
 const subjectOfDay=id=>id.startsWith('@')?4:subjects.findIndex(([uri])=>id.startsWith(uri+'/'))
 const finished=()=>record('nav.finished')
