@@ -22,11 +22,19 @@ const code=await res.text()
 new vm.Script(code)
 assert.match(res.headers.get('content-type'),/javascript/)
 const cut=(a,b)=>{assert.ok(code.indexOf(a)>=0&&code.indexOf(b)>code.indexOf(a),a);return code.slice(code.indexOf(a),code.indexOf(b))}
-const script=[cut('const db=','const $='),'let trial=false,isCS=false,biologyOn=true;const home="/",comp="/scc-study/computing";',cut('let km=false','const titles='),cut('const plan=i=>','const finished='),';({db,cs,byId,labs,rank,plan,subjectIndex,category,canonical})'].join('\n')
-const {db,cs,byId,labs,rank,plan,subjectIndex,category,canonical}=vm.runInNewContext(script,{location:{origin:root}})
+const script=[cut('const db=','const $='),'let trial=false,isCS=false,biologyOn=true;const home="/",comp="/scc-study/computing";',cut('let km=false','const titles='),cut('const corePlan=i=>','const finished='),';({db,cs,byId,labs,rank,plan,subjectIndex,category,canonical,uni})'].join('\n')
+const {db,cs,byId,labs,rank,plan,subjectIndex,category,canonical,uni}=vm.runInNewContext(script,{location:{origin:root},make:()=>({}),document:{head:{append(){}}}})
 const seriesId='#learn/math/sequences-and-series'
 assert.equal(plan(0)[plan(0).indexOf('#learn/math/calculus-ii')+1],seriesId)
 for(const query of ['Sequences and Series','ស្វ៊ីត និងស៊េរី','geometric series'])assert.equal(rank(query)[0]?.[0],seriesId)
+assert.equal(uni.lookup.size,90)
+for(const [id,u] of uni.lookup){
+ assert.ok(byId.has(id),id)
+ assert.ok(plan(0).includes(id),id)
+ assert.equal(subjectIndex(id),0,id)
+ assert.ok(rank(u.row[1]).some(r=>r[0]===id),id)
+ assert.ok(rank(u.row[2]).some(r=>r[0]===id),id)
+}
 assert.equal(cs.length,22)
 assert.equal(db.subjects.length,16)
 assert.equal(db.games.length,39)

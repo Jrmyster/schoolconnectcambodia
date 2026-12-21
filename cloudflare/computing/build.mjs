@@ -43,5 +43,5 @@ const args=process.argv.includes('--live')?['--live']:[]
 fs.rmSync('worker.mjs',{force:true})
 try{
  fs.writeFileSync('worker.mjs',code)
- for(const check of ['verify.mjs','check-lessons.mjs','check-navigation.mjs','check-biology.mjs'])execFileSync(process.execPath,[check,...args],{stdio:'inherit'})
+ for(const check of ['verify.mjs','check-lessons.mjs','check-navigation.mjs','check-biology.mjs','university.spec.mjs'])execFileSync(process.execPath,[check,...args],{stdio:'inherit'})
 }catch(err){fs.rmSync('worker.mjs',{force:true});throw err}
