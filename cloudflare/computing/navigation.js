@@ -44,7 +44,8 @@ const labs=labList.concat(topics.map(a=>a[0]),games.slice(-3))
 const studyRows=courseData.cases.map((v,i)=>['#inquiry/'+v[0],courseData.paths[i][0],v[1],v[0].replaceAll('-',' ')])
 const studyIndex=['#inquiry','Knowledge library','បណ្ណាល័យចំណេះដឹង','Cambodia cases research library studies knowledge inquiry 48 lessons']
 const seriesRow=['#learn/math/sequences-and-series','Sequences and Series','ស្វ៊ីត និងស៊េរី','ស៊េរី ស្វីត ផលបូក លំដាប់ លីមីត ស៊េរីអនន្ត calculus mathematics arithmetic geometric sequence series sums sigma convergence divergence harmonic Taylor power']
-const rows=[seriesRow,...labs,...cs,...subjects,...topics.flat(),...other,...games,studyIndex,...studyRows]
+const frRow=['#learn/history/french-revolution','The French Revolution','បដិវត្តន៍បារាំង','French Revolution France World History Bastille Napoleon Louis XVI 1789 1799 បដិវត្តន៍បារាំង ប្រវត្តិសាស្ត្រពិភពលោក']
+const rows=[seriesRow,frRow,...labs,...cs,...subjects,...topics.flat(),...other,...games,studyIndex,...studyRows]
 const byId=new Map(rows.map(r=>[r[0],r]))
 const route=()=>isCS?'@'+(location.hash.slice(1)||'pc'):location.hash||'#home'
 const url=id=>id==='/scc-study/computing-automation'?id+t('','?lang=km'):id.startsWith('@')?(isCS?'':comp+'?lang='+t('en','km'))+'#'+id.slice(1):id.startsWith('#')?(isCS?home:'')+id:id
@@ -172,7 +173,7 @@ document.addEventListener('submit',e=>{if(!popup.hidden&&e.target.closest('.look
 document.addEventListener('pointerdown',e=>{if(!popup.contains(e.target)&&!e.target.closest('.lookup'))hidePopup()},true)
 window.addEventListener('scroll',position,{passive:true})
 window.addEventListener('resize',position)
-const plan=i=>i===4?['@pc','#learn/computing/lab','@mos','@lesson-3','#learn/computing/computer-programming','@lesson-1','@lesson-2',...cs.slice(3).map(r=>r[0])]:topics[i].slice(1).flatMap(r=>r[0]==='#learn/math/calculus-ii'?[r[0],seriesRow[0]]:[r[0]])
+const plan=i=>i===4?['@pc','#learn/computing/lab','@mos','@lesson-3','#learn/computing/computer-programming','@lesson-1','@lesson-2',...cs.slice(3).map(r=>r[0])]:topics[i].slice(1).flatMap(r=>r[0]==='#learn/math/calculus-ii'?[r[0],seriesRow[0]]:r[0]==="#learn/history/world-history"?[r[0],frRow[0]]:[r[0]])
 const subjectIndex=id=>id.startsWith('@')?4:subjects.findIndex(r=>id===r[0]||id.startsWith(r[0]+'/'))
 const subjectOfDay=id=>id.startsWith('@')?4:subjects.findIndex(([uri])=>id.startsWith(uri+'/'))
 const finished=()=>record('nav.finished')
@@ -202,6 +203,7 @@ function setLevel(n){
  if(b&&b.getAttribute('aria-pressed')!=='true')b.click()
 }
 function easy(){
+ if(route()===frRow[0]){modal.close();const sel=$('#frLevel');if(sel){sel.selectedIndex=0;sel.onchange();sel.scrollIntoView({block:'center'})}return}
  if(route()===seriesRow[0]&&$('#sqLevels button')){modal.close();$('#sqLevels button').click();return}
  const idx=subjectIndex(route())
  if(idx<0||!levelButtons().length)return choosePath()
@@ -214,6 +216,7 @@ function toast(txt){
  const box=make('div','sc scToast');box.setAttribute('role','status');box.textContent=txt;($('dialog[open]:not(.scDialog)')||document.body).append(box);setTimeout(()=>box.remove(),2200)
 }
 function goQuiz(){
+ if(route()===frRow[0])return $('#frQuiz')?.scrollIntoView({block:'start'})
  if(route()===seriesRow[0]&&$('#sqQuiz'))return $('#sqQuiz').scrollIntoView({block:'start'})
  const b=$('.cxNav button:nth-child(2)'),q=$('#lesson[open] #quiz')
  if(q){q.scrollIntoView({block:'start'});return}
@@ -276,6 +279,7 @@ function crumbs(id,i){
  if(i<0&&id!=='#subjects'&&!byId.has(id)){const heading=$('main h1');if(heading)chain.push('<span>'+esc(heading.textContent)+'</span>')}
  if(i>=0||id==='#subjects')chain.push(a('#subjects',t('Learn','រៀន')))
  if(i>=0)chain.push(a(subjects[i][0]))
+ if(id===frRow[0])chain.push(a('#learn/history/world-history'))
  if(i===4&&id.startsWith('@lesson-'))chain.push(a('@courses',t('Lessons','មេរៀន')))
  if(id!=='#subjects'&&id!==subjects[i]?.[0]&&byId.has(id))chain.push('<span>'+esc(name(byId.get(id)))+'</span>')
  return '<nav class="scCrumbs" aria-label="'+t('Breadcrumbs','ទីតាំងទំព័រ')+'">'+chain.join('<i aria-hidden="true">›</i>')+'</nav>'
@@ -365,6 +369,7 @@ function mountSchoolMark(){
  </g></svg>`
 }
 /*INQUIRY*/
+/*REVOLUTION*/
 /*SERIES*/
 function sync(){
  if(!isCS)mountSchoolMark()
@@ -413,7 +418,7 @@ function sync(){
  slot('Guide',$('.courses .shortLevel')||$('.courses .cxLevels'),guide(i),'before',key+finished().length)
  }else $('#scGuide')?.remove()
  if(i>=0&&id!==subjects[i][0]&&byId.has(id)){
- const container=id===seriesRow[0]?null:$('.courses')
+ const container=id===seriesRow[0]||id===frRow[0]?null:$('.courses')
  if(container)slot('Lesson',container,actions(id,i),'append',key)
  }else $('#scLesson')?.remove()
  if(['#progress','#recent','#saved'].includes(id)){
@@ -425,6 +430,7 @@ function sync(){
  }else $('#scContinue')?.remove()
  syncKnowledge(id,i,main)
  syncSeries(id,main)
+ syncRevolution(id,main)
  applyFilter()
  }
  try{
