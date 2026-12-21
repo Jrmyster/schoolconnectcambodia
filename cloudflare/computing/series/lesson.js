@@ -26,7 +26,7 @@ const syncSeries=(()=>{
    const entry=$('#sqLink');entry.lang=km?'km':'en';entry.dataset.route=route
   }
   if(math&&anchor){
-   const count=$('.courses.mx .cxFind b'),n=all('a',anchor).length
+   const count=$('.courses.mx .cxFind b'),n=all('a',anchor).length+all('#umDir .umList a').length
    if(count&&count.textContent!==n+L(n===1?' topic':' topics',' ប្រធានបទ'))count.textContent=n+L(n===1?' topic':' topics',' ប្រធានបទ')
   }
  }
