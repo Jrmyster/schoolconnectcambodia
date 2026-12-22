@@ -45,6 +45,19 @@ const styles=`
 .controls{background:#102c3d;border:1px solid #32576d;border-radius:17px;padding:13px;display:grid;gap:10px}.controls h2{font-size:18px;color:#e2fff6;margin:0}.control{display:grid;gap:5px}.control label{font-size:13px;color:#bfe1e9;font-weight:680}.control select{width:100%;font-size:14px}.toggle{display:grid;grid-template-columns:1fr 1fr;gap:6px}.toggle button{font-size:13px;padding:8px 7px}.control .hint{font-size:12px;color:#b8ced9}.control .group{font-size:13px;color:#c6dbe4}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:13px}.stat{background:#123043;border:1px solid #376075;border-radius:13px;padding:10px 11px}.stat small{display:block}.stat output{font-size:clamp(17px,2.3vw,24px);color:var(--gold);font-weight:800;display:block;font-variant-numeric:tabular-nums}.stat:nth-child(2) output{color:#90f9d9}.status{display:flex;align-items:flex-start;gap:8px;background:#10374a;border-left:3px solid #8af7d2;padding:10px 12px;border-radius:10px;margin-top:10px;color:#e4f6ff}.status.warn{border-left-color:#ffbd71;background:#4a2928}.status b{display:block}.desc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.card{border-radius:14px;border:1px solid #2e5268;background:#102a3b;padding:14px}.card h3{color:var(--mint)}.formula{margin:9px 0;color:var(--gold);font:650 18px/1.4 system-ui}.compare{margin:13px 0 0}.comparehead{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:#cff5ef;font-weight:700}.bars{display:grid;gap:5px;margin-top:8px}.barRow{display:grid;grid-template-columns:minmax(74px,1fr) 2fr minmax(58px,.9fr);gap:8px;align-items:center;font-size:12px;color:#d9ebef}.barTrack{height:8px;background:#293e4e;border-radius:10px;overflow:hidden}.barTrack i{display:block;height:100%;background:var(--c);border-radius:10px}.barRow.current{font-weight:800;color:var(--gold)}.warning{display:block;border:1px solid #ed9d5f;background:#422b24;border-radius:13px;padding:13px;color:#ffe9d0}.warning h3{color:#ffd18b}.safetygrid{display:grid;gap:9px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}.safetygrid .card{border-top:3px solid var(--c)}.safetygrid .card h3{color:var(--c)}.safetylist{margin:10px 0 0;padding-left:20px}.safetylist li{margin:7px 0}.check{margin-top:15px;border:1px solid #395d6b;padding:12px;border-radius:14px;background:#102a3d}.check p{margin:5px 0 8px}.checks{display:flex;gap:7px;flex-wrap:wrap}.checks button{flex:1;min-width:120px;text-align:left}.feedback{display:block;margin-top:8px;color:#9df9d1;min-height:1.5em}.foot{margin:16px 0 0;border-top:1px solid #335565;padding-top:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:11px}.sources{font-size:12px;color:#bed6e0}.sources a{display:inline-block;margin:0 8px 0 0}.legacy{background:#0f322e;color:#c8f6e7}
 @media(max-width:800px){.layout{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.controls h2{grid-column:1/-1}.controls .wide{grid-column:1/-1}.desc{grid-template-columns:1fr}.safetygrid{grid-template-columns:1fr}.title{display:block}.modebar{grid-template-columns:1fr 1fr}canvas{aspect-ratio:1.36}.modeltools{gap:4px}.stats{gap:5px}.stat{padding:8px}.stat small{font-size:11px}.modelhead{font-size:11px}.cwb{border-radius:18px}.title p{font-size:14px}}
 @media(max-width:375px){.controls{grid-template-columns:1fr}.controls h2,.controls .wide{grid-column:auto}.modeltools button{padding:6px 8px}.stats{grid-template-columns:1fr 1fr}.modebar button{font-size:13px}}
+
+.viewbar{display:flex;gap:6px;align-items:stretch;padding:9px 10px 0;flex-wrap:wrap}
+.viewbar button{flex:1 1 auto;padding:7px 10px;min-height:40px;font-size:14px}
+.viewbar button[data-view=labels]{flex:0 1 auto;background:transparent;color:#b9d7e5;border-color:#3c5d72}
+.viewbar button[data-view=labels][aria-pressed=true]{color:#89efcf;font-weight:650}
+.inspector{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;padding:10px 12px 0}
+.inspector select{width:100%;font-weight:700;background:#143b4b;color:#fff;font-size:16px}
+.inspector button{font-size:21px;padding:0}
+.partnote{padding:11px 16px 16px;color:#d7ecf3;font-size:15px;border-top:1px solid #2a5063;margin:0}
+.partnote b{color:#89f0cd}
+[hidden]{display:none!important}
+.model canvas{height:auto;aspect-ratio:960/665}
+@media(max-width:480px){.viewbar{gap:4px;padding:7px 6px 0}.viewbar button{font-size:12px;padding:6px}.inspector{padding:9px 6px 0;gap:4px}.modeltools button{min-height:40px}.modelhead{flex-wrap:wrap}.modeltools{padding:6px}.stat output{overflow-wrap:anywhere}.controls .control select{max-width:100%}.modelnote{font-size:13px}.toggle{flex-wrap:wrap}.title p{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 `
 const pad=(v,min,max)=>Math.max(min,Math.min(max,v)), mix=(a,b,t)=>a+(b-a)*t
@@ -52,109 +65,568 @@ const V=(x,y,z=.36)=>[x,y,z]
 function interp(a,b,t){return a.map((x,i)=>mix(x,b[i],t))}
 function length(p,q){return Math.hypot(...p.map((x,i)=>x-q[i]))}
 function along(path,frac){const lengths=path.slice(1).map((p,i)=>length(p,path[i])),total=lengths.reduce((a,b)=>a+b,0);let t=((frac%1+1)%1)*total;for(let i=0;i<lengths.length;i++){if(t<=lengths[i])return interp(path[i],path[i+1],t/(lengths[i]||1));t-=lengths[i]}return path.at(-1)}
-function projectScene(canvas,camera,objects,lang){
- const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height,zoom=camera.zoom* Math.min(w/12.0,h/8.0)
- const cs=Math.cos(camera.yaw),sn=Math.sin(camera.yaw),sp=Math.sin(camera.pitch),cp=Math.cos(camera.pitch)
- const project=p=>{const [x,y,z]=p,xx=x*cs-y*sn,yy=x*sn+y*cs;return [w*.5+xx*zoom,h*.53+(yy*sp-z*cp)*zoom,yy*cp+z*sp]}
- const bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#071725');bg.addColorStop(.54,'#102f46');bg.addColorStop(1,'#081a29');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h)
- const halo=ctx.createRadialGradient(w*.5,h*.40,0,w*.5,h*.40,w*.63);halo.addColorStop(0,'#2181a326');halo.addColorStop(1,'#07121a00');ctx.fillStyle=halo;ctx.fillRect(0,0,w,h)
- const drawn=[],labelled=[]
- const shades=(color,f)=>{const n=parseInt(color.slice(1),16);return 'rgb('+[n>>16&255,n>>8&255,n&255].map(x=>Math.round(pad(x*f,0,255))).join(',')+')'}
- const points=(a)=>a.map(project)
- function poly(ps,color,stroke){const q=points(ps);drawn.push({depth:q.reduce((s,p)=>s+p[2],0)/q.length,paint:()=>{ctx.beginPath();q.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=color;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=Math.max(1,w/900);ctx.stroke()}}})}
- function line(a,b,color,width,glow=false){const p=project(a),q=project(b),s=width*zoom;drawn.push({depth:(p[2]+q[2])/2,paint:()=>{ctx.lineCap='round';if(glow){ctx.shadowColor=color;ctx.shadowBlur=s*3}ctx.strokeStyle=color;ctx.lineWidth=Math.max(1,s);ctx.beginPath();ctx.moveTo(...p.slice(0,2));ctx.lineTo(...q.slice(0,2));ctx.stroke();if(width>.05&&!glow){ctx.shadowBlur=0;ctx.strokeStyle=shades(color,1.45);ctx.lineWidth=Math.max(.7,s*.27);ctx.beginPath();ctx.moveTo(p[0],p[1]-s*.2);ctx.lineTo(q[0],q[1]-s*.2);ctx.stroke()}ctx.shadowBlur=0}})}
- function ball(p,color,r,glow=false){const [x,y,d]=project(p),rr=Math.max(1,r*zoom);drawn.push({depth:d+.04,paint:()=>{let g=ctx.createRadialGradient(x-rr*.32,y-rr*.35,0,x,y,rr);g.addColorStop(0,'#ffffff');g.addColorStop(.27,color);g.addColorStop(1,shades(color,.62));ctx.fillStyle=g;if(glow){ctx.shadowBlur=rr*2.8;ctx.shadowColor=color}ctx.beginPath();ctx.arc(x,y,rr,0,TAU);ctx.fill();ctx.shadowBlur=0}})}
- function box(p,sz,c){const [x,y,z]=p,[a,b,d]=sz,vs=[V(x-a/2,y-b/2,z-d/2),V(x+a/2,y-b/2,z-d/2),V(x+a/2,y+b/2,z-d/2),V(x-a/2,y+b/2,z-d/2),V(x-a/2,y-b/2,z+d/2),V(x+a/2,y-b/2,z+d/2),V(x+a/2,y+b/2,z+d/2),V(x-a/2,y+b/2,z+d/2)];[[[0,1,2,3],.45],[[0,1,5,4],.76],[[1,2,6,5],.55],[[2,3,7,6],.65],[[3,0,4,7],.95],[[4,5,6,7],1.25]].forEach(([ids,f])=>poly(ids.map(i=>vs[i]),shades(c,f),'#10203680'))}
- function cylinder(a,b,r,c,n=12){const d=b.map((x,i)=>x-a[i]),l=Math.hypot(...d);if(!l)return;const e=d.map(x=>x/l),ref=Math.abs(e[2])>.85?[0,1,0]:[0,0,1],cross=(p,q)=>[p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0]];let u=cross(e,ref),un=Math.hypot(...u);u=u.map(x=>x/un);const v=cross(e,u),ring=(p,i)=>p.map((x,k)=>x+r*(u[k]*Math.cos(i*TAU/n)+v[k]*Math.sin(i*TAU/n)));for(let i=0;i<n;i++)poly([ring(a,i),ring(a,i+1),ring(b,i+1),ring(b,i)],shades(c,.74+.28*Math.sin(i*TAU/n+.5)));poly(Array.from({length:n},(_,i)=>ring(a,i)),shades(c,.84));poly(Array.from({length:n},(_,i)=>ring(b,i)),shades(c,1.12))}
- function label(p,name,accent='#bde9f3'){labelled.push({p:project(p),name,accent})}
- // Raised PCB-style board and grid. The diagram is schematic, never wiring instructions.
- const board=[V(-4.65,-2.52,-.12),V(4.65,-2.52,-.12),V(4.65,2.52,-.12),V(-4.65,2.52,-.12)]
- const p=points(board);ctx.beginPath();p.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle='#0a293b';ctx.fill();ctx.strokeStyle='#24566b';ctx.lineWidth=2;ctx.stroke()
- ctx.strokeStyle='#28566c70';ctx.lineWidth=Math.max(.65,w/1400);for(let x=-4.5;x<=4.51;x+=.5){const a=project(V(x,-2.5,-.1)),b=project(V(x,2.5,-.1));ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}for(let y=-2.5;y<=2.51;y+=.5){const a=project(V(-4.5,y,-.1)),b=project(V(4.5,y,-.1));ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}
- const api={line,ball,box,cylinder,label,poly,path:(ps,c,r,g=false)=>ps.slice(1).forEach((p,i)=>line(ps[i],p,c,r,g))}
- objects(api)
- drawn.sort((a,b)=>a.depth-b.depth).forEach(a=>a.paint())
- // Screen-space labels with small leader lines and collision avoidance.
- const used=[],fs=pad(w/47,13,24);ctx.font='650 '+fs+'px system-ui,"Noto Sans Khmer",sans-serif';ctx.textBaseline='middle'
- labelled.forEach(({p:[x,y],name,accent})=>{const tw=Math.min(w-12,ctx.measureText(name).width+18),th=fs+13;let px=pad(x-tw/2,6,w-tw-6),py=pad(y-th-7,7,h-th-7);for(let i=0;i<6&&used.some(b=>px<b.x+b.w+3&&px+tw+3>b.x&&py<b.y+b.h+3&&py+th+3>b.y);i++)py=pad(py+(py<y?-(th+4):th+4),7,h-th-7);used.push({x:px,y:py,w:tw,h:th});ctx.strokeStyle=accent+'77';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(pad(x,px+4,px+tw-4),py+th);ctx.stroke();ctx.fillStyle='#071c2be8';ctx.strokeStyle=accent+'bd';ctx.beginPath();ctx.roundRect(px,py,tw,th,Math.min(9,th/2));ctx.fill();ctx.stroke();ctx.fillStyle=accent;ctx.textAlign='center';ctx.fillText(name,px+tw/2,py+th/2,tw-8)})
+// Parts are assembled in three dimensions. Axial surfaces use the projected
+// ellipse at each end of a section, so the rings move with the viewing angle.
+const GOLD='#efb968',CYAN='#71e5ff',GREEN='#7cebc0',RED='#ff9883',STEEL='#d5e3ef',VIOLET='#ce9bff'
+const metals={
+ nickel:['#495365','#a2b2be','#f6ffff','#c3cfd6','#828b95','#4c5461','#abbcca'],
+ brass:['#73431a','#ce8934','#fff1af','#e8aa45','#a86120','#673a14','#f2b64a'],
+ copper:['#6f280e','#de6e23','#ffe39c','#fa8838','#b74812','#6d240d','#ed8432'],
+ enamel:['#581f09','#bb4518','#ffae65','#e66722','#962d0c','#4d1405','#d35520'],
+ ceramic:['#9b683e','#e3b46d','#ffe6b0','#f6cf91','#d69954','#92663e','#dea262'],
+ black:['#090e1a','#2d3946','#54636f','#202d3a','#111a25','#080f19','#283747'],
+ teal:['#013847','#007688','#45c1c9','#148b9a','#065265','#002837','#156270'],
+ blue:['#10274e','#214e96','#69aeed','#296cbc','#113575','#0b2044','#245e95'],
+ red:['#831f16','#dc4034','#ff9585','#e14c39','#ac2c22','#75170f','#e36341'],
+ ivory:['#585e69','#c7d0d9','#fff','#eef3ed','#adb9b8','#7b888e','#e2e4df'],
+ glass:['#b8eafa9c','#92ccde42','#eeffffb5','#c1deed27','#abd2e934','#76a8c068','#e6ffffb2']
 }
-const GOLD='#e6a951',CYAN='#66dbff',GREEN='#6cedb7',RED='#ff7f77',STEEL='#9cafc5',VIOLET='#ce9bff'
-const electrons=(g,path,offset,count,c=CYAN,move=true)=>{for(let k=0;k<count;k++)g.ball(along(path,k/count+(move?offset:0)),c,.075,true)}
-const coil=(x0,x1,y,z,turns,r)=>Array.from({length:turns*20+1},(_,i)=>{const f=i/(turns*20),a=f*TAU*turns;return V(mix(x0,x1,f),y+r*Math.sin(a),z+r*Math.cos(a))})
-function field(g,center,rx,ry,z,phase,color=VIOLET){for(let k=0;k<3;k++){const a=rx*(1+.28*k),b=ry*(1+.28*k),pts=Array.from({length:41},(_,i)=>{const theta=i/40*TAU;return V(center[0]+a*Math.cos(theta),center[1]+b*Math.sin(theta),z+.15*Math.sin(theta+phase))});g.path(pts,color,.024,true);g.ball(along(pts,phase/TAU+k*.29),color,.065,true)}}
-function battery(g,voltage){g.box(V(0,1.65,.44),[2.34,.72,.67],'#0e8d80');g.box(V(0,1.65,.79),[2.34,.72,.09],'#237e78');g.cylinder(V(-1.27,1.65,.36),V(-1.14,1.65,.36),.15,STEEL);g.cylinder(V(1.12,1.65,.36),V(1.28,1.65,.36),.15,GOLD);g.label(V(0,1.65,.9),'−  '+voltage+' V  +',GREEN)}
-function switchPart(g,closed,lang){g.box(V(-3.65,.02,.16),[.60,1.2,.24],'#294c61');const a=V(-3.65,.58,.37),b=V(-3.65,-.58,.37);g.ball(a,GOLD,.13);g.ball(b,GOLD,.13);g.cylinder(a,closed?b:V(-3.65,-.33,.97),.08,closed?GREEN:'#ffb271');g.label(V(-3.65,.0,.91),closed?tr(lang,'Switch ON','បិទសៀគ្វី'):tr(lang,'Switch open','បើកសៀគ្វី'),closed?GREEN:RED)}
-function loadPart(g,s,m,time,lang){
- const active=m.current>.00005,x=0,y=-1.65,z=.36
- if(s.load==='lamp'){g.cylinder(V(-.60,y,z),V(.60,y,z),.26,'#9c9da5');g.cylinder(V(0,y,.42),V(0,y,.78),.34,'#8d9bab');g.ball(V(0,y,1.02),active?'#ffe998':'#9caab7',.47,active);g.label(V(0,y,1.55),tr(lang,'Lamp','អំពូល'),active?'#ffedab':STEEL)}
- else if(s.load==='motor'){g.cylinder(V(-.71,y,z+.16),V(.71,y,z+.16),.42,'#6590b2');g.cylinder(V(.72,y,z+.16),V(1.1,y,z+.16),.1,GOLD);const a=time*5*pad(m.current*5,0,1);for(let i=0;i<4;i++){const b=a+i*TAU/4;g.line(V(1.1,y,z+.16),V(1.1,y+Math.cos(b)*.52,z+.16+Math.sin(b)*.52),CYAN,.14)}g.label(V(0,y,1.12),tr(lang,'DC motor','ម៉ូទ័រ DC'),CYAN)}
- else if(s.load==='capacitor'){for(const i of [-1,1]){g.box(V(i*.23,y,.48),[.15,.67,.86],i===-1?'#74c5eb':'#ea9e55');g.line(V(i*1.15,y,z),V(i*.31,y,z),GOLD,.09)}for(let i=0;i<7;i++){const u=i/6-.5;g.ball(V(-.13,y+u*.51,.7),CYAN,.052);if(m.capV/s.v>i/7)g.ball(V(.13,y+u*.51,.7),RED,.052,true)}g.label(V(0,y,1.14),fmt(m.capV,2)+' V',CYAN)}
- else if(s.load==='led'||s.load==='diode'){g.cylinder(V(-.77,y,z),V(-.15,y,z),.23,'#657488');g.cylinder(V(-.42,y,z),V(-.35,y,z),.24,'#f4e7d6');g.cylinder(V(.35,y,z),V(.98,y,z),.13,'#d0a36a');if(s.load==='led'){g.cylinder(V(.45,y,.40),V(.45,y,.63),.23,'#9b8c8c');g.ball(V(.45,y,.81),active?'#66ffb0':'#496f6b',.25,active)}g.label(V(0,y,1.10),tr(lang,s.load==='led'?'LED + R':'Diode + R',s.load==='led'?'LED + R':'ឌីយ៉ូត + R'),active?GREEN:STEEL)}
- else {g.cylinder(V(-.85,y,z),V(.85,y,z),.25,'#d4b27b');for(const [u,c] of [[-.55,'#79472d'],[-.3,'#f19b52'],[.06,'#282c38'],[.57,'#e9c85c']])g.cylinder(V(u-.06,y,z),V(u+.06,y,z),.257,c);g.label(V(0,y,.98),'47 Ω',GOLD)}
+function projectScene(canvas,camera,objects,lang){
+ const c=canvas.getContext('2d'),w=canvas.width,h=canvas.height,macro=camera.macro
+ const cs=Math.cos(camera.yaw),sn=Math.sin(camera.yaw),sp=Math.sin(camera.pitch),cp=Math.cos(camera.pitch)
+ const view=[sn*cp,cs*cp,sp]
+ const boardHeight=Math.max(7.26,(9.6*Math.abs(sn)+5.47*Math.abs(cs))*sp+2.1*cp)
+ const closeHeight=macro?Math.max(macro.height,macro.span*.90*Math.abs(sn)*sp):0
+ const scale=Math.min(w/(macro?.span||10.65),h/(closeHeight||boardHeight))*camera.zoom
+ const mid=macro?.center||[0,0,.49],P=p=>{const x=p[0]-mid[0],y=p[1]-mid[1],z=p[2]-mid[2],v=x*sn+y*cs;return [w*.5+(x*cs-y*sn)*scale,h*.50+(v*sp-z*cp)*scale,(v*cp+z*sp)]}
+ const {abs,sin,cos,PI}=Math,paints=[],notes=[]
+ function layer(d,fn){paints.push([d,fn])}
+ function path(q,close=false){c.beginPath();q.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));if(close)c.closePath()}
+ function poly(ps,color,stroke,width=1){path(ps.map(P),true);c.fillStyle=color;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke()}}
+ function grad(x,y,u,v,colors){const m=c.createLinearGradient(x,y,u,v);colors.forEach((a,i)=>m.addColorStop(i/(colors.length-1),a));return m}
+ function tint(s,f){const n=parseInt(s.slice(1),16);return 'rgb('+[n>>16&255,n>>8&255,n&255].map(a=>Math.round(pad(a*f,0,255))).join(',')+')'}
+ const palette=name=>metals[name]||[.48,.85,1.27,1.04,.85,.55,.95].map(f=>tint(name,f))
+ function oval(x,y,rx,ry,fill,edge,sw=1){
+  c.beginPath();c.ellipse(x,y,Math.max(.01,rx),Math.max(.01,ry),0,0,TAU);c.fillStyle=fill;c.fill()
+  if(edge){c.lineWidth=sw;c.strokeStyle=edge;c.stroke()}
+ }
+ function ink(x,y,text,size,color='white',limit=999,weight=700){
+  c.fillStyle=color;c.font=(weight>=800?'900':'bold')+' '+size+'px "DejaVu Sans", sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(text,x,y,limit)
+ }
+ function sheen(p,r,color,alpha=1){
+  let [x,y]=P(p),rr=r*scale,g=c.createRadialGradient(x,y,0,x,y,rr)
+  g.addColorStop(0,color);g.addColorStop(1,color+'00');c.save();c.globalAlpha=alpha;oval(x,y,rr,rr,g);c.restore()
+ }
+ function sphere(p,r,color,lit=false){
+  const [x,y]=P(p),q=scale*r,gl=c.createRadialGradient(x-q*.32,y-q*.44,0,x,y,q)
+  gl.addColorStop(0,'#fff');gl.addColorStop(.34,color);gl.addColorStop(1,tint(color,.55))
+  if(lit)sheen(p,r*2.75,color,.36);oval(x,y,q,q,gl)
+ }
+ function shadow(p,rx,ry,alpha=.62){
+  const [x,y]=P(V(p[0]+.04,p[1]+.08,.005));c.save();c.translate(x,y);c.scale(1,sp);c.rotate(camera.yaw);c.scale(scale*rx,scale*ry)
+  const g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,'#00050b');g.addColorStop(.56,'#000812bb');g.addColorStop(1,'#00050b00');c.globalAlpha=alpha;oval(0,0,1,1,g);c.restore()
+ }
+ function wire(ps,material,width=.09,soft=false){
+  if(ps.length<2)return
+  const q=ps.map(P),d=Math.max(.7,scale*width),cols=palette(material)
+  c.save();c.lineCap='round';c.lineJoin='round'
+  for(const [shift,f,col] of soft?[[0,1,material]]:[[.08,1.07,cols[0]],[0,.84,cols[4]],[-.10,.62,cols[1]],[-.21,.25,cols[2]]]){
+   path(q.map(([x,y])=>[x,y+d*shift]));c.strokeStyle=col;c.lineWidth=Math.max(.5,d*f);c.stroke()
+  }
+  c.restore()
+ }
+ // Axial coordinates use a physical length, radius and a material profile.
+ function axis(a,b){
+  let [x,y,z]=P(a),[u,v,d]=P(b),L=length(a,b)||1,side=Math.hypot(u-x,v-y),angle=Math.atan2(v-y,u-x),tilt=pad((d-z)/L,-1,1)
+  return {x,y,angle,tilt,L,side,foreshorten:side/(L*scale)}
+ }
+ function lathe(a,b,sections,decorate){
+  const {x,y,angle,tilt,L,side,foreshorten}=axis(a,b),dir=tilt>=0?1:-1,k=abs(tilt),seq=dir>0?sections:sections.slice().reverse()
+  c.save();c.translate(x,y);c.rotate(angle)
+  const cap=(u,r,col)=>{if(k<.007)return;const q=palette(col);oval(u,0,k*r,r,grad(u,-r,u,r,[q[1],q[3],q[4],q[5]]),q[0],.55)}
+  let prev=0;for(const section of seq){
+   let [lo,hi,r1,r2,col]=section
+   if(dir<0){[lo,hi]=[hi,lo];[r1,r2]=[r2,r1]}
+   const u=lo/L*side,v=hi/L*side,r=r1*scale,t=r2*scale,big=Math.max(r,t)
+   if(r>prev+.01)cap(u,r,col);prev=t;const colors=palette(col),fill=grad(0,-big,0,big,colors)
+   c.beginPath();c.moveTo(u,-r);c.lineTo(v,-t)
+   if(k>.001)c.ellipse(v,0,k*t,t,0,-PI/2,PI/2,dir>0);else c.lineTo(v,t)
+   c.lineTo(u,r)
+   if(k>.001)c.ellipse(u,0,k*r,r,0,PI/2,-PI/2,dir<0);else c.lineTo(u,-r)
+   c.closePath();c.fillStyle=fill;c.fill();c.lineWidth=.65;c.strokeStyle=fill;c.stroke()
+   cap(v,t,col)
+  }
+  if(decorate)decorate(c,scale,foreshorten,tilt,side)
+  c.restore()
+ }
+ function tube(a,b,r,mat){lathe(a,b,[[0,length(a,b),r,r,mat]])}
+ function post(x,y,z,r,mat){tube(V(x,y,.04),V(x,y,z),r,mat)}
+ function plane(p,draw){
+  const [x,y]=P(p);c.save();c.translate(x,y);c.transform(cs*scale,sn*sp*scale,-sn*scale,cs*sp*scale,0,0);draw();c.restore()
+ }
+ function screw(x,y,z,r=.09){
+  tube(V(x,y,z-.035),V(x,y,z),r,'nickel')
+  plane(V(x,y,z+.001),()=>{oval(0,0,r*.88,r*.88,grad(0,-r,0,r,['#f3ffff','#778699']));c.rotate(-.48);c.fillStyle='#39414e';c.fillRect(-r*.69,-r*.12,r*1.38,r*.24);c.fillRect(-r*.10,-r*.55,r*.2,r*1.1)})
+ }
+ // Slightly rounded housings are reserved for real molded equipment.
+ function casing(p,sx,sy,sz,color,corner=.1){
+  const [x,y,z]=p,rr=Math.min(sx/2,sy/2,corner),ring=[]
+  for(let j=0;j<4;j++)for(let i=0;i<=5;i++){let a=(j+i/5)*PI/2;ring.push([x+Math.sign(cos((j+.5)*PI/2))*(sx/2-rr)+rr*cos(a),y+Math.sign(sin((j+.5)*PI/2))*(sy/2-rr)+rr*sin(a)])}
+  const top=ring.map(([u,v])=>V(u,v,z+sz/2)),bottom=ring.map(([u,v])=>V(u,v,z-sz/2))
+  const q=palette(color)
+  for(let i=0;i<ring.length;i++){const j=(i+1)%ring.length,dx=ring[j][0]-ring[i][0],dy=ring[j][1]-ring[i][1]
+   if(dy*view[0]-dx*view[1]<-1e-6)continue
+   const dot=pad((dx*.6-dy*.4)/(Math.hypot(dx,dy)||1),-1,1)
+   const shade=tint(q[3],.58+.31*dot)
+   poly([bottom[i],bottom[j],top[j],top[i]],shade,shade,.65)
+  }
+  let [px,py]=P(top[0]),[tx,ty]=P(top[Math.floor(top.length/2)]);poly(top,grad(tx,ty,px,py,[q[2],q[3],q[4]]),q[1],1)
+ }
+ function label(p,title,color=STEEL,below=false){if(camera.labels!==false&&!macro)notes.push([P(p),title,color,below])}
+ function flow(ps,shift,count,color=CYAN,stop=false){
+  if(macro)return
+  const q=ps.slice(1).map((v,i)=>length(ps[i],v)),dist=q.reduce((a,b)=>a+b,0)
+  for(let i=0;i<count;i++){
+   let s=(((i/count+(stop?0:shift))%1+1)%1)*dist,j=0
+   while(j<q.length-1&&s>q[j])s-=q[j++]
+   const p=interp(ps[j],ps[j+1],s/(q[j]||1))
+   sphere(p,.073,stop?'#7c9eb4':color,!stop)
+  }
+ }
+ const backdrop=c.createRadialGradient(w*.41,h*.34,0,w*.5,h*.52,w*.73)
+ backdrop.addColorStop(0,'#21435a');backdrop.addColorStop(.63,'#0a2134');backdrop.addColorStop(1,'#050f1e');c.fillStyle=backdrop;c.fillRect(0,0,w,h)
+ if(!macro){
+  const edge=[V(-4.72,-2.66,0),V(4.72,-2.66,0),V(4.72,2.66,0),V(-4.72,2.66,0)]
+  c.save();c.shadowColor='#020911';c.shadowBlur=scale*.17;c.shadowOffsetY=scale*.14
+  poly(edge.map(([x,y])=>V(x,y,-.14)),'#061a23','#23485b',2);c.restore()
+  poly(edge,grad(0,0,w,h,['#144454','#103745','#0b2637']),'#39818b',1.5)
+  plane(V(0,0,0),()=>{for(let x=-4.4;x<=4.41;x+=.4)for(let y=-2.4;y<=2.41;y+=.4)oval(x,y,.017,.017,'#6fabb45c')})
+  for(const x of [-4.38,4.38])for(const y of [-2.32,2.32]){post(x,y,.045,.165,'brass');screw(x,y,.095,.11)}
+ }
+ const api={c,P,scale,view,cs,sn,cp,sp,layer,wire,ink,tube,lathe,post,sphere,sheen,oval,grad,shadow,plane,poly,casing,screw,label,flow,macro}
+ objects(api)
+ paints.sort((a,b)=>a[0]-b[0]).forEach(([,draw])=>{c.save();draw();c.restore()})
+ const used=[],fs=pad(12*w/(canvas.clientWidth||550),19,32)
+ c.font='bold '+fs+'px "DejaVu Sans", "Noto Sans Khmer",sans-serif';c.textBaseline='middle';c.textAlign='center'
+ for(const [[x,y],name,col,below] of notes){
+  const tw=Math.min(w-20,c.measureText(name).width+fs*1.04),th=fs*1.73
+  let px=pad(x-tw/2,8,w-tw-8),py=0
+  for(const offset of (below?[.52,-1.6,1.7,-2.7]:[-1.6,.52,-2.7,1.7])){
+   py=pad(y+offset*th,7,h-th-7)
+   if(!used.some(t=>px<t.x+t.w+6&&px+tw+6>t.x&&py<t.y+th+5&&py+th+5>t.y))break
+  }
+  used.push({x:px,y:py,w:tw});c.strokeStyle=col+'88';c.lineWidth=1.5
+  path([[x,y],[pad(x,px+4,px+tw-4),py+(py<y?th:0)]]);c.stroke()
+  c.fillStyle='#071927f2';c.strokeStyle=col+'88';c.beginPath();c.roundRect(px,py,tw,th,th*.28);c.fill();c.stroke()
+  c.fillStyle=col;c.fillText(name,px+tw*.5,py+th*.5,tw-9)
+ }
+}
+// The markings are part of the model. The last ring on each resistor is gold.
+const bandCodes={24:['#ca2216','#f7ca16','#161823'],47:['#ffd114','#8842a5','#17151a'],100:['#723815','#141417','#723815'],220:['#c3261a','#c3261a','#713417']}
+function resistor(g,a,b,value,size=1){
+ const form=[[0,.10,.15,.225],[.10,.25,.225,.225],[.25,.36,.225,.184],[.36,1.32,.184,.184],[1.32,1.43,.184,.225],[1.43,1.58,.225,.225],[1.58,1.68,.225,.15]]
+ const bands=[...bandCodes[value],'brass'],steps=[]
+ const stock=form.flatMap(([u,v,r,t],i)=>i===3?[[u,.43,r,r],[.43,.54,r,r,bands[1]],[.54,.78,r,r],[.78,.89,r,r,bands[2]],[.89,1.32,r,r]]:[[u,v,r,t,i===1?bands[0]:i===5?bands[3]:null]])
+ for(const [u,v,r,t,m] of stock)steps.push([u*size,v*size,r*size,t*size,m||'ceramic'])
+ g.wire([a,b],'nickel',.062*size)
+ const offset=.84*size/length(a,b)
+ g.lathe(interp(a,b,.5-offset),interp(a,b,.5+offset),steps)
+}
+function battery(g,x,y,z,volts,vertical=false){
+ const u=t=>vertical?V(x,y+t,z):V(x+t,y,z)
+ const a=u(-1.42),b=u(1.42)
+ g.lathe(a,b,[
+ [0,.055,.29,.33,'nickel'],[.055,.10,.35,.40,'black'],[.10,.14,.408,.416,'nickel'],
+ [.14,.21,.42,.42,'black'],[.21,.24,.42,.42,'teal'],[.24,1.84,.42,.42,'black'],
+ [1.84,1.88,.42,.42,'nickel'],[1.88,2.52,.42,.42,'copper'],[2.52,2.58,.416,.386,'copper'],
+ [2.58,2.62,.389,.388,'nickel'],[2.62,2.64,.344,.344,'black'],[2.64,2.7,.214,.20,'nickel'],[2.70,2.81,.195,.195,'nickel'],[2.81,2.84,.195,.165,'nickel']
+ ],(c,k,f,t)=>{
+  if(f<.34)return
+  g.ink(.44*k*f,0,'−',.31*k,'#fff',.23*k*f)
+  g.ink(1.14*k*f,-.024*k,'BATTERY',.211*k,'#ffffff',1.04*k*f,900)
+  g.ink(1.14*k*f,.18*k,volts+' V   •   DC',.115*k,'#8ce9da',.89*k*f)
+  g.ink(2.20*k*f,0,'+',.43*k,'#fff',.35*k*f,900)
+ })
+}
+function capacitor(g,x,y,foot=.27){
+ const base=V(x,y,foot),at=z=>V(x,y,foot+z)
+ for(const i of [-1,1])g.wire(g.macro?[V(x+i*.235,y,i<0?.21:.035),V(x+i*.235,y,foot+.22)]:[V(x+i*.6,y,.19),V(x+i*.235,y,.19),V(x+i*.235,y,foot+.22)],'nickel',.069)
+ g.lathe(base,at(1.57),[[0,.10,.42,.44,'black'],[.1,.15,.444,.456,'nickel'],[.15,.23,.456,.456,'blue'],[.23,.28,.456,.425,'blue'],[.28,.33,.425,.456,'blue'],[.33,1.47,.456,.456,'blue'],[1.47,1.51,.455,.43,'blue'],[1.51,1.54,.43,.401,'black'],[1.54,1.57,.396,.396,'nickel']])
+ // The printed minus stripe is fixed to the same side as the negative lead.
+ const arc=(a,z,r=.46)=>V(x+r*Math.cos(a),y+r*Math.sin(a),foot+z)
+ const angle=Math.PI-.47
+ for(let i=-6;i<6;i++){
+  const a=angle+i*.064,b=a+.064
+  if(Math.cos(a)*g.view[0]+Math.sin(a)*g.view[1]>.025)g.poly([arc(a,.33),arc(b,.33),arc(b,1.46),arc(a,1.46)],'#e2eef1','#e2eef1',.6)
+ }
+ if(Math.cos(angle)*g.view[0]+Math.sin(angle)*g.view[1]>.18){
+  for(const z of [.51,.85,1.19])g.wire([arc(angle-.134,z),arc(angle+.134,z)],'#26456e',.042,true)
+ }
+ const [cx,cy]=g.P(at(.87))
+ if(g.cp>.43&&Math.cos(angle)*g.view[0]+Math.sin(angle)*g.view[1]<.67){g.ink(cx+.075*g.scale,cy-.08*g.scale,'10000',.144*g.scale,'#f0ffff',.54*g.scale);g.ink(cx+.075*g.scale,cy+.093*g.scale,'µF  16V',.116*g.scale,'#e6f5ff',.52*g.scale)}
+ g.plane(at(1.579),()=>{
+  g.oval(0,0,.385,.385,g.grad(-.31,-.2,.36,.24,['#8095a2','#eef9fd','#a8b7c1','#e5eff7']),'#f1ffff',.012)
+  for(let i=0;i<3;i++){g.c.rotate(TAU3);g.c.fillStyle='#758493';g.c.fillRect(-.013,0,.026,.298);g.c.fillStyle='#faffff';g.c.fillRect(.014,0,.009,.298)}
+ })
+}
+const TAU3=TAU/3
+function fuse(g,x,y,z){
+ const p=t=>V(x+t,y,z)
+ g.wire([p(-.69),p(-.28),V(x-.08,y,z+.035),V(x+.14,y,z-.025),p(.30),p(.69)],'nickel',.042)
+ g.tube(p(-.44),p(.44),.169,'glass')
+ for(const side of [-1,1]){
+  g.tube(p(side*.39),p(side*.65),.19,'nickel');g.tube(p(side*.42),p(side*.455),.196,'nickel')
+  g.tube(p(side*.63),p(side*.68),.156,'brass')
+ }
+}
+function toggleSwitch(g,x,y,closed){
+ g.casing(V(x,y,.28),.91,1.12,.42,'black',.15)
+ for(const j of [-1,1]){g.post(x,y+j*.59,.32,.106,'brass');g.screw(x,y+j*.59,.35,.087)}
+ g.tube(V(x,y,.485),V(x,y,.56),.39,'nickel');g.tube(V(x,y,.555),V(x,y,.608),.301,'black')
+ const pos=closed?-.30:.30,a=V(x,y,.55),b=V(x,y+pos,1.27)
+ g.sphere(a,.232,'#a8b5bf');g.tube(a,b,.088,'nickel')
+ g.tube(interp(a,b,.51),b,.13,closed?'teal':'red');g.sphere(b,.13,closed?'#43dfb7':'#df4c38')
+}
+function ammeter(g,x,y,mA){
+ g.post(x,y,.4,.62,'black');g.tube(V(x,y,.4),V(x,y,.444),.60,'nickel');g.tube(V(x,y,.444),V(x,y,.49),.555,'black')
+ g.plane(V(x,y,.505),()=>{
+  const c=g.c
+  g.oval(0,0,.50,.50,g.grad(0,-.5,0,.5,['#c5d1cc','#fffdee','#dae5df']),'#9daca6',.017)
+  for(let i=0;i<=20;i++){
+   c.save();c.translate(0,.17);c.rotate(-.94+i*.094);c.fillStyle=i>17?'#c3372d':'#193849';c.fillRect(-.009,-.54,.018,i%5===0?.106:.051);c.restore()
+  }
+  g.ink(0,-.127,'mA',.126,'#1c3644',.35,850);g.ink(0,.315,'0 – 500',.078,'#2a454d',.6)
+  const a=-.94+1.88*pad(mA/500,0,1)
+  c.save();c.translate(0,.17);c.rotate(a);c.fillStyle='#db3928';c.fillRect(-.014,-.52,.028,.59);c.restore()
+  g.oval(0,.17,.048,.048,'#132b36')
+ })
+}
+function bulb(g,x,y,lit,intensity=1){
+ const p=z=>V(x,y,z)
+ g.post(x,y,.21,.425,'black');g.tube(p(.21),p(.27),.384,'brass');g.tube(p(.27),p(.56),.29,'nickel')
+ for(let i=0;i<4;i++)g.tube(p(.29+i*.079),p(.327+i*.079),.32,'brass')
+ const white=lit?'#fff3b3':'#8da7b4',hot=lit?'#ffdf78':'#8395a8'
+ for(const i of [-1,1])g.wire([V(x+i*.048,y,.56),V(x+i*.12,y,1.03),V(x+i*.24,y,1.12)],'nickel',.028)
+ const fil=Array.from({length:41},(_,i)=>V(x-.24+i*.012,y+.021*Math.sin(i*1.41),1.11+.038*Math.cos(i*1.41)-.07*Math.sin(Math.PI*i/40)))
+ if(lit){g.sheen(p(1.14),1.13,'#ffb322',.34*intensity);g.sheen(p(1.1),.54,'#ffce52',.73*intensity)}
+ g.wire(fil,hot,.048,true);g.wire(fil,white,.023,true)
+ const [sx,sy]=g.P(p(1.13)),r=.535*g.scale,c=g.c
+ const [bx,by]=g.P(p(.58)),nearlyTop=g.cp<.62
+ c.save()
+ if(!nearlyTop){
+ c.beginPath();c.moveTo(bx-.24*g.scale,by);c.bezierCurveTo(bx-.24*g.scale,by-.28*g.scale,sx-r,sy+r*.78,sx-r,sy);c.arc(sx,sy,r,Math.PI,TAU)
+ c.bezierCurveTo(sx+r,sy+r*.78,bx+.24*g.scale,by-.28*g.scale,bx+.24*g.scale,by);c.closePath()
+ }else{c.beginPath();c.arc(sx,sy,r,0,TAU)}
+ const glass=c.createRadialGradient(sx-.14*r,sy-.18*r,r*.15,sx,sy,r)
+ glass.addColorStop(0,lit?'#ffeb9e29':'#bddbed1a');glass.addColorStop(.78,lit?'#ffbc4250':'#bbdced34');glass.addColorStop(1,lit?'#fff6c299':'#b6dce09a')
+ c.fillStyle=glass;c.fill();c.lineWidth=.021*g.scale;c.strokeStyle=lit?'#ffe5a6':'#ceeafb';c.stroke()
+ c.beginPath();c.arc(sx,sy,r*.81,3.65,4.65);c.strokeStyle='#ffffffcc';c.lineCap='round';c.lineWidth=.068*g.scale;c.stroke()
+ c.beginPath();c.arc(sx,sy,r*.88,.18,.65);c.lineWidth=.022*g.scale;c.stroke();c.restore()
+}
+function diode(g,x,y,z,reverse){
+ const dir=reverse?-1:1,a=t=>V(x+t*dir,y,z)
+ g.wire([a(-.78),a(.78)],'nickel',.066)
+ g.lathe(a(-.48),a(.48),[[0,.07,.13,.182,'black'],[.07,.138,.182,.182,'black'],[.138,.254,.183,.183,'ivory'],[.254,.898,.182,.182,'black'],[.898,.96,.182,.13,'black']],(c,k,f)=>{if(f>.4){if(reverse){c.translate(.58*k*f,0);c.rotate(Math.PI);g.ink(0,0,'4007',.125*k,'#f4f6ed',.46*k*f)}else g.ink(.58*k*f,0,'4007',.125*k,'#f4f6ed',.46*k*f)}})
+}
+function led(g,x,y,lit,reverse){
+ const z=g.macro?.84:.44,dir=reverse?-1:1
+ for(const side of [-1,1]){
+  const i=side*dir,p=V(x+i*.146,y,z+.49)
+  g.wire(g.macro?[V(x+i*.146,y,side===-1?.21:.035),p]:[V(x+i*.7,y,.19),V(x+i*.146,y,.19),p],'nickel',.066)
+  if(side<0)g.casing(V(x+i*.106,y,z+.38),.19,.12,.24,'nickel',.02)
+ }
+ const at=u=>V(x,y,u)
+ if(lit)g.sheen(at(z+.54),.96,'#31ff9c',.62)
+ g.tube(at(z),at(z+.10),.406,lit?'#18bd7e':'#165b52')
+ g.sphere(at(z+.50),.085,lit?'#deffae':'#c5e9de',lit)
+ const [sx,sy]=g.P(at(z+.64)),[bx,by]=g.P(at(z+.10)),r=.344*g.scale,c=g.c
+ c.beginPath();c.moveTo(sx-r,by);c.lineTo(sx-r,sy);c.arc(sx,sy,r,Math.PI,TAU);c.lineTo(sx+r,by);c.ellipse(bx,by,r,r*g.sp,0,0,Math.PI);c.closePath()
+ c.fillStyle=g.grad(sx-r,0,sx+r,0,lit?['#1cbb83d9','#caffdfbb','#47ffada6','#0daa7acc']:['#0d574ec9','#80e3bbb0','#238a7199','#0a4b41ca']);c.fill();c.strokeStyle=lit?'#94ffda':'#52b198';c.lineWidth=.018*g.scale;c.stroke()
+ g.oval(sx-r*.41,sy-r*.52,.113*r,.27*r,'#ffffffb5')
+}
+function motor(g,x,y,z,time,current){
+ const at=t=>V(x+t,y,z)
+ g.lathe(at(-.99),at(.65),[[0,.12,.31,.31,'black'],[.12,.26,.44,.44,'red'],[.26,.31,.45,.48,'nickel'],[.31,1.48,.48,.48,'nickel'],[1.48,1.58,.48,.418,'nickel'],[1.58,1.64,.27,.27,'black']],(c,k,f,t)=>{
+  for(const pos of [.38,.54,1.19,1.35]){c.fillStyle='#192431';c.beginPath();c.roundRect(pos*k*f,-k*.15,.079*k*f,.29*k,.035*k);c.fill()}
+ })
+ g.tube(at(.65),at(1.13),.087,'brass')
+ for(let i=0;i<3;i++){
+  const a=time*7*pad(current*5,0,1)+TAU3*i
+  const p=(r,t,d)=>V(x+.99+d,y+r*Math.cos(a+t),z+r*Math.sin(a+t))
+  g.poly([p(.06,-.5,0),p(.56,-.3,-.05),p(.59,-.17,.01),p(.56,.27,.07),p(.39,.4,.08),p(.07,.4,0)],'#1fa8aa','#74e0de',.75)
+ }
+ g.tube(at(.89),at(1.16),.143,'brass')
+}
+// Each winding is a continuous helix. Its rear half is hidden by the core.
+function winding(g,a,b,r,n,gauge,finish='copper',core='black'){
+ const vertical=Math.abs(a[1]-b[1])>Math.abs(a[0]-b[0])
+ const sample=(f,angle)=>{
+  const [x,y,z]=interp(a,b,f),v=r*Math.cos(angle),u=r*Math.sin(angle)
+  return vertical?V(x+v,y,z+u):V(x,y+v,z+u)
+ }
+ const front=Math.atan2(g.view[2],g.view[vertical?0:1])
+ const groups=[[],[]],path=[]
+ const perTurn=32
+ for(let i=0;i<=n*perTurn;i++){
+  let f=i/(n*perTurn),angle=TAU*f*n-Math.PI/2,p=sample(f,angle);path.push(p)
+  if(!i)continue
+  const face=Math.cos(angle-Math.PI/perTurn-front)>0?1:0
+  if(!groups[face].length||groups[face].at(-1).at(-1)!==path[i-1])groups[face].push([path[i-1]])
+  groups[face].at(-1).push(p)
+ }
+ function wind(side){
+  for(const q of groups[side]){
+   g.wire(q,side?finish:'enamel',gauge)
+   if(side&&q.length>7)g.wire(q.slice(Math.round(q.length*.25),Math.round(q.length*.55)),finish==='copper'?'#ffe2a5':'#ffb16b',gauge*.19,true)
+  }
+ }
+ wind(0);g.tube(interp(a,b,-.077),interp(a,b,1.077),r*.73,core);wind(1);return path
+}
+function choke(g,L,x=0,y=-1.69){
+ const [n,r,len]=({10:[5,.35,1.56],47:[8,.44,1.97],100:[12,.56,2.40],220:[17,.69,2.85]})[L]
+ const z=r+.21,a=V(x-len/2,y,z),b=V(x+len/2,y,z)
+ for(const i of [-1,1])g.wire([V(x+i*1.88,y,.19),V(x+i*len/2,y,.19),V(x+i*len/2,y,z-r)],'copper',.095)
+ return winding(g,a,b,r,n,Math.min(.158,len/n*.80))
+}
+function transformer(g,s){
+ const r=.58
+ for(let i=0;i<8;i++){
+  let z=.12+i*.128
+  for(const j of [-1,1]){
+   g.casing(V(j*1.35,0,z),.63,3.18,.126,i%2?'#4f6376':'#3d5060',.055)
+   g.casing(V(0,j*1.27,z),2.14,.635,.126,i%2?'#586b7c':'#42566b',.02)
+  }
+ }
+ for(const j of [-1,1])for(const k of [-1,1])g.screw(1.35*j,1.27*k,1.124,.107)
+ const sets=[]
+ for(const j of [-1,1]){
+  const x=1.35*j,n=j<0?10:10*s.ratio
+  for(const k of [-1,1])g.casing(V(x,k*.938,.83),1.38,.115,1.51,'black',.055)
+  const a=V(x,-.839,.85),b=V(x,.839,.85)
+  sets.push(winding(g,a,b,r,n,Math.min(.144,1.68/n*.83),j<0?'enamel':'copper','black'))
+ }
+ return sets
+}
+function acSource(g,x,y,vertical=false){
+ const c=g.c
+ g.casing(V(x,y,.34),vertical?1.48:2.43,vertical?2.34:1.3,.61,'ivory',.18)
+ g.casing(V(x,y,.675),vertical?1.29:2.25,vertical?2.15:1.15,.12,'black',.14)
+ g.plane(V(x,y,.742),()=>{
+  if(vertical)c.rotate(Math.PI/2)
+  c.fillStyle='#092b32';c.beginPath();c.roundRect(-.89,-.40,1.06,.79,.069);c.fill()
+  c.lineWidth=.035;c.strokeStyle='#56f6d1';c.beginPath()
+  for(let i=0;i<=48;i++){const a=i/48,u=-.80+.89*a,v=.11+.14*Math.sin(TAU*a);i?c.lineTo(u,v):c.moveTo(u,v)}c.stroke()
+  g.ink(-.35,-.19,'6 V AC',.216,'#c6fffc',1)
+ })
+ for(const side of [-1,1]){
+  const u=x+(vertical?-side*.255:.60),v=y+(vertical?.60:side*.255)
+  g.tube(V(u,v,.74),V(u,v,.87),.185,side<0?'red':'black');g.tube(V(u,v,.87),V(u,v,.88),.082,'nickel')
+ }
+}
+function sourceSocket(g,x,y){
+ g.post(x,y,.28,.91,'ivory');g.tube(V(x,y,.28),V(x,y,.32),.80,'black');g.tube(V(x,y,.32),V(x,y,.36),.71,'ivory')
+ g.plane(V(x,y,.37),()=>{
+  for(const v of [-1,1])g.oval(v*.295,.087,.099,.099,'#101d27','#a4b4b8',.032)
+  g.oval(0,-.349,.084,.084,'#0b1e28','#a5baba',.025)
+ })
+}
+function breaker(g,x,y,off){
+ g.casing(V(x,y,.35),1.34,1.53,.62,'ivory',.12)
+ g.casing(V(x,y,.689),1.22,1.32,.13,'ivory',.069)
+ g.casing(V(x-.2,y,.79),.59,.84,.106,'black',.06)
+ g.casing(V(x-.2,y+(off?.215:-.215),.94),.525,.30,.207,off?'black':'blue',.057)
+ g.tube(V(x+.345,y-.10,.755),V(x+.345,y-.10,.875),.144,'#f5b338')
+ g.plane(V(x+.345,y-.10,.89),()=>g.ink(0,0,'T',.149,'#191d22'))
+ g.plane(V(x+.311,y+.30,.775),()=>g.ink(0,0,'RCD',.137,'#132434'))
+ for(const j of [-1,1])g.screw(x+j*.445,y-.511,.78,.066)
+}
+function kettle(g,x,y,fault){
+ const at=z=>V(x,y,z)
+ const handle=Array.from({length:22},(_,i)=>V(x+.65+.65*Math.sin(Math.PI*i/21),y,.86+.59*Math.cos(Math.PI*i/21)))
+ const nearer=g.view[0]>0
+ if(!nearer)g.wire(handle,'black',.189)
+ const spout=()=>g.lathe(V(x-.51,y,.74),V(x-1.23,y,1.52),[[0,.80,.35,.20,'nickel'],[.8,1.061,.20,.217,'nickel']])
+ if(nearer)spout()
+ g.lathe(at(.04),at(1.63),[[0,.15,.794,.841,'black'],[.15,.21,.84,.82,'teal'],[.21,.39,.82,.859,'nickel'],[.39,1.13,.859,.77,'nickel'],[1.13,1.37,.77,.617,'nickel'],[1.37,1.45,.645,.645,'black'],[1.45,1.52,.623,.49,'nickel'],[1.52,1.59,.173,.18,'black']])
+ if(!nearer)spout()
+ if(nearer)g.wire(handle,'black',.189)
+ if(fault)g.sheen(at(.87),1.27,'#ff452c',.71)
+}
+const featureNames={
+ battery:['Battery','ថ្មពិល'],lamp:['Filament lamp','អំពូលមានសរសៃ'],resistor:['Resistor','រេស៊ីស្ទ័រ'],capacitor:['Electrolytic capacitor','កុងដង់សាទ័រអេឡិចត្រូលីត'],led:['LED','LED'],diode:['Diode','ឌីយ៉ូត'],motor:['DC motor','ម៉ូទ័រ DC'],switch:['Switch','កុងតាក់'],fuse:['Glass fuse','ហ្វុយស៊ីបកែវ'],meter:['Ammeter','អំពែម៉ែត្រ'],coil:['Inductor','អាំងឌុចទ័រ'],transformer:['Transformer','ត្រង់ស្វូ'],ac:['AC source','ប្រភព AC'],socket:['Socket','ព្រីភ្លើង'],breaker:['RCD','RCD'],kettle:['Metal kettle','កំសៀវលោហៈ']
+}
+const nameOf=(lang,key)=>tr(lang,...featureNames[key])
+function loadHardware(g,s,m,time){
+ const y=-1.69,L=s.load,light=m.current>.00005
+ const p=x=>V(x,y,.19)
+ if(L==='lamp'){g.wire([p(-1.60),p(-.34)],'nickel',.082);g.wire([p(.34),p(1.60)],'nickel',.082);bulb(g,0,y,light,pad(Math.sqrt(m.power/1.5),.09,1))}
+ if(L==='resistor')resistor(g,p(-1.6),p(1.6),47,1.31)
+ if(L==='motor'){
+  for(let j of [-1,1])g.wire([p(1.6*j),V(1.38*j,y+.44*j,.19),V(-.94,y+.44*j,.33),V(-.94,y+.14*j,.54)],j>0?'red':'black',.08)
+  motor(g,0,y,.66,time,m.current)
+ }
+ if(['diode','led','capacitor'].includes(L)){
+  const x=-.78
+  resistor(g,p(.005),p(1.6),LOADS[L].r,.72)
+  g.wire([p(-1.6),p(-1.25)],'nickel',.067);g.wire([p(-.30),p(.005)],'nickel',.067)
+  if(L==='diode')diode(g,x,y,.19,s.reverse)
+  if(L==='led')led(g,x,y,light,s.reverse)
+  if(L==='capacitor')capacitor(g,x,y)
+ }
 }
 function drawDC(g,s,m,time,motion,lang){
- const path=[V(-1.25,1.65),V(-3.65,1.65),V(-3.65,.58),V(-3.65,-.58),V(-3.65,-1.65),V(-1.15,-1.65),V(1.15,-1.65),V(3.65,-1.65),V(3.65,1.65),V(1.25,1.65)]
- // Separate metal wire paths, not a visually false closed circuit at the switch or insulator.
- g.path(path.slice(0,3),GOLD,.105);g.path(path.slice(3,5),GOLD,.105);g.path(path.slice(6),GOLD,.105)
- const a=path[4],b=path[5],mat=MATERIALS[s.material];g.line(a,b,mat.color,.145)
- if(s.coated&&s.material!=='rubber'){g.cylinder(interp(a,b,.14),interp(a,b,.72),.20,'#47516d');g.cylinder(interp(a,b,.60),interp(a,b,.77),.19,'#53627c');g.line(interp(a,b,.71),interp(a,b,1),mat.color,.10)}
- g.label(V(-2.48,-1.65,.88),tr(lang,...mat.name),s.material==='rubber'?RED:'#e8d8c1')
- battery(g,s.v);switchPart(g,s.closed,lang);loadPart(g,s,m,time,lang)
- // Fuse and ammeter are distinct components. The fuse is illustrative, not a safety rating.
- g.cylinder(V(1.76,1.65,.36),V(2.82,1.65,.36),.17,'#7ca9b9');g.cylinder(V(1.72,1.65,.36),V(1.93,1.65,.36),.18,STEEL);g.cylinder(V(2.63,1.65,.36),V(2.85,1.65,.36),.18,STEEL);g.label(V(2.28,1.65,.83),tr(lang,'Fuse','ហ្វុយស៊ីប'),STEEL)
- g.box(V(3.65,-.08,.48),[.77,.94,.54],'#244965');g.box(V(3.65,-.08,.78),[.56,.72,.06],'#162b3f');g.label(V(3.65,-.08,1.04),fmt(m.current*1000,2)+' mA',CYAN)
- const speed=m.current>1e-6?pad(Math.sqrt(m.current)*.32,0,.24):0
- if(speed>0){if(s.load==='capacitor'){// Charge accumulates on the plates; electrons do not pass through the dielectric.
-   electrons(g,[...path.slice(0,6),V(-.31,-1.65)],motion*speed,9,CYAN,true)
-   electrons(g,[V(.31,-1.65),...path.slice(6)],motion*speed,9,CYAN,true)
-  }else electrons(g,path,motion*speed,18,CYAN,true)}else{electrons(g,path.slice(0,3),0,4,CYAN,false);electrons(g,path.slice(6),0,7,CYAN,false);if(s.material!=='rubber')electrons(g,[a,b],0,3,CYAN,false)}
+ const y=-1.69,z=.19,source=1.82
+ const wireA=[V(-1.42,source,.49),V(-1.64,source,z),V(-3.49,source,z),V(-3.77,source-.25,z),V(-3.77,.56,z)]
+ const wireB=[V(-3.77,-.56,z),V(-3.77,-1.45,z),V(-3.49,y,z),V(-1.6,y,z)]
+ const wireC=[V(1.6,y,z),V(3.52,y,z),V(3.77,-1.44,z),V(3.77,-.46,z)]
+ const wireD=[V(3.77,.46,z),V(3.77,1.54,z),V(3.48,source,z),V(1.65,source,z),V(1.42,source,.49)]
+ const mat=MATERIALS[s.material],a=wireB[2],b=wireB[3]
+ for(const [x,u,r,t] of [[0,y,1.85,.59],[0,source,1.9,.68],[2.54,source,.94,.33],[-3.77,0,.74,.88],[3.77,0,.88,.79]])g.shadow(V(x,u),r,t)
+ g.wire(wireA,'copper',.12);g.wire(wireB.slice(0,3),'copper',.12);g.wire(wireC,'copper',.12);g.wire(wireD,'copper',.12)
+ g.tube(a,b,s.material==='rubber'?.147:.083,mat.color)
+ if(s.coated&&s.material!=='rubber'){
+  g.tube(interp(a,b,.15),interp(a,b,.765),.157,'black')
+  for(const j of [.15,.73])g.tube(interp(a,b,j),interp(a,b,j+.038),.161,'#536579')
+ }
+ for(const q of [a,b,wireC[0],wireA[1],wireD[3]]){g.post(q[0],q[1],.2,.135,'brass');g.screw(q[0],q[1],.233,.08)}
+ const speed=m.current>1e-6?Math.min(.275,Math.sqrt(m.current)*.46):0
+ const distance=s.load==='capacitor'&&m.tau>0?2*m.tau*.46*Math.sqrt(m.start)*(1-Math.exp(-time/(2*m.tau))):motion*speed
+ for(const [p,n] of [[wireA,5],[wireB,4],[wireC,4],[wireD,5]]){
+  const q=s.material==='rubber'&&p===wireB?p.slice(0,3):p
+  g.flow(q,distance/n*4,n,CYAN,!speed)
+ }
+ g.layer(g.P(V(0,y))[2],()=>loadHardware(g,s,m,time))
+ g.layer(g.P(V(-3.77,0))[2],()=>toggleSwitch(g,-3.77,0,s.closed))
+ g.layer(g.P(V(3.77,0))[2],()=>ammeter(g,3.77,0,m.current*1000))
+ g.layer(g.P(V(0,source))[2],()=>battery(g,0,source,.49,s.v))
+ g.layer(g.P(V(2.54,source))[2],()=>fuse(g,2.54,source,.22))
+ g.label(V(0,source,.08),tr(lang,'Battery','ថ្មពិល')+' · '+s.v+' V',GREEN,true)
+ g.label(V(2.54,source,.10),nameOf(lang,'fuse'),STEEL,true)
+ g.label(V(-3.77,.71,.03),s.closed?tr(lang,'Switch on','បិទសៀគ្វី'):tr(lang,'Switch off','បើកសៀគ្វី'),s.closed?GREEN:RED,true)
+ g.label(V(3.77,.64,.03),fmt(m.current*1000,2)+' mA',CYAN,true)
+ g.label(V(-2.59,y,.45),tr(lang,...mat.name),s.material==='rubber'?RED:'#ffc784')
+ const x=['capacitor','led','diode'].includes(s.load)?-.78:0
+ g.label(V(x,y,({resistor:.55,lamp:1.64,capacitor:1.88,motor:1.20,diode:.52,led:1.44})[s.load]),s.load==='resistor'?'47 Ω':s.load==='capacitor'?fmt(m.capV,2)+' V · 10 mF':nameOf(lang,s.load),'#ffe3af')
+ if(x)g.label(V(.81,y,.41),LOADS[s.load].r+' Ω',GOLD)
 }
 function drawInductor(g,s,m,time,motion,lang){
- const n=s.inductance===10?5:s.inductance===47?8:s.inductance===100?12:17,r=.43+s.inductance/800
- const helix=coil(-1.30,1.30,-1.55,.69,n,r),start=helix[0],end=helix.at(-1)
- const path=[V(-1.1,1.65),V(-3.65,1.65),V(-3.65,-1.55),V(-1.3,-1.55),start,...helix.slice(1),V(1.3,-1.55),V(3.65,-1.55),V(3.65,1.65),V(1.1,1.65)]
- g.path(path.slice(0,5),GOLD,.10);g.path(helix,'#e8a66c',.115);g.path(path.slice(-5),GOLD,.10)
- g.cylinder(V(-1.50,-1.55,.69),V(1.50,-1.55,.69),r*.5,'#31495d')
- const phase=motion*2.5,osc=m.ac?Math.sin(phase-m.phase):1
- field(g,V(0,-1.55),1.68,r+.18,.48,phase,VIOLET)
- g.box(V(0,1.65,.43),[2.25,.85,.68],'#30598a');g.label(V(0,1.65,.96),m.ac?'6 V AC RMS':'6 V DC',CYAN);g.label(V(0,-1.55,1.67),s.inductance+' mH',GOLD)
- g.cylinder(V(3.65,-.72,.36),V(3.65,.62,.36),.22,'#b58460');g.label(V(3.65,0,.92),'24 Ω',GOLD)
- const shift=m.ac?.035*Math.sin(phase-m.phase)*pad(m.i/.25,.08,1):motion*pad(m.i/.25,0,1)*.09
- electrons(g,path,shift,22,CYAN,m.i>1e-6)
+ const phase=motion*2.5,shift=m.ac?.068*Math.sin(phase-m.phase)*pad(m.i/.25,.08,1):motion*pad(m.i/.25,0,1)*.14
+ const y=-1.69,L=s.inductance,z=.19,sourceY=1.75
+ const left=[V(-1.18,sourceY,z),V(-3.36,sourceY,z),V(-3.68,1.44,z),V(-3.68,-1.39,z),V(-3.36,y,z),V(-1.84,y,z)]
+ const right=[V(1.84,y,z),V(3.36,y,z),V(3.68,-1.39,z),V(3.68,-1.14,z)]
+ const tail=[V(3.68,1.14,z),V(3.68,1.44,z),V(3.36,sourceY,z),V(1.15,sourceY,z)]
+ for(const [x,b,rx,ry] of [[0,y,2.05,.99],[0,sourceY,1.89,.92],[3.68,0,.47,1.59]])g.shadow(V(x,b),rx,ry)
+ for(const [q,n] of [[left,10],[right,3],[tail,4]]){g.wire(q,'copper',.109);g.flow(q,shift*5/n,n,CYAN,m.i<.00001)}
+ for(let j=0;j<2;j++){
+  const points=Array.from({length:65},(_,i)=>{const a=TAU*i/64;return V((1.66+j*.40)*Math.cos(a),y+.08*Math.sin(a),.76+(.72+j*.28)*Math.sin(a))})
+  if(m.i>0){g.c.save();g.c.globalAlpha=.47;g.wire(points,VIOLET,.023,true);g.c.restore();g.sphere(along(points,m.ac?.19*Math.sin(phase-m.phase)+j*.28:.19+j*.21),.05,VIOLET,true)}
+ }
+ g.layer(g.P(V(0,y))[2],()=>{
+  const coil=choke(g,L)
+  for(let i=0;i<8&&m.i>.00001;i++){
+   const f=((i/8+shift)%1+1)%1,p=coil[Math.floor(f*(coil.length-1))]
+   if((p[1]-y)*g.view[1]+(p[2]-({10:.56,47:.65,100:.77,220:.90})[L])*g.view[2]>.11)g.sphere(p,.052,CYAN,true)
+  }
+ })
+ g.layer(g.P(V(3.68,0))[2],()=>resistor(g,right.at(-1),tail[0],24))
+ g.layer(g.P(V(0,sourceY))[2],()=>m.ac?acSource(g,0,sourceY):battery(g,0,sourceY,.49,6))
+ g.label(V(0,y,1.79),L+' mH',GOLD);g.label(V(3.68,-1.15,.46),'24 Ω',STEEL);g.label(V(0,sourceY,.05),m.ac?'6 V AC RMS':'6 V DC',CYAN,true)
 }
 function drawTransformer(g,s,m,time,motion,lang){
- // Two separate windings share a core, with no electron path between them.
- const phase=motion*2.4,n1=10,n2=s.ratio===.5?5:s.ratio===1?10:20
- g.box(V(-1.60,0,.78),[.42,2.76,1.05],'#60748d');g.box(V(1.60,0,.78),[.42,2.76,1.05],'#60748d');g.box(V(0,-1.18,.78),[3.22,.43,1.05],'#7489a1');g.box(V(0,1.18,.78),[3.22,.43,1.05],'#7489a1')
- const wind=(x,turns)=>Array.from({length:turns*16+1},(_,i)=>{let t=i/(turns*16),a=t*TAU*turns;return V(x+.51*Math.cos(a),mix(-.94,.94,t),.83+.72*Math.sin(a))})
- const p=wind(-1.60,n1),q=wind(1.60,n2)
- g.path(p,'#e9a159',.105);g.path(q,'#75e8b9',.105)
- const primary=[V(-3.5,-.64),V(-3.5,-1.8),V(-2.1,-1.8),p[0],...p.slice(1),V(-2.1,1.8),V(-3.5,1.8),V(-3.5,.64)]
- const secondary=[V(3.5,-.64),V(3.5,-1.8),V(2.1,-1.8),q[0],...q.slice(1),V(2.1,1.8),V(3.5,1.8),V(3.5,.64)]
- g.path(primary.slice(0,4),GOLD,.10);g.path(primary.slice(-4),GOLD,.10);g.path(secondary.slice(0,4),GREEN,.10);g.path(secondary.slice(-4),GREEN,.10)
- g.box(V(-3.5,0,.53),[.85,1.24,.75],'#315a82');g.label(V(-3.5,0,1.05),m.ac?'6 V AC':'6 V DC',CYAN)
- g.cylinder(V(3.5,-.64,.36),V(3.5,.64,.36),.20,'#a97a52');g.ball(V(3.5,0,.95),m.ac?'#ffe78e':'#79909b',.33,m.ac);g.label(V(3.5,0,1.42),fmt(m.secondary,1)+' V AC',m.ac?GREEN:STEEL)
- g.label(V(-1.6,0,1.85),tr(lang,'Primary','របុំទី១'),GOLD);g.label(V(1.6,0,1.85),tr(lang,'Secondary','របុំទី២'),GREEN)
- if(m.ac){const flux=VIOLET;const loop=[V(-1.60,-1.18,1.35),V(1.60,-1.18,1.35),V(1.60,1.18,1.35),V(-1.60,1.18,1.35),V(-1.60,-1.18,1.35)];g.path(loop,flux,.045,true);g.ball(along(loop,phase/TAU),flux,.09,true);electrons(g,primary,.035*Math.sin(phase),18,CYAN);electrons(g,secondary,.035*Math.sin(phase),18,GREEN)}
+ const phase=motion*2.4
+ for(const x of [-3.72,0,3.72])g.shadow(V(x,0),x?1.17:2.74,x?1.5:2.24)
+ for(const i of [-1,1])for(const j of [-1,1]){
+  const wire=[V(i*3.72,j*(i<0?1.1:.31),.2),V(i*3.72,j*1.72,.20),V(i*3.44,j*1.99,.2),V(i*2.09,j*1.99,.2),V(i*1.79,j*1.76,.21),V(i*1.35,j*.82,.28)]
+  g.wire(wire,i<0?'copper':'#45bb9c',.11)
+  if(m.ac)g.flow(wire,.095*Math.sin(phase)*j*i,6,i<0?CYAN:GREEN)
+ }
+ g.layer(g.P(V(0,0))[2],()=>{
+  transformer(g,s)
+  if(m.ac){
+   const flux=[V(-1.35,-1.27,1.20),V(1.35,-1.27,1.20),V(1.35,1.27,1.20),V(-1.35,1.27,1.20),V(-1.35,-1.27,1.20)]
+   g.c.save();g.c.globalAlpha=.42+.38*Math.abs(Math.sin(phase));g.wire(flux,VIOLET,.032,true);g.c.restore()
+   for(const i of [0,.25,.5,.75])g.sphere(along(flux,i+.11*Math.sin(phase)),.058,VIOLET,true)
+  }
+ })
+ g.layer(g.P(V(-3.72,0))[2],()=>m.ac?acSource(g,-3.72,0,true):battery(g,-3.72,0,.49,6,true))
+ g.layer(g.P(V(3.72,0))[2],()=>bulb(g,3.72,0,m.ac,m.secondary/12))
+ g.label(V(-3.72,-1.19,1.04),m.ac?'6 V AC':'6 V DC',CYAN);g.label(V(3.72,0,1.71),fmt(m.secondary,1)+' V AC',GREEN)
+ g.label(V(-1.35,-.96,1.55),tr(lang,'Primary','របុំទី១'),GOLD)
+ g.label(V(1.35,-.96,1.55),tr(lang,'Secondary','របុំទី២'),GREEN)
 }
 function drawSafety(g,s,m,time,motion,lang){
- const fault=s.scenario==='fault'||s.scenario==='trip',off=s.scenario==='trip'||s.scenario==='off',wireLive=fault&&!off
- const live=[V(-3.65,-1.65),V(-1.95,-1.65),V(-.25,-1.65),V(.9,-1.65),V(2.18,-1.65),V(2.18,-.73)]
- const neutral=[V(2.18,.73),V(2.18,1.65),V(-3.65,1.65)]
- const earth=[V(2.83,.73),V(2.83,2.1),V(-2.2,2.1),V(-2.2,1.65)]
- g.box(V(-3.65,0,.60),[.92,3.45,.85],'#304c63');g.label(V(-3.65,0,1.15),tr(lang,'Supply','ប្រភព'),STEEL)
- g.box(V(-1.05,-1.65,.51),[1.20,.76,.67],off?'#6a7f88':'#346b75');g.label(V(-1.05,-1.65,1.12),off?tr(lang,'RCD opened','RCD ផ្តាច់'):tr(lang,'Protection','ការការពារ'),off?GREEN:CYAN)
- g.path(live,off?'#865f5f':'#e96e5d',.12);g.path(neutral,'#779ee3',.12);g.path(earth,'#62c68b',.13)
- g.box(V(2.4,0,.58),[1.95,1.65,.96],wireLive?'#915449':'#8797a7');g.box(V(2.4,0,1.11),[1.40,1.15,.10],wireLive?'#e57666':'#3b6878');g.label(V(2.4,0,1.27),wireLive?tr(lang,'Danger: live case','គ្រោះថ្នាក់៖ សំបកមានចរន្ត'):tr(lang,'Metal case','សំបកលោហៈ'),wireLive?RED:STEEL)
- g.label(V(-2.8,-1.65,.64),'L · '+tr(lang,'Live','ខ្សែភ្លើង'),RED);g.label(V(-2.8,1.65,.65),'N · '+tr(lang,'Neutral','ណឺត'),'#9bbdff');g.label(V(0,2.1,.65),'PE · '+tr(lang,'Earth','ដី'),GREEN)
- // The ground symbol is conceptual; no real installation details or human exposure calculation.
- for(let i=0;i<3;i++)g.line(V(-2.2-(.30-i*.09),2.35+i*.09,.13),V(-2.2+(.30-i*.09),2.35+i*.09,.13),GREEN,.045)
- if(!off){const shift=.025*Math.sin(motion*2.4);electrons(g,live,shift,10,'#ffd2a7');electrons(g,neutral,-shift,10,'#b4d5ff');if(fault){g.line(V(2.17,-.72,.61),V(2.72,.5,1.0),RED,.10,true);g.label(V(2.68,.0,1.62),tr(lang,'Insulation fault','អ៊ីសូឡង់ខូច'),RED);electrons(g,earth,shift,8,GREEN)}}
+ const fault=s.scenario==='fault',off=['off','trip'].includes(s.scenario)
+ const live=[V(-3.52,-.6,.2),V(-3.52,-1.48,.2),V(-3.28,-1.72,.2),V(1.99,-1.72,.2),V(2.43,-1.32,.2),V(2.43,-.61,.2)]
+ const neutral=[V(2.20,.72,.2),V(2.2,1.40,.2),V(1.94,1.66,.2),V(-3.27,1.66,.2),V(-3.52,1.43,.2),V(-3.52,.64,.2)]
+ const earth=[V(2.80,.62,.2),V(2.8,1.85,.2),V(2.47,2.14,.2),V(-2.10,2.14,.2)]
+ for(const [x,y,rx,ry] of [[-3.52,0,1.33,1.26],[-.75,-1.72,1.2,1.26],[2.43,0,1.58,1.29]])g.shadow(V(x,y),rx,ry)
+ g.wire(live,off?'#92554f':'#e85b42',.146);g.wire(neutral,'#568ddf',.146);g.wire(earth,'#4fce8d',.146)
+ for(let i=0;i<3;i++)g.wire([V(-2.10-(.31-i*.10),2.14+i*.144,.20),V(-2.10+(.31-i*.10),2.14+i*.144,.20)],GREEN,.055,true)
+ if(!off){
+  const shift=.038*Math.sin(motion*2.4)
+  g.flow(live,shift,12,'#ffd2a7')
+  if(fault)g.flow(earth,shift,9,GREEN)
+  else g.flow(neutral,shift,12,'#a3deff')
+ }
+ g.layer(g.P(V(-3.52,0))[2],()=>sourceSocket(g,-3.52,0))
+ g.layer(g.P(V(-.75,-1.72))[2],()=>breaker(g,-.75,-1.72,off))
+ g.layer(g.P(V(2.43,0))[2],()=>kettle(g,2.43,0,fault))
+ g.label(V(-3.52,.83,.02),tr(lang,'Supply','ប្រភព'),STEEL,true)
+ g.label(V(-.75,-1.72,1.13),off?tr(lang,'Interrupted','ផ្តាច់'):'RCD',off?GREEN:CYAN)
+ g.label(V(2.43,0,1.73),fault?tr(lang,'Danger · live case','គ្រោះថ្នាក់ · សំបកមានភ្លើង'):tr(lang,'Metal case','សំបកលោហៈ'),fault?RED:STEEL)
+ g.label(V(-2.63,-1.73,.40),'L · '+tr(lang,'Live','ខ្សែភ្លើង'),RED)
+ g.label(V(-1.15,1.66,.28),'N · '+tr(lang,'Neutral','ណឺត'),'#a2c8ff')
+ g.label(V(.79,2.14,.22),'PE · '+tr(lang,'Earth','ដី'),GREEN,true)
 }
+// Isolated parts use the same geometry as the circuit, with extra space for leads.
+const partInfo={
+ battery:['The raised terminal is positive. The flat end is negative. One cylinder represents the selected DC battery or pack.','ប៉ូលលេចឡើងជាប៉ូលវិជ្ជមាន។ ចុងរាបជាប៉ូលអវិជ្ជមាន។ ថ្មមួយតំណាងឱ្យថ្ម ឬកញ្ចប់ថ្ម DC ដែលបានជ្រើស។'],
+ resistor:['Yellow, violet and black give 47 Ω. The gold band means ±5% tolerance.','លឿង ស្វាយ និងខ្មៅតំណាងឱ្យ 47 Ω។ ឆ្នូតពណ៌មាសបង្ហាញកម្រិតលម្អៀង ±5%។'],
+ coil:['The copper turns have a thin insulating coating. Compare the winding and the dark magnetic core. The turn count is illustrative.','ខ្សែស្ពាន់មានស្រទាប់អ៊ីសូឡង់ស្តើង។ សង្កេតរបុំខ្សែ និងស្នូលម៉ាញេទិចពណ៌ខ្មៅ។ ចំនួនជុំសម្រាប់បង្ហាញគំរូ។'],
+ capacitor:['The silver top has a pressure vent. The stripe marks the negative lead. 10,000 µF is 10 mF. The 16 V marking is a rating.','គម្របពណ៌ប្រាក់មានស្នាមបញ្ចេញសម្ពាធ។ ឆ្នូតសម្គាល់ជើងអវិជ្ជមាន។ 10,000 µF ស្មើ 10 mF។ 16 V ជាតង់ស្យុងកំណត់។'],
+ lamp:['Look through the glass to find the filament between its two supports. The threaded metal base fits into a socket.','មើលតាមកែវរកសរសៃអំពូលនៅចន្លោះជើងទាំងពីរ។ បាតលោហៈមានខ្ចៅសម្រាប់ដាក់ក្នុងចង្កៀង។'],
+ led:['A small semiconductor chip sits inside the clear lens. Two separate metal leads connect it to the circuit.','បន្ទះសឺមីកុងឌុចទ័រតូចស្ថិតក្នុងស្រោមថ្លា។ ជើងលោហៈទាំងពីរភ្ជាប់វាទៅសៀគ្វី។'],
+ diode:['The pale band marks the cathode. Reverse the diode in the circuit and see which end carries the band.','ឆ្នូតពណ៌ស្រាលសម្គាល់កាតូត។ ប្ដូរទិសឌីយ៉ូតក្នុងសៀគ្វី រួចមើលចុងដែលមានឆ្នូត។'],
+ motor:['The vented metal can holds the motor. The shaft turns the three blades.','ស្រោមលោហៈមានរន្ធខ្យល់រុំជុំវិញម៉ូទ័រ។ អ័ក្សបង្វិលស្លាបទាំងបី។'],
+ switch:['The lever pivots to open or close the contacts inside the housing.','ដងកុងតាក់ផ្អៀងដើម្បីបើក ឬបិទចំណុចតភ្ជាប់ក្នុងស្រោម។'],
+ fuse:['The fine wire inside the glass melts if excessive current lasts long enough.','ខ្សែល្អិតក្នុងបំពង់កែវរលាយនៅពេលមានចរន្តលើសកម្រិតយូរគ្រប់គ្រាន់។'],
+ meter:['Read the needle on the milliamp scale. The exact simulation value is shown in the circuit view.','អានទ្រនិចលើមាត្រដ្ឋានមីលីអំពែរ។ តម្លៃក្នុងគំរូបង្ហាញនៅផ្ទាំងសៀគ្វី។'],
+ transformer:['Two insulated copper windings share a laminated magnetic core. Look for the stacked sheets of metal.','របុំស្ពាន់ពីរដែលមានអ៊ីសូឡង់ប្រើស្នូលម៉ាញេទិចរួមគ្នា។ សង្កេតសន្លឹកលោហៈដាក់ជាស្រទាប់។'],
+ ac:['The wave on this laboratory supply indicates alternating voltage. A battery supplies direct voltage.','រូបរលកលើប្រភពនេះសម្គាល់តង់ស្យុងឆ្លាស់។ ថ្មផ្ដល់តង់ស្យុងជាប់។'],
+ socket:['Socket shapes vary. Appearance alone cannot tell you if power is present.','ព្រីភ្លើងមានរាងផ្សេងៗ។ រូបរាងមិនអាចប្រាប់ថាមានចរន្តឬអត់បានទេ។'],
+ breaker:['A residual-current device has a switch and a test button. It can interrupt power when it detects current imbalance.','ឧបករណ៍ RCD មានកុងតាក់និងប៊ូតុងតេស្ត។ វាអាចផ្តាច់ថាមពលពេលរកឃើញចរន្តមិនស្មើគ្នា។'],
+ kettle:['A fault can energize the metal case without a visible warning. Red is a simulation highlight only.','កំហុសអាចធ្វើឱ្យសំបកលោហៈមានតង់ស្យុងដោយគ្មានសញ្ញាដែលមើលឃើញ។ ពណ៌ក្រហមសម្រាប់គំរូប៉ុណ្ណោះ។']
+}
+function closeCamera(key){
+ const [width,height,z]=({
+  battery:[3.95,2.82,.51],resistor:[3.94,2.7,.4],capacitor:[3.92,2.8,1.21],coil:[4.6,3.13,.78],
+  lamp:[3.1,2.19,.88],led:[3.28,2.34,.99],diode:[3,2.13,.28],motor:[3.65,2.56,.72],
+  switch:[2.90,2.05,.66],meter:[2.78,1.91,.32],fuse:[2.29,1.5,.26],
+  transformer:[5.83,4.65,.81],ac:[3.62,2.51,.43],socket:[3.12,2.14,.22],breaker:[3.2,2.3,.56],kettle:[4.28,3, .86]
+ })[key]
+ return {span:width,height,center:V(0,0,z)}
+}
+const inspectionOhms=s=>s.mode==='inductor'?24:s.mode==='dc'&&['led','diode','capacitor'].includes(s.load)?LOADS[s.load].r:47
+function inspectPart(g,s,m,time,motion,lang,key){
+ const on=dcModel({...s,load:key in LOADS?key:s.load},time)
+ const [u,v]=({battery:[1.83,.57],capacitor:[.75,.69],coil:[1.98,.81],resistor:[1.35,.4],transformer:[2.73,2.26],motor:[1.32,.73],diode:[.97,.32],fuse:[.82,.29],ac:[1.6,1],socket:[1.31,1.24],kettle:[1.39,1.25]})[key]||[.86,.8]
+ g.shadow(V(0,0),u,v,.73)
+ switch(key){
+  case 'battery':battery(g,0,0,.49,s.v);break
+  case 'resistor':resistor(g,V(-1.65,0,.39),V(1.65,0,.39),inspectionOhms(s),1.17);break
+  case 'capacitor':capacitor(g,0,0,.86);break
+  case 'coil':choke(g,s.inductance,0,0);break
+  case 'lamp':bulb(g,0,0,on.current>0,pad(on.power/1.5,.08,1));break
+  case 'led':led(g,0,0,on.current>0,s.reverse);break
+  case 'diode':diode(g,0,0,.28,s.reverse);break
+  case 'motor':motor(g,0,0,.72,time,on.current);break
+  case 'switch':toggleSwitch(g,0,0,s.closed);break
+  case 'fuse':fuse(g,0,0,.28);break
+  case 'meter':ammeter(g,0,0,on.current*1000);break
+  case 'transformer':transformer(g,s);break
+  case 'ac':acSource(g,0,0);break
+  case 'socket':sourceSocket(g,0,0);break
+  case 'breaker':breaker(g,0,0,s.scenario==='trip'||s.scenario==='off');break
+  case 'kettle':kettle(g,0,0,s.scenario==='fault');break
+ }
+}
+
 function mount(host,lang,options={}){
  const T=(a,b)=>tr(lang,a,b),s={...DEFAULT,...options.state},root=host.shadowRoot||host.attachShadow({mode:'open'})
  let frame=0,last=0,motion=0,elapsed=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,visible=true,legacy=false,observer,disposed=false
- let camera={yaw:-.20,pitch:.64,zoom:1},canvas,drag=null,modeContent,controlPanel,stats,status,description,quiz,legend
+ let inspecting=options.view?.part||'',labelsOn=options.view?.labels??true
+ const homeView=key=>({yaw:key==='motor'?.68:key==='capacitor'?-.125:-.21,pitch:key==='meter'?1.16:key==='coil'?.46:key==='capacitor'||key==='led'?.4:key==='transformer'?.87:key==='resistor'||key==='battery'?.55:.74,zoom:1})
+ let camera=options.view?.camera||homeView(''),canvas,drag=null,modeContent,controlPanel,stats,status,description,quiz,legend
  const modeDefs=[['dc','⎓',T('Circuit & materials','សៀគ្វី និងសម្ភារៈ')],['inductor','∿',T('Inductors','អាំងឌុចទ័រ')],['transformer','⇌',T('Transformer','ត្រង់ស្វូ')],['safety','⚠',T('Electrical safety','សុវត្ថិភាពអគ្គិសនី')]]
  const option=(value,label,selected)=>'<option value="'+value+'"'+(String(value)===String(selected)?' selected':'')+'>'+label+'</option>'
  const select=(k,label,opts,hint='')=>'<div class="control"><label for="cwb-'+k+'">'+label+'</label><select id="cwb-'+k+'" data-setting="'+k+'">'+opts.map(([v,label])=>option(v,label,s[k])).join('')+'</select>'+(hint?'<small class="hint">'+hint+'</small>':'')+'</div>'
@@ -168,9 +640,38 @@ function mount(host,lang,options={}){
  [T('Power off or switch open?','បិទប្រភព ឬបើកសៀគ្វី?'),T('A switch position does not prove that equipment is de-energized. Capacitors can retain energy. A qualified person must isolate and verify before work.','ទីតាំងកុងតាក់មិនធានាថាគ្មានតង់ស្យុងទេ។ កុងដង់សាទ័រអាចផ្ទុកថាមពល។ អ្នកជំនាញត្រូវផ្តាច់ និងផ្ទៀងផ្ទាត់មុនធ្វើការ។')],
  [T('Protective earth or RCD present?','មានខ្សែដី ឬ RCD?'),T('Protection reduces risk; it does not make touching a circuit safe. An ordinary fuse protects wiring from excessive current, not necessarily a person.','ឧបករណ៍ការពារកាត់បន្ថយហានិភ័យ ប៉ុន្តែមិនធានាសុវត្ថិភាពពេលប៉ះសៀគ្វីទេ។ ហ្វុយស៊ីបការពារខ្សែពីចរន្តលើស មិនមែនការពារមនុស្សជានិច្ចទេ។')]
  ]
- root.innerHTML='<style>'+styles+'</style><section class="cwb" lang="'+lang+'"><header class="title"><div><a class="back" href="#learn/physical">← '+T('Physical Sciences','វិទ្យាសាស្ត្ររូបវិទ្យា')+'</a><h1>'+T('Electricity & circuits lab','ពិសោធន៍អគ្គិសនី និងសៀគ្វី')+'</h1><p>'+T('Build a virtual circuit, watch charge move and discover what each component does. Compare materials, coils and transformers, then learn how to recognize electrical danger.','បង្កើតសៀគ្វីនិម្មិត មើលចលនាបន្ទុក និងស្វែងយល់មុខងាររបស់គ្រឿងបង្គុំ។ ប្រៀបធៀបសម្ភារៈ របុំខ្សែ ត្រង់ស្វូ និងសុវត្ថិភាពអគ្គិសនី។')+'</p></div></header><nav class="modebar" aria-label="'+T('Experiment','ពិសោធន៍')+'"></nav><div class="layout"><div><section class="model" aria-label="'+T('Interactive 3D simulation','គំរូ 3D អន្តរកម្ម')+'"><div class="modelhead"><b>◇ '+T('Interactive 3D','3D អន្តរកម្ម')+'</b><span>'+T('Drag sideways to rotate','អូសទៅឆ្វេង ឬស្តាំដើម្បីបង្វិល')+'</span></div><canvas width="960" height="665" tabindex="0" role="img"></canvas><div class="modeltools"><button type="button" data-camera="play" aria-pressed="'+playing+'"></button><button type="button" data-camera="left" aria-label="'+T('Rotate left','បង្វិលឆ្វេង')+'">↶</button><button type="button" data-camera="right" aria-label="'+T('Rotate right','បង្វិលស្តាំ')+'">↷</button><button type="button" data-camera="out" aria-label="'+T('Zoom out','បង្រួម')+'">−</button><button type="button" data-camera="in" aria-label="'+T('Zoom in','ពង្រីក')+'">+</button><button type="button" data-camera="top">'+T('Top','ពីលើ')+'</button><button type="button" data-camera="reset">'+T('Reset view','កំណត់ទិដ្ឋភាពឡើងវិញ')+'</button></div><div class="legend"></div><p class="modelnote"></p></section><div class="stats"></div><div class="status" role="status"></div></div><section class="controls" aria-label="'+T('Experiment settings','ការកំណត់ពិសោធន៍')+'"></section></div><div class="description"></div><section class="check" aria-label="'+T('Check your understanding','ពិនិត្យការយល់ដឹង')+'"></section><footer class="foot"><div class="sources">'+T('References:','ឯកសារយោង៖')+' <a href="https://openstax.org/books/university-physics-volume-2/pages/9-3-resistivity-and-resistance" target="_blank" rel="noopener">OpenStax · R</a><a href="https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers" target="_blank" rel="noopener">OpenStax · AC</a><a href="https://www.osha.gov/etools/construction/electrical-incidents/grounding" target="_blank" rel="noopener">OSHA · Grounding</a><a href="https://www.osha.gov/etools/construction/electrical-incidents/ground-fault-circuit-interrupters" target="_blank" rel="noopener">GFCI</a><a href="https://cpr.heart.org/en/resuscitation-science/first-aid-guidelines/first-aid/" target="_blank" rel="noopener">AHA · First aid</a></div>'+(options.legacy?'<button type="button" class="legacy" data-legacy aria-expanded="false">'+T('Open original level challenges','បើកលំហាត់តាមកម្រិតដើម')+'</button>':'')+'</footer></section>'
+ root.innerHTML='<style>'+styles+'</style><section class="cwb" lang="'+lang+'"><header class="title"><div>'+(options.legacy?'<a class="back" href="#learn/physical">← '+T('Physical Sciences','វិទ្យាសាស្ត្ររូបវិទ្យា')+'</a>':'')+'<h1>'+T('Electricity & circuits lab','ពិសោធន៍អគ្គិសនី និងសៀគ្វី')+'</h1><p>'+T('Switch components, follow the electrons, or inspect a part up close.','បង្កើតសៀគ្វីនិម្មិត មើលចលនាបន្ទុក និងស្វែងយល់មុខងាររបស់គ្រឿងបង្គុំ។ ប្រៀបធៀបសម្ភារៈ របុំខ្សែ ត្រង់ស្វូ និងសុវត្ថិភាពអគ្គិសនី។')+'</p></div></header><nav class="modebar" aria-label="'+T('Experiment','ពិសោធន៍')+'"></nav><div class="layout"><div><section class="model" aria-label="'+T('Interactive 3D simulation','គំរូ 3D អន្តរកម្ម')+'"><div class="modelhead"><b>◇ '+T('Interactive 3D','3D អន្តរកម្ម')+'</b><span>'+T('Drag sideways to rotate','អូសទៅឆ្វេង ឬស្តាំដើម្បីបង្វិល')+'</span></div><div class="viewbar"><button type="button" data-view="board">'+T('Full circuit','សៀគ្វីទាំងមូល')+'</button><button type="button" data-view="part">'+T('Inspect a part','មើលគ្រឿងបន្លាស់')+'</button><button type="button" data-view="labels">'+T('Labels','ស្លាក')+'</button></div><div class="inspector" hidden><button type="button" data-step="-1" aria-label="'+T('Previous part','គ្រឿងមុន')+'">‹</button><select aria-label="'+T('Inspect a component','ពិនិត្យគ្រឿងបន្លាស់')+'" id="cwb-inspect"></select><button type="button" data-step="1" aria-label="'+T('Next part','គ្រឿងបន្ទាប់')+'">›</button></div><canvas width="960" height="665" tabindex="0" role="img"></canvas><div class="modeltools"><button type="button" data-camera="play" aria-pressed="'+playing+'"></button><button type="button" data-camera="left" aria-label="'+T('Rotate left','បង្វិលឆ្វេង')+'">↶</button><button type="button" data-camera="right" aria-label="'+T('Rotate right','បង្វិលស្តាំ')+'">↷</button><button type="button" data-camera="out" aria-label="'+T('Zoom out','បង្រួម')+'">−</button><button type="button" data-camera="in" aria-label="'+T('Zoom in','ពង្រីក')+'">+</button><button type="button" data-camera="top">'+T('Top','ពីលើ')+'</button><button type="button" data-camera="reset">'+T('Reset view','កំណត់ទិដ្ឋភាពឡើងវិញ')+'</button></div><p class="partnote" hidden></p><div class="legend"></div><p class="modelnote"></p></section><div class="stats"></div><div class="status" role="status"></div></div><section class="controls" aria-label="'+T('Experiment settings','ការកំណត់ពិសោធន៍')+'"></section></div><div class="description"></div><section class="check" aria-label="'+T('Check your understanding','ពិនិត្យការយល់ដឹង')+'"></section><footer class="foot"><div class="sources">'+T('References:','ឯកសារយោង៖')+' <a href="https://openstax.org/books/university-physics-volume-2/pages/9-3-resistivity-and-resistance" target="_blank" rel="noopener">OpenStax · R</a><a href="https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers" target="_blank" rel="noopener">OpenStax · AC</a><a href="https://www.osha.gov/etools/construction/electrical-incidents/grounding" target="_blank" rel="noopener">OSHA · Grounding</a><a href="https://www.osha.gov/etools/construction/electrical-incidents/ground-fault-circuit-interrupters" target="_blank" rel="noopener">GFCI</a><a href="https://cpr.heart.org/en/resuscitation-science/first-aid-guidelines/first-aid/" target="_blank" rel="noopener">AHA · First aid</a></div>'+(options.legacy?'<button type="button" class="legacy" data-legacy aria-expanded="false">'+T('Open original level challenges','បើកលំហាត់តាមកម្រិតដើម')+'</button>':'')+'</footer></section>'
  const Q=q=>root.querySelector(q)
  canvas=Q('canvas');modeContent=Q('.modebar');controlPanel=Q('.controls');stats=Q('.stats');status=Q('.status');description=Q('.description');quiz=Q('.check');legend=Q('.legend')
+ const keys=['battery','resistor','coil','capacitor','lamp','led','diode','motor','switch','fuse','meter','transformer','ac','socket','breaker','kettle']
+ const partMenu=Q('#cwb-inspect')
+ partMenu.innerHTML=keys.map(k=>option(k,nameOf(lang,k),'')).join('')
+ function firstPart(){return s.mode==='dc'?s.load:s.mode==='inductor'?'coil':s.mode==='transformer'?'transformer':'kettle'}
+ function viewState(){
+  const close=!!inspecting
+  Q('[data-view=board]').setAttribute('aria-pressed',String(!close))
+  Q('[data-view=part]').setAttribute('aria-pressed',String(close))
+  Q('[data-view=labels]').setAttribute('aria-pressed',String(labelsOn))
+  Q('[data-view=labels]').hidden=close
+  Q('.inspector').hidden=!close
+  Q('.partnote').hidden=!close
+  for(const node of [legend,Q('.modelnote'),stats,status])node.hidden=close
+  if(close){
+   partMenu.value=inspecting
+   let hint=T(...partInfo[inspecting])
+   if(inspecting==='resistor'){
+    const r=inspectionOhms(s)
+    const bandText={24:T('Red, yellow, black and gold','ក្រហម លឿង ខ្មៅ និងមាស'),47:T('Yellow, violet, black and gold','លឿង ស្វាយ ខ្មៅ និងមាស'),100:T('Brown, black, brown and gold','ត្នោត ខ្មៅ ត្នោត និងមាស'),220:T('Red, red, brown and gold','ក្រហម ក្រហម ត្នោត និងមាស')}
+    hint=r+' Ω ±5% · '+bandText[r]+'. '+T('The gold band shows the tolerance.','ឆ្នូតពណ៌មាសបង្ហាញកម្រិតលម្អៀង។')
+   }
+   if(inspecting==='coil')hint=s.inductance+' mH · '+hint
+   Q('.partnote').innerHTML='<b>'+nameOf(lang,inspecting)+'</b> · '+hint
+   canvas.setAttribute('aria-label',nameOf(lang,inspecting)+'. '+hint)
+  }else canvas.setAttribute('aria-label',canvas.dataset.summary||'')
+ }
+ function examine(key){
+  inspecting=key;camera=homeView(key);viewState();draw()
+ }
  function playLabel(){const b=Q('[data-camera=play]');b.textContent=playing?T('Ⅱ Pause','Ⅱ ផ្អាក'):T('▶ Play','▶ លេង');b.setAttribute('aria-pressed',String(playing))}
  function renderControls(){
  modeContent.innerHTML=modeDefs.map(([key,icon,title])=>'<button type="button" data-mode="'+key+'" aria-pressed="'+(key===s.mode)+'"><span class="mini" aria-hidden="true">'+icon+'</span>'+title+'</button>').join('')
@@ -193,7 +694,7 @@ function mount(host,lang,options={}){
  transformer:T('Blue: primary charges; green: secondary charges; violet: linked magnetic flux','ខៀវ៖ បន្ទុកទី១; បៃតង៖ បន្ទុកទី២; ស្វាយ៖ ភ្លុចម៉ាញេទិច'),
  safety:T('Red: live (L); blue: neutral (N); green: protective earth (PE). Illustrative colors only.','ក្រហម៖ ខ្សែមានភ្លើង L; ខៀវ៖ ណឺត N; បៃតង៖ ខ្សែដី PE។ ពណ៌សម្រាប់គំរូប៉ុណ្ណោះ។')}
  legend.innerHTML=k==='dc'?dot(CYAN,T('Electrons','អេឡិចត្រុង'))+dot(GOLD,T('Conductor','ខ្សែចម្លង'))+dot('#81839e',T('Insulating sleeve','ស្រោមអ៊ីសូឡង់')):k==='inductor'?dot(CYAN,T('Charge motion','ចលនាបន្ទុក'))+dot(VIOLET,T('Magnetic field','ដែនម៉ាញេទិច')):k==='transformer'?dot(CYAN,T('Primary','ទី១'))+dot(GREEN,T('Secondary','ទី២'))+dot(VIOLET,T('Magnetic flux','ភ្លុចម៉ាញេទិច')):dot(RED,'L · '+T('Live','ខ្សែភ្លើង'))+dot('#9bbdff','N · '+T('Neutral','ណឺត'))+dot(GREEN,'PE · '+T('Earth','ដី'))
- canvas.setAttribute('aria-label',labels[k]);Q('.modelnote').textContent=k==='safety'?T('Colors and paths are explanatory, not a wiring guide. A protective device can fail or fail to detect some hazards.','ពណ៌ និងផ្លូវចរន្តសម្រាប់ពន្យល់ មិនមែនការណែនាំតខ្សែទេ។ ឧបករណ៍ការពារអាចខូច ឬមិនស្គាល់គ្រោះថ្នាក់ខ្លះ។'):T('Motion is slowed or exaggerated for visibility. Charge carriers are already present in the conductors; the electrical signal travels much faster than their drift.','ចលនាត្រូវបានបន្ថយ ឬពង្រីកដើម្បីឱ្យមើលឃើញ។ បន្ទុកមានស្រាប់ក្នុងខ្សែ ហើយសញ្ញាអគ្គិសនីលឿនជាងចលនាអេឡិចត្រុង។')
+ canvas.dataset.summary=labels[k];canvas.setAttribute('aria-label',labels[k]);Q('.modelnote').textContent=k==='safety'?T('Colors and paths are explanatory, not a wiring guide. A protective device can fail or fail to detect some hazards.','ពណ៌ និងផ្លូវចរន្តសម្រាប់ពន្យល់ មិនមែនការណែនាំតខ្សែទេ។ ឧបករណ៍ការពារអាចខូច ឬមិនស្គាល់គ្រោះថ្នាក់ខ្លះ។'):T('Motion is slowed or exaggerated for visibility. Charge carriers are already present in the conductors; the electrical signal travels much faster than their drift.','ចលនាត្រូវបានបន្ថយ ឬពង្រីកដើម្បីឱ្យមើលឃើញ។ បន្ទុកមានស្រាប់ក្នុងខ្សែ ហើយសញ្ញាអគ្គិសនីលឿនជាងចលនាអេឡិចត្រុង។')
  }
  function model(){return s.mode==='dc'?dcModel(s,elapsed):s.mode==='inductor'?inductorModel(s,elapsed*.07):s.mode==='transformer'?transformerModel(s):{}}
  function updateStats(force=false){
@@ -240,22 +741,28 @@ function mount(host,lang,options={}){
  safety:[T('You notice a damaged electrical cord. What should you do?','អ្នកឃើញខ្សែអគ្គិសនីខូច។ តើគួរធ្វើអ្វី?'),[T('Keep away, stop using it and report it.','នៅឱ្យឆ្ងាយ ឈប់ប្រើ និងរាយការណ៍។'),T('Assume the color identifies a safe wire.','សន្មតថាពណ៌ខ្សែប្រាប់ពីសុវត្ថិភាព។'),T('Keep using the damaged equipment.','បន្តប្រើឧបករណ៍ខូច។')],0,T('Correct — keep away and seek qualified help. Never use your body to test a circuit.','ត្រឹមត្រូវ — នៅឱ្យឆ្ងាយ និងស្វែងរកអ្នកជំនាញ។ កុំសាកដោយរាងកាយ។')]
  }
  function quizRender(){const [q,a]=questions[s.mode];quiz.innerHTML='<h3>'+T('Check your understanding','ពិនិត្យការយល់ដឹង')+'</h3><p>'+q+'</p><div class="checks">'+a.map((x,i)=>'<button type="button" data-answer="'+i+'">'+x+'</button>').join('')+'</div><div class="feedback" role="status"></div>'}
- function draw(){if(disposed||!canvas.isConnected)return;const m=model();projectScene(canvas,camera,g=>{if(s.mode==='dc')drawDC(g,s,m,elapsed,motion,lang);else if(s.mode==='inductor')drawInductor(g,s,m,elapsed,motion,lang);else if(s.mode==='transformer')drawTransformer(g,s,m,elapsed,motion,lang);else drawSafety(g,s,m,elapsed,motion,lang)},lang)}
+ function draw(){if(disposed||!canvas.isConnected)return;const m=model();projectScene(canvas,{...camera,labels:labelsOn,macro:inspecting?closeCamera(inspecting):null},g=>{if(inspecting)inspectPart(g,s,m,elapsed,motion,lang,inspecting);else if(s.mode==='dc')drawDC(g,s,m,elapsed,motion,lang);else if(s.mode==='inductor')drawInductor(g,s,m,elapsed,motion,lang);else if(s.mode==='transformer')drawTransformer(g,s,m,elapsed,motion,lang);else drawSafety(g,s,m,elapsed,motion,lang)},lang)}
  let lastDraw=0,lastStats=0
- function tick(now){frame=0;if(disposed||!playing||!visible||document.hidden)return;if(!last)last=now;let dt=Math.min((now-last)/1000,.08);last=now;motion+=dt;elapsed+=dt;if(now-lastDraw>29){lastDraw=now;draw()}if(now-lastStats>200&&(s.mode==='dc'&&s.load==='capacitor'||s.mode==='inductor'&&s.wave==='dc')){lastStats=now;updateStats()}frame=requestAnimationFrame(tick)}
+ function tick(now){frame=0;if(disposed||!playing||!visible||document.hidden)return;if(!last)last=now;let dt=Math.min((now-last)/1000,.08);last=now;motion+=dt;elapsed+=dt;if(now-lastDraw>33&&(!inspecting||inspecting==='motor'||inspecting==='meter'&&s.load==='capacitor')){lastDraw=now;draw()}if(now-lastStats>200&&(s.mode==='dc'&&s.load==='capacitor'||s.mode==='inductor'&&s.wave==='dc')){lastStats=now;updateStats()}frame=requestAnimationFrame(tick)}
  function schedule(){cancelAnimationFrame(frame);frame=0;last=0;if(playing&&visible&&!document.hidden)frame=requestAnimationFrame(tick)}
- function redraw(focus=''){renderControls();renderDescription();quizRender();updateStats(true);playLabel();draw();schedule();if(focus){const el=root.querySelector(focus);el?.focus({preventScroll:true})}}
+ function redraw(focus=''){renderControls();viewState();renderDescription();quizRender();updateStats(true);playLabel();draw();schedule();if(focus){const el=root.querySelector(focus);el?.focus({preventScroll:true})}}
  function restart(){elapsed=0;motion=0;last=0;updateStats(true);draw();schedule()}
  function handle(e){
  const b=e.target.closest?.('button');if(!b)return
- if(b.dataset.mode){if(s.mode!==b.dataset.mode){s.mode=b.dataset.mode;elapsed=motion=0;camera={yaw:-.20,pitch:.64,zoom:1};redraw('[data-mode="'+s.mode+'"]')}return}
+ if(b.dataset.view){
+  if(b.dataset.view==='labels'){labelsOn=!labelsOn;viewState();draw()}
+  else examine(b.dataset.view==='part'?(inspecting||firstPart()):'')
+  return
+ }
+ if(b.dataset.step){examine(keys[(keys.indexOf(inspecting)+Number(b.dataset.step)+keys.length)%keys.length]);return}
+ if(b.dataset.mode){if(s.mode!==b.dataset.mode||inspecting){s.mode=b.dataset.mode;inspecting='';elapsed=motion=0;camera=homeView('');redraw('[data-mode="'+s.mode+'"]')}return}
  if(b.dataset.toggle){const k=b.dataset.toggle,v=b.dataset.value;s[k]=v==='true'?true:v==='false'?false:v;elapsed=motion=0;redraw('[data-toggle="'+k+'"][data-value="'+v+'"]');return}
  if(b.dataset.restart!==undefined){restart();return}
- if(b.dataset.camera){const k=b.dataset.camera;if(k==='play'){playing=!playing;playLabel();schedule()}else if(k==='left')camera.yaw-=.30;else if(k==='right')camera.yaw+=.30;else if(k==='in')camera.zoom=pad(camera.zoom+.12,.65,1.52);else if(k==='out')camera.zoom=pad(camera.zoom-.12,.65,1.52);else if(k==='top'){camera.yaw=0;camera.pitch=1.53}else if(k==='reset')camera={yaw:-.2,pitch:.64,zoom:1};draw();return}
+ if(b.dataset.camera){const k=b.dataset.camera;if(k==='play'){playing=!playing;playLabel();schedule()}else if(k==='left')camera.yaw-=.30;else if(k==='right')camera.yaw+=.30;else if(k==='in')camera.zoom=pad(camera.zoom+.12,.65,1.52);else if(k==='out')camera.zoom=pad(camera.zoom-.12,.65,1.52);else if(k==='top'){camera.yaw=0;camera.pitch=1.53}else if(k==='reset')camera=homeView(inspecting);draw();return}
  if(b.dataset.answer!==undefined){const [,a,correct,explain]=questions[s.mode],ok=Number(b.dataset.answer)===correct;quiz.querySelector('.feedback').textContent=ok?explain:T('Try again. Revisit the model explanation.','សាកម្តងទៀត។ អានការពន្យល់គំរូ។');quiz.querySelectorAll('[data-answer]').forEach(x=>x.setAttribute('aria-pressed',String(x===b&&ok)));return}
  if(b.dataset.legacy!==undefined){legacy=!legacy;options.onLegacy?.(legacy);b.setAttribute('aria-expanded',String(legacy));b.textContent=legacy?T('Hide original challenges','លាក់លំហាត់ដើម'):T('Open original level challenges','បើកលំហាត់តាមកម្រិតដើម')}
  }
- function change(e){const el=e.target;if(el.matches('select[data-setting]')){const k=el.dataset.setting;s[k]=['v','inductance','frequency','ratio'].includes(k)?Number(el.value):el.value;elapsed=motion=0;redraw('#cwb-'+k)}}
+ function change(e){const el=e.target;if(el===partMenu){examine(el.value);return}if(el.matches('select[data-setting]')){const k=el.dataset.setting;s[k]=['v','inductance','frequency','ratio'].includes(k)?Number(el.value):el.value;if(inspecting&&k==='load'){inspecting=s.load;camera=homeView(inspecting)}elapsed=motion=0;redraw('#cwb-'+k)}}
  root.addEventListener('click',handle);root.addEventListener('change',change)
  canvas.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,camera.yaw,camera.pitch];if(e.pointerType==='mouse')canvas.setPointerCapture(e.pointerId)})
  canvas.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];if(e.pointerType==='touch'&&Math.abs(dy)>Math.abs(dx)*1.5)return;camera.yaw=drag[2]+dx*.012;camera.pitch=pad(drag[3]+dy*.008,.25,1.53);draw()})
@@ -264,7 +771,7 @@ function mount(host,lang,options={}){
  const onVisibility=()=>schedule();document.addEventListener('visibilitychange',onVisibility)
  if('IntersectionObserver' in window){observer=new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);schedule()},{rootMargin:'100px'});observer.observe(canvas)}
  redraw()
- return {get state(){return {...s}},dispose(){disposed=true;cancelAnimationFrame(frame);observer?.disconnect();root.removeEventListener('click',handle);root.removeEventListener('change',change);document.removeEventListener('visibilitychange',onVisibility)}}
+ return {get state(){return {...s}},get view(){return {part:inspecting,labels:labelsOn,camera:{...camera}}},dispose(){disposed=true;cancelAnimationFrame(frame);observer?.disconnect();root.removeEventListener('click',handle);root.removeEventListener('change',change);document.removeEventListener('visibilitychange',onVisibility)}}
 }
 // Mount on the existing subject-lab hash. The original four-level challenges remain opt-in.
 const style=document.createElement('style');style.id='cwb-site-style';style.textContent='main.cwbOpen:not(.cwbLegacy) > .courses,main.cwbOpen:not(.cwbLegacy) > #lab353Entry{display:none!important} main.cwbOpen #'+MOUNT+'{display:block;grid-column:1/-1;width:100%}';document.head.append(style)
@@ -276,9 +783,10 @@ function sync(){
  const anchor=m.querySelector('#scBar')
  if(!anchor&&!document.body.hasAttribute('data-circuit-preview'))return
  if(host?.isConnected&&main===m&&lang===language)return
+ const existingView=active?.view
  if(active){preserved=active.state;active.dispose()}host?.remove();main?.classList.remove('cwbOpen','cwbLegacy')
  main=m;lang=language;host=document.createElement('div');host.id=MOUNT;host.lang=language;if(anchor)anchor.after(host);else m.prepend(host)
- main.classList.add('cwbOpen');active=mount(host,language,{state:preserved,legacy:!document.body.hasAttribute('data-circuit-preview'),onLegacy:on=>{main.classList.toggle('cwbLegacy',on);if(on)main.querySelector(':scope > .courses')?.scrollIntoView({behavior:'auto',block:'start'})}})
+ main.classList.add('cwbOpen');active=mount(host,language,{state:preserved,view:existingView,legacy:!document.body.hasAttribute('data-circuit-preview'),onLegacy:on=>{main.classList.toggle('cwbLegacy',on);if(on)main.querySelector(':scope > .courses')?.scrollIntoView({behavior:'auto',block:'start'})}})
 }
 function queue(){if(!queued){queued=true;requestAnimationFrame(sync)}}
 const root=document.getElementById('root')||document.body
