@@ -59,6 +59,8 @@ function shuffle(){
 }
 function resetPose(){for(let k of ['spread','glass','section']){st[k]=false;$(k)?.setAttribute('aria-pressed','false')}st.focus=-1;st.offset=[];st.moving=false;if($('parts'))$('parts').setAttribute('aria-pressed','false');turn=is(98)?-.63:-.26;tilt=.33;st.zoom=1;clock=is(329)?0:.72;angle=0;drag=null}
 function show(keep){
+ st.tier=currentTier();st.visit=st.clearStudy=null;st.review=false
+ if(keep&&match){match=false;choice=-1;steps=[];check=null}
  st.hues=window.sccIllustrate?.(dlg,r.path,r.cat)
  cancelAnimationFrame(anim);populate()
  const title=safe(r.title),group=groups[r.cat],prev=keep?[st.x,st.y]:[]
@@ -79,14 +81,14 @@ function show(keep){
  $('check').className='sstgo';$('move').className='sstgo'
  $('goal').textContent=r.task
  $('measure').hidden=!r.controls
- $('sequence').hidden=!r.order
+ $('sequence').hidden=!sequencing()
  $('graph').hidden=!r.controls
  if(!r.controls)$('measure').classList.add('stepFact')
  if(r.controls&&matchMedia('(min-width:801px)').matches){$('cue').after($('graph'));$('graph').open=innerHeight>=960}
  $('camera').setAttribute('aria-expanded','false')
  $('camera').setAttribute('aria-controls','lcameraPanel')
  viewTools()
- $('undo').hidden=!r.order
+ $('undo').hidden=!sequencing()
  $('save').hidden=!r.controls
  $('remix').hidden=!!r.controls||!solved.has(r.id)
  $('move').onclick=()=>step(1)
@@ -106,7 +108,7 @@ function show(keep){
  $('home').onclick=()=>{resetPose();hint();paint()}
  $('check').onclick=verify
  $('undo').onclick=()=>{steps.pop();choice=steps.at(-1)??-1;changed();controlsState();paint()}
- $('remix').onclick=()=>{choice=-1;steps=[];shuffle();match=r.order?false:!match;goal=match?(goal+1)%order.length:goal;changed();drawChoices();controlsState();paint()}
+ $('remix').onclick=()=>{choice=-1;steps=[];shuffle();match=sequencing()?false:!match;goal=match?(goal+1)%order.length:goal;changed();drawChoices();controlsState();paint()}
  $('save').onclick=()=>{
   if(!commitNumbers(true)||st.limit)return
   logs=[...logs.slice(-2),capture()];logView()
@@ -123,7 +125,7 @@ function show(keep){
  }else{drawChoices();controlsState()}
  if(!r.controls)addExtra()
  hint()
- if(keep&&check!=null)verify()
+
  bindView();levels353();play(motion);dlg.scrollTop=0
 }
 function drawChoices(){
@@ -134,25 +136,25 @@ function drawChoices(){
 function pick(i){
  if(i<0||i>=order.length)return
  let x=order[i]
- if(r.order){if(steps.includes(x))return;steps.push(x)}
+ if(sequencing()){if(steps.includes(x))return;steps.push(x)}
  choice=x;changed();controlsState();paint()
 }
-function changed(){st.focus=-1;check=null;$('feedback').hidden=true;st.reveal=false}
+function changed(){st.clearStudy?.();st.focus=-1;check=null;$('feedback').hidden=true;st.reveal=false}
 function controlsState(){
  st.pick=choice;st.active=choice<0?-1:choice%r.scene.split(' ').length;st.sequence=steps.slice()
  order.forEach((x,i)=>{
-  let active=r.order?steps.includes(x):x===choice
+  let active=sequencing()?steps.includes(x):x===choice
   $('item'+i).setAttribute('aria-pressed',String(active))
-  if(r.order){$('item'+i).disabled=active;$('item'+i).firstChild.textContent=active?String(steps.indexOf(x)+1):letter(i)}
+  if(sequencing()){$('item'+i).disabled=active;$('item'+i).firstChild.textContent=active?String(steps.indexOf(x)+1):letter(i)}
  })
  $('undo').disabled=!steps.length
- $('check').disabled=r.order?steps.length!==order.length:choice<0
+ $('check').disabled=sequencing()?steps.length!==order.length:choice<0
  sequenceView()
  $('output').textContent=''
- $('measure').hidden=!r.order||!steps.length
+ $('measure').hidden=!sequencing()||!steps.length
  $('output').hidden=$('measure').hidden
- if(r.order&&choice>=0)$('output').textContent=r.choices[choice][1]
- if(!r.order&&choice>=0&&st.review&&!match){
+ if(sequencing()&&choice>=0)$('output').textContent=r.choices[choice][1]
+ if(!sequencing()&&choice>=0&&st.review&&!match){
    $('measure').hidden=$('output').hidden=false
    $('output').textContent=r.choices[choice][1]
  }
@@ -160,12 +162,12 @@ function controlsState(){
  hint();if(is(1)){turn=[.6,0,0][choice]??-.26;st.zoom=choice===1?1.4:1}
 }
 function verify(){
- unmask()
+
  if($('check').disabled||(r.controls&&(!commitNumbers(true)||st.limit)))return
  let ok,why
  if(r.controls){
   ok=st.win&&(!is(351)||taps>=3);why=r.why
- }else if(r.order){
+ }else if(sequencing()){
   const error=steps.findIndex((x,i)=>x!==i)
   ok=error<0;why=ok?steps.map(x=>r.choices[x][1]).join(' '):t('Revisit step ','ពិនិត្យជំហានទី ')+(error+1)+'. '+r.choices[error][1]
  }else{
@@ -173,13 +175,13 @@ function verify(){
   why=r.choices[choice][1]
  }
  check=ok;st.reveal=true
- if(r.choices&&!r.order){
+ if(r.choices&&!sequencing()){
   $('measure').hidden=true
   if(ok)st.review=true
  }
  $('feedback').hidden=false;$('feedback').className='sstnote'+(ok?' yes':'')
  $('feedback').textContent=(ok?t('✓ Solved! ','✓ ត្រឹមត្រូវ! '):t('Try again. ','សាកល្បងម្ដងទៀត។ '))+why
- if(ok&&r.choices&&!r.order&&!match)$('feedback').textContent+=' '+t('Tap another choice to compare.','ចុចចម្លើយផ្សេងដើម្បីប្រៀបធៀប។')
+ if(ok&&r.choices&&!sequencing()&&!match)$('feedback').textContent+=' '+t('Tap another choice to compare.','ចុចចម្លើយផ្សេងដើម្បីប្រៀបធៀប។')
  if(ok){const first=!solved.has(r.id);solved.add(r.id);if(put('done',Array.from(solved))&&first)window.dispatchEvent(new CustomEvent('scc-achievement',{detail:['studio',r.id]}));populate();if(r.choices)$('remix').hidden=false}
  paint()
 }
@@ -196,7 +198,7 @@ function numeric(){
  renderPlot()
  if(is(309))for(let j=0;j<8;j++){const on=!!(a&(128>>j));$('bit'+j).setAttribute('aria-pressed',String(on));$('bit'+j).lastChild.textContent=on?'1':'0'}
  if(is(351)){if(st.targetSize!==a)taps=miss=tapTime=0;st.targetSize=a;target()}
- hint()
+ st.visit?.();hint()
  paint()
 }
 function snap(c,x){return +Math.min(c.max,Math.max(c.min,c.min+Math.round((x-c.min)/c.step)*c.step)).toFixed(6)}
@@ -208,7 +210,7 @@ function addExtra(){
   for(let j=0;j<8;j++){const btn=document.createElement('button');btn.id='lbit'+j;btn.innerHTML=(128>>j)+'<span></span>';btn.onclick=()=>{$('v0').value=st.x^(128>>j);$('v0').oninput()};box.append(btn)}
  }else if(is(351)){
   box.innerHTML='<div class="ssttryarea" id="larea"><button id="lpress" aria-label="Tap the yellow target">+</button></div><small id="lhits"></small>'
-  $('area').onclick=e=>{if(!tapTime)tapTime=performance.now();if(taps>=3)return;if(e.target===$('press'))taps++;else miss++;changed();target()}
+  $('area').onclick=e=>{if(!tapTime)tapTime=performance.now();if(taps>=3)return;if(e.target===$('press'))taps++;else miss++;changed();target();st.visit?.()}
  }else if(is(80,257,269,310,224,137)){
   box.innerHTML=button('tone','♫ '+t('Listen','ស្ដាប់'))+' <small id="laudio"></small>'
   $('tone').onclick=async()=>{
@@ -247,7 +249,7 @@ function hint(){
  is(64)?t('Swap the rows and columns. Does the total change?','ប្ដូរជួរដេក និងជួរឈរ។ តើចំនួនសរុបប្រែប្រួលទេ?'):
  is(264)?t('Tap the mango to move one fruit to the left.','ចុចផ្លែស្វាយដើម្បីផ្លាស់ទីមួយទៅឆ្វេង។'):
  t('Drag to turn the model. Change one value and watch what happens.','អូសដើម្បីបង្វិលគំរូ។ ប្ដូរតម្លៃមួយ ហើយមើលអ្វីដែលកើតឡើង។')):
- r.order?t('Tap the steps in order. Tap a numbered step to remove it.','ចុចតាមលំដាប់។ ចុចជំហានមានលេខដើម្បីលុបវា។'):t('Pick a prediction. Drag to rotate or tap a letter on the model.','ជ្រើសរើសចម្លើយ។ អូសដើម្បីបង្វិល ឬចុចអក្សរលើគំរូ។')
+ sequencing()?t('Tap the steps in order. Tap a numbered step to remove it.','ចុចតាមលំដាប់។ ចុចជំហានមានលេខដើម្បីលុបវា។'):t('Pick a prediction. Drag to rotate or tap a letter on the model.','ជ្រើសរើសចម្លើយ។ អូសដើម្បីបង្វិល ឬចុចអក្សរលើគំរូ។')
 }
 function bindView(){
  const v=$('view')
@@ -324,11 +326,11 @@ function paint(){
  if(r.choices){
    order.forEach((x,i)=>{
     const px=440+(i-(order.length-1)/2)*122,py=448
-    let on=r.order?steps.includes(x):choice===x
+    let on=sequencing()?steps.includes(x):choice===x
     context.beginPath();context.ellipse(px,py+6,44,39,0,0,TAU);context.fillStyle='#09212b';context.fill()
     context.beginPath();context.ellipse(px,py,43,38,0,0,TAU)
     context.fillStyle=on?'#ffdb88':'#0b393bee';context.fill();context.lineWidth=3;context.strokeStyle=on?'#ffe9bc':'#90dccb';context.stroke()
-    context.fillStyle=on?'#102f34':'#fff7df';context.fillText(r.order&&on?steps.indexOf(x)+1:letter(i),px,py)
+    context.fillStyle=on?'#102f34':'#fff7df';context.fillText(sequencing()&&on?steps.indexOf(x)+1:letter(i),px,py)
     st.pads.push({i,x:px,y:py})
    })
  }

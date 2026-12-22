@@ -1,3 +1,4 @@
+import {attachQuestions} from './bank.mjs'
 import fs from 'node:fs'
 import vm from 'node:vm'
 import assert from 'node:assert/strict'
@@ -43,6 +44,7 @@ for(const r of data){
  }
 }
 console.log(count+' quantitative labs, '+tries+' states, '+data.filter(x=>x.order).length+' sequences, '+data.filter(x=>x.choices&&!x.order).length+' decision activities')
+attachQuestions(data)
 const code=JSON.stringify(data).replace(/"@calc([^"]+)@end"/g,'$1')
 export const studio=read('app.js').replace('/*TIERS*/',()=>read('tiers.js')).replace('/*CONTROLS*/',()=>read('controls.js')).replace('/*MODELS*/',()=>read('models.js')).replace('/*DATA*/',()=>code).replace('/*GROUPS*/',()=>JSON.stringify(groups)).replace('/*STYLE*/',()=>JSON.stringify(read('style.css')))
 export const opener=read('loader.js').replace('/*ROUTES*/',()=>JSON.stringify(routes.map(a=>a[0])))

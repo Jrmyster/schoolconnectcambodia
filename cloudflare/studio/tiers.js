@@ -1,155 +1,135 @@
-// Keep the original puzzle, trial records and solved set independent.
-let tierOverride,unmask=()=>{}
-function levels353(){
- const labels=km?['មធ្យមសិក្សាបឋមភូមិ','មធ្យមសិក្សាទុតិយភូមិ','បរិញ្ញាបត្រ','ស្រាវជ្រាវ']:['Lower Secondary','Upper Secondary','Undergraduate','Research']
+// Keep original activities, solved-set storage and trial history accessible.
+let tierOverride
+function currentTier(){
  let saved=0
  try{saved=JSON.parse(localStorage.getItem('scc.nav.level'))}catch{}
- const L=tierOverride??([0,1,2,3].includes(saved)?saved:0)
- st.tier=L;st.beds=false;st.fixed=false;st.masked=false
+ return tierOverride??([0,1,2,3].includes(saved)?saved:0)
+}
+const sequencing=()=>r.order&&(st.tier===1||st.tier==null)
+function levels353(){
+ const labels=km?['មធ្យមសិក្សាបឋមភូមិ','មធ្យមសិក្សាទុតិយភូមិ','បរិញ្ញាបត្រ','ស្រាវជ្រាវ']:['Lower Secondary','Upper Secondary','Undergraduate','Research']
+ const L=st.tier,q=r.study[L],pair=q.mark?.points,advanced=L>1
  const key=i=>'progress.'+r.id+'.'+i
- const bar=document.createElement('div'),panel=document.createElement('section')
- bar.className='labTiers';panel.className='labStudy';panel.id='lstagePass'
- $('main').prepend(bar);$('goal').before(panel)
+ const bar=document.createElement('div'),panel=document.createElement('section'),response=document.createElement('section')
+ bar.className='labTiers';panel.className='labStudy labPrompt';panel.id='lstagePass'
+ response.className='labStudy labResponse';response.id='lresponse'
+ $('main').prepend(bar);$('goal').before(panel);$('feedback').before(response)
  const status=()=>Array.from(bar.children).forEach((el,i)=>{el.textContent=(get(key(i),false)?'✓ ':'')+labels[i]})
  labels.forEach((label,i)=>{
   const b=document.createElement('button');bar.append(b);b.type='button';b.setAttribute('aria-pressed',L===i)
-  b.onclick=()=>{if(i!==L){tierOverride=i;choose(r.id);bar.isConnected||$('main').querySelector('.labTiers').children[i].focus({preventScroll:true})}}
+  b.onclick=()=>{if(i!==st.tier){tierOverride=i;choose(r.id);$('main').querySelector('.labTiers').children[i].focus({preventScroll:true})}}
  })
  status()
- const at=s=>panel.querySelector('#lp'+s),esc=safe
- const input=(id,label)=>'<label>'+esc(label)+'<input type="text" inputmode="decimal" autocomplete="off" id="lp'+id+'"></label>'
- const menu=(id,text,arr)=>'<label>'+esc(text)+'<select id="lp'+id+'"><option value="">—</option>'+arr.map(([v,s])=>'<option value="'+v+'">'+esc(s)+'</option>').join('')+'</select></label>'
- const frames=arr=>'<div class="lpframes">'+arr.map((a,i)=>'<div><canvas width="440" height="253" id="lpf'+i+'"></canvas>'+esc(a)+'</div>').join('')+'</div>'
- const snapshot=(i,data)=>render(at('f'+i),r,-.34,.37,.72,{...st,zoom:1,focus:-1,offset:[],pick:-1,active:-1,sequence:[],reveal:false,review:false,...data})
- let prompt='',extra='',test,draw=()=>{},explain='',hints='',reveal=()=>{}
- const say=t('Check level','ពិនិត្យកម្រិត')
- const same=(el,v)=>Math.abs(parseValue(el.value)-v)<.00501
- const valid=x=>x.value!==''&&Number.isFinite(+x.value)
- unmask=()=>{}
- if(is(318)){
-  st.beds=true
-  if(L>=2){
-   $('goal').textContent='60 units · A 100% · B 90% · C 80%. Compare the net deliveries in the scene. The original check below uses gross shares.'
-  }
-  if(L===0){
-   prompt='Divide 60 units equally. Set A and B below. The last bed receives what remains.'
-   test=()=>st.x===20&&st.y===20
-   hints='Think of three equal shares.';explain='Each bed receives 20 units.'
-  }else if(L===1){
-   prompt='Give each bed at least 18. Predict the last share. Could you set A and B to 40 each?'
-   extra=input('last','Third share')+menu('room','Two 40-unit shares?',[[0,'No'],[1,'Yes']])
-   test=()=>st.win&&same(at('last'),st.value)&&at('room').value==='0'
-   hints='A + B + C = 60. Keep at least 18 in reserve for C.';explain='Two 40-unit shares require 80 units.'
-  }else if(L===2){
-   prompt='Try different allocations. A keeps 100%, B 90% and C 80%. Find the minimum total supply needed to deliver at least 18 to each. Allow fractional amounts.'
-   extra=input('need','Minimum supply')+menu('ok','Can a tank of 60 do this?',[[1,'Yes'],[0,'No']])
-   test=()=>same(at('need'),60.5)&&at('ok').value==='0'
-   hints='Calculate 18 divided by each retention fraction. Add the three results.';explain='18 + 20 + 22.5 = 60.5. Even the best allocation falls short.'
-  }else{
-   prompt='Two gauge tests use equal inputs per bed. At 10 units the outputs are 10, 9, 8. At 20 they are 20, 18, 16. Compare fixed and proportional losses. Forecast B and C at 25 each, then use the 60-unit tank to compare equal inputs with equal deliveries.'
-   extra=menu('model','Which loss rule fits both trials?',[[0,'Fixed'],[1,'Proportional']])+input('b','B at 25')+input('c','C at 25')
-   test=()=>same(at('b'),22.5)&&same(at('c'),20)&&at('model').value==='1'
-   hints='Compare output divided by input across both trials.';explain='Equal supply gives 20, 18, 16. Equal net delivery would require unequal inputs.'
-  }
- }else if(r.controls){
-  const [a,b]=r.controls
-  const vals=c=>c?Array.from({length:valueSteps(c)+1},(_,i)=>snap(c,c.min+c.step*i)):[0]
-  const grid=vals(a).flatMap(x=>vals(b).map(y=>[x,y,...r.calculate(x,y)])).filter(([x,y,v])=>!(is(145)&&y>x)&&!(is(193,318)&&v<0))
-  const targets=grid.filter(q=>q[3]),point=([x,y])=>fmt(x)+(b?', '+fmt(y):'')
-  const display=([x,y,v])=>({x,y,value:v,fraction:(x-a.min)/(a.max-a.min)})
-  const pair=grid.filter(q=>q[1]===(b?.start??0))
-  let low=pair[0],high=pair.findLast(q=>q[2]!==low[2])||pair.at(-1)
-  const read=q=>point(q)+' → '+fmt(q[2])+' '+r.unit
-  const legend=r.controls.map(c=>c.name).join(' · ')
-  if(L===0){
-   if(b){setNumber(1,b.start);$('field1').hidden=true;st.fixed=true}
-   prompt='Move '+a.name+' to '+fmt(high[0])+(b?' with '+b.name+' fixed at '+fmt(b.start):'')+'. Compare the reading with '+read(low)+'.'
-   extra=menu('dir','What happens to the reading?',[[1,'It increases'],[-1,'It decreases'],[0,'It stays the same']])
-   test=()=>st.x===high[0]&&st.y===high[1]&&valid(at('dir'))&&+at('dir').value===Math.sign(high[2]-low[2])
-   hints='Check the first control and compare the two readings.';explain=read(high)
-  }else if(L===1){
-   prompt='Set the controls below to meet the original goal. Predict the hidden reading before checking.'
-   extra='<small>'+esc(r.why)+'</small>'+input('value','Prediction · '+r.unit)
-   st.masked=true;panel.closest('.sstgrid3').classList.add('lpBlind')
-   unmask=()=>{st.masked=false;panel.closest('.sstgrid3')?.classList.remove('lpBlind');paint()}
-   test=()=>st.win&&!st.limit&&same(at('value'),st.value)
-   hints='Recheck the goal and your calculation. Use two decimal places if needed.'
-   reveal=()=>{unmask();return ' Reading '+fmt(st.value)+' '+r.unit+'.'}
-  }else if(L===2){
-   prompt='Find a passing setting below. Count every passing setting across the allowed grid. Select a cell to apply its inputs.'
-   extra='<small>'+esc(legend)+' · '+grid.length+' settings. Gold satisfies the goal.</small><div class="lpgrid" id="lpgrid"></div><output id="lppoint"></output>'+input('n','Number of solutions')
-   draw=()=>{
-    const rows=vals(b),cols=vals(a)
-    const plot=at('grid')
-    plot.style.gridTemplateColumns='repeat('+Math.min(cols.length,50)+',minmax(18px,1fr))'
-    const lo=Math.min(...grid.map(q=>q[2])),hi=Math.max(...grid.map(q=>q[2]))
-    for(let y of rows)for(let x of cols){
-     const q=grid.find(q=>q[0]===x&&q[1]===y)
-     let cell=document.createElement('button');plot.append(cell)
-     if(!q){cell.disabled=true;cell.textContent='×';continue}
-     cell.title=read(q);cell.setAttribute('aria-label',cell.title+(q[3]?' ✓':''))
-     cell.style.background=q[3]?'#ffe094':'hsl(168 56% '+(21+38*(q[2]-lo)/(hi-lo||1))+'%)'
-     cell.textContent=q[3]?'✓':''
-     cell.onclick=()=>{if(b)setNumber(1,y);setNumber(0,x);at('point').textContent=read(q)}
-    }
+ $('goal').hidden=$('check').hidden=$('remix').hidden=true
+ st.beds=is(318)
+ const at=id=>$('p'+id)
+ const field=(id,label,negative=false)=>'<label>'+safe(label)+'<input autocomplete="off" type="text" inputmode="'+(negative?'text':'decimal')+'" id="lp'+id+'"></label>'
+ const close=(id,v)=>{
+  let raw=at(id).value.trim().replace(/[០-៩]/g,ch=>String(ch.charCodeAt(0)-0x17e0))
+  if(Math.abs(v)>=1000&&/^[+−-]?\d{1,3}(?:[,\s]\d{3})+(?:\.\d+)?$/.test(raw))raw=raw.replace(/[,\s]/g,'')
+  return Math.abs(parseValue(raw)-v)<.00501
+ }
+ const u=is(43)?'៛ saved':is(10)?'m (+ lake, − Mekong)':is(324)?'drops (+ past, − before)':is(318)?'gross units to C':r.unit
+ const deltaUnit=r.unit?.startsWith('%')?'percentage points':is(10)?'m':is(324)?'drops':is(43)?'៛':u
+ const reading=point=>r.calculate(...point)[0]
+ const instructions=sequencing()?t('Tap all steps in order.','ចុចគ្រប់ជំហានតាមលំដាប់។'):r.order?t('Select one stage.','ជ្រើសរើសមួយជំហាន។'):r.controls&&!pair?t('Use the controls to meet the goal.','ប្រើឧបករណ៍ដើម្បីសម្រេចគោលដៅ។'):''
+ let body='<b>'+labels[L]+'</b><div id="lpquestion" lang="en">'+safe(q.lead)+'</div>',answers=''
+ if(instructions)body+='<small>'+instructions+'</small>'
+ if(pair){
+  const visit=t('Try each setting, then compare the readings.','សាកល្បងតម្លៃនីមួយៗ រួចប្រៀបធៀបលទ្ធផល។')
+  body+='<small>'+(advanced?visit:t('Tap to try this setting or use the controls below.','ចុចដើម្បីសាកល្បង ឬប្រើឧបករណ៍ខាងក្រោម។'))+'</small>'
+  body+='<div class="lpTrials">'+pair.map((point,i)=>'<button type="button" id="lptrial'+i+'"><b>'+letter(i)+'</b><span lang="en">'+point.map((v,j)=>safe(r.controls[j].name)+' <strong>'+safe(is(7)&&j?(v?'open':'closed'):fmt(v))+'</strong>').join('<br>')+'</span><span id="lpseen'+i+'"></span></button>').join('')+'</div>'
+  if(is(318)&&advanced)body+='<small lang="en">60 units in total. The beds show net delivery at 100%, 90% and 80% retention. The meter shows the gross allocation to C.</small>'
+  if(is(351))body+='<small lang="en">Tap the yellow target three times at each width. Record the misses before switching.</small>'
+  let measurements=pair.map(reading)
+  if(advanced){
+   const expected=q.mark.ratio?measurements[1]/measurements[0]:measurements[1]-measurements[0]
+   answers+=field('value',q.mark.ratio?t('Factor B ÷ A','ផលធៀប B ÷ A'):t('Signed change B − A','បម្រែបម្រួល B − A')+' · '+deltaUnit,!q.mark.ratio)
+   if(is(43))answers+=field('reserve',L===2?'Largest treat leaving 5,000 riel after repair B (៛)':'Largest repair that still leaves 5,000 riel with no treat (៛)')
+   if(is(318))answers+=field('net',L===2?'Minimum supply to deliver 18 net units to each bed':'Smallest net delivery in trial B at the displayed retentions')
+   if(Math.abs(expected*100-Math.round(expected*100))>1e-6)answers+='<small>'+t('Round to two decimal places.','បង្គត់ត្រឹមពីរខ្ទង់ក្រោយក្បៀស។')+'</small>'
+  }else answers+=field('value',t('Your answer','ចម្លើយរបស់អ្នក')+' · '+u,measurements[0]<0)
+ }else if(L===1&&r.choices&&!r.order){
+  const reasons=order.slice()
+  for(let j=reasons.length-1;j>0;j--){const i=Math.floor(Math.random()*(j+1));[reasons[i],reasons[j]]=[reasons[j],reasons[i]]}
+  answers+='<fieldset class="lpEvidence"><legend>'+t('Choose the reason for your answer','ជ្រើសរើសហេតុផលសម្រាប់ចម្លើយរបស់អ្នក')+'</legend>'+reasons.map(j=>'<label><input type="radio" name="lpwhy" value="'+j+'"><span lang="en">'+safe(r.choices[j][1])+'</span></label>').join('')+'</fieldset>'
+ }
+ if(q.note){
+  body+='<p class="lpFollow" lang="en">'+safe(q.note)+'</p>'
+  answers+='<label>'+t('Your reasoning','ការពន្យល់របស់អ្នក')+'<textarea aria-describedby="lpreview" maxlength="1500" rows="3"></textarea></label><small id="lpreview">'+t('The lab checks the model answer. Discuss your written reasoning with a teacher. Notes clear when you leave this question.','គំរូពិនិត្យតែចម្លើយក្នុងលំហាត់។ ពិភាក្សាការពន្យល់ជាមួយគ្រូ។ កំណត់ត្រានឹងបាត់ពេលចាកចេញពីសំណួរ។')+'</small>'
+ }
+ panel.innerHTML=body
+ response.innerHTML=answers+button('pvalidate',t('Check level','ពិនិត្យកម្រិត'))+'<div id="lpresult" role="status"></div>'+button('pclassic',t('Original controls','ឧបករណ៍ដើម'))
+ const notes=response.querySelector('textarea')
+ const visited=new Set()
+ function mark(){
+  if(!pair||st.invalid||st.limit)return
+  pair.forEach((point,i)=>{
+   const chosen=point.every((v,j)=>nums()[j]===v)
+   at('trial'+i).setAttribute('aria-pressed',String(chosen))
+   if(chosen&&(!is(351)||taps>=3)){
+    visited.add(i)
+    at('seen'+i).textContent='✓ '+fmt(st.value)+' '+u+(is(351)?' · '+miss+t(' misses',' ខកខាន'):'')
    }
-   test=()=>st.win&&!st.limit&&same(at('n'),targets.length)
-   hints='Count the gold cells and apply one. What constraint excludes the neighboring cells?'
-   explain=targets.length+' / '+grid.length+' · '+r.why
-  }else{
-   const ordered=grid.slice().sort((a,b)=>a[2]-b[2])
-   const blind=ordered[Math.floor(ordered.length*.63)],tr=ordered.filter(q=>q!==blind)
-   const scale=Math.max(1,Math.abs(ordered.at(-1)[2]-ordered[0][2])*.1)
-   const shift=+fmt(scale),rule=Math.random()<.5?0:1,obs=q=>q[2]+rule*shift
-   const trials=[...new Set([tr[0],tr[Math.floor(tr.length/2)],tr.at(-1)])]
-   prompt='Calibrate a simulated instrument. A reads the model output. B adds '+shift+' to every reading. Test both against these trials and forecast the withheld observation.'
-   extra='<small>'+esc(legend)+' → model → observed ('+esc(r.unit)+')</small>'+trials.map(q=>'<div>'+esc(point(q))+' → '+fmt(q[2])+' → '+fmt(obs(q))+'</div>').join('')+frames([point(tr[0]),point(blind)+' · ?'])+menu('rule','Supported rule',[[0,'A'],[1,'B']])+input('value','Forecast at '+point(blind)+' · '+r.unit)
-   draw=()=>{snapshot(0,display(tr[0]));snapshot(1,display(blind))}
-   test=()=>valid(at('rule'))&&+at('rule').value===rule&&same(at('value'),obs(blind))
-   explain='Held out · '+fmt(obs(blind))+' '+r.unit+'. Would a scale error fit the same data?'
-   hints='Subtract model from observed. Set the model below to the withheld inputs and apply the inferred correction.'
-  }
- }else{
-  const C=r.choices,seq=r.order,n=C.length
-  const names=order.map(i=>[i,C[i][0]]),effects=order.slice().reverse().map(i=>[i,C[i][1]])
-  const showPair=(a,b)=>{draw=()=>[a,b].forEach((j,i)=>snapshot(i,{pick:j,active:j%r.scene.split(' ').length,sequence:seq?[j]:[]}));return frames([C[a][0],C[b][0]])}
-  const other=1+Math.floor(Math.random()*(n-1))
-  if(!L){
-   prompt=seq?'Select just the first step in the model below.':'Select the best answer to the original question below.'
-   test=()=>seq?steps[0]===0:choice===0
-   hints='Try another starting point in the model.';explain=C[0][1]
-  }else if(L===1){
-   prompt=seq?'Reconstruct the complete route below. Match its last step to the correct explanation.':'Compare the two views. Predict the effect of each choice, then select the best answer to the original question below.'
-   const [a,b]=order.filter(i=>i===0||i===other)
-   extra=seq?menu('last','Final explanation',effects):showPair(a,b)+menu('left',C[a][0],effects)+menu('right',C[b][0],effects)
-   test=()=>seq?steps.length===n&&steps.every((s,i)=>s===i)&&at('last').value==String(n-1):choice===0&&at('left').value===String(a)&&at('right').value===String(b)
-   hints='Trace each action to its consequence. Check your selection in the original scene.';explain=C[0][1]
-  }else if(L===2){
-   const j=seq?1:other
-   prompt=seq?'Restore the missing link between the two views and rebuild the route below.':'Find the alternative described by this observation. Mark it on the original model and explain why it falls short.'
-   extra=(seq?showPair(0,2):'<q>'+esc(C[j][1])+'</q>')+menu('link',seq?'Missing step':'Which alternative?',names)+menu('reason',seq?'What does this step do?':'Which observation supports a better choice?',effects)
-   test=()=>at('link').value===String(j)&&at('reason').value===String(seq?j:0)&&(seq?steps.length===n&&steps.every((s,i)=>s===i):choice===j)
-   explain=C[0][1];hints='Follow the evidence in the model. '+(seq?'Check the order.':'Keep the weaker alternative selected while checking this level.')
-  }else{
-   const j=other
-   prompt=seq?'Challenge the order. Reconstruct both observations and propose a different route. What observation would rule it out?':'Compare two accounts. Attribute both observations and design a new case that could overturn the original answer.'
-   extra=showPair(...(Math.random()<.5?[0,j]:[j,0]))+menu('a',C[j][1],names)+menu('b',C[0][1],names)
-   test=()=>at('a').value===String(j)&&at('b').value==='0'
-   hints='Match each observation to the action that explains it.';explain=r.idea
-  }
+  })
  }
- const note=L>=2?'<label>'+t(L===3?'Propose a rival explanation and a test that could rule it out.':'What makes this solution work? Explain a boundary or counterexample.','សរសេរមូលហេតុ និងភស្តុតាងរបស់អ្នក។')+'<textarea maxlength="750" rows="2"></textarea></label><small>'+t('Discuss your reasoning with a teacher. Notes stay here until you leave.','ពិភាក្សាជាមួយគ្រូ។ កំណត់ត្រានេះមិនត្រូវបានរក្សាទុកទេ។')+'</small>':''
- panel.innerHTML='<b>'+labels[L]+'</b><div>'+esc(prompt)+'</div>'+extra+note+'<button type="button" id="lpvalidate">'+say+'</button><div id="lpresult" role="status"></div>'
- draw()
+ if(pair)pair.forEach((point,i)=>at('trial'+i).onclick=()=>{
+  recall({values:point});mark();paint()
+ })
+ const result=at('result')
+ const clear=()=>{result.textContent='';result.className=''}
+ response.oninput=clear
+ st.clearStudy=clear;st.visit=mark;mark()
  at('validate').onclick=()=>{
-  if(r.controls&&(!commitNumbers(true)||st.limit))return
-  if(L>=2&&!panel.querySelector('textarea').value.trim()){at('result').textContent=t('Add your explanation first.','សូមសរសេរមូលហេតុជាមុន។');return}
-  let ok=test(),msg=reveal()||''
-  if(ok){const passed=get(key(L),false);if(put(key(L),true)&&!passed)window.dispatchEvent(new CustomEvent('scc-achievement',{detail:['studio',r.id]}));status();if(st.fixed){st.fixed=false;$('field1').hidden=false}}
-  at('result').textContent=(ok?t('✓ Model check passed. ','✓ ត្រឹមត្រូវ! ')+explain:t('Try again. ','សាកល្បងម្ដងទៀត។ ')+hints)+msg
+  clear()
+  const retry=msg=>{result.textContent=msg;result.className='tryAgain'}
+  if(r.controls){
+   if(!commitNumbers(true)||st.limit)return retry(t('Check the available amounts and control limits.','សូមពិនិត្យបរិមាណ និងដែនកំណត់។'))
+   mark()
+  }
+  let explanation=''
+  if(pair){
+   if(visited.size!==pair.length)return retry(is(351)?'Complete three taps at each listed width.':t('Try all the listed settings on the model first.','សាកល្បងតម្លៃដែលបានផ្ដល់ទាំងអស់ជាមុនសិន។'))
+   const [a,b]=pair.map(reading)
+   const v=!advanced?a:q.mark.ratio?b/a:b-a
+   if(!close('value',v))return retry((!advanced?t('Read the value for A. ','អានតម្លៃ A។ '):q.mark.ratio?t('Divide B by A. ','ចែក B នឹង A។ '):t('Subtract A from B. Keep the sign. ','ដក A ចេញពី B។ រក្សាសញ្ញា។ '))+(is(43)?'25,000 − repair − treat.':''))
+   if(is(43)&&advanced&&!close('reserve',L===2?5000:20000))return retry('Set aside 5,000 from 25,000. Split the remaining amount between the repair and treat.')
+   if(is(318)&&advanced&&!close('net',L===2?60.5:17.1))return retry(L===2?'Divide each 18-unit target by its retention fraction and sum.':'Compare 18, 19 × 0.9 and 23 × 0.8.')
+   explanation=advanced?('A = '+fmt(a)+' · B = '+fmt(b)+' · '+(q.mark.ratio?'B ÷ A':'B − A')+' = '+fmt(v)):fmt(a)+' '+u
+   if(is(43)&&advanced)explanation+=L===2?' · 25,000 − 15,000 − 5,000 leaves 5,000 riel for a treat.':' · Repairs above 20,000 riel cut savings below 5,000 even with no treat.'
+   if(is(318)&&advanced)explanation+=L===2?' · 18 + 20 + 22.5 = 60.5':' · B delivers 18, 17.1 and 18.4.'
+  }else if(r.controls){
+   if(!st.win||(is(351)&&taps<3))return retry(t('Try again. ','សាកល្បងម្ដងទៀត។ ')+r.why)
+   explanation=r.why
+  }else if(sequencing()){
+   const error=order.findIndex((_,i)=>steps[i]!==i)
+   if(error>=0)return retry(t('Revisit step ','ពិនិត្យជំហានទី ')+(error+1)+' · '+r.choices[error][1])
+   explanation=r.choices.map(c=>c[0]).join(' → ')
+  }else{
+   if(choice<0)return retry(t('Select an answer on the model.','សូមជ្រើសរើសចម្លើយ។'))
+   const target=L===1?0:q.mark
+   if(choice!==target)return retry(t('Try again. ','សាកល្បងម្ដងទៀត។ ')+(L===1?r.choices[choice][1]:t('Compare your selection to the question.','ប្រៀបធៀបជម្រើសនឹងសំណួរ។')))
+   if(L===1&&response.querySelector('input:checked')?.value!=='0')return retry(t('Check the reason for your choice.','ពិនិត្យហេតុផលសម្រាប់ជម្រើសរបស់អ្នក។'))
+   explanation=L===1?r.choices[0][1]:r.choices[target][0]
+  }
+  if(notes&&!notes.value.trim())return retry(t('Add your written reasoning for discussion.','សរសេរការពន្យល់របស់អ្នកសម្រាប់ពិភាក្សា។'))
+  const passed=get(key(L),false)
+  if(put(key(L),true)&&!passed)window.dispatchEvent(new CustomEvent('scc-achievement',{detail:['studio',r.id]}))
+  status()
+  if(!solved.has(r.id)){solved.add(r.id);put('done',Array.from(solved));populate()}
+  result.className='yes';result.textContent=t('✓ Model answer correct. ','✓ ចម្លើយត្រឹមត្រូវ។ ')+explanation
  }
- const restore=document.createElement('button')
- restore.textContent=t('Original controls','ឧបករណ៍ដើម')
- panel.append(restore)
- restore.onclick=()=>{st.fixed=false;st.beds=false;st.tier=null;unmask();paint();if($('field1'))$('field1').hidden=false;panel.hidden=true;bar.children[L].onclick=()=>choose(r.id)}
+ at('classic').onclick=()=>{
+  const back=at('classic')
+  st.tier=null;st.beds=false;st.clearStudy=null;st.visit=null
+  steps=[];choice=-1;match=false;goal=0;changed()
+  panel.hidden=true;response.replaceChildren(back)
+  back.textContent=t('Back to questions','ត្រឡប់ទៅសំណួរ');back.onclick=()=>choose(r.id)
+  $('goal').hidden=$('check').hidden=false;$('goal').textContent=r.task
+  $('remix').hidden=!!r.controls||!solved.has(r.id)
+  $('sequence').hidden=$('undo').hidden=!r.order
+  if(r.choices){drawChoices();controlsState()}
+  for(const b of bar.children)b.setAttribute('aria-pressed','false')
+  hint();paint()
+ }
 }
