@@ -453,3 +453,129 @@ addEventListener('hashchange',refresh);addEventListener('pageshow',()=>{prevLeve
 addEventListener('storage',e=>{if(e.key==='scc.nav.level'){prevLevelNode=null;refresh()}})
 sync()
 })()
+
+;(()=>{
+// Public profiles from /launchpad/universities, with campus contact links refreshed.
+const route='#learn/skills/university-preparation'
+const schools=[
+  {
+    "acronym": "RUPP",
+    "nameEn": "Royal University of Phnom Penh",
+    "nameKh": "សាកលវិទ្យាល័យភូមិន្ទភ្នំពេញ",
+    "focusEn": "Science · Humanities · IT · Foreign Languages (IFL)",
+    "focusKh": "វិទ្យាសាស្ត្រ · មនុស្សសាស្ត្រ · បច្ចេកវិទ្យាព័ត៌មាន · ភាសាបរទេស (IFL)",
+    "website": "https://www.rupp.edu.kh",
+    "detailEn": "The oldest and largest public university in Cambodia. The best choice for students wanting to study languages, STEM, or social sciences.",
+    "detailKh": "សាកលវិទ្យាល័យសាធារណៈ ចាស់ជាងគេ និង ធំជាងគេ នៅកម្ពុជា។ ជម្រើសល្អបំផុតសម្រាប់សិស្សដែលចង់សិក្សា ភាសា STEM ឬ វិទ្យាសាស្ត្រសង្គម។",
+    "aliases": "information technology",
+    "facebook": "https://www.facebook.com/ruppedu.kh"
+  },
+  {
+    "acronym": "ITC",
+    "nameEn": "Institute of Technology of Cambodia",
+    "nameKh": "វិទ្យាស្ថានបច្ចេកវិទ្យាកម្ពុជា",
+    "focusEn": "Engineering · Architecture · Computer Science",
+    "focusKh": "វិស្វកម្ម · ស្ថាបត្យកម្ម · វិទ្យាសាស្ត្រកុំព្យូទ័រ",
+    "website": "https://itc.edu.kh",
+    "detailEn": "Also known as “Sala Techno”. The premier destination for students who want to build the future, offering rigorous math and engineering programs.",
+    "detailKh": "ត្រូវបានគេស្គាល់ផងដែរថា «សាលាតិចណូ»។ គោលដៅឈានមុខ សម្រាប់សិស្សដែលចង់ បង្កើតអនាគត ដោយផ្ដល់នូវកម្មវិធីគណិតវិទ្យា និងវិស្វកម្មដ៏តឹងរ៉ឹង។",
+    "aliases": "សាលាតិចណូ computing technology",
+    "facebook": "https://www.facebook.com/itc.edu.kh"
+  },
+  {
+    "acronym": "RUA",
+    "nameEn": "Royal University of Agriculture",
+    "nameKh": "សាកលវិទ្យាល័យភូមិន្ទកសិកម្ម",
+    "focusEn": "Agronomy · Veterinary Medicine · Food Science",
+    "focusKh": "កសិកម្ម · វេជ្ជសាស្ត្រសត្វ · វិទ្យាសាស្ត្រអាហារ",
+    "website": "https://www.rua.edu.kh",
+    "detailEn": "Perfect for students who want to modernize farming, improve crop yields, or work with animals to elevate Cambodia's agricultural economy.",
+    "detailKh": "ល្អឥតខ្ចោះសម្រាប់សិស្សដែលចង់ ធ្វើទំនើបកម្មកសិកម្ម បង្កើន ផលដំណាំ ឬធ្វើការជាមួយ សត្វ ដើម្បីលើកកម្ពស់សេដ្ឋកិច្ចកសិកម្មកម្ពុជា។",
+    "aliases": "farming agriculture veterinary medicine",
+    "facebook": "https://www.facebook.com/RUAOffial"
+  },
+  {
+    "acronym": "RULE",
+    "nameEn": "Royal University of Law and Economics",
+    "nameKh": "សាកលវិទ្យាល័យភូមិន្ទនីតិសាស្ត្រ និងវិទ្យាសាស្ត្រសេដ្ឋកិច្ច",
+    "focusEn": "Law · Public Administration · Finance",
+    "focusKh": "នីតិសាស្ត្រ · រដ្ឋបាលសាធារណៈ · ហិរញ្ញវត្ថុ",
+    "website": "https://rule.edu.kh",
+    "detailEn": "The top destination for future lawyers, judges, and government administrators.",
+    "detailKh": "គោលដៅកំពូល សម្រាប់ មេធាវី ចៅក្រម និង អ្នករដ្ឋបាលរដ្ឋាភិបាល នៃថ្ងៃអនាគត។",
+    "aliases": "ច្បាប់",
+    "facebook": "https://www.facebook.com/rulenews"
+  },
+  {
+    "acronym": "NUM",
+    "nameEn": "National University of Management",
+    "nameKh": "សាកលវិទ្យាល័យជាតិគ្រប់គ្រង",
+    "focusEn": "Business · Accounting · Entrepreneurship",
+    "focusKh": "ពាណិជ្ជកម្ម · គណនេយ្យ · សហគ្រិនភាព",
+    "website": "https://num.edu.kh/",
+    "detailEn": "Focused on the modern economy. Perfect for students who want to start their own businesses or work in international finance.",
+    "detailKh": "ផ្ដោតលើ សេដ្ឋកិច្ចទំនើប។ ល្អឥតខ្ចោះសម្រាប់សិស្សដែលចង់ បើកអាជីវកម្មផ្ទាល់ខ្លួន ឬធ្វើការក្នុង ហិរញ្ញវត្ថុអន្តរជាតិ។",
+    "facebook": "https://www.facebook.com/num.edu.kh"
+  }
+]
+const root=document.getElementById('root')
+if(!root)return
+const host=document.createElement('div')
+host.id='scc-universities'
+const shadow=host.attachShadow({mode:'open'})
+let language,frame
+function mount(kh){
+ const t=(en,km)=>kh?km:en
+ const open=shadow.querySelector('details')?.open
+ const query=shadow.querySelector('input')?.value||''
+ shadow.innerHTML=`<style>
+ :host{display:block;margin:14px 0;min-width:0;font:500 16px/1.6 system-ui,"Noto Sans Khmer",sans-serif;text-align:left;color:#f7fffb}
+ *{box-sizing:border-box}details{background:#063b37;border:1px solid #6ebfad;border-radius:18px;overflow:hidden}
+ summary{display:flex;align-items:center;gap:12px;cursor:pointer;padding:14px 18px;background:linear-gradient(105deg,#07493f,#08313d)}
+ summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size:26px;margin-left:auto;color:#ffe49c}details[open] summary:after{content:'−'}
+ svg{width:38px;flex:none;color:#ffe49c}b{display:block;font-size:1.13em}small{color:#bbeadf;font-size:.9em}
+ .panel{padding:14px}label{display:block;margin-bottom:5px;font-weight:650}
+ input{width:100%;border:1px solid #93cbbb;font:inherit;background:#fff;color:#072e30;border-radius:12px;padding:10px 12px}
+ .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:12px}
+ article{display:flex;flex-direction:column;align-items:flex-start;padding:16px;background:#f7fffc;color:#092f34;border-top:5px solid var(--accent);border-radius:14px;overflow-wrap:anywhere}
+ article[hidden]{display:none}strong{color:var(--accent);letter-spacing:.06em}h3{margin:4px 0;font-size:1.15em;line-height:1.55}p{margin:8px 0 14px}
+ .focus{font-weight:700;color:#116053}.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+ a{display:inline-flex;align-items:center;min-height:44px;padding:7px 12px;color:#08473f;border-radius:10px;background:#dcf4ed;font-weight:700;text-decoration:none}
+ a:first-child{background:#095249;color:white}a:hover{text-decoration:underline}
+ :focus-visible{outline:3px solid #ffbd3d;outline-offset:-3px}summary:hover{background:#105450}
+ @media(max-width:480px){summary{padding:12px;gap:8px}svg{width:28px}.panel{padding:9px}article{padding:12px}}
+ </style><details><summary><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 14L20 5l17 9H3ZM5 33h30M2 37h36M8 17v13m8-13v13m8-13v13m8-13v13"/></svg><span><b>${t('University directory','បញ្ជីសាកលវិទ្យាល័យ')}</b><small>${t('Explore 5 public universities in Cambodia','ស្វែងយល់ពីសាកលវិទ្យាល័យរដ្ឋចំនួន ៥ នៅកម្ពុជា')}</small></span></summary>
+ <div class="panel"><label for="find">${t('Search by university or field of study','ស្វែងរកតាមសាកលវិទ្យាល័យ ឬមុខជំនាញ')}</label>
+ <input id="find" type="search" placeholder="${t('Try ITC, law or food science','ឧទាហរណ៍ ITC ច្បាប់ ឬវិទ្យាសាស្ត្រអាហារ')}">
+ <p role="status"></p><div class="grid">${schools.map((s,i)=>`<article style="--accent:${['#156c92','#8a4e0d','#237341','#67439d','#963963'][i]}"><strong>${s.acronym}</strong><h3>${t(s.nameEn,s.nameKh)}</h3>
+ <div class="focus">${t(s.focusEn,s.focusKh)}</div><p>${t(s.detailEn,s.detailKh)}</p>
+ <div class="links">${[[s.website,t('Website','គេហទំព័រ')],[s.facebook,'Facebook']].map(([href,label])=>`<a target="_blank" rel="noopener noreferrer" href="${href}" aria-label="${s.acronym} · ${label}">${label} ↗</a>`).join('')}</div></article>`).join('')}</div>
+ <small>${t('Check current programs and application dates with each university.','សូមពិនិត្យកម្មវិធីសិក្សា និងកាលបរិច្ឆេទដាក់ពាក្យជាមួយសាកលវិទ្យាល័យនីមួយៗ។')}</small></div></details>`
+ const input=shadow.querySelector('input')
+ input.value=query
+ shadow.querySelector('details').open=!!open
+ function filter(){
+  const q=input.value.trim().toLowerCase()
+  let count=0
+  shadow.querySelectorAll('article').forEach((card,i)=>{
+   card.hidden=!Object.entries(schools[i]).some(([k,v])=>!['website','facebook'].includes(k)&&v.toLowerCase().includes(q))
+   if(!card.hidden)count++
+  })
+  shadow.querySelector('[role=status]').textContent=count?t('Universities shown','សាកលវិទ្យាល័យដែលបង្ហាញ')+' · '+count+' / 5':t('No matches. Try another subject or clear your search.','រកមិនឃើញទេ។ សាកល្បងមុខជំនាញផ្សេង ឬលុបពាក្យស្វែងរក។')
+ }
+ input.oninput=filter
+ filter()
+}
+function sync(){
+ frame=0
+ const anchor=location.hash===route&&root.querySelector('.courses .cxHint')
+ if(!anchor){host.remove();return}
+ const kh=/[ក-៿]/.test(root.querySelector('.courses h1')?.textContent||'')
+ if(language!==kh){mount(kh);language=kh}
+ if(host.previousElementSibling!==anchor)anchor.after(host)
+}
+function update(){if(!frame&&(location.hash===route||host.isConnected))frame=requestAnimationFrame(sync)}
+new MutationObserver(update).observe(root,{childList:true,subtree:true,characterData:true})
+addEventListener('hashchange',update)
+update()
+})()
