@@ -187,7 +187,8 @@ function pathView(i){
 function khmey(){
  const id=route(),idx=subjectIndex(id),last=recent().find(x=>x!==id)
  let lesson=idx>=0?plan(idx)[0]:'#learn/math/arithmetic'
- show('Khmey','<p>'+t('What would you like to do?','តើអ្នកចង់ធ្វើអ្វី?')+'</p><div class="scGrid">'+btn('find',t('Find a lesson','រកមេរៀន'))+btn('paths',t('Where do I start?','ចាប់ផ្ដើមពីណា?'))+btn('simple',t('Explain it simply','ពន្យល់ងាយៗ'))+btn('explore',t('Try a 3D lab','សាកពិសោធន៍ 3D'))+btn('quiz',t('Take a quiz','ធ្វើតេស្ត'))+(last?a(last,t('Go back to ','ត្រឡប់ទៅ ')+name(byId.get(last))):a(lesson,t('First lesson','មេរៀនដំបូង')))+($('.khmeyAsk')?btn('guide',t('Original Khmey guide','មគ្គុទ្ទេសក៍ខ្មេយ')):'')+'</div>','help')
+ const welcome='<div class="scKhmeyWelcome"><img src="/scc-study/art/khmey.webp" width="840" height="672" alt="'+t('Khmey waving','ខ្មេយកំពុងបក់ដៃ')+'"><p>'+t('What would you like to do?','តើអ្នកចង់ធ្វើអ្វី?')+'</p></div>'
+ show('Khmey',welcome+'<div class="scGrid">'+btn('find',t('Find a lesson','រកមេរៀន'))+btn('paths',t('Where do I start?','ចាប់ផ្ដើមពីណា?'))+btn('simple',t('Explain it simply','ពន្យល់ងាយៗ'))+btn('explore',t('Try a 3D lab','សាកពិសោធន៍ 3D'))+btn('quiz',t('Take a quiz','ធ្វើតេស្ត'))+(last?a(last,t('Go back to ','ត្រឡប់ទៅ ')+name(byId.get(last))):a(lesson,t('First lesson','មេរៀនដំបូង')))+($('.khmeyAsk')?btn('guide',t('Original Khmey guide','មគ្គុទ្ទេសក៍ខ្មេយ')):'')+'</div>','help')
 }
 function menuView(k){
  const title=t(...titles[k])

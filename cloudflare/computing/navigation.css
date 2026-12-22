@@ -124,3 +124,8 @@ aside a.brand i svg.sccMark{width:100%;height:auto;display:block;pointer-events:
  aside a.brand[href="#home"] i{width:clamp(54px,16vw,70px)!important;aspect-ratio:1124/862!important}
 }
 
+
+.sc.scDialog .scKhmeyWelcome{display:flex;align-items:center;gap:clamp(10px,3vw,24px);padding:6px clamp(10px,3vw,20px);margin:0 0 14px;border-radius:16px;background:radial-gradient(ellipse at 17% 65%,#ffeab1 0%,transparent 46%),linear-gradient(120deg,#e6faf2,#cff4eb);border:1px solid #b9e0d4}
+.sc.scDialog .scKhmeyWelcome img{display:block;flex:none;width:clamp(96px,29vw,154px);height:auto;max-width:42%;object-fit:contain;filter:drop-shadow(0 4px 4px #12463824)}
+.sc.scDialog .scKhmeyWelcome p{margin:0;color:#083e39;line-height:1.55;font-weight:700;font-size:clamp(16px,3.1vw,20px);text-wrap:balance}
+@media(max-height:470px){.sc.scDialog .scKhmeyWelcome img{width:84px}}
